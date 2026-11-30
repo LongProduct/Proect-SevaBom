@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Top document native modal backdrop covers entire viewport, centers above shell and blocks background focus",
+    "status": "PASS"
+  },
+  {
+    "name": "Single image hides arrows/counter; square/landscape/portrait preserve aspect ratio and bounds",
+    "status": "PASS"
+  },
+  {
+    "name": "Multiple image controls, keyboard arrows, navigation count and Escape use one shared modal",
+    "status": "PASS"
+  },
+  {
+    "name": "Backdrop closes; active cell, active row, focus and scroll return to image source",
+    "status": "PASS"
+  },
+  {
+    "name": "Empty images do not open; broken image error stays accessible and gallery can recover",
+    "status": "PASS"
+  },
+  {
+    "name": "Viewport resize, reduced motion, lifecycle close and unchanged 36px rows",
+    "status": "PASS"
+  },
+  {
+    "name": "No uncaught JavaScript errors",
+    "status": "PASS",
+    "errors": []
+  }
+]

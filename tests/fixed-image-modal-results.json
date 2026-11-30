@@ -1,0 +1,23 @@
+[
+  {
+    "name": "800×640 layout stays identical through 8 ratios/resolutions, rapid navigation and boundaries",
+    "status": "PASS"
+  },
+  {
+    "name": "Single image hides navigation without changing modal/header/stage/footer/close geometry",
+    "status": "PASS"
+  },
+  {
+    "name": "Loading and Error occupy the same stage and retain all fixed controls; gallery recovers",
+    "status": "PASS"
+  },
+  {
+    "name": "Only viewport resizes modal; centering, reserved footer and no-scroll layout stay stable",
+    "status": "PASS"
+  },
+  {
+    "name": "No JavaScript errors",
+    "status": "PASS",
+    "errors": []
+  }
+]

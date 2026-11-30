@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-27T04:16:54.144Z",
+  "at": "2026-11-30T04:55:16.792Z",
   "browser": "Chrome via Playwright",
   "results": [
     {
@@ -15,7 +15,7 @@
       "status": "PASS"
     },
     {
-      "name": "Single cell uses exact interaction blue; hover is distinct",
+      "name": "Single cell and active row use selection blue; other rows retain hover",
       "status": "PASS"
     },
     {
@@ -59,7 +59,7 @@
       "status": "PASS"
     },
     {
-      "name": "Scroll/resize closes stale expanded preview; pinned cells still align",
+      "name": "Visible preview follows scroll/manual resize; pinned cells still align",
       "status": "PASS"
     },
     {

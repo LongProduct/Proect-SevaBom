@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-30T03:27:03.359Z",
+  "results": [
+    {
+      "phase": "A",
+      "name": "Column management required/fixed locks, count, actual panel drag and layout-only reset",
+      "status": "PASS"
+    },
+    {
+      "phase": "A",
+      "name": "Saved View UI create/update/rename/duplicate/default/delete with transient state excluded",
+      "status": "PASS"
+    },
+    {
+      "phase": "A",
+      "name": "Views isolate user/page/table and safely reconcile changed schema",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

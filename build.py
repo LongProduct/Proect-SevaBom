@@ -23,18 +23,23 @@ html=f'''<!doctype html>
 </div></section></main></div>
 <div id="selection-toolbar" class="floating-selection" role="toolbar" aria-label="Thao tác bản ghi đã chọn" hidden><span id="selection-count"></span><button id="copy-codes" class="btn"><span data-icon="copy"></span>Copy mã</button><button id="planned-order" class="primary"><span data-icon="plus"></span>Tạo Planned Order</button><button id="clear-selection" aria-label="Bỏ chọn tất cả" title="Bỏ chọn tất cả"><span data-icon="close"></span></button></div>
 <dialog id="main-dialog" aria-label="Chi tiết thao tác"></dialog><div class="toast" id="toast" role="status" hidden></div><script>__JS__</script></body></html>'''
-css=(root/'backups/figma-v1/styles.css').read_text()+'\n'+(root/'src/grid.css').read_text()+'\n'+(root/'src/shell.css').read_text()+'\n'+(root/'src/shared-data-page.css').read_text()+'\n'+(root/'src/modules/bags.css').read_text()
+css=(root/'backups/figma-v1/styles.css').read_text()+'\n'+(root/'src/grid.css').read_text()+'\n'+(root/'src/shell.css').read_text()+'\n'+(root/'src/shared-data-page.css').read_text()+'\n'+(root/'src/modules/bags.css').read_text()+'\n'+(root/'src/modules/factory-monitor.css').read_text()+'\n'+(root/'src/shared-image-preview.css').read_text()+'\n'+(root/'src/shared-modal-portal.css').read_text()+'\n'+(root/'src/shared-barcode-preview.css').read_text()
 assets={}
 for p in (root/'assets').rglob('*'):
- if p.suffix in ['.svg','.png','.woff2']:
+ if p.suffix in ['.svg','.png','.jpg','.woff2']:
   mime='font/woff2' if p.suffix=='.woff2' else mimetypes.guess_type(p)[0]
   assets[str(p.relative_to(root))]='data:'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode()
 grid_template=html.split('<script>__JS__</script>')[0]+'</body></html>'
 grid_template=grid_template.replace('__CSS__',css.replace("url('assets/InterVariable.woff2')","url('"+assets['assets/InterVariable.woff2']+"')"))
 for key,url in assets.items():grid_template=grid_template.replace('src="'+key+'"','src="'+url+'"')
-js="const PRODUCT="+repr(assets['assets/29978-21861-1bd11.png'])+";\nconst AVATAR="+repr(assets['assets/29978-21861-11360.png'])+";\n"+(root/'src/grid.js').read_text()
-js+='\nconst SEVAGO_GRID_TEMPLATE='+json.dumps(grid_template)+';\n'+(root/'src/grid-host.js').read_text()+'\n';
-js+='\nconst SHELL_ASSETS='+json.dumps({p.stem:assets[str(p.relative_to(root))] for p in (root/'assets/launcher').glob('*.svg')})+';\n'+(root/'src/shared-header.js').read_text()+'\n'+(root/'src/shared-data-page.js').read_text()+'\n'+(root/'src/shared-sidebar.js').read_text()+'\n'+'\n'.join((root/p).read_text() for p in ['src/modules/bags-data.js','src/modules/bags-scope.js','src/modules/bags-export.js','src/modules/bags-page.js','src/modules/bag-weighing-page.js','src/modules/manufacturing-execution.js'])+'\n'+(root/'src/shell.js').read_text()
+# Keep the engine source intact; the page adapter owns the root bootstrap.
+grid_source=(root/'src/grid.js').read_text()
+bootstrap='createTableInstance();\n})();'
+assert grid_source.count(bootstrap)==1, 'Grid bootstrap changed; review page initialization.'
+grid_source=grid_source.replace(bootstrap, '})();')
+js="const PRODUCT="+repr(assets['assets/29978-21861-1bd11.png'])+";\nconst AVATAR="+repr(assets['assets/29978-21861-11360.png'])+";\n"+grid_source
+js+='\nconst SEVAGO_GRID_TEMPLATE='+json.dumps(grid_template)+';\n'+(root/'src/grid-host.js').read_text()+'\n'+(root/'src/vendor/bwip-js-min.js').read_text()+'\n'+(root/'src/shared-modal-portal.js').read_text()+'\n'+(root/'src/shared-image-preview.js').read_text()+'\n'+(root/'src/shared-barcode-preview.js').read_text()+'\n';
+js+='\nconst SHELL_ASSETS='+json.dumps({p.stem:assets[str(p.relative_to(root))] for p in (root/'assets/launcher').glob('*.svg')})+';\n'+(root/'src/shared-header.js').read_text()+'\n'+(root/'src/shared-data-page.js').read_text()+'\n'+(root/'src/shared-sidebar.js').read_text()+'\n'+'\n'.join((root/p).read_text() for p in ['src/modules/bags-data.js','src/modules/bags-scope.js','src/modules/bags-export.js','src/modules/bags-page.js','src/modules/bag-weighing-page.js','src/modules/print-rejections-page.js','src/modules/returns-page.js','src/modules/factory-monitor-data.js','src/modules/factory-monitor-page.js','src/modules/manufacturing-execution.js'])+'\nconst SEVAGO_PLAYGROUND_IMAGES='+json.dumps([assets['assets/playground/'+name+'.jpg'] for name in ['square','landscape','portrait']])+';\n'+(root/'src/modules/playground-data.js').read_text()+'\n'+(root/'src/modules/playground-page.js').read_text()+'\n'+(root/'src/shell.js').read_text()
 css=css.replace("url('assets/InterVariable.woff2')","url('"+assets['assets/InterVariable.woff2']+"')")
 html=html.replace('__CSS__',css).replace('__JS__',js)
 for key,url in assets.items():html=html.replace('src="'+key+'"','src="'+url+'"')

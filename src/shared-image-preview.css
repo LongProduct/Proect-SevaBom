@@ -1,0 +1,20 @@
+/* Top-layer image preview only; generic dialogs/popovers retain their styles. */
+.sevago-image-modal{--image-modal-backdrop:var(--modal-backdrop,rgba(0,0,0,.45));position:fixed;inset:0;margin:auto;padding:0;width:800px;height:640px;min-width:0;max-width:calc(100vw - 48px);max-height:calc(100dvh - 48px);overflow:hidden;background:#fff;color:#303434;z-index:2147483647;animation:sevago-image-enter 180ms ease-out}
+.sevago-image-modal[open]{display:grid;grid-template-rows:64px minmax(0,1fr) 64px}
+.sevago-image-modal::backdrop{position:fixed;inset:0;background:var(--image-modal-backdrop);animation:sevago-image-backdrop-in 180ms ease-out}
+.sevago-image-modal .dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;min-height:0;position:static}
+.sevago-image-modal h2{margin:0;max-width:min(500px,calc(100vw - 130px));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sevago-image-modal .global-image-media{position:relative;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0;min-width:0;overflow:hidden;background:var(--surface,#f5f6f7)}
+.sevago-image-modal .global-image-media img{width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+.sevago-image-modal .global-image-media p{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:16px;font-size:13px;color:#737676;text-align:center}
+.sevago-image-modal .global-image-footer{height:64px;display:flex;align-items:center;justify-content:center;min-width:0;background:#fff}
+.sevago-image-modal .image-preview-nav{display:grid;grid-template-columns:40px 80px 40px;gap:12px;margin:0;padding:0;height:32px}
+.sevago-image-modal .image-preview-nav>.btn{width:40px;height:32px}
+.sevago-image-modal #image-count{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sevago-image-modal.is-closing{animation:sevago-image-leave 180ms ease-in forwards}
+.sevago-image-modal.is-closing::backdrop{animation:sevago-image-backdrop-out 180ms ease-in forwards}
+@keyframes sevago-image-enter{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+@keyframes sevago-image-leave{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.98)}}
+@keyframes sevago-image-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes sevago-image-backdrop-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sevago-image-modal,.sevago-image-modal::backdrop{animation:none!important}}

@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "name": "Cell click only focuses; hover action reserves space; icon opens global modal; 72px rows stay 36px",
+      "status": "PASS"
+    },
+    {
+      "name": "SVG comes from data; valid numeric/mixed/supported symbols/QR render; invalid/long/empty states are stable",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent ZXing decoding round-trips original Code128 and QR values from actual SVG pixels",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact clipboard, focus/active row/scroll restore, backdrop and no unconfigured print/download",
+      "status": "PASS"
+    },
+    {
+      "name": "Pointer range selection starting on icon never opens modal; full range copy stays data-based",
+      "status": "PASS"
+    },
+    {
+      "name": "Explicit format/errors, optional download/print callback, modal exclusivity and lifecycle",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS",
+      "errors": []
+    }
+  ],
+  "physicalScanner": "UNVERIFIED — factory device unavailable; software decoder round-trip is not hardware acceptance."
+}

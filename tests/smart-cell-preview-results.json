@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-30T07:02:55.763Z",
+  "browser": "Chrome headless",
+  "results": [
+    {
+      "name": "Fitting cell only focuses and highlights the row without selecting checkboxes",
+      "status": "PASS"
+    },
+    {
+      "name": "2–3 lines retain line breaks and expand down at actual cell width without changing layout",
+      "status": "PASS"
+    },
+    {
+      "name": "30-line content caps height; internal wheel scroll preserves direction, table scroll and active row",
+      "status": "PASS"
+    },
+    {
+      "name": "Bottom cell expands upward and constrained viewport chooses larger side",
+      "status": "PASS"
+    },
+    {
+      "name": "Tags, references and renderer badges preserve full typed content and +N is expanded",
+      "status": "PASS"
+    },
+    {
+      "name": "72px width wraps unbroken strings, retains full copy and preserves row height",
+      "status": "PASS"
+    },
+    {
+      "name": "Window/container/manual resize repositions the same preview; pin/scroll closes only when source leaves body",
+      "status": "PASS"
+    },
+    {
+      "name": "Pinned preview stays aligned during horizontal scroll; hidden/removed source closes safely",
+      "status": "PASS"
+    },
+    {
+      "name": "Range/column selection, keyboard movement, outside click and Escape close preview without row actions",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared maxHeight option and virtualized source retain exact width and close on source removal",
+      "status": "PASS"
+    },
+    {
+      "name": "50-column virtualization keeps the overlay on its logical source and closes it when occluded",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

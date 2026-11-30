@@ -1,0 +1,18 @@
+{
+  "MASTER_LAYOUT.md": "docs/standards/MASTER_LAYOUT.md",
+  "UI_SPECIFICATIONS.md": "docs/standards/UI_SPECIFICATIONS.md",
+  "PAGE_REDESIGN_STANDARD.md": "docs/standards/PAGE_REDESIGN_STANDARD.md",
+  "SHARED_COMPONENTS.md": "docs/components/SHARED_COMPONENTS.md",
+  "MASTER_TABLE_CHECKLIST.md": "docs/master-table/MASTER_TABLE_CHECKLIST.md",
+  "MASTER_TABLE_PLAYGROUND.md": "docs/master-table/MASTER_TABLE_PLAYGROUND.md",
+  "PRINT_REJECTIONS_PAGE.md": "docs/modules/manufacturing-execution/print-rejections/PRINT_REJECTIONS_PAGE.md",
+  "ADVANCED_FILTER_UI_REPORT.md": "docs/reports/ADVANCED_FILTER_UI_REPORT.md",
+  "CONDITIONAL_FORMATTING_REPORT.md": "docs/reports/CONDITIONAL_FORMATTING_REPORT.md",
+  "MASTER_TABLE_V12_REPORT.md": "docs/reports/MASTER_TABLE_V12_REPORT.md",
+  "SMART_CELL_PREVIEW_REPORT.md": "docs/reports/SMART_CELL_PREVIEW_REPORT.md",
+  "docs/MODULE_ARCHITECTURE.md": "docs/modules/MODULE_ARCHITECTURE.md",
+  "docs/BAG_FIELD_MAPPING.html": "docs/modules/manufacturing-execution/bag-list/BAG_FIELD_MAPPING.html",
+  "docs/BAG_FIELD_TEST_REPORT.html": "docs/reports/BAG_FIELD_TEST_REPORT.html",
+  "docs/BAG_NESTED_TABS_TEST_REPORT.html": "docs/reports/BAG_NESTED_TABS_TEST_REPORT.html",
+  "docs/BAG_TOOLBAR_TEST_REPORT.html": "docs/reports/BAG_TOOLBAR_TEST_REPORT.html"
+}

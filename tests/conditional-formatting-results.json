@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-30T06:32:38.335Z",
+  "browser": "Chrome headless",
+  "results": [
+    {
+      "name": "Draft validation, cell-only background, typed number input and unchanged renderer colors",
+      "status": "PASS"
+    },
+    {
+      "name": "Row scope covers pinned, body, utility and actions; first matching rule wins across scopes",
+      "status": "PASS"
+    },
+    {
+      "name": "Edit, delete, clear-all, smart palette and cancel/outside dismissal remain draft-only",
+      "status": "PASS"
+    },
+    {
+      "name": "Text, date/range/overdue, select membership and Boolean use typed operators without touching filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Selection/hover wins then restores formatting; preview remains white and rows 36px",
+      "status": "PASS"
+    },
+    {
+      "name": "Rules survive filter/sort/group/search, virtual scroll and layout-only reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved Views restore stable rule IDs and legacy colors; page/user/schema migration stays isolated",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop rule rows stay horizontal, palette selected state, scroll body and bounded responsive popover",
+      "status": "PASS"
+    },
+    {
+      "name": "Column virtualization retains row rules evaluated on off-DOM fields and stable IDs",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared formatting entry reaches Bag weighing despite the legacy business-tool whitelist",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

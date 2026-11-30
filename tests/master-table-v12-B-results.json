@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-30T03:28:25.471Z",
+  "results": [
+    {
+      "phase": "B",
+      "name": "Arrow/Home/End/Cmd/Page movement and native Tab exit preserve read-only cells",
+      "status": "PASS"
+    },
+    {
+      "phase": "B",
+      "name": "Shift range expands/contracts from anchor and copies full values without row actions",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

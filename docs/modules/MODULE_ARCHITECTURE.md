@@ -86,7 +86,7 @@ Các mô tả Page-owned Tabs/Toolbar/Grouped Header ở các giai đoạn trư�
 bởi shared composition trong `src/shared-data-page.js/.css`. Bag chỉ truyền cấu hình
 và callback nghiệp vụ. `src/shared-header.js` quản lý title/icon và Header Slot trên
 DOM Header hiện tại. Không thay đổi Grid Engine hoặc dữ liệu. Quy chuẩn hiện hành:
-`../AGENTS.md`, `../MASTER_LAYOUT.md`, `../SHARED_COMPONENTS.md`.
+`../../AGENTS.md`, `../standards/MASTER_LAYOUT.md`, `../components/SHARED_COMPONENTS.md`.
 
 Các Module mới có thể đăng ký `SEVAGO_UI.defineDataModule({id,name,icon,pages,...})`
 với Shared Sidebar và Page Container có sẵn. Page/Table được cache theo từng Module

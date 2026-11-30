@@ -2,11 +2,16 @@
 
 Bản tích hợp tính năng trên khung UI Figma hiện có: giữ header, sidebar xanh `#07554B`, font Inter, các tab, status bar và hành động tạo phiếu nhập. Grid được nâng lên hàng/header cố định **36px** theo đặc tả mới. Đã đọc file tham khảo `SEVAGO_Table_Pin_Fixed_Contextual_Selection.html`; không đưa các thao tác inline edit, paste ghi dữ liệu, xóa cell hay bulk edit của file đó vào bảng chỉ xem.
 
+## Tài liệu
+
+Bắt đầu từ [AGENTS.md](AGENTS.md); tra cứu theo phạm vi tại [Documentation Index](docs/README.md).
+Template cho Page mới: [PAGE_REDESIGN_TEMPLATE](docs/templates/PAGE_REDESIGN_TEMPLATE.md).
+
 ## Tiêu chuẩn phát triển
 
 Dự án áp dụng **SEVAGO Master Layout v1.0**. Trước khi bổ sung Module/Page, đọc
-[AGENTS.md](AGENTS.md), [MASTER_LAYOUT.md](MASTER_LAYOUT.md) và
-[SHARED_COMPONENTS.md](SHARED_COMPONENTS.md). Module mới có thể dùng
+[AGENTS.md](AGENTS.md), [docs/standards/MASTER_LAYOUT.md](docs/standards/MASTER_LAYOUT.md) và
+[docs/components/SHARED_COMPONENTS.md](docs/components/SHARED_COMPONENTS.md). Module mới có thể dùng
 `SEVAGO_UI.defineDataModule`; Page có lifecycle riêng dùng `createDataPage` và
 `createTable`. Engine, dữ liệu và các tương tác cũ được bảo toàn.
 
@@ -20,7 +25,7 @@ Prototype SEVAGO gồm App Launcher dạng drawer, routing theo module và Share
 - Quick Filter Ngày tạo hiện bị khóa do demo chưa có dữ liệu ngày tạo.
 - Đây là prototype frontend, không có backend hoặc phân quyền backend.
 
-Route Bag: `/#/apps/manufacturing-execution/bags`. Kiến trúc: [MODULE_ARCHITECTURE](docs/MODULE_ARCHITECTURE.md). Mapping Figma: [BAG_FIELD_MAPPING](docs/BAG_FIELD_MAPPING.html). Các báo cáo HTML và JSON trong `docs/` và `tests/` ghi nhận từng lần kiểm thử; một số báo cáo cũ phản ánh phiên bản trước.
+Route Bag: `/#/apps/manufacturing-execution/bags`. Kiến trúc: [MODULE_ARCHITECTURE](docs/modules/MODULE_ARCHITECTURE.md). Mapping Figma: [BAG_FIELD_MAPPING](docs/modules/manufacturing-execution/bag-list/BAG_FIELD_MAPPING.html). Các báo cáo HTML và JSON trong `docs/` và `tests/` ghi nhận từng lần kiểm thử; một số báo cáo cũ phản ánh phiên bản trước.
 
 Sau khi chỉnh `src/`, chạy `python3 build.py` để tạo lại hai file HTML độc lập. Build dùng Python standard library; cần giữ `backups/figma-v1/` làm shell gốc. Các test `.cjs` dùng Playwright/Chrome; đường dẫn Playwright hiện trỏ runtime máy phát triển, cần đổi đường dẫn khi chạy trên máy khác.
 

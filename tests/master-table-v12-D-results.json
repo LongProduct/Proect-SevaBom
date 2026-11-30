@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-30T03:33:57.168Z",
+  "results": [
+    {
+      "phase": "D",
+      "name": "Manual data source refresh deduplicates requests and preserves state/valid selections",
+      "status": "PASS"
+    },
+    {
+      "phase": "D",
+      "name": "Refresh failure keeps old records/config/last success time and permits retry",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

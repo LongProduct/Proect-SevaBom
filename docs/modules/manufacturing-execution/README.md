@@ -1,0 +1,11 @@
+# Manufacturing Execution documentation
+
+- [Bag list field mapping](bag-list/BAG_FIELD_MAPPING.html).
+- [Bag weighing document index](bag-weighing/README.md).
+- [Print rejections page specification/report](print-rejections/PRINT_REJECTIONS_PAGE.md).
+- [Return management specification](return-management/PAGE_SPECIFICATION.md).
+- [Factory Monitor Phase 1](factory-monitor/PAGE_SPECIFICATION.md).
+
+Shared implementation/geometry comes from [Page Redesign Standard](../../standards/PAGE_REDESIGN_STANDARD.md),
+not duplicated page standards. Module lifecycle is documented in
+[Module Architecture](../MODULE_ARCHITECTURE.md). Routes and sources are unchanged.

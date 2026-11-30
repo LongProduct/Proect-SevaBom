@@ -1,0 +1,51 @@
+# SEVAGO Documentation Index
+
+Start at [AGENTS.md](../AGENTS.md). Read by task scope, not the whole documentation
+set. Source specifications govern current implementation; dated reports are evidence,
+not a substitute for fresh checks. Application source/assets/tests remain in place.
+
+## Standards
+
+- [Page Redesign Standard](standards/PAGE_REDESIGN_STANDARD.md): PAGE_ONLY workflow.
+- [Master Layout](standards/MASTER_LAYOUT.md): authoritative layout geometry/verification.
+- [UI Specifications](standards/UI_SPECIFICATIONS.md): detailed UI behavior.
+- [Development Contract](standards/DEVELOPMENT_CONTRACT.md): preserved detailed development,
+  isolation and compatibility policies formerly held in AGENTS.md. Read relevant sections.
+- [Page specification template](templates/PAGE_REDESIGN_TEMPLATE.md).
+
+## Shared components and Master Table
+
+- [Shared Components](components/SHARED_COMPONENTS.md): composition/configuration APIs.
+- [Master Table Checklist](master-table/MASTER_TABLE_CHECKLIST.md): feature acceptance/status.
+- [Master Table Playground](master-table/MASTER_TABLE_PLAYGROUND.md): test/demo scenarios.
+
+## Modules and pages
+
+- [Module architecture](modules/MODULE_ARCHITECTURE.md): lifecycle and historical integration.
+- [Manufacturing Execution](modules/manufacturing-execution/README.md): page document index.
+
+## Reports and retained dependencies
+
+- [Documentation organization report](reports/DOCUMENTATION_CLEANUP_REPORT.md).
+- [Move manifest](reports/DOCUMENTATION_MOVES.json).
+- [Master Table v1.2](reports/MASTER_TABLE_V12_REPORT.md).
+- [Advanced Filter UI](reports/ADVANCED_FILTER_UI_REPORT.md).
+- [Conditional Formatting](reports/CONDITIONAL_FORMATTING_REPORT.md).
+- [Smart Cell Preview](reports/SMART_CELL_PREVIEW_REPORT.md).
+- [Bag fields](reports/BAG_FIELD_TEST_REPORT.html),
+  [nested tabs](reports/BAG_NESTED_TABS_TEST_REPORT.html),
+  [toolbar](reports/BAG_TOOLBAR_TEST_REPORT.html).
+- Fixed generator outputs remain at Root: [TEST_REPORT](../TEST_REPORT.html),
+  [MODULE_TEST_REPORT](../MODULE_TEST_REPORT.html),
+  [MASTER_LAYOUT_TEST_REPORT](../MASTER_LAYOUT_TEST_REPORT.html).
+- Tests consume [bag-field-mapping.json](bag-field-mapping.json) at this exact path.
+  [figma-bag-header-tree.json](figma-bag-header-tree.json) stays adjacent as audit input.
+- `tests/*results.json` stays beside test scripts; do not move, overwrite or treat old
+  outputs as fresh. Vendor/asset READMEs remain with their owners.
+- [Root README](../README.md), [Changelog](../CHANGELOG.md).
+
+## Single source of truth
+
+Do not copy layout/table rules into page specifications or the template. Use links to
+the owning standard/component. Existing historical summaries remain preserved; known
+contradictions are recorded in the organization report, not resolved by behavior changes.

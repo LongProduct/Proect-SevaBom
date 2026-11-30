@@ -1,0 +1,715 @@
+# SEVAGO Shared Components v1.0
+
+This API is a composition layer around the existing stable components. It does not
+replace the grid renderer, algorithms, event dispatch, record model or global shell.
+Visual and interaction rules are in `../standards/MASTER_LAYOUT.md`; scope rules are in `AGENTS.md`.
+
+## Inventory
+
+| Component | Implementation | Supported extension |
+| --- | --- | --- |
+| Header | `SEVAGO_SHARED_HEADER` | name, icon, iconSize, optional slot node |
+| App Launcher / router | `SEVAGO_SHELL` | registerModule metadata, navigate, route/page config |
+| Sidebar | `SEVAGO_SHARED_SIDEBAR.create` | menu, active/expanded/collapsed state, onNavigate |
+| Page / title / tabs | `SEVAGO_UI.createDataPage` | title, tab keys/labels/callbacks, optional tabs |
+| Data-module lifecycle | `SEVAGO_UI.defineDataModule` | pages, independent sources, selectRows callbacks |
+| Table host | `SEVAGO_UI.createTable` → `SEVAGO_GRID_HOST.create` | schema, source, config, toolbar, actions |
+| Toolbar | `SEVAGO_UI.mountToolbar` | tools/order/quick-filter bindings, feature visibility |
+| Grouped Header band | `SEVAGO_UI.mountColumnGroups` | schema `group`; optional visibility |
+| Selection Bar | `SEVAGO_UI.mountSelection` + existing engine | copy label, selection label, actions |
+| Grid + Footer + Pagination | existing `SEVAGO_GRID.create` | existing instance options / public controller |
+| Dialog/Popover/Tooltip/Checkbox | existing engine component system | public callbacks/renderers only |
+
+No new modal, pagination, checkbox, table engine or launcher is created by v1.0.
+All adapter-managed selectors/styles are shared or scoped to an isolated table Document.
+Bag compatibility class hooks/attributes remain available for existing tests/integrations.
+
+## Add a data module using configuration
+
+Call this after shared helpers load, before shell startup via
+`SEVAGO_MODULE_DEFINITIONS`, or register the returned definition at runtime using
+`SEVAGO_SHELL.registerModule`. Do not add this example as real business data.
+
+```js
+const definition = SEVAGO_UI.defineDataModule({
+  id: 'example-module',
+  name: 'Tên ứng dụng',
+  description: 'Tên nghiệp vụ',
+  group: 'Vận hành sản xuất',
+  icon: moduleIconDataURL,
+  sidebar: [{id: 'records', label: 'Danh sách'}],
+  pages: [{
+    id: 'records', name: 'Danh sách', title: 'Danh sách',
+    // Fetch once on first mount; no realtime polling.
+    dataSource: async () => repository.list(),
+    tabs: {
+      primary: [{key: '', label: 'Tất cả'}, {key: 'waiting', label: 'Chờ xử lý'}],
+      secondaryByPrimary: {
+        waiting: [{key: '', label: 'Tất cả'}, {key: 'assigned', label: 'Đã điều phối'}]
+      }
+    },
+    // Data policy belongs here, not in a shared widget or engine.
+    selectRows: (records, state) => records.filter(record =>
+      (!state.primary || record.status === state.primary) &&
+      (!state.secondary || record.execution === state.secondary)),
+    table: {
+      primaryKey: 'code',
+      schema: [
+        {key: 'code', label: 'Mã', type: 'text', width: 150},
+        {key: 'status', label: 'Trạng thái', type: 'select', width: 150, group: 'Thông tin'}
+      ],
+      defaultPinnedColumns: ['code'],
+      defaultHiddenColumns: [],
+      toolbar: {features: {group: true}},
+      primaryTitle: 'Xuất dữ liệu', primaryLabel: 'Xuất dữ liệu',
+      actions: {primary: api => exportRecords(api.getRows())},
+      selection: {copyLabel: 'Sao chép mã', actions: []}
+    }
+  }]
+});
+window.SEVAGO_MODULE_DEFINITIONS = [
+  ...(window.SEVAGO_MODULE_DEFINITIONS || []), definition
+];
+```
+
+Each definition owns its navigation state and a separate page state/data context.
+Each page source is cloned into its own records; each table is a separate Document/root.
+Switching primary resets secondary; a module/page roundtrip preserves active tabs and
+table state because the DOM/controller stays mounted. Page-specific state can be added
+to the supplied state object. Loading/error/retry stay local to the page. Placeholders
+and non-table pages can continue using an independent custom `mount` lifecycle while
+reusing the global Header/Sidebar and design system.
+
+Module `headerSlot({state,data})` can return an element or `{element, show, hide}`.
+The helper attaches it with `SEVAGO_SHARED_HEADER.setSlot`, shows it while that module
+is active, and hides it on module exit. Complex page-specific availability (as with Bag
+scope) stays in that module's custom lifecycle.
+
+## Compose a page in an existing module
+
+`SEVAGO_UI.createDataPage({section, title, primaryTabs, secondaryTabs, compatibility})`
+returns `section`, `panel`, `primary`, `secondary`, `slot`, `setTabs`, `destroy`.
+
+- Tab item: `{key, label}`. Primary items are configured once on creation.
+- Tab options: `{items, label, attribute, onChange}`; `attribute` is an optional
+  compatibility data attribute, not a new grid identifier.
+- `setTabs({primary, secondary, secondaryItems, secondaryGroup})` paints state only.
+  Filtering and business state changes remain caller-owned.
+- `secondaryItems: []` hides the entire secondary area. No primary items hides primary.
+- Horizontal keyboard navigation uses arrows/Home/End, one tab stop per active strip.
+- `compatibility` can retain legacy page/panel/primary/secondary/slot classes. New pages
+  should use the canonical `.sevago-*` classes rather than copying Bag classes.
+
+```js
+const page = SEVAGO_UI.createDataPage({
+  section, title: 'Danh sách',
+  primaryTabs: {items: [{key: '', label: 'Tất cả'}], onChange: applyPrimary},
+  secondaryTabs: {onChange: applySecondary}
+});
+page.setTabs({primary: '', secondary: '', secondaryItems: []});
+const table = await SEVAGO_UI.createTable(page.slot, tableOptions);
+// On module/page exit: table.api.suspend(); on return: table.api.resume().
+// On permanent removal: table.destroy(); page.destroy().
+```
+
+## Table composition options
+
+`await SEVAGO_UI.createTable(container, options)` returns the original host shape
+`{iframe, api, destroy}` with composed-adapter cleanup. It uses exactly the existing
+`SEVAGO_GRID` factory, once per isolated Document. Do not instantiate another engine
+or duplicate grid source in the child document.
+
+Existing options are forwarded: `id`, `title`, `storageKey`, `schema`, `primaryKey`,
+`data`, `config`, `totalCount`, `selectionLabel`, `searchPlaceholder`, `primaryTitle`,
+`primaryLabel`, `actions`, `toolIds`, `renderCell`, `onOpenRecord`, `hostCSS`.
+
+Additional composition options:
+
+| Option | Meaning |
+| --- | --- |
+| `dataSource()` | Optional async initial source; caller may instead supply `data` |
+| `defaultColumnOrder` | Ordered field keys; missing schema fields appended |
+| `defaultColumnWidths` | Object keyed by field key |
+| `defaultPinnedColumns` | Field keys; utility columns keep engine behavior |
+| `defaultHiddenColumns` | Field keys hidden initially |
+| `config.columns` | Existing complete column config wins over the above defaults |
+| `columnGroups: false` | Disable optional group band; otherwise use schema `group` |
+| `toolbar` | Toolbar config or function of `api` returning config |
+| `selection` | Copy label and configured selection business actions |
+| `additionalActions` | Optional right-side actions `{id,label,run(api)}` |
+| `compatibility` | Retain legacy grouped-header selector hooks when true |
+
+`schema` entries keep existing `{key,label,type,width,hidden,group}`. `type` selects the
+existing shared cell display. `renderCell(record,column,helpers)` may return custom
+markup for a specific field or `null` to retain the standard renderer. It must stay
+read-only and fit a 36px row. Escape untrusted values with supplied helpers. `group`
+is presentation metadata, not the engine's record-grouping configuration.
+
+`config` supports the engine's existing `columns`, `filters`, `logic`, `sorts`, `groups`,
+`rules` etc. Filter/sort entries use `field`, not `key`. Numeric/date values must have
+correct source types. Do not hide columns just to make the grid fit the viewport.
+
+The returned controller retains existing `snapshot`, `getRows`, `getSelection`, `setData`,
+`configure`, `setDisplayState`, `clearSelection`, `showDialog`, `dismissTransient`,
+`suspend`, `resume`. `setData` defaults to resetting page and pruning row selection
+outside the new source, while preserving table configuration. It does not persist
+records to a backend or turn on realtime updates. Source refresh/API integration is
+owned by the caller. State persists in the mounted instance across navigation; full
+reload persistence remains limited to the engine's existing localStorage behavior.
+
+No primary callback means no primary business button in new composed tables. Shared
+composition disables legacy Planned Order selection action by default. A page must
+supply its own business actions rather than inheriting an unrelated module's action.
+The root legacy page retains its own original behavior unchanged.
+
+## Toolbar configuration
+
+```js
+{
+  label: 'Công cụ bảng',
+  // Omit order for the v1.0 default.
+  order: ['filter','sort','group','search','date','status','columns','more'],
+  features: {sort: true, group: true, columns: true, more: true},
+  quickFilters: [{
+    key: 'status', options: [{key: 'open', label: 'Đang mở'}],
+    allLabel: 'Tất cả trạng thái',
+    getValue: api => getStatusFromConfig(api.snapshot().config),
+    onChange: (value, api) => applyStatusConfig(value, api),
+    disabled: false, title: 'Trạng thái'
+  }]
+}
+```
+
+Controls keep original IDs and event handlers. Generic engine controls are not
+reimplemented. Keys `filter/sort/group/search/date/status/columns/more` refer to the
+existing engine DOM. Quick filters may identify an existing control by `selector` or
+provide an extension `element`, and support `options`, `allLabel`, `getValue`,
+`onChange`, `disabled`, `title`, `description`. An extension must provide real binding;
+there is no inferred business filter. The default native date control uses engine
+`config.date` against record `created`; do not substitute another date field.
+
+`features` controls toolbar visibility only. v1.0 does not introduce switches that
+rewrite/disable grid algorithms or security guarantees. Permissions must be checked
+by business handlers; UI disable/hide is not backend authorization.
+
+Bag keeps its explicit legacy tool order. Missing Bag creation dates remain disabled
+with their explanation; this task does not invent metadata or change demo records.
+
+## Grouped Header adapter
+
+`mountColumnGroups(doc,{schema,compatibility})` adds a 24px presentation band outside
+the existing scroll container/36px leaf header. It measures live rendered widths,
+order, pin offsets and scroll positions; it watches header changes. Reorder/hide may
+split a logical group into contiguous segments. Resize/pin behavior and virtual row
+math are still owned by the unchanged engine. Cleanup removes observers/listeners.
+This is not a rewritten multi-row table renderer.
+
+## Contextual selection actions
+
+```js
+selection: {
+  copyLabel: 'Sao chép mã',
+  actions: [{
+    id: 'validate', label: 'Xác nhận', primary: true,
+    enabled: rows => rows.length > 0 && canConfirm(rows),
+    run: async (rows, api) => confirmThenExecute(rows, api),
+    onError: error => showBusinessError(error)
+  }]
+}
+```
+
+The engine owns visibility: checkbox-selected records show the bar, cell/range-only
+selection does not. Actions receive only that instance's selected records. Page
+handlers own confirmations, eligibility checks and effects. Do not treat the example
+as authorization to add a new business operation. Existing Bag currently has only
+copy/deselect, while legacy Planned Order behavior remains protected.
+
+## Header API
+
+`configure({name,icon,iconSize,logoHTML,legacy})` changes only title/logo content in the
+existing header. `logoHTML/legacy` support the preserved original shell; new modules
+should provide `icon`/`iconSize`. `setSlot(owner,element)`, `getSlot(owner)` and
+`clearSlot(owner)` manage optional content with no wrapper. Slot content must fit the
+fixed 56px header, truncate long paths and own its overlay dismissal/lifecycle.
+
+## Extension boundaries
+
+New module files supply independent repository/data access, business rules, approved
+custom cells, routing/menu metadata and page configuration. Shared files must not
+import module repositories, status lists, source records or Planned Order/Bag logic.
+Default layout/style values come from the existing design system; no new token values
+or frameworks were introduced. Existing compatibility roots are not silently migrated
+through a new renderer. Use the regression matrix before changing public adapters.
+
+## Adaptive column sizing (default for all shared grid instances)
+
+No page opt-in is required. `config.columns[].width` remains the base/user width.
+The engine creates computed display widths in memory and uses them for colgroup,
+header/body geometry, sticky offsets, scroll navigation and drag/preview positioning.
+Data and business callbacks are unchanged. ResizeObserver handles real container size
+changes; resume/configuration changes recompute from the current container.
+
+Optional schema fields:
+
+| Field | Meaning |
+| --- | --- |
+| `flexGrow` | Nonnegative weight; extra space uses base width × weight |
+| `fixedWidth: true` | Never grow this column automatically |
+| `widthLocked: true` | Never grow this locked column automatically |
+| `minWidth` | Lower width bound; at least the existing 72px manual minimum |
+| `maxWidth` | Upper bound for computed growth and manual resizing |
+
+Text/reference/person/link/tag fields grow by default with weight 1; longtext uses 2.
+Number/status/date/media and other types use 0 unless explicitly configured.
+`config.columns[].widthCustomized` tracks manual resize/auto-fit (true) or reset
+(false). Missing legacy flags infer customization when width differs from the schema.
+This flag survives View save/load along with the base width. Computed values never do.
+
+Surplus first goes to growing, non-fixed, non-customized columns, respecting caps and
+redistributing unused shares. Remaining surplus uses `adaptiveWidth: {fallbackColumn:
+'fieldKey'}` passed to `createTable`; when absent/unavailable the last visible non-fixed
+business column is the default fallback. If it reaches its cap, remaining non-fixed
+columns are tried from right to left. A fallback can grow a customized width or a
+zero-weight type in display only, but cannot override fixed/locked/max constraints.
+If every column is fixed/capped there is no legal fill solution; configure an uncapped,
+non-fixed fallback to guarantee fill. Utility columns are never fallback candidates.
+
+Reset restores the schema base and growth eligibility. Drag resize starts from the
+actual rendered width, avoiding a jump on an expanded column. Width calculations never
+read record contents or change 36px row/leaf-header heights, 24px grouped band height,
+cell padding, typography, one-line ellipsis or floating expanded preview behavior.
+
+## Column selection and header gestures
+
+Every engine instance supports column selection without page configuration. No new
+engine/adapter or module business callback is required. Existing `data-drag-column`,
+`data-column-menu` and `data-resize` hooks remain; no separate drag handle is added.
+Header content is keyboard-focusable: Enter/Space selects, Shift+Enter/Space extends.
+Dropdown visibility retains hover, open-menu and keyboard-focus accessibility states.
+Menus resolve the current live header after scrolling, pinning or rebuilding it.
+
+- Header click selects one business column; Shift-click replaces the range using the
+  original anchor ID and current visible order. Releasing Shift retains the selection.
+- Native header drag reorders one source column, retaining selected IDs. Resize and
+  dropdown gestures never start column selection/reorder. Moved pointer clicks (5px)
+  are rejected; dragend/cancel does not generate another selection.
+- `api.snapshot()` exposes additive `selectedColumns` (IDs) and `columnAnchor` fields.
+  These represent instance UI state, not config/record fields or stored View widths.
+- `api.getSelection()` and `clearSelection()` remain row-only business APIs. A
+  column-only selection never drives `selection.actions` or the floating row toolbar.
+- Body cell focus clears column mode; Escape clears it. Hidden selected IDs remain in
+  memory, but only visible IDs are painted/copied. Removed schema IDs are pruned.
+- `setData`, `configure`, suspend/resume and page/module roundtrips retain valid IDs.
+  Switching the legacy schema/view clears column mode; full reload starts unselected.
+
+Copy uses selected visible column IDs in current display order and current-page source
+records after filter/sort/pagination. It includes non-rendered virtual rows and blank
+values; Show All includes all filtered records. Collapsed group records are still in
+that page source; group headings/utility columns are excluded. No header row is added.
+Native copy and Ctrl/Cmd+C share the same serializer, preserving full values and the
+existing tab/newline flattening. Cell/range copy is unchanged when column mode is off.
+A page with no records or no selected visible fields produces no column-copy data.
+
+Selected headers/cells expose `aria-selected` and `.column-selected`. Style changes
+background only with `--cell-selection-bg`; all data/leaf rows stay 36px. Adaptive
+computed/base widths, sticky offsets, grouped bands and preview behavior are unchanged.
+
+## Master Table v1.2 configuration API
+
+These options are forwarded to the existing single engine by `createTable`. The
+adapter infers module/page IDs from the owning module and page DOM when available.
+Explicit values win. Standalone callers must provide stable identities.
+
+| Option | Contract |
+| --- | --- |
+| `userId` | Account scope; prototype fallback `demo-user` |
+| `moduleId`, `pageId`, `id` | Module, page and table identities |
+| `schemaVersion` | String version metadata, default `1`; restore reconciles actual field IDs |
+| `onViewsChange(envelope)` | Optional notification hook for future account persistence; receives config/identity only. LocalStorage remains the prototype store |
+| `reloadData({config,page,pageSize,query})` | Async manual source reload returning records with stable unique IDs; no overlapping requests. `dataSource()` is a fallback when provided |
+| `columnVirtualization` | `false`, `true`, or `{enabled,threshold,overscan}`; defaults below |
+
+Saved Views key by user/module/page/table plus legacy mode. Each personal View stores
+ID/name/schemaVersion and allowed config (columns, filters/groups, sorts, groups, rules,
+quick date/status and supported display settings) plus page size (50/100/all). It does
+not store search text, tab scope, source records, row selection, active/range/column
+selection, popup or scroll. Applying a View clears transient selections, starts on page
+1, preserves current source/tab scope and reconciles removed/new schema fields. Existing
+legacy personal Views are imported for the legacy root without rewriting the old store.
+Personal default loads on table initialization. Missing/corrupt store reads fail safely;
+no cross-user/page fallback is used. There is no server View API configured in this repo.
+
+Additional controller methods:
+
+- `getViews()` returns a cloned `{views,defaultViewId,activeViewId,identity}` envelope.
+- `saveView(name, existingId?)` creates or updates a config-only personal View.
+- `applyView(id)` applies a personal ID or `default` system configuration.
+- `resetLayout(confirm = true)` restores initial page columns only, preserving filters,
+  sorts/groups/search/page-size; UI confirms unsaved column changes.
+- `refresh()` returns the shared pending Promise and then a success boolean. Snapshot
+  `refresh` contains `{state,lastUpdated,error}`; state is idle/refreshing/success/error.
+- Snapshot also adds `viewId`, `viewName` and `virtualization` inspection fields.
+
+Full-view default reset is a separate More action, confirming unsaved config changes;
+it does not delete Views or business records. UI supplies rename/duplicate/default/
+delete actions through the same menu. System default cannot be deleted. LocalStorage
+availability and quotas still apply; `onViewsChange` is not a backend authorization API.
+
+### Column schema extensions
+
+`required: true` / `hideable: false` prevent hide. `reorderable: false` locks its initial
+position and blocks other columns crossing it. `resizable: false`, `fixedWidth: true`
+or `widthLocked: true` prevent manual resize and auto-fit, as well as their existing
+adaptive-growth restrictions where applicable. These constraints apply to header/menu,
+panel and reconciled saved config. Utility columns remain implicit and fixed.
+`sortOrder: [value,...]` orders enum/priority values without hardcoded module lists.
+`sortComparator(a,b,recordA,recordB)` supplies an optional numeric comparator. Null/empty
+sort last in either direction; ties retain original source order. Numeric values use
+numeric comparison, Date/DateTime use parsed timestamps, text uses a Vietnamese numeric
+collator. Quick sort inserts a new criterion first; updating an existing criterion keeps
+its priority; unsort removes only that field. The toolbar draft supports priority drag.
+
+### Filter compatibility and operators
+
+Existing `config.filters: [{field,op,value}]` and `logic: 'and'|'or'` continue to work.
+`filterGroups: [{logic,conditions:[condition|group,...]}]` adds groups under the root
+logic, with at most two group levels. Unknown fields are discarded on configuration/
+View restore. Empty groups are ignored. Reset/cancel cannot mutate applied scope.
+
+Operators: text contains/notcontains/eq/neq/starts/ends/empty/notempty; number
+ eq/neq/gt/gte/lt/lte/between/empty/notempty; date eq/before/after/between/empty/notempty;
+select/person/group eq/neq/in/notin/contains/empty/notempty; checkbox eq/neq. `between`
+uses `[from,to]`, `in/notin` uses an array. Date equality uses calendar date and ranges
+are inclusive. Schema `options` supplies `{value|key,label}` choices; otherwise options
+come from the page-owned source (at most 500 choices rendered in the popover). The
+logical filter API is not capped at 500 values. Filtered counts count all leaf conditions.
+Permissions/scope must be enforced before passing records to this engine; frontend
+filters are never authorization. Header quick filter shares the exact advanced engine.
+
+### Virtualization and keyboard
+
+Column virtualization defaults to auto only with >=40 visible data fields, Show All
+and >=1,000 filtered records. `true` enables it for >=40 fields at any record count;
+`false` disables it. An object can set `threshold` and column `overscan` (default 2).
+Pinned/utility/active/drag-source columns remain rendered. Real CSS tracks preserve
+widths/offsets, including grouped headers, without fake cells/columns. Snapshot exposes
+whether column windowing is active and how many fields are rendered. Row virtualization
+continues with 36px rows and its existing overscan. `sevago:grid-geometry` is an internal
+Document event used by the shared grouped-header adapter after geometry changes.
+
+Arrow/Home/End/Ctrl-or-Cmd+Home/End/PageUp/PageDown navigate only inside the focused grid,
+skipping hidden fields. Shift extends the existing ID-based range. Tab is native and
+can leave the table; input/select/textarea/contenteditable/dialog controls are excluded.
+Existing Enter opens read-only grid detail behavior; Delete/Backspace do not mutate data.
+No server-side pagination/filter/sort adapter is activated; reload context is available
+for future callers, but they must explicitly implement such a contract with a backend.
+
+## Smart Expanded Cell Preview — GLOBAL_SHARED
+
+The existing overlay is shared by every grid, including custom roots and virtualized
+rows/columns. Configure `expandedCellPreview: {maxHeight: 240}` in `createTable` options;
+240px is the default, with a 36px configuration floor. No page-specific popup is needed.
+
+A single-cell click schedules expansion only for rendered overflow, preserved newlines
+or hidden `+N` values. Fitting values receive focus and active-row highlighting only.
+Image/file/rating/progress/checkbox/button-specific viewers keep their existing actions.
+Double-click and Enter retain the existing Record Detail behavior. Text/number/date/
+user/badge/reference renderers are reused; multiselect expands every chip and array
+references render every member. For custom linked objects or renderers that limit their
+own output, implement `renderExpandedCell(record, column, context)` (HTML string), or
+honor `context.expanded === true` in the existing `renderCell` callback. Context also
+contains `value`, `marked`, `esc`, `icon`. Custom HTML must remain read-only and render
+full source values; never return a clipped/+N subset in expanded mode.
+
+The preview measures the live cell rect after adaptive growth/manual resize. Both
+horizontal edges exactly match that cell: no min-width, horizontal growth or side clamp.
+Only the overlay wraps; data rows/cells remain 36px and ellipsized. It uses the existing
+white/blue tokens, 9px total content inset (border + padding), cell type colors/font,
+no title/X/shadow, and no horizontal scrollbar. Newlines are preserved; unbroken words
+wrap. Badges/links keep their types while fitting the narrow overlay.
+
+Placement uses `#table-scroll` client area excluding scrollbars and the actual sticky
+leaf header bottom; external grouped bands are already outside that area. The body
+bottom excludes footer/pagination. Downward placement aligns tops; upward placement
+aligns bottoms. Prefer down when the capped natural height fits; otherwise up if it
+fits; otherwise the larger side. Height is min(natural content, configured cap,
+available space). Content scrolls vertically with overscroll containment and starts
+at the beginning. Scrolling inside the preview neither moves the table nor changes
+placement; geometry updates retain its internal scroll position.
+
+Table/window/container resize, column resizing/geometry changes and both scroll axes
+resolve the live source again by row ID + column ID. Keep the overlay aligned while
+its source is visible. Close if the source disappears, becomes fitting/hidden, or is
+horizontally occluded by the viewport/pinned/action columns (exact width cannot be
+clamped without breaking alignment). Partly clipped vertical sources may use the
+remaining legal anchor direction. Range/column selection, a different active cell,
+column drag, outside pointerdown and Escape close it safely. Menu interactions retain
+the ordinary outside-click dismissal rule. One shared overlay manager prevents duplicates.
+Copy remains based on the current logical selection/source, including off-DOM records.
+
+Active cell paints its full rendered row using `--cell-selection-bg`, without checking
+row boxes or activating row business actions. Selection, focus and utility dimensions
+remain unchanged. Preview has no influence on table scroll height or row layout.
+
+Browser acceptance: `node tests/smart-cell-preview.cjs` and the shared regression matrix.
+Detailed results: `../reports/SMART_CELL_PREVIEW_REPORT.md`.
+
+## Conditional Formatting Rule Manager — GLOBAL_SHARED
+
+Open the existing More → Tô màu theo điều kiện action. Like Views/layout reset, this
+is now a common display tool even when a page has a legacy business `toolIds` whitelist.
+Set `conditionalFormatting.enabled: false` to explicitly hide its UI. The existing demo Admin gate
+is preserved; this is frontend role simulation, not backend authorization. The same
+shared popover contains a title, priority help tooltip, Màu thông minh, scrollable
+rule list, Thêm điều kiện and fixed Xóa tất cả / Hủy / Áp dụng footer. Desktop rules
+stay in one horizontal row: panel-only drag handle, color swatch, Ô/Dòng scope, schema
+field, typed operator, typed value and delete. Narrow table-root viewports may wrap
+inside the popover. The popover is below the original More trigger when space permits,
+otherwise above; dimensions and palette are clamped to that table Document's viewport.
+No toolbar row or column-header drag handle is added.
+
+`config.rules` remains the View configuration API, now with normalized stable IDs:
+
+```js
+{
+  id: 'amount-warning',
+  field: 'amount',
+  op: 'gt',
+  value: 10,
+  scope: 'cell', // 'cell' (default) or 'row'
+  color: 'yellow'
+}
+```
+
+Allowed shared pastel palette keys: red, orange, yellow, green, blue, purple, pink,
+gray. They reuse the system's pale semantic surfaces; no arbitrary/custom CSS color
+input is accepted. Legacy warning/success/info migrate to yellow/green/blue, missing
+scope becomes cell, and missing/duplicate IDs receive deterministic unique IDs during
+configuration reconciliation. Legacy Boolean eq/neq converts to true/false operators.
+Legacy comma-separated membership/range values migrate to arrays. Unknown schema
+fields are removed safely when configuration/Saved Views are restored. Hidden fields
+remain valid condition sources; a hidden target cell has no painted DOM until shown.
+
+Rule operators reuse Advanced Filter's typed operator catalog and matcher. Text and
+numeric/date bounds use the same semantics. Value inputs are text/number/date, single
+select or multi select as appropriate; membership/ranges use arrays. Boolean rules
+use `true` (Có) / `false` (Không) without a value input. Empty/notempty also hide value.
+Date `overdue` is exposed only when the instance has a valid explicit calendar date:
+
+```js
+conditionalFormatting: { referenceDate: '2026-11-30' }
+```
+
+No date is inferred from business meaning, and no timer/auto-refresh is introduced.
+Overdue delegates to the existing before-date matcher. Invalid/missing values, invalid
+operators/fields, non-finite numbers, invalid calendar dates and inverted ranges block
+Apply. Existing invalid rules never paint data until corrected. Select choices come
+from schema options or the page-owned source (up to 500 rendered distinct choices),
+retaining already configured values even when absent from the current scope.
+
+Editing, palette selection, drag reorder, Smart Color and clear-all are draft-only.
+Cancel, Escape, X or outside dismissal discard draft. Apply replaces only config.rules,
+rerenders display and preserves query/filter/sort/group/page/selection/scroll/source.
+No data reload occurs. Smart Color cycles the eight palette colors, changing no other
+rule property and inventing no business conditions. Rule IDs remain unchanged while
+editing or reordering. More than eight rules necessarily reuse colors.
+
+For every data record, collect matching rules in configuration order using the existing
+matcher. Each cell receives the first rule whose scope is row or whose field is that
+cell's field. This handles overlap between row and cell rules consistently, including
+pinned fields and utility/Actions cells. Group header rows are not data rows and are
+not painted. Only the background changes: text, badges, avatar, icons and links retain
+renderer colors. Active row/cell, cell range, column selection and checked rows override
+formatting through existing selection tokens; clearing selection restores the rule's
+background. Hover cannot erase applied formatting. Preview stays white with blue border.
+Logical records/field IDs determine formatting, independent of rendered DOM/windowing.
+
+Saved Views already serialize rules and isolate user/module/page/table identities.
+Layout-only reset preserves rules. Full/default View restore uses that View's rules.
+Each table retains its own configuration; no module-specific rules enter the shared
+engine. Test: `node tests/conditional-formatting.cjs`; acceptance/report in
+`../reports/CONDITIONAL_FORMATTING_REPORT.md` and MASTER_TABLE_CHECKLIST.md.
+
+## Compact Advanced Filter UI
+
+The existing `filterPanel`/config.filters/filterGroups contract and evaluator are retained.
+This is shared presentation plus draft validation: no new Filter Engine/schema/API.
+The root popover has `.advanced-filter`, `data-filter-panel`, a searchable schema field
+picker, progressive root logic and compact nested group surfaces. Existing hooks
+`.f-field`, `.f-op`, `.f-value`, `#filter-logic`, `#add-filter`, `#add-filter-group`,
+`#clear-filters`, `#apply-filters` and group-path selectors remain supported.
+
+For UI automation, simple-state Add Group is reached via `#filter-add-more`, then
+`#add-filter-group`; the latter is directly visible for >=2 root terms or existing
+groups. Field selection supports the original native select change events and a
+mouse/keyboard search picker (`#filter-field-search`, `[data-filter-field]`). The picker
+is inside the same overlay lifecycle and never alters grid Search. Its Escape restores
+focus to the field; another Escape closes the outer popover. Footer Hủy uses
+`#cancel-filters`. Header X intentionally no longer exists on Advanced Filter.
+
+Root logic is hidden for fewer than two root terms, without changing its stored value.
+Groups count as terms and keep separate logic. Typed draft validation blocks incomplete
+conditions and empty groups, while whole-filter [] is valid. Available source choices
+retain already configured values. Reset/cancel do not touch applied data, production
+scope, status tabs, sorting/grouping or Saved Views; Apply follows existing semantics.
+Detailed dimensions, responsive behavior and acceptance live in UI_SPECIFICATIONS.md.
+
+### Root-page title layout reuse
+
+The root Playground uses `sevago-master-layout` with the existing
+`sevago-data-content` / `sevago-data-page` composition. This opt-in aliases the
+existing Bag content/title rules without changing their values or other modules.
+Page titles still come exclusively from `createDataPage({title})`: 56px, zero H1
+margin, 20px/24px, inherited font/weight/color, centered vertically. Do not add
+page-specific title sizing or spacing overrides.
+
+## Adaptive Multi-tag Cell — GLOBAL_SHARED, 2026-11-30
+
+The shared `multiselect` renderer displays the maximum complete leading sequence
+of tags fitting its actual content width. The existing cell padding is already
+excluded by `.cell-inner`; the button's real width, computed gap, natural chip
+bounding widths and measured `+N` badge width determine the result. No character
+estimate or fixed tag-count limit is used. All-fit and empty values have no badge.
+
+`fitMultiTags()` runs synchronously after body/virtual track layout and on the
+existing grid-geometry event, covering manual resize, auto-fit/reset, adaptive
+container sizing, pin/reorder, hide/show and Saved View restoration. Per-mounted
+button WeakMap metrics cache natural widths; initial font readiness invalidates
+measurements. One off-flow same-style badge probe honors its actual minimum width.
+Computed presentation never changes records, schema or persisted column widths.
+
+Long first tags truncate only after reserving the real overflow badge. If chip
+padding cannot fit, show only `+N`. Visible tags remain in source order. Body tags
+remain one line, 24px high with unchanged padding/font/color/radius; data rows/cells
+stay 36px. Hidden tag nodes remain scoped to rendered/overscan rows, not all records.
+
+Only hidden/truncated content opens the existing typed Expanded Cell Preview.
+Badge clicks use that same overlay, with full-value tags, cell-matched width,
+wrapping, smart direction and internal scrolling. Fitting cells only focus; no
+separate fixed-size tag popup is opened. Selection, formatting, pinning and data
+copy remain owned by the existing shared engine. Copy reads complete source values.
+
+Regression: `node tests/adaptive-multi-tags.cjs` (Chrome, Playground instance;
+independent temporary test data, no production or module fixture modification).
+
+## Global Image Preview / Gallery — 2026-11-30
+
+`SEVAGO_IMAGE_PREVIEW` is one shared top-document native `<dialog>` portal, using
+the same top-layer pattern as existing shell dialogs. Image/Multiple Images cells
+only delegate to `open({images, sourceCell, title})`. No table/query/selection
+algorithm or other renderer/Popover changes. It works for isolated iframe tables
+and the legacy root table. `closeForDocument(document)` handles suspend/destroy.
+
+Native `showModal()` makes the shell and all background iframe content inert.
+The fixed full-viewport backdrop uses `--modal-backdrop` when available, otherwise
+rgba(0,0,0,.45); no blur. Image-only styles are scoped to `.sevago-image-modal`.
+Images keep intrinsic aspect ratio inside a fixed modal stage with contain; the modal no longer sizes itself to image content.
+Single-image previews hide navigation and count; galleries support buttons and
+Left/Right arrows. Empty values do not open; broken images show an error and the
+remaining gallery remains navigable.
+
+Backdrop click, X and Escape close with a 180ms fade/scale (reduced-motion honored).
+Scroll is locked through close animation. Restore logical source-cell focus without
+scrolling and retain active cell/row, selection and table scroll. Focus-only tabindex
+is removed on blur; detached cells are resolved by stable element ID if rerendered.
+Compatibility IDs `preview-image`, `image-prev`, `image-next`, `image-count` remain.
+
+Playground sample JPEGs are embedded once and use shared-lifetime Blob URLs so
+10,000-row fixtures stay compact and offline. Asset source URLs are documented in
+`assets/playground/README.md`. Only demo image values are changed.
+
+### Fixed Image Modal standard — 2026-11-30 (supersedes intrinsic modal sizing)
+
+One shared image/gallery layout: 800×640px, capped at `100vw - 48px` and
+`100dvh - 48px`, centered in the viewport. Only viewport changes resize the modal.
+Grid rows are Header 64px / Image Stage minmax(0,1fr) / Footer 64px. The neutral
+stage has 16px inset and no intrinsic sizing or overflow. The image fills the stage
+content box with width/height 100%, object-fit contain and centered object position.
+Only the painted image content changes with aspect ratio; no crop or distortion.
+
+The footer wrapper always occupies its grid row, including single-image mode;
+only its navigation child is hidden. Navigation uses fixed 40px / 80px / 40px
+tracks and tabular counter numerals, keeping both button positions stable as the
+counter changes. Previous is disabled at index zero, Next at the last index;
+keyboard movement clamps instead of wrapping. When a focused button becomes
+disabled, focus transfers to the other enabled navigation button so keyboard
+navigation continues inside the modal.
+
+Loading/error status is an overlay inside the same fixed stage. Gallery changes
+update only image source, status, counter and endpoint disabled state; they never
+close/reopen or animate modal dimensions. Existing backdrop, open/close fade/scale,
+focus return, scroll restoration, reduced motion and source lifecycle cleanup remain.
+No Table Engine, thumbnail, schema, data or non-image component changes in this fix.
+
+## Barcode / QR Cell and Preview — GLOBAL_SHARED, 2026-11-30
+
+Cell types: `barcode`, `qrcode`. Body cells show an icon, source value with ellipsis
+and a reserved 22px trailing preview action (`Xem mã vạch`) visible on hover/focus.
+Content click only focuses/highlights; icon/action click opens preview. Existing
+pointer drag suppression prevents modal opening after range selection. Row height
+remains 36px and minimum data width 72px. Source values, full-value clipboard,
+column/row/range selection and schema business rules are unchanged.
+
+Both Barcode and Image content use `SEVAGO_MODAL_PORTAL.create(...)`, extracted
+from the existing Image Modal lifecycle. It owns one active native top-layer modal,
+full-viewport backdrop, inert background, scroll lock, ESC/backdrop/X closing,
+180ms fade/scale, reduced motion and logical source-cell focus/scroll restoration.
+Feature content remains separate; no modal is created per page or cell type.
+Suspend/destroy closes portals owned by that Document. Existing Image Modal fixed
+layout/IDs/controls remain unchanged and are covered by regression tests.
+
+### Configuration API
+
+```js
+{
+  key: 'bagCode', label: 'Mã Bag', type: 'barcode', width: 180,
+  barcode: {
+    format: 'code128', // explicit production format; qrcode for QR
+    scale: 2,         // integer bwip-js scale, 2–8; never CSS-resized to fit
+    actions: { copy: true, download: false, print: false },
+    onPrint: async ({value, format, svg}) => {
+      // Caller-owned authorized label workflow. No default global printing.
+    }
+  }
+}
+```
+
+Table option `barcode` supplies defaults; `column.barcode` overrides them;
+`column.barcodeFormat` is an optional explicit format alias with final precedence.
+`type: 'qrcode'` defaults to QR; `barcode` defaults to Code 128 in the prototype.
+Do not infer or migrate Production formats. Supported configured encoder IDs:
+code128, qrcode, code39, ean13, ean8, upca, interleaved2of5. Unknown formats fail
+explicitly instead of falling back. Actual Production symbology/settings must be
+provided by the page/business configuration and accepted on the factory scanner.
+
+`SEVAGO_BARCODE_PREVIEW.generate(value, config)` returns `{svg,width,height,format,
+scale}` for a nonempty string. Preview consumes the current record's exact scalar
+text, never the rendered ellipsis, example bitmap or display badge.
+
+Copy is enabled by default and may be disabled. Download is opt-in, exporting the
+unscaled SVG. Print is shown only with both explicit `actions.print: true` and an
+`onPrint` business callback. The shared component does not call `window.print`,
+create labels, send data, or change existing printing workflows. Page code owns
+permissions/authorization; invalid/oversized preview symbols disable SVG actions.
+
+### Rendering and validation
+
+Pinned bwip-js 4.7.0 is vendored with license and embedded offline (see
+`src/vendor/README.md`). SVG generation occurs only when opening preview.
+Black bars/modules on a white background; no inherited Conditional Formatting.
+At default scale 2, Code 128 uses 2px narrow bars with 24px horizontal quiet padding
+(12 modules); QR uses a 4px module grid with 16px quiet padding (4 modules).
+No browser CSS scaling/stretching is applied. Other configured formats receive
+conservative horizontal padding and the encoder's own validation.
+
+Preview has a stable 480×480px frame, capped at viewport minus 48px, Header/Footer
+64px, bounded full-value area and fixed remaining symbol stage. Field label,
+complete source value and a short scanner instruction are shown. Invalid input,
+unsupported formats, values over 1,024 characters or a symbol larger than the stage
+show an error rather than squeezing/clipping a supposedly scannable code. Resizing
+the viewport reevaluates fit. Long complete values remain scrollable/copyable.
+
+Validation evidence: independent ZXing decoder reads rasterized SVGs back to exact
+Code 128 and QR payloads, including leading zeroes, supported punctuation and QR
+Unicode. Software checks also inspect quiet padding. This does **not** certify
+factory device/display/scanner compatibility: physical scanning is UNVERIFIED.

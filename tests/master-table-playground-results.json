@@ -1,0 +1,96 @@
+{
+  "results": [
+    {
+      "name": "One shared table, five primary tabs, 50 schema columns / 35 renderer types",
+      "status": "PASS"
+    },
+    {
+      "name": "All Cell Types scenarios render with 36px rows; no engine recreation",
+      "status": "PASS"
+    },
+    {
+      "name": "Every UI scenario can be triggered and reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Layout variants, fill container, header alignment, sparse density",
+      "status": "PASS"
+    },
+    {
+      "name": "Stress 60 / 1200 / 10000 / 50 columns use virtualization and stable density",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared popovers and independent Saved View identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Preview has actual cell width and internal scroll; refresh error preserves data and recovers",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved Views save and restore schema configuration independently",
+      "status": "PASS"
+    },
+    {
+      "name": "Module switch preserves Playground instance and synthetic records; Bag data isolated",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS",
+      "errors": []
+    }
+  ],
+  "benchmarks": [
+    {
+      "scenario": "60",
+      "elapsedMs": 302,
+      "records": 60,
+      "renderedRows": 34,
+      "renderedColumns": 8
+    },
+    {
+      "scenario": "1200",
+      "elapsedMs": 333,
+      "records": 1200,
+      "renderedRows": 34,
+      "renderedColumns": 8
+    },
+    {
+      "scenario": "10000",
+      "elapsedMs": 651,
+      "records": 10000,
+      "renderedRows": 34,
+      "renderedColumns": 8
+    },
+    {
+      "scenario": "50",
+      "elapsedMs": 358,
+      "records": 1200,
+      "renderedRows": 34,
+      "renderedColumns": 10
+    },
+    {
+      "scenario": "long",
+      "elapsedMs": 305,
+      "records": 60,
+      "renderedRows": 34,
+      "renderedColumns": 8
+    },
+    {
+      "scenario": "mixed",
+      "elapsedMs": 302,
+      "records": 60,
+      "renderedRows": 34,
+      "renderedColumns": 8
+    },
+    {
+      "scenario": "grouped-pinned",
+      "elapsedMs": 410,
+      "records": 1200,
+      "renderedRows": 34,
+      "renderedColumns": 10
+    }
+  ]
+}

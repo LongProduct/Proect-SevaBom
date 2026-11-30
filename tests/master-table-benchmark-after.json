@@ -1,0 +1,55 @@
+{
+  "at": "2026-11-30T04:44:14.402Z",
+  "browser": "Chrome headless",
+  "note": "Single local run; scrollFrameMs includes two requestAnimationFrame waits. Heap is browser estimate, not isolated per table.",
+  "results": [
+    {
+      "records": 60,
+      "columns": 50,
+      "mountMs": 56.90000000037253,
+      "showAllMs": 6.800000000745058,
+      "scrollFrameMs": 31.88666666659216,
+      "resizeMs": 9.200000001117587,
+      "reorderMs": 7.400000000372529,
+      "domElements": 1776,
+      "renderedRows": 26,
+      "renderedCells": 390,
+      "rowHeights": [
+        36
+      ],
+      "heapBytes": 8965531
+    },
+    {
+      "records": 1200,
+      "columns": 50,
+      "mountMs": 49.30000000074506,
+      "showAllMs": 6.299999998882413,
+      "scrollFrameMs": 31.246666666741174,
+      "resizeMs": 11.399999998509884,
+      "reorderMs": 9.800000000745058,
+      "domElements": 2264,
+      "renderedRows": 35,
+      "renderedCells": 525,
+      "rowHeights": [
+        36
+      ],
+      "heapBytes": 18557390
+    },
+    {
+      "records": 10000,
+      "columns": 50,
+      "mountMs": 94,
+      "showAllMs": 8.199999999254942,
+      "scrollFrameMs": 31.433333333333334,
+      "resizeMs": 14.300000000745058,
+      "reorderMs": 10.699999999254942,
+      "domElements": 2264,
+      "renderedRows": 35,
+      "renderedCells": 525,
+      "rowHeights": [
+        36
+      ],
+      "heapBytes": 91012779
+    }
+  ]
+}

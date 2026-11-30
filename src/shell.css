@@ -28,11 +28,11 @@ body[data-active-module]:not([data-active-module="recruitment"])>#selection-tool
 .sevago-launcher .sl-footer{padding:16px 24px;border-top:1px solid #e2e2e2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;font-size:12px;line-height:20px;color:#262727}
 .sevago-launcher .sl-help{color:#175cd3;font-size:12px;padding:0;background:none}
 .sevago-launcher .sl-empty{padding:40px 8px;color:#737676;font-size:14px;text-align:center}
-.sevago-module-host{height:calc(100vh - 56px);display:flex;background:#f5f6f7;color:#303434;font-family:inherit;overflow:hidden}
+.sevago-module-host{--sevago-main-content-padding:0 16px 16px;height:calc(100vh - 56px);display:flex;background:#f5f6f7;color:#303434;font-family:inherit;overflow:hidden}
 .sevago-module-host .sm-sidebar{width:240px;flex:none;background:#07554b;color:#fff;padding:20px 16px;display:flex;flex-direction:column;gap:12px}
 .sevago-module-host .sm-sidebar-title{font-size:12px;opacity:.7;padding:0 8px 8px}
 .sevago-module-host .sm-nav{padding:12px;border-radius:4px;text-align:left;font-size:14px;background:#ffffff18;color:#fff}
-.sevago-module-host .sm-content{flex:1;min-width:0;padding:24px;overflow:auto}
+.sevago-module-host .sm-content{flex:1;min-width:0;padding:var(--sevago-main-content-padding);overflow:auto}
 .sevago-module-host h1{font-size:20px;line-height:30px;margin:0 0 24px;font-weight:600}
 .sevago-module-host .sm-empty{min-height:360px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:32px;text-align:center}
 .sevago-module-host .sm-empty h2{font-size:18px;margin:0;font-weight:600}
@@ -42,7 +42,7 @@ body[data-active-module]:not([data-active-module="recruitment"])>#selection-tool
 .sevago-shell-dialog::backdrop{background:#142b2026}
 .sevago-shell-dialog h2{font-size:18px;margin:0 0 16px}.sevago-shell-dialog p{font-size:14px;line-height:24px;margin:0 0 16px}.sevago-shell-dialog button{padding:8px 12px;background:#07554b;color:#fff;border-radius:4px}
 .app-header .sevago-module-logo{width:32px;height:32px;overflow:hidden;display:block}.app-header .sevago-module-logo img{transform:scale(.533333);transform-origin:top left;max-width:none}
-@media(max-width:640px){.sevago-launcher .sl-head{padding:20px 16px 16px}.sevago-launcher .sl-list{padding:12px 16px 24px}.sevago-launcher .sl-app-grid{gap:4px}.sevago-launcher .sl-app{padding:12px 2px}.sevago-launcher .sl-app strong{font-size:11px}.sevago-launcher .sl-footer{padding:12px 16px;font-size:10px}.sevago-module-host .sm-sidebar{width:150px;padding:16px 8px}.sevago-module-host .sm-content{padding:16px}}
+@media(max-width:640px){.sevago-launcher .sl-head{padding:20px 16px 16px}.sevago-launcher .sl-list{padding:12px 16px 24px}.sevago-launcher .sl-app-grid{gap:4px}.sevago-launcher .sl-app{padding:12px 2px}.sevago-launcher .sl-app strong{font-size:11px}.sevago-launcher .sl-footer{padding:12px 16px;font-size:10px}.sevago-module-host .sm-sidebar{width:150px;padding:16px 8px}}
 .sevago-launcher .sl-search input{padding:0;height:24px;min-height:0;box-shadow:none;border-radius:0}
 .app-header .sevago-module-logo img{width:60px;height:60px;left:0;top:0}
 
@@ -72,8 +72,7 @@ body.sevago-drawer-open{overflow:hidden;overscroll-behavior:none}
 .sevago-shared-sidebar .collapse{margin-top:0;flex:none}
 .me-workspace{--sidebar:240px}.me-workspace.collapsed{--sidebar:64px}
 .me-workspace.collapsed .ss-child{padding:10px 24px}.me-workspace.collapsed .ss-children{display:none}
-.me-workspace .me-content{padding:0 24px 24px;min-width:0}
-.me-workspace .me-page>h1{height:56px;margin:0;font-size:20px;line-height:24px}
+:is(.me-workspace .me-page,.sevago-master-layout .sevago-data-page)>h1{height:56px;margin:0;font-size:20px;line-height:24px}
 .me-workspace .me-placeholder{background:white;border:1px solid #e5e7eb;border-radius:6px;min-height:280px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
 .me-workspace .me-placeholder h2{font-size:16px;font-weight:500;line-height:24px;margin:0}
 .me-workspace .me-placeholder p{color:#737676;font-size:13px;line-height:20px;margin:0;max-width:440px}

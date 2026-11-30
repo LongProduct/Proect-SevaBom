@@ -12,8 +12,8 @@
   }
   const schedule=()=>{if(!raf)raf=doc.defaultView.requestAnimationFrame(paint);};
   const mutation=new doc.defaultView.MutationObserver(schedule);mutation.observe(head,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
-  const resize=new doc.defaultView.ResizeObserver(schedule);resize.observe(scroll);scroll.addEventListener('scroll',schedule,{passive:true});paint();
-  return {destroy(){mutation.disconnect();resize.disconnect();scroll.removeEventListener('scroll',schedule);doc.defaultView.cancelAnimationFrame(raf);band.remove();style.remove();}};
+  const resize=new doc.defaultView.ResizeObserver(schedule);resize.observe(scroll);scroll.addEventListener('scroll',schedule,{passive:true});doc.addEventListener('sevago:grid-geometry',schedule);paint();
+  return {destroy(){mutation.disconnect();resize.disconnect();scroll.removeEventListener('scroll',schedule);doc.removeEventListener('sevago:grid-geometry',schedule);doc.defaultView.cancelAnimationFrame(raf);band.remove();style.remove();}};
  }
 
  const DEFAULT_TOOL_ORDER=Object.freeze(['filter','sort','group','search','date','status','columns','more']);
@@ -82,7 +82,8 @@
    config.columns=order.map(key=>schema.find(c=>c.key===key)).filter(Boolean).map(c=>({key:c.key,width:options.defaultColumnWidths?.[c.key]??c.width,hidden:options.defaultHiddenColumns?options.defaultHiddenColumns.includes(c.key):Boolean(c.hidden),pinned:options.defaultPinnedColumns?options.defaultPinnedColumns.includes(c.key):c.key===options.primaryKey}));
   }
   const data=options.dataSource?await options.dataSource():options.data;
-  const host=await SEVAGO_GRID_HOST.create(container,{...options,data,config,actions:{selection:false,...options.actions},hostCSS:gridPresentationCSS+(options.hostCSS||'')});
+  const moduleNode=container.closest('[data-module-id]'),pageNode=container.closest('[data-me-page],[data-page-id]');
+  const host=await SEVAGO_GRID_HOST.create(container,{moduleId:moduleNode?.dataset.moduleId,pageId:pageNode?.dataset.mePage||pageNode?.dataset.pageId,...options,data,config,actions:{selection:false,...options.actions},hostCSS:gridPresentationCSS+(options.hostCSS||'')});
   const doc=host.iframe.contentDocument,mounted=[];
   if(!options.actions?.primary)doc.querySelector('#create').hidden=true;
   try{
@@ -120,7 +121,7 @@
      instance={section,layout,table:null,ready:null};ctx.mounted.set(page,instance);
      const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Đang tải dữ liệu…';layout.slot.append(status);
      const load=async()=>{try{data.records=JSON.parse(JSON.stringify(spec.dataSource?await spec.dataSource({state,data}):spec.data||[]));const tableOptions=typeof spec.table==='function'?spec.table({state,data}):spec.table;
-       instance.table=await createTable(layout.slot,{...tableOptions,id:definition.id+'-'+page,storageKey:tableOptions?.storageKey||definition.id+'-'+page+'-v1',data:rows(),totalCount:()=>data.records.length});status.remove();if(ctx.active!==page)instance.table.api.suspend();
+       instance.table=await createTable(layout.slot,{...tableOptions,reloadData:tableOptions?.reloadData|| (async()=>{data.records=JSON.parse(JSON.stringify(spec.dataSource?await spec.dataSource({state,data}):spec.data||[]));return rows();}),id:definition.id+'-'+page,storageKey:tableOptions?.storageKey||definition.id+'-'+page+'-v1',data:rows(),totalCount:()=>data.records.length});status.remove();if(ctx.active!==page)instance.table.api.suspend();
       }catch(error){status.textContent='Không thể tải dữ liệu. Nhấn để thử lại.';status.tabIndex=0;status.onclick=()=>{instance.ready=load();};status.onkeydown=e=>{if(e.key==='Enter')status.click();};}
      };
      update();instance.ready=load();

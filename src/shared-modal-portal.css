@@ -1,0 +1,5 @@
+.sevago-global-modal{position:fixed;inset:0;margin:auto;z-index:2147483647;animation:sevago-image-enter 180ms ease-out}
+.sevago-global-modal::backdrop{position:fixed;inset:0;background:var(--modal-backdrop,rgba(0,0,0,.45));animation:sevago-image-backdrop-in 180ms ease-out}
+.sevago-global-modal.is-closing{animation:sevago-image-leave 180ms ease-in forwards}
+.sevago-global-modal.is-closing::backdrop{animation:sevago-image-backdrop-out 180ms ease-in forwards}
+@media(prefers-reduced-motion:reduce){.sevago-global-modal,.sevago-global-modal::backdrop{animation:none!important}}

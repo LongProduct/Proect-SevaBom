@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-30T03:32:07.621Z",
+  "results": [
+    {
+      "phase": "C",
+      "name": "Quick filter reuses type-aware draft, cancels safely and renders header indicator",
+      "status": "PASS"
+    },
+    {
+      "phase": "C",
+      "name": "Nested AND/OR, membership, ends-with/date ranges, scope-safe source and draft apply",
+      "status": "PASS"
+    },
+    {
+      "phase": "C",
+      "name": "Quick sort/remove, custom status order, typed dates/numbers, stable ties and priority panel drag",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,22 @@
+/* Compact cell: reserved action space, never a hover-induced width change. */
+.barcode-cell{display:flex;align-items:center;gap:4px;width:100%;min-width:0;overflow:hidden}
+.barcode-cell>code{flex:1;min-width:0}
+.cell-inner .barcode-cell>button{flex:0 0 22px;width:22px;height:24px;min-width:22px;padding:2px;color:var(--brand);background:transparent}
+.barcode-cell .barcode-preview-action{visibility:hidden;pointer-events:none}
+.data-cell:hover .barcode-preview-action,.barcode-cell:focus-within .barcode-preview-action{visibility:visible;pointer-events:auto}
+.barcode-cell .ico{width:18px;height:18px}
+.sevago-barcode-modal{width:480px;height:480px;max-width:calc(100vw - 48px);max-height:calc(100dvh - 48px);padding:0;overflow:hidden;background:white;color:#303434}
+.sevago-barcode-modal[open]{display:grid;grid-template-rows:64px minmax(0,1fr) 64px}
+.sevago-barcode-modal .dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:16px;position:static}
+.sevago-barcode-modal h2{margin:0}
+.barcode-body{padding:12px 16px;min-height:0;overflow:auto;display:grid;grid-template-rows:20px 48px minmax(80px,1fr) 20px 20px;gap:4px}
+#barcode-field{font-size:13px;color:#737676;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#barcode-value{font:13px/18px ui-monospace,monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.barcode-stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;background:#fff;color:#000}
+.barcode-symbol{flex:none;line-height:0;background:#fff;color:#000}
+.barcode-symbol svg{display:block;max-width:none;max-height:none;flex:none;background:white}
+#barcode-error{font-size:13px;line-height:20px;text-align:center;padding:8px;margin:0}
+.barcode-body p{margin:0;font-size:12px;line-height:20px}
+#barcode-feedback{color:var(--brand);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barcode-footer{height:64px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border);overflow-x:auto}
+.barcode-footer button{height:32px;font-size:13px;flex:none}
