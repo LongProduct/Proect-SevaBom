@@ -17,7 +17,7 @@ window.SEVAGO_BAG_PAGE=Object.freeze({create({section,state,data}){
  function updateTabs(){if(state.secondaryStatus&&!secondaryOptions().includes(state.secondaryStatus))state.secondaryStatus='';layout.setTabs({primary:state.status,secondary:state.secondaryStatus,secondaryItems:hasSecondary()?['',...secondaryOptions()].map(key=>({key,label:key||'Tất cả'})):[]});}
  function updateData(){updateTabs();if(host)host.api.setData(scopedRows());}
  scope.trigger.addEventListener('click',()=>host?.api.dismissTransient());
- function exportRows(api){let rows=api.getRows();const q=api.snapshot().query.toLocaleLowerCase('vi');if(q)rows=rows.filter(r=>repository.schema.some(c=>String(r[c.key]).toLocaleLowerCase('vi').includes(q)));SEVAGO_BAG_EXPORT.download(rows,repository.schema);}
+ function exportRows(api){let rows=api.getRows();const q=api.snapshot().query.toLocaleLowerCase('vi');if(api.snapshot().search?.mode==='multi')rows=api.getSearchRows();else if(q)rows=rows.filter(r=>repository.schema.some(c=>String(r[c.key]).toLocaleLowerCase('vi').includes(q)));SEVAGO_BAG_EXPORT.download(rows,repository.schema);}
  // Page configuration only; shared composition owns geometry and component controls.
  function toolbarConfiguration(){const hasCreated=data.records.some(r=>r.created&&Number.isFinite(Date.parse(r.created)));return {
   compatibility:true,label:'Công cụ và bộ lọc Bag',

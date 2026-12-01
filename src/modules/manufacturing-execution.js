@@ -11,6 +11,7 @@
   {id:'stone-book',label:'Đá sổ'},
   {id:'temporary-transfer',label:'Điều chuyển tạm'},
   {id:'factory-layout',label:'Layout Nhà máy'},
+  {id:'factory-layout-2',label:'Layout Nhà máy 2'},
   {id:'configuration',label:'Cấu hình',children:[
    {id:'worker-teams',label:'Quản lý Worker Team'},
    {id:'workers',label:'Quản lý công nhân'},
@@ -24,7 +25,7 @@
  ];
  const pages=sidebar.flatMap(item=>[{id:item.id,name:item.label},...(item.children||[]).map(child=>({id:child.id,name:child.label}))]);
  const mounted=new WeakMap();
- document.addEventListener('sevago:module-change',e=>{for(const host of document.querySelectorAll('.me-workspace')){const ctx=mounted.get(host);if(e.detail.id!==id){ctx?.bags?.deactivate();ctx?.weighing?.deactivate();ctx?.rejections?.deactivate();ctx?.returns?.deactivate();ctx?.factory?.deactivate();}}});
+ document.addEventListener('sevago:module-change',e=>{for(const host of document.querySelectorAll('.me-workspace')){const ctx=mounted.get(host);if(e.detail.id!==id){ctx?.bags?.deactivate();ctx?.weighing?.deactivate();ctx?.rejections?.deactivate();ctx?.returns?.deactivate();ctx?.factory?.deactivate();ctx?.factory2?.deactivate();}}});
  const definition={id,name:'Thực thi sản xuất',englishName:'Manufacturing Execution',description:'Manufacturing Execution',group:'Vận hành sản xuất',color:'#13A879',icon:SHELL_ASSETS['manufacturing-execution'],launcherIcon:SHELL_ASSETS['manufacturing-execution-launcher'],iconSize:44,implemented:true,defaultPage:'bags',route:`#/apps/${id}/bags`,sidebar,pages,
   mount({state,data,navigate}){
    const host=document.createElement('section');host.className='sevago-module-host me-workspace';host.dataset.moduleId=id;host.setAttribute('aria-label','Thực thi sản xuất');
@@ -41,7 +42,7 @@
     const tableSlot=document.createElement('div');tableSlot.className='me-shared-table-slot';tableSlot.dataset.tablePage=page.id;tableSlot.hidden=true;
     section.append(heading,placeholder,tableSlot);content.append(section);containers.set(page.id,section);
    }
-   host.append(nav.element,content);mounted.set(host,{nav,content,containers,state,data,bags:null,weighing:null,rejections:null,returns:null,factory:null});nav.restore();return host;
+   host.append(nav.element,content);mounted.set(host,{nav,content,containers,state,data,bags:null,weighing:null,rejections:null,returns:null,factory:null,factory2:null});nav.restore();return host;
   },
   activate(host,{page}){
    const ctx=mounted.get(host);if(!ctx)return;
@@ -52,6 +53,7 @@
    if(page==='print-rejections'){if(!ctx.rejections)ctx.rejections=SEVAGO_PRINT_REJECTIONS_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.rejections.activate();}else ctx.rejections?.deactivate();
    if(page==='returns'){if(!ctx.returns)ctx.returns=SEVAGO_RETURNS_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.returns.activate();}else ctx.returns?.deactivate();
    if(page==='factory-layout'){if(!ctx.factory)ctx.factory=SEVAGO_FACTORY_MONITOR_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.factory.activate();}else ctx.factory?.deactivate();
+   if(page==='factory-layout-2'){if(!ctx.factory2)ctx.factory2=SEVAGO_FACTORY_MONITOR_2_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.factory2.activate();}else ctx.factory2?.deactivate();
    ctx.state.activePage=page;ctx.nav.setActive(page);ctx.nav.restore();if(previous!==page)ctx.content.scrollTop=ctx.state.pages[page]?.scrollTop||0;
   }
  };
@@ -59,6 +61,7 @@
  window.SEVAGO_PRINT_REJECTIONS_INSPECT=()=>{const host=document.querySelector('.me-workspace');return host?mounted.get(host)?.rejections?.snapshot():null;};
  window.SEVAGO_RETURNS_INSPECT=()=>{const host=document.querySelector('.me-workspace');return host?mounted.get(host)?.returns?.snapshot():null;};
  window.SEVAGO_FACTORY_MONITOR_INSPECT=()=>{const host=document.querySelector('.me-workspace');return host?mounted.get(host)?.factory?.snapshot():null;};
+ window.SEVAGO_FACTORY_MONITOR_2_INSPECT=()=>{const host=document.querySelector('.me-workspace');return host?mounted.get(host)?.factory2?.snapshot():null;};
  window.SEVAGO_BAG_INSPECT=()=>{const host=document.querySelector('.me-workspace');return host?mounted.get(host)?.bags?.snapshot():null;};
  window.SEVAGO_MODULE_DEFINITIONS=[...(window.SEVAGO_MODULE_DEFINITIONS||[]),definition];
 })();

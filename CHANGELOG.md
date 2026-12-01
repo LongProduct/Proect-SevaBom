@@ -1,5 +1,12 @@
 # Changelog
 
+## Shared Multi-value Search — 2026-12-01
+
+- Clipboard lists with preserved identifiers, OR/exact-code matching and compact value manager.
+- Separate value/Cell/record counts; optional Search Menu filtering and cross-page navigation.
+- Partial-source safety, cached matching, refresh invalidation and compatible demo export integration.
+- Existing layout, read-only interactions and page-owned state retained.
+
 ## Master Table v1.2 — 2026-11-30
 
 P0-only upgrade of the existing shared grid; Master Layout remains v1.0.

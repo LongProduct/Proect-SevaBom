@@ -28,6 +28,7 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 
 - [Documentation organization report](reports/DOCUMENTATION_CLEANUP_REPORT.md).
 - [Move manifest](reports/DOCUMENTATION_MOVES.json).
+- [Multi-value Search](reports/MULTI_VALUE_SEARCH_REPORT.md).
 - [Master Table v1.2](reports/MASTER_TABLE_V12_REPORT.md).
 - [Advanced Filter UI](reports/ADVANCED_FILTER_UI_REPORT.md).
 - [Conditional Formatting](reports/CONDITIONAL_FORMATTING_REPORT.md).

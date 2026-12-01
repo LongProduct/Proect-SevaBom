@@ -223,3 +223,28 @@ Decoder cases include Code 128 leading zeroes/punctuation and Unicode QR, with
 actual rasterized SVG quiet padding inspected. Actual factory hardware remains
 UNVERIFIED. Build, JS syntax and identical standalone HTML checks PASS. Screenshots:
 `/tmp/sevago-barcode-preview.png`, `/tmp/sevago-qrcode-preview.png`.
+
+## Multi-value Search — SEARCH-MULTI / 2026-12-01
+
+| Acceptance | Fresh result | Evidence |
+| --- | --- | --- |
+| Single phrase and 1/12/100/1000 values | PASS | Shared browser suite; scalar UI unchanged |
+| CR/LF/tab/comma/semicolon, quoted Excel cells, dedup/trim | PASS | ClipboardEvent captured before input sanitation |
+| Leading-zero IDs and exact identifier matches | PASS | 000001 differs from 0000010 in multi mode |
+| Value / Cell / record counts and overlapping terms | PASS | Same Cell can satisfy several values, counted once |
+| Chip/add/remove/list search/100-row list window | PASS | Real Popover controls, all values remain active |
+| Default highlight versus optional result filter | PASS | Explicit menu checkbox; clear preserves other filters |
+| Search + filters/sort/group/page navigation | PASS | Crosses page 1 → 24 → 25 using complete source |
+| Native Master Table clipboard TSV | PASS | Ctrl/Cmd+C then actual Ctrl/Cmd+V |
+| Manual refresh updates cached matches | PASS | Query retained; changed source invalidates hits |
+| Searchable column configuration | PASS | Explicit field and searchable:false honored |
+| Partial-source missing-value safety | PASS | Unknown terms marked unverified, missing count null |
+| Server-side global pagination/search | N/A | No existing server API; remote fetch not implemented |
+| Existing demo export integration | PASS | Multi-search exports matching rows; existing permission/scope retained |
+| Density/layout and shared interactions | PASS | 32px Search, 36px rows; adaptive/column/v1.2/Playground regression |
+
+Source: [Shared Search specification](../components/SHARED_COMPONENTS.md#shared-multi-value-search--search-multi--2026-12-01).
+Fresh evidence: `tests/multi-value-search.cjs` and `tests/multi-value-search-results.json`
+(repository-relative paths); [report](../reports/MULTI_VALUE_SEARCH_REPORT.md).
+Prior notes describing Search as highlight-only remain historical; optional result
+filtering is now an explicit menu choice, with highlight-only still the default.

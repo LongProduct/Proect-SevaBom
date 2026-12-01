@@ -213,3 +213,13 @@ no 10,000-row eager barcode generation or external encoding request is performed
 
 The shared Barcode modal supports exact source copy and configured SVG/print
 callbacks. Factory hardware scanning remains UNVERIFIED; see the master checklist.
+
+## Multi-value Search regression — 2026-12-01
+
+Use Cell Types / Tất cả to paste PG-00001 through PG-00012 or up to 1,000 codes.
+The shared chip opens the value manager; compare value, Cell and record counts.
+Unmatched values in this 60-record demo are only unmatched in its current filtered
+source. Test optional Search Menu filtering, clear preserving ordinary filters and
+Ctrl/Cmd+C / V from column selection. No page-specific search engine or fixture
+changes were needed. Full fresh evidence is in
+[Multi-value Search report](../reports/MULTI_VALUE_SEARCH_REPORT.md).

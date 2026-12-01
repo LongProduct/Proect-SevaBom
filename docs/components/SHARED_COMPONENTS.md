@@ -713,3 +713,85 @@ Validation evidence: independent ZXing decoder reads rasterized SVGs back to exa
 Code 128 and QR payloads, including leading zeroes, supported punctuation and QR
 Unicode. Software checks also inspect quiet padding. This does **not** certify
 factory device/display/scanner compatibility: physical scanning is UNVERIFIED.
+
+## Shared Multi-value Search — SEARCH-MULTI / 2026-12-01
+
+The existing `src/grid.js` search pipeline now accepts scalar input or a clipboard
+list. No page-specific matcher, clipboard engine or Search toolbar row is introduced.
+Single typed search remains contains/find/highlight with the same input and navigation.
+
+### Parsing and matching
+
+The shared search label handles `paste` and reads `clipboardData.getData('text/plain')`
+before the browser's single-line input removes newlines. CR/LF, tab, comma and semicolon
+separate values; quoted CSV cells and doubled quotes are supported. Trim, remove empty
+values and case-insensitive duplicates while retaining first spelling/order. All
+values remain strings, including leading zeroes. A plain phrase is never split by
+ordinary spaces unless every token is an identifiable code pattern (leading-zero
+numeric code or letters/separators plus digits) or every token exists in the current
+identifier-column source. Typing a scalar phrase retains original search behavior.
+
+Multiple values use OR. A Cell is one hit even if several values match; per-value
+Cell counts may therefore sum to more than the unique Cell count. Record count is
+unique stable IDs. Hidden columns remain outside the visible-column search scope;
+selected `searchField` remains authoritative. `searchable: false` excludes a field
+from the menu and matcher without changing column visibility.
+
+For multi-search, identifier columns use exact raw-string matching (array reference
+values are checked individually). Inference covers primaryKey, labels beginning with
+Mã/Code/ID/MO/PO, identifier-style keys and Barcode/QR/numbering types. Schema can set
+`identifier: true` or `searchMatch: 'exact'`; `searchMatch: 'contains'` explicitly
+opts out. Nonidentifier fields use contains. Single search remains contains even on
+identifier fields. Numeric formatting never converts a pasted identifier to Number.
+
+One compiled Aho-Corasick matcher scans text for all values, including overlapping
+terms; exact identifier lookups use a Map. Hits/statistics are cached per source/query/
+search columns/filter/sort revision, not per pagination page. Data set/refresh and
+legacy detail-save paths invalidate the cache. This is an extension inside the
+existing shared search pipeline, not a second table engine.
+
+### UI and state
+
+Two or more distinct values replace the input with `N giá trị` inside its existing
+320px-wide/32px-high search control. The chip opens the existing shared Popover:
+value list, found/not-found status, per-value Cell/record counts, search within the
+list, remove, multiline add and clear-all. Render the first 100 values with Xem thêm
+and a list filter; all values participate in matching regardless of rendered list
+rows. Removing down to one value restores ordinary input. Ctrl/Cmd+F focuses the chip
+in multi mode; Enter/Space opens its value manager. Single input shortcuts are unchanged.
+
+Search Menu retains the column selector and adds `Lọc kết quả`, default false.
+Off: only highlight and navigate; ordinary rows remain visible. On: intersect ordinary
+filters with matching record IDs before pagination/group rendering. Clear removes
+search values/highlights only, preserving ordinary filters, sorts, groups and the
+search-filter option. Search values/option/metrics are transient instance state,
+not Saved View config. Row and column selections remain separate.
+
+Previous/Next/Enter traverses unique matching Cells over the entire filtered source,
+changes page, expands relevant groups and scrolls/focuses the hit. Footer remains
+matched-record count / source count; `#search-count` remains current Cell / Cell hits.
+Value totals are shown separately in the Popover, not added to the table footer.
+
+### API / source completeness
+
+`api.snapshot().search` exposes mode, values, filterResults, field, sourceComplete,
+matchedValues, unmatchedValues, unverifiedValues, matchedCells, matchedRecords and
+per-term `{value,cells,records}`. Compatibility `query` is scalar text or newline-joined
+values. `api.getRows()` retains existing semantics; `api.getSearchRows()` returns the
+matching subset of current ordinary-filtered rows across all loaded pagination pages.
+The two existing demo XLSX callbacks use this method only in multi mode; their single
+search/export scope and permissions are unchanged.
+
+`createTable(...,{search:{sourceComplete:false}})` must be used for a partial source.
+Unobserved terms report `unmatchedValues: null`, `unverifiedValues: N`, and UI “chưa
+xác minh”, never nonexistent. Reload context includes `search` metadata alongside
+legacy `query`. Current prototype sources are client-side complete sources; no current
+server pagination/search API exists. This update does not fetch unseen remote pages.
+A server integration must implement global source querying/loading, keep completeness
+false until the full authorized scope has been checked, and must not claim complete
+search or missing IDs from one cached page. Scope/access must restrict the source
+before search; search is not authorization.
+
+Fresh browser results and machine timings: `tests/multi-value-search-results.json`.
+See [Search report](../reports/MULTI_VALUE_SEARCH_REPORT.md) and
+`tests/multi-value-search.cjs` for actual clipboard, pagination and partial-source cases.

@@ -276,3 +276,15 @@ Apply the same value on desktop and narrow screens, including Master Table Demo,
 Danh sách bag and Danh sách Cân Bag. No page-specific or nested spacing compensation.
 Keep 56px titles, primary/secondary tabs, toolbar, cell padding, 36px rows and footer
 unchanged. Adaptive width fills the new content width without storing computed growth.
+
+## Multi-value Search — 2026-12-01
+
+Single Search keeps the current input and interactions. Multi-value paste displays
+an `N giá trị` chip in the same 320px × 32px control; no new toolbar row or expanded
+height. Reuse shared Popover/controls to view/filter/add/remove values and show separate
+value, Cell and record counts. The list scrolls internally; values beyond its first
+100 UI rows still participate in search. Search Menu adds a `Lọc kết quả` checkbox,
+default off. Search does not hide rows unless this option is explicitly enabled.
+No changes to 36px rows, header/body geometry, selection colors or existing table
+interactions. Full parsing/matching/completeness rules and public APIs have one source:
+[Shared Multi-value Search](../components/SHARED_COMPONENTS.md#shared-multi-value-search--search-multi--2026-12-01).
