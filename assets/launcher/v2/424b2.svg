@@ -1,0 +1,49 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Defau - menu tiny">
+<g id="Vector" filter="url(#filter0_di_0_476)">
+<path d="M12 42C12 18 18 12 42 12C66 12 72 18 72 42C72 66 66 72 42 72C18 72 12 66 12 42Z" fill="url(#paint0_linear_0_476)"/>
+<mask id="stroke0_0_476" fill="white">
+<path d="M12 42C12 18 18 12 42 12C66 12 72 18 72 42C72 66 66 72 42 72C18 72 12 66 12 42Z"/>
+</mask>
+<path d="M12 42C12 18 18 12 42 12C66 12 72 18 72 42C72 66 66 72 42 72C18 72 12 66 12 42Z" stroke-width="0.2" stroke="white" mask="url(#stroke0_0_476)"/>
+</g>
+<g id="Group 3" filter="url(#filter1_d_0_476)">
+<path id="Vector_2" d="M59.5139 35.823L42.639 24.198C42.255 23.934 41.748 23.934 41.3625 24.198L24.4875 35.823C24.1815 36.033 24 36.3795 24 36.75V58.5C24 59.328 24.672 60 25.5 60H28.5V42C28.5 41.172 29.172 40.5 30 40.5H53.9999C54.8279 40.5 55.4999 41.172 55.4999 42V60H58.4999C59.3279 60 59.9999 59.328 59.9999 58.5V36.75C59.9999 36.3795 59.8184 36.033 59.5139 35.823Z" fill="white"/>
+<path id="Vector_3" d="M37.8744 52.5V53.625C37.8744 54.246 37.3704 54.75 36.7494 54.75C36.1284 54.75 35.6244 54.246 35.6244 53.625V52.5H32.9994C32.5854 52.5 32.2494 52.836 32.2494 53.25V59.25C32.2494 59.664 32.5854 60 32.9994 60H40.4994C40.9134 60 41.2494 59.664 41.2494 59.25V53.25C41.2494 52.836 40.9134 52.5 40.4994 52.5H37.8744Z" fill="white"/>
+<path id="Vector_4" d="M48.3748 52.5V53.625C48.3748 54.246 47.8708 54.75 47.2498 54.75C46.6288 54.75 46.1248 54.246 46.1248 53.625V52.5H43.4998C43.0858 52.5 42.7498 52.836 42.7498 53.25V59.25C42.7498 59.664 43.0858 60 43.4998 60H50.9998C51.4138 60 51.7498 59.664 51.7498 59.25V53.25C51.7498 52.836 51.4138 52.5 50.9998 52.5H48.3748Z" fill="white"/>
+<path id="Vector_5" d="M43.1246 43.5002V44.6252C43.1246 45.2462 42.6206 45.7502 41.9996 45.7502C41.3786 45.7502 40.8746 45.2462 40.8746 44.6252V43.5002H38.2496C37.8356 43.5002 37.4996 43.8362 37.4996 44.2502V50.2502C37.4996 50.6642 37.8356 51.0002 38.2496 51.0002H45.7496C46.1636 51.0002 46.4996 50.6642 46.4996 50.2502V44.2502C46.4996 43.8362 46.1636 43.5002 45.7496 43.5002H43.1246Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_di_0_476" x="0" y="0" width="84" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_476"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_476" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="1" dy="-2"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_476"/>
+</filter>
+<filter id="filter1_d_0_476" x="20" y="22" width="43.9999" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_476"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_476" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_476" x1="42" y1="12" x2="42" y2="72" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FACC15"/>
+<stop offset="1" stop-color="#CA8A04"/>
+</linearGradient>
+</defs>
+</svg>

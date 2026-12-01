@@ -16,15 +16,19 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 ## Shared components and Master Table
 
 - [Shared Components](components/SHARED_COMPONENTS.md): composition/configuration APIs.
+- [App Launcher and icons](components/APP_LAUNCHER.md): Figma menu and icon registry.
 - [Master Table Checklist](master-table/MASTER_TABLE_CHECKLIST.md): feature acceptance/status.
 - [Master Table Playground](master-table/MASTER_TABLE_PLAYGROUND.md): test/demo scenarios.
 
 ## Modules and pages
 
+- [Component](modules/component/README.md): Master Table Demo ownership and route.
 - [Module architecture](modules/MODULE_ARCHITECTURE.md): lifecycle and historical integration.
 - [Manufacturing Execution](modules/manufacturing-execution/README.md): page document index.
 
 ## Reports and retained dependencies
+
+- [App Launcher / Component module](reports/APP_LAUNCHER_COMPONENT_REPORT.md).
 
 - [Documentation organization report](reports/DOCUMENTATION_CLEANUP_REPORT.md).
 - [Move manifest](reports/DOCUMENTATION_MOVES.json).

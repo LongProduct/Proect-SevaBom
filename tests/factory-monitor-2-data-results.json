@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-01T10:42:09.798Z",
+  "checks": [
+    "Unique IDs/codes and complete Seat/WC/Unit hierarchy",
+    "Every production anchor on all three floors maps to valid mock master data",
+    "Resources and Bags have unique custody and matching reverse assignments",
+    "Assignment/dispatch guards reject cross scope, active custody, missing and duplicated Bags",
+    "Builder creates independent draft WC/Seats without changing existing master data or coordinates",
+    "Unmapped duplicate frames/Seats remain visible geometry without cloning runtime entities"
+  ],
+  "floors": [
+    {
+      "floor": "G",
+      "units": 2,
+      "lines": 0,
+      "workcenters": 40,
+      "seats": 330,
+      "workers": 256,
+      "machines": 278,
+      "parentBags": 716,
+      "childBags": 363
+    },
+    {
+      "floor": "L1",
+      "units": 2,
+      "lines": 6,
+      "workcenters": 57,
+      "seats": 397,
+      "workers": 342,
+      "machines": 158,
+      "parentBags": 1158,
+      "childBags": 708
+    },
+    {
+      "floor": "L2",
+      "units": 2,
+      "lines": 7,
+      "workcenters": 38,
+      "seats": 401,
+      "workers": 338,
+      "machines": 181,
+      "parentBags": 764,
+      "childBags": 383
+    }
+  ]
+}

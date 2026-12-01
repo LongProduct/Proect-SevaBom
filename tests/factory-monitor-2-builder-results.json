@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-01T10:41:46.391Z",
+  "url": "http://127.0.0.1:6197",
+  "results": [
+    {
+      "name": "Edit existing floor opens full objects; move/resize/rotate, undo/redo and save/reload project to Monitor",
+      "status": "PASS"
+    },
+    {
+      "name": "Library drop, draft-only mock master creation, Save and Reload preserve independent WC/Seat mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "Save As preserves original; Cancel discards edits; mapping validates current floor; reference overlay works",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

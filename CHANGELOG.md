@@ -1,5 +1,11 @@
 # Changelog
 
+## App Launcher / Component module — 2026-12-01
+
+- Figma launcher layout and shared original application icon assets.
+- Existing Master Table Demo moved to Component / Setting ERP with non-destructive Saved View migration.
+- Manufacturing pages and shared table engine preserved; [validation](docs/reports/APP_LAUNCHER_COMPONENT_REPORT.md).
+
 ## Shared Multi-value Search — 2026-12-01
 
 - Clipboard lists with preserved identifiers, OR/exact-code matching and compact value manager.

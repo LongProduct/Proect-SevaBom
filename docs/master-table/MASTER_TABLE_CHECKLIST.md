@@ -111,7 +111,7 @@ ADVANCED_FILTER_UI_REPORT.md. No new logic engine or production change.
 ## Playground audit — 2026-11-30
 
 `MASTER_TABLE_PLAYGROUND.md` records the PAGE_ONLY showcase, fixtures and fresh test
-results. Recruitment default page is now Master Table Demo; legacy ERP bootstrap
+results. Master Table Demo now belongs to [Component](../modules/component/README.md); legacy ERP bootstrap
 remains available with `?legacy=1` for old regression suites. One shared controller
 is retained across five primary scenario groups. No engine/renderer change.
 

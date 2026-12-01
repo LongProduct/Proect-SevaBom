@@ -4,15 +4,16 @@
 const $=(s,root=document)=>root.querySelector(s);
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=name=>SHELL_ASSETS[name];
-const groups=['HRM','Workflow Engine','Platform & Info','Vận hành sản xuất','Supply Chain','Finance & Accounting','Data Layer & System'];
+const groups=['HRM','Workflow Engine','Platform & Info','Vận hành sản xuất','Supply Chain','Finance & Accounting','Data Layer & System','Setting ERP'];
 const registry=new Map(),instances=new Map();
 const original={workspace:$('.workspace'),logo:$('.app-logo').innerHTML,title:$('.app-header>strong').textContent,notifications:$('#notifications').onclick,user:$('#user').onclick};
-let active='recruitment',launcher,launcherList,launcherSearch,help;
+const workspaceModule=window.SEVAGO_PLAYGROUND?'component':'recruitment';
+let active=workspaceModule,launcher,launcherList,launcherSearch,help;
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
 function register(def){
  if(!/^[a-z][a-z0-9-]*$/.test(def.id)||registry.has(def.id))throw Error('Module ID không hợp lệ hoặc đã tồn tại.');
  const module=Object.freeze({color:'#07554B',route:`#/apps/${def.id}/overview`,pages:[{id:'overview',name:'Tổng quan'}],sidebar:[{id:'overview',label:'Tổng quan'}],...def});
- registry.set(module.id,module);instances.set(module.id,{state:{},data:Object.create(null),host:null,scroll:[],lastRoute:module.route});
+ registry.set(module.id,Object.freeze(SEVAGO_APPLICATION_ICONS.has(module.id)?{...module,icon:SEVAGO_APPLICATION_ICONS.url(module.id),applicationIcon:module.id}:module));instances.set(module.id,{state:{},data:Object.create(null),host:null,scroll:[],lastRoute:module.route});
  return module;
 }
 // Launcher catalog is navigation metadata, never sample business data.
@@ -43,7 +44,7 @@ const catalog=[
  ['data','Sevago Data','Dữ liệu hệ thống','Data Layer & System','addbc'],
  ['system','Hệ thống','Cài đặt hệ thống','Data Layer & System','d8cdc']
 ];
-catalog.forEach(([id,name,description,group,logo])=>register({id,name,description,group,icon:asset(logo),implemented:id==='recruitment',color:group==='Platform & Info'?'#ff8045':'#2970ff'}));
+catalog.forEach(([id,name,description,group,logo])=>register({id,name,description,group,icon:asset(logo),implemented:id===workspaceModule&&workspaceModule==='recruitment',color:group==='Platform & Info'?'#ff8045':'#2970ff'}));
 (window.SEVAGO_MODULE_DEFINITIONS||[]).forEach(register);
 function shellDialog(title,body){
  if(!help){help=document.createElement('dialog');help.className='sevago-shell-dialog';document.body.append(help);help.addEventListener('click',e=>{if(e.target===help)help.close();});}
@@ -51,7 +52,7 @@ function shellDialog(title,body){
 }
 function renderLauncher(){
  const query=fold(launcherSearch.value.trim());let count=0;
- launcherList.innerHTML=groups.map(group=>{const matches=[...registry.values()].filter(m=>m.group===group&&fold(m.name+' '+m.description).includes(query));count+=matches.length;return matches.length?`<section class="sl-group"><h3>${escape(group)}</h3><div class="sl-app-grid">${matches.map(m=>`<button class="sl-app" data-module="${m.id}" ${m.id===active?'aria-current="page"':''} title="${escape(m.name+' · '+(m.implemented?'Đang triển khai':'Chưa triển khai'))}">${m.iconSize===44&&!m.launcherIcon?`<span class="sl-icon-slot"><img src="${m.icon}" alt="" width="44" height="44"></span>`:`<img src="${m.launcherIcon||m.icon}" alt="" width="60" height="60">`}<span class="sl-caption"><strong>${escape(m.name)}</strong><span>${escape(m.description)}</span>${!m.implemented?'<small>Chưa triển khai</small>':''}</span></button>`).join('')}</div></section>`:'';}).join('')||'<p class="sl-empty" role="status">Không tìm thấy ứng dụng phù hợp.</p>';
+ launcherList.innerHTML=groups.map(group=>{const matches=[...registry.values()].filter(m=>m.group===group&&fold(m.name+' '+m.description).includes(query));count+=matches.length;return matches.length?`<section class="sl-group"><h3>${escape(group)}</h3><div class="sl-app-grid">${matches.map(m=>`<button class="sl-app" data-module="${m.id}" ${m.id===active?'aria-current="page"':''} title="${escape(m.name+' · '+(m.implemented?'Đang triển khai':'Chưa triển khai'))}">${m.applicationIcon?SEVAGO_APPLICATION_ICONS.markup(m.applicationIcon):`<img src="${m.launcherIcon||m.icon}" alt="" width="60" height="60">`}<span class="sl-caption"><strong>${escape(m.name)}</strong><span>${escape(m.description)}</span></span></button>`).join('')}</div></section>`:'';}).join('')||'<p class="sl-empty" role="status">Không tìm thấy ứng dụng phù hợp.</p>';
  $('.sl-total',launcher).textContent=`${registry.size} ứng dụng trong không gian làm việc`;
  launcherList.setAttribute('aria-label',`${count} ứng dụng phù hợp`);
 }
@@ -73,32 +74,32 @@ function openLauncher(){
 }
 function mountPending(module,instance){
  const host=document.createElement('section');host.className='sevago-module-host';host.dataset.moduleId=module.id;host.setAttribute('aria-label',module.name);
- host.innerHTML=`<nav class="sm-sidebar" aria-label="Điều hướng ${escape(module.name)}"><div class="sm-sidebar-title">${escape(module.name)}</div>${module.sidebar.map(p=>`<button class="sm-nav" data-module-page="${p.id}" aria-current="page">${escape(p.label)}</button>`).join('')}</nav><section class="sm-content"><h1>${escape(module.description)}</h1><div class="sm-empty"><img src="${module.icon}" width="60" height="60" alt=""><h2>Chưa triển khai</h2><p>Ứng dụng ${escape(module.name)} đã có trong không gian làm việc. Chức năng nghiệp vụ sẽ được bổ sung trong giai đoạn tiếp theo.</p><button class="sm-back" data-return-current>Quay lại ${escape(registry.get('recruitment').name)}</button></div></section>`;
- host.addEventListener('click',e=>{if(e.target.closest('[data-return-current]'))navigate('recruitment');const page=e.target.closest('[data-module-page]');if(page)navigate(module.id,page.dataset.modulePage);});
+ host.innerHTML=`<nav class="sm-sidebar" aria-label="Điều hướng ${escape(module.name)}"><div class="sm-sidebar-title">${escape(module.name)}</div>${module.sidebar.map(p=>`<button class="sm-nav" data-module-page="${p.id}" aria-current="page">${escape(p.label)}</button>`).join('')}</nav><section class="sm-content"><h1>${escape(module.description)}</h1><div class="sm-empty">${module.applicationIcon?SEVAGO_APPLICATION_ICONS.markup(module.id):`<img src="${module.icon}" width="60" height="60" alt="">`}<h2>Chưa triển khai</h2><p>Ứng dụng ${escape(module.name)} đã có trong không gian làm việc. Chức năng nghiệp vụ sẽ được bổ sung trong giai đoạn tiếp theo.</p><button class="sm-back" data-return-current>Quay lại ${escape(registry.get(workspaceModule).name)}</button></div></section>`;
+ host.addEventListener('click',e=>{if(e.target.closest('[data-return-current]'))navigate(workspaceModule);const page=e.target.closest('[data-module-page]');if(page)navigate(module.id,page.dataset.modulePage);});
  document.body.append(host);return host;
 }
 function moduleFromRoute(){
- if(location.hash.startsWith('#record='))return {id:'recruitment',page:'detail'};
+ if(location.hash.startsWith('#record='))return {id:workspaceModule,page:workspaceModule==='recruitment'?'detail':'master-table-demo'};
  const match=location.hash.match(/^#\/apps\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
- return match?{id:match[1],page:match[2]||'overview'}:{id:'recruitment',page:'overview'};
+ return match?{id:match[1],page:match[2]||'overview'}:{id:workspaceModule,page:workspaceModule==='recruitment'?'overview':'master-table-demo'};
 }
 function activate(id,page='overview'){
  const module=registry.get(id),previous=instances.get(active),instance=instances.get(id);if(!module)return;
  if(module.defaultPage&&!module.pages.some(p=>p.id===page)){page=module.defaultPage;history.replaceState({module:id},'',`#/apps/${id}/${page}`);}
  closeLauncher();if(help?.open)help.close();
  if(active!==id){
-  if(active==='recruitment'){window.SEVAGO_MODULE.suspend();previous.scroll=[...original.workspace.querySelectorAll('*')].filter(el=>el.scrollTop||el.scrollLeft).map(el=>[el,el.scrollTop,el.scrollLeft]);original.workspace.hidden=true;}
+  if(active===workspaceModule){window.SEVAGO_MODULE.suspend();previous.scroll=[...original.workspace.querySelectorAll('*')].filter(el=>el.scrollTop||el.scrollLeft).map(el=>[el,el.scrollTop,el.scrollLeft]);original.workspace.hidden=true;}
   else if(previous.host){previous.state.scroll=previous.host.querySelector('.sm-content')?.scrollTop||0;previous.host.hidden=true;}
  }
  active=id;document.body.dataset.activeModule=id;instance.state.page=page;
- if(id==='recruitment'){
-  original.workspace.hidden=false;SEVAGO_SHARED_HEADER.configure({name:original.title,logoHTML:original.logo,legacy:true});
+ if(id===workspaceModule){
+  original.workspace.hidden=false;SEVAGO_SHARED_HEADER.configure({name:module.name,logoHTML:module.applicationIcon?SEVAGO_APPLICATION_ICONS.markup(module.id,32):original.logo,legacy:true});
   window.SEVAGO_MODULE.resume();requestAnimationFrame(()=>{if(active===id)previous!==instance&&instance.scroll.forEach(([el,top,left])=>{el.scrollTop=top;el.scrollLeft=left;});});
  }else{
   if(!instance.host)instance.host=module.mount?module.mount({state:instance.state,data:instance.data,navigate}):mountPending(module,instance);
   if(!instance.host.isConnected)document.body.append(instance.host);
   instance.host.hidden=false;const content=instance.host.querySelector('.sm-content');if(content)content.scrollTop=instance.state.scroll||0;
-  SEVAGO_SHARED_HEADER.configure({name:module.name,icon:module.icon,iconSize:module.iconSize||60});
+  SEVAGO_SHARED_HEADER.configure({name:module.name,icon:module.icon,iconSize:module.iconSize||60,...(module.applicationIcon?{logoHTML:SEVAGO_APPLICATION_ICONS.markup(module.id,32),legacy:true}:{})});
   module.activate?.(instance.host,{page,state:instance.state,data:instance.data});
  }
  $('#apps').setAttribute('aria-label','Ứng dụng SEVAGO');
@@ -112,13 +113,13 @@ function navigate(id,page){
  if(location.hash!==next)history.pushState({module:id},'',next);
  activate(id,page||moduleFromRoute().page);
 }
-function route(){const {id,page}=moduleFromRoute();if(!registry.has(id)){history.replaceState(null,'',registry.get('recruitment').route);activate('recruitment');return;}activate(id,page);instances.get(id).lastRoute=location.hash;}
+function route(){if(workspaceModule==='component'&&location.hash==='#/apps/recruitment/master-table-demo')history.replaceState(null,'',registry.get('component').route);const {id,page}=moduleFromRoute();if(!registry.has(id)){history.replaceState(null,'',registry.get(workspaceModule).route);activate(workspaceModule);return;}activate(id,page);instances.get(id).lastRoute=location.hash;}
 launcher=document.createElement('dialog');launcher.className='sevago-launcher';launcher.id='sevago-app-launcher';launcher.tabIndex=-1;launcher.setAttribute('aria-labelledby','sevago-launcher-title');
-launcher.innerHTML=`<header class="sl-head"><div class="sl-heading"><div><h2 id="sevago-launcher-title">Ứng dụng SEVAGO</h2><p class="sl-subtitle">Truy cập nhanh các ứng dụng trong hệ sinh thái.</p></div><button class="sl-close" aria-label="Đóng ứng dụng SEVAGO"><img src="${asset('4e85c')}" width="20" height="20" alt=""></button></div><label class="sl-search"><img src="${asset('169a6')}" width="20" height="20" alt=""><input type="search" placeholder="Tìm ứng dụng, ví dụ: Cuộc họp, Tuyển dụng…" aria-label="Tìm ứng dụng" autocomplete="off"></label></header><div class="sl-list"></div><footer class="sl-footer"><span class="sl-total"></span><button class="sl-help">Hướng dẫn</button></footer>`;
+launcher.innerHTML=`<header class="sl-head"><div class="sl-heading"><div><h2 id="sevago-launcher-title">Ứng dụng SEVAGO</h2><p class="sl-subtitle">Truy cập nhanh các ứng dụng trong hệ sinh thái</p></div><button class="sl-close" aria-label="Đóng ứng dụng SEVAGO"><img src="${asset('4e85c')}" width="20" height="20" alt=""></button></div><label class="sl-search"><img src="${asset('169a6')}" width="20" height="20" alt=""><input type="search" placeholder="Tìm ứng dụng, ví dụ: Cuộc họp, Tuyển dụng…" aria-label="Tìm ứng dụng" autocomplete="off"></label></header><div class="sl-list"></div><footer class="sl-footer"><span class="sl-total"></span><button class="sl-help">Hướng dẫn</button></footer>`;
 document.body.append(launcher);launcherList=$('.sl-list',launcher);launcherSearch=$('input',launcher);
 $('.sl-close',launcher).onclick=closeLauncher;launcherSearch.oninput=renderLauncher;
 launcherList.onclick=e=>{const button=e.target.closest('[data-module]');if(button)navigate(button.dataset.module);};
-$('.sl-help',launcher).onclick=()=>shellDialog('Hướng dẫn chuyển ứng dụng','Tìm theo tên ứng dụng hoặc tên nghiệp vụ, sau đó chọn ứng dụng để mở. Các ứng dụng Chưa triển khai chỉ có trang thông tin. Khi quay lại Tuyển Dụng, bảng giữ nguyên bộ lọc, vùng chọn, phân trang và vị trí cuộn. Bạn có thể dùng Back / Forward của trình duyệt.');
+$('.sl-help',launcher).onclick=()=>shellDialog('Hướng dẫn chuyển ứng dụng','Tìm theo tên ứng dụng hoặc tên nghiệp vụ, sau đó chọn ứng dụng để mở. Các ứng dụng Chưa triển khai chỉ có trang thông tin. Khi quay lại Master Table Demo, bảng giữ nguyên bộ lọc, vùng chọn, phân trang và vị trí cuộn. Bạn có thể dùng Back / Forward của trình duyệt.');
 launcher.addEventListener('click',e=>{if(e.target===launcher){const r=launcher.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeLauncher();}});
 launcher.addEventListener('close',()=>{$('#apps').setAttribute('aria-expanded','false');document.body.classList.remove('sevago-drawer-open');});
 launcher.addEventListener('cancel',e=>{e.preventDefault();closeLauncher();});
@@ -126,9 +127,9 @@ for(const type of ['wheel','touchmove'])document.addEventListener(type,e=>{if(la
 // Capture Escape before the legacy grid's document shortcuts can clear its state.
 document.addEventListener('keydown',e=>{if((launcher.open||help?.open)&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(help?.open)help.close();else closeLauncher();}},true);
 $('#apps').onclick=openLauncher;$('#apps').setAttribute('aria-haspopup','dialog');$('#apps').setAttribute('aria-expanded','false');$('#apps').setAttribute('aria-controls',launcher.id);
-$('#notifications').onclick=e=>{if(active==='recruitment')original.notifications(e);else shellDialog('Thông báo','Không có thông báo mới cho ứng dụng này.');};
-$('#user').onclick=e=>{if(active==='recruitment')original.user(e);else shellDialog('Sevago Jewelry','Không gian làm việc SEVAGO. Các quyền trong prototype chỉ được mô phỏng tại frontend.');};
+$('#notifications').onclick=e=>{if(active===workspaceModule)original.notifications(e);else shellDialog('Thông báo','Không có thông báo mới cho ứng dụng này.');};
+$('#user').onclick=e=>{if(active===workspaceModule)original.user(e);else shellDialog('Sevago Jewelry','Không gian làm việc SEVAGO. Các quyền trong prototype chỉ được mô phỏng tại frontend.');};
 window.addEventListener('popstate',route);window.addEventListener('hashchange',route);
 window.SEVAGO_SHELL=Object.freeze({registerModule(def){const module=register(def);if(launcher.open)renderLauncher();return module;},navigate,snapshot:()=>({active,modules:[...registry.values()].map(({id,name,route,implemented})=>({id,name,route,implemented})),route:location.hash})});
-if(!location.hash)history.replaceState({module:'recruitment'},'',registry.get('recruitment').route);route();
+if(!location.hash)history.replaceState({module:workspaceModule},'',registry.get(workspaceModule).route);route();
 })();

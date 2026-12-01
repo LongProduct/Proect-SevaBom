@@ -1,0 +1,116 @@
+[
+  {
+    "file": "src/modules/bags-scope.js",
+    "status": "PASS",
+    "before": "16c3afe826bfda2a05b8259d1029f303d80ea6122dda07b177cbfeabb7d3a461",
+    "after": "16c3afe826bfda2a05b8259d1029f303d80ea6122dda07b177cbfeabb7d3a461"
+  },
+  {
+    "file": "src/modules/factory-monitor-2.css",
+    "status": "PASS",
+    "before": "789dee43d1e0656b72adf0eee6458702bdd042ca794a4148c0365ea6c9a1901c",
+    "after": "789dee43d1e0656b72adf0eee6458702bdd042ca794a4148c0365ea6c9a1901c"
+  },
+  {
+    "file": "src/modules/factory-monitor-2-data.js",
+    "status": "PASS",
+    "before": "bc9b9d4b2660a1288659a3b561a3bf362c70fee104a2230de8306b4d16c76aff",
+    "after": "bc9b9d4b2660a1288659a3b561a3bf362c70fee104a2230de8306b4d16c76aff"
+  },
+  {
+    "file": "src/modules/factory-monitor-page.js",
+    "status": "PASS",
+    "before": "029d9b1a164093208b767f2bd0239a5ddbde4e52471fc24bad18fa1534d347f7",
+    "after": "029d9b1a164093208b767f2bd0239a5ddbde4e52471fc24bad18fa1534d347f7"
+  },
+  {
+    "file": "src/modules/bags-page.js",
+    "status": "PASS",
+    "before": "5b6e74dd3887d582382e29044d03ed0bbd8de02f55985a72b433dd181f67c129",
+    "after": "5b6e74dd3887d582382e29044d03ed0bbd8de02f55985a72b433dd181f67c129"
+  },
+  {
+    "file": "src/modules/print-rejections-page.js",
+    "status": "PASS",
+    "before": "36b198ad181e3f209a03474b8f6f6d5d7a768045200fa90b687cef857ca70f87",
+    "after": "36b198ad181e3f209a03474b8f6f6d5d7a768045200fa90b687cef857ca70f87"
+  },
+  {
+    "file": "src/modules/factory-monitor.css",
+    "status": "PASS",
+    "before": "cedd8624b63d0dd53c9d5ecf8798aea629137147b9094a8764bf71c0f84d480c",
+    "after": "cedd8624b63d0dd53c9d5ecf8798aea629137147b9094a8764bf71c0f84d480c"
+  },
+  {
+    "file": "src/modules/bag-weighing-page.js",
+    "status": "PASS",
+    "before": "7dee65321cb22b6cd55452fa4aeceec21131cba739e1695b506f82603e120948",
+    "after": "7dee65321cb22b6cd55452fa4aeceec21131cba739e1695b506f82603e120948"
+  },
+  {
+    "file": "src/modules/manufacturing-execution.js",
+    "status": "PASS",
+    "before": "d09d95aefb5c39feab77ce4d4ca5fb37f4bf7a336ac35cd8c8fcc573affdef4f",
+    "after": "d09d95aefb5c39feab77ce4d4ca5fb37f4bf7a336ac35cd8c8fcc573affdef4f"
+  },
+  {
+    "file": "src/modules/factory-monitor-2-page.js",
+    "status": "PASS",
+    "before": "753492c830ed770150f5c0704d409f923cf8e4ff2dfd3bbcae39955e53d38fe3",
+    "after": "753492c830ed770150f5c0704d409f923cf8e4ff2dfd3bbcae39955e53d38fe3"
+  },
+  {
+    "file": "src/modules/factory-monitor-2-bundle.html",
+    "status": "EXTERNAL_CHANGE",
+    "before": "3db5ac4f0ffd2d91139018940b5070c4371091bf12b3f4cbe270c29dadf5f499",
+    "after": "1b1457ae837f3b9a5f006d0b14795d20c63de2e301f5b242eded535c5de584bf"
+  },
+  {
+    "file": "src/modules/factory-monitor-data.js",
+    "status": "PASS",
+    "before": "7f3c8f15a738f96be56bf8a81582ffb4c4b7cf65db6a9b0576c8d3def2d07135",
+    "after": "7f3c8f15a738f96be56bf8a81582ffb4c4b7cf65db6a9b0576c8d3def2d07135"
+  },
+  {
+    "file": "src/modules/bags-export.js",
+    "status": "PASS",
+    "before": "400bac56a1b1a53e6058a75218df94c51dc8d0717c960aa3c41069cc770feae3",
+    "after": "400bac56a1b1a53e6058a75218df94c51dc8d0717c960aa3c41069cc770feae3"
+  },
+  {
+    "file": "src/modules/playground-data.js",
+    "status": "PASS",
+    "before": "bcc2764f06d07decc3f729bcb803dc91a52380b6ee2f6f8f023c5f6a06d4b00b",
+    "after": "bcc2764f06d07decc3f729bcb803dc91a52380b6ee2f6f8f023c5f6a06d4b00b"
+  },
+  {
+    "file": "src/modules/bags-data.js",
+    "status": "PASS",
+    "before": "196c035b1704631dc386402a2a3a7996bf6b793d2ff6445f6098be468787f6e9",
+    "after": "196c035b1704631dc386402a2a3a7996bf6b793d2ff6445f6098be468787f6e9"
+  },
+  {
+    "file": "src/modules/bags.css",
+    "status": "PASS",
+    "before": "b4c96e624eed29a222b36c85fb72b35bae9f33dceafe4d1b721f9129fc4c2415",
+    "after": "b4c96e624eed29a222b36c85fb72b35bae9f33dceafe4d1b721f9129fc4c2415"
+  },
+  {
+    "file": "src/modules/returns-page.js",
+    "status": "PASS",
+    "before": "2cf3c0c1f06f79efeeab6afdf00378344a8730be45036088b0c1b9d97efba295",
+    "after": "2cf3c0c1f06f79efeeab6afdf00378344a8730be45036088b0c1b9d97efba295"
+  },
+  {
+    "file": "src/grid.js",
+    "status": "PASS",
+    "before": "2af842c4300070b45de2ce3a14f23c7ff9e6b8911480b05fc935f2a2b1a435ec",
+    "after": "2af842c4300070b45de2ce3a14f23c7ff9e6b8911480b05fc935f2a2b1a435ec"
+  },
+  {
+    "file": "src/grid.css",
+    "status": "PASS",
+    "before": "fd872db97b8448b8a40a907f325c12cc7ab272a2c5d8ab8036581529b66ff285",
+    "after": "fd872db97b8448b8a40a907f325c12cc7ab272a2c5d8ab8036581529b66ff285"
+  }
+]

@@ -1,0 +1,99 @@
+/** Canvas object types for the Layout Builder. Independent from runtime Monitor state. */
+
+export type CanvasLayer = 'PHYSICAL' | 'PRODUCTION' | 'RUNTIME';
+export type LayoutStatus = 'DRAFT' | 'PUBLISHED';
+
+export interface CanvasObject {
+  id: string;
+  typeId: string; // from OBJECT_CATALOG
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rotation: number; // degrees
+  label?: string;
+  locked: boolean;
+  hidden: boolean;
+  zIndex: number;
+  layer: CanvasLayer;
+  config?: Record<string, unknown>;
+  /** Business entity mapping (does NOT create or delete entities) */
+  businessRef?: {
+    type: 'UNIT' | 'LINE' | 'WC' | 'SEAT';
+    id: string;
+  };
+}
+
+export interface WcMapping {
+  wcId: string;
+  objectId: string;
+  seatCount?: number;
+}
+
+export interface LayoutVersion {
+  version: number;
+  savedAt: string;
+  label: string;
+  objects: CanvasObject[];
+  wcMappings: WcMapping[];
+}
+
+export interface LayoutDocument {
+  /** Draft definitions become master data only after the layout is saved. */
+  mockMasterData?: { workcenters: import('../../types/mes').Workcenter[]; seats: import('../../types/mes').Seat[] };
+  id: string;
+  name: string;
+  version: number;
+  status: LayoutStatus;
+  floorId: string;
+  buildingId: string;
+  siteId: string;
+  canvasWidth: number;
+  canvasHeight: number;
+  objects: CanvasObject[];
+  wcMappings: WcMapping[];
+  history: LayoutVersion[];
+  createdAt: string;
+  updatedAt: string;
+  publishedAt?: string;
+  /** Version of the built-in seed this document was created from (built-in layouts only). */
+  seedVersion?: number;
+  /** Optional source drawing for the Builder reference overlay (not shown in Monitor). */
+  reference?: { src: string; x: number; y: number; w: number; h: number; source: string };
+}
+
+export type ResizeHandle = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w';
+
+export interface ViewState {
+  zoom: number;
+  panX: number;
+  panY: number;
+}
+
+export interface EditorState {
+  layout: LayoutDocument;
+  selectedIds: string[];
+  clipboard: CanvasObject[];
+  isDirty: boolean;
+}
+
+export type EditorAction =
+  | { type: 'SET_LAYOUT'; layout: LayoutDocument }
+  | { type: 'REPLACE_LAYOUT'; layout: LayoutDocument }
+  | { type: 'ADD_OBJECT'; object: CanvasObject }
+  | { type: 'UPDATE_OBJECTS'; updates: Partial<CanvasObject> & { id: string }[] }
+  | { type: 'DELETE_SELECTED' }
+  | { type: 'SELECT'; ids: string[] }
+  | { type: 'DESELECT_ALL' }
+  | { type: 'SET_CLIPBOARD'; objects: CanvasObject[] }
+  | { type: 'SET_WC_MAPPING'; mapping: WcMapping }
+  | { type: 'REMOVE_WC_MAPPING'; wcId: string }
+  | { type: 'MARK_CLEAN' };
+
+export function newLayoutId(): string {
+  return `layout-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+export function newObjectId(): string {
+  return `obj-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}

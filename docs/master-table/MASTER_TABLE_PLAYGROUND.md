@@ -1,6 +1,7 @@
 # Master Table Playground
 
-Updated: 2026-11-30. Scope: PAGE_ONLY. Entry: Tuyển dụng → Master Table Demo.
+Updated: 2026-12-01. Entry: Component → Master Table Demo.
+Module relocation: [Component](../modules/component/README.md); table/scenarios unchanged.
 
 The former recruitment demo now composes the existing shared sidebar, data page,
 primary/secondary tabs and `SEVAGO_UI.createTable`. It is not a recruitment business
@@ -17,7 +18,7 @@ page. No Production endpoint or business record is used.
 - `build.py`: defers the old root auto-bootstrap in the composed output so the
   shared page adapter can initialize instead. `src/grid.js` is unchanged by this
   task. `?legacy=1` retains the former root bootstrap for legacy regression suites.
-- Identity: user `playground-demo-user`, module `recruitment`, page
+- Identity: user `playground-demo-user`, module `component`, page
   `master-table-demo`, table `master-table-playground`, schema version `1`, storage
   `sevago-playground-v1`. Saved Views use the engine's identity-scoped storage.
 - Scenario switches intentionally restore the selected fixture/configuration and

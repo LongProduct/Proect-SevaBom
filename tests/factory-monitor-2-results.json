@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-01T10:42:11.388Z",
+  "url": "http://127.0.0.1:6197",
+  "results": [
+    {
+      "name": "Three floors, computed counts, width/sidebar and mounted page isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-floor search, empty Seat detail and Worker assign/move/remove with Preview → Confirm",
+      "status": "PASS"
+    },
+    {
+      "name": "Bag click-to-assign, multi-Bag drop, custody guard, transfer, detail, KPI and persistence",
+      "status": "PASS"
+    },
+    {
+      "name": "Machine assign, transfer and remove maintain one-to-one mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "Resource glyph, child Bag detail and guarded simulation keep identity and persist clocks",
+      "status": "PASS"
+    },
+    {
+      "name": "Physical object detail and confirmed Reset restore baseline while preserving layouts",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

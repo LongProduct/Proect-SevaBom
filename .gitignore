@@ -4,6 +4,7 @@
 __pycache__/
 *.pyc
 node_modules/
+**/node_modules
 .env
 .env.*
 !.env.example
@@ -11,3 +12,6 @@ node_modules/
 # Local checkpoints; the original Figma shell is required by build.py.
 backups/*
 !backups/figma-v1/
+
+# Rebuildable isolated Factory Monitor 2 output (published iframe bundle is tracked).
+src/modules/factory-monitor-2/dist/

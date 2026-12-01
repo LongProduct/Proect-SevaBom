@@ -1,0 +1,54 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Defau - menu tiny">
+<g id="Vector" filter="url(#filter0_di_0_454)">
+<path d="M12 42C12 18 18 12 42 12C66 12 72 18 72 42C72 66 66 72 42 72C18 72 12 66 12 42Z" fill="url(#paint0_linear_0_454)"/>
+<mask id="stroke0_0_454" fill="white">
+<path d="M12 42C12 18 18 12 42 12C66 12 72 18 72 42C72 66 66 72 42 72C18 72 12 66 12 42Z"/>
+</mask>
+<path d="M12 42C12 18 18 12 42 12C66 12 72 18 72 42C72 66 66 72 42 72C18 72 12 66 12 42Z" stroke-width="0.2" stroke="white" mask="url(#stroke0_0_454)"/>
+</g>
+<g id="Group 3" filter="url(#filter1_d_0_454)">
+<path id="Vector_2" d="M59.0879 35.6811L42.4154 24.1956C42.036 23.9348 41.5351 23.9348 41.1543 24.1956L24.4818 35.6811C24.1794 35.8885 24.0001 36.2309 24.0001 36.5969V58.0858C24.0001 58.9039 24.6641 59.5678 25.4821 59.5678H28.4461V41.7839C28.4461 40.9658 29.1101 40.3019 29.9281 40.3019H53.6401C54.4582 40.3019 55.1221 40.9658 55.1221 41.7839V59.5678H58.0861C58.9042 59.5678 59.5681 58.9039 59.5681 58.0858V36.5969C59.5681 36.2309 59.3888 35.8885 59.0879 35.6811Z" fill="white"/>
+<g id="Group 6">
+<path id="Vector_3" d="M36.0097 45.3403H38.5065L37.329 50.6866H32.0026C32.0416 50.5139 32.1059 50.3446 32.1963 50.1844L34.3978 46.2817C34.7259 45.7001 35.3419 45.3403 36.0097 45.3403Z" fill="white"/>
+<path id="Vector_4" d="M32.1522 51.9206C32.2395 52.0955 32.3556 52.2585 32.4995 52.4024L39.986 59.8888L37.3776 51.9206H32.1522Z" fill="white"/>
+<path id="Vector_5" d="M38.6759 51.9206L41.3205 59.9998L43.9652 51.9206H38.6759Z" fill="white"/>
+<path id="Vector_6" d="M45.2636 51.9206L42.6548 59.89L50.1424 52.4024C50.2863 52.2585 50.4024 52.0955 50.4897 51.9206H45.2636Z" fill="white"/>
+<path id="Vector_7" d="M50.6389 50.6866H45.3118L44.1342 45.3403H46.6319C47.2997 45.3403 47.9157 45.7001 48.2438 46.2817L50.4453 50.1844C50.5357 50.3446 50.6 50.5139 50.6389 50.6866Z" fill="white"/>
+<path id="Vector_8" d="M44.0485 50.6866H38.5923L39.7699 45.3403H42.871L44.0485 50.6866Z" fill="white"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_di_0_454" x="0" y="0" width="84" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_454"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_454" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="1" dy="-2"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_454"/>
+</filter>
+<filter id="filter1_d_0_454" x="20.0001" y="22" width="43.568" height="43.9998" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_454"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_454" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_454" x1="42" y1="12" x2="42" y2="72" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FACC15"/>
+<stop offset="1" stop-color="#CA8A04"/>
+</linearGradient>
+</defs>
+</svg>

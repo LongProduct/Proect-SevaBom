@@ -1,5 +1,14 @@
 # SEVAGO multi-module prototype
 
+## Current Component / launcher ownership — 2026-12-01
+
+[Component](component/README.md) owns the existing Master Table Demo workspace.
+The shell retains that workspace/controller and uses its module ID as the owner;
+Recruitment is a pending business module in the normal app. Legacy `?legacy=1`
+keeps the original Recruitment ERP bootstrap for regression tests. The following
+earlier integration notes remain historical; current launcher/icon details live in
+[App Launcher](../components/APP_LAUNCHER.md).
+
 ## Boundaries
 
 - Global Application Shell: `src/shell.js`, `src/shell.css`. Owns launcher, app registry, hash routing, global header identity and lifecycle navigation. No business records are read or copied into the shell.

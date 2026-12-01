@@ -4,6 +4,8 @@ This API is a composition layer around the existing stable components. It does n
 replace the grid renderer, algorithms, event dispatch, record model or global shell.
 Visual and interaction rules are in `../standards/MASTER_LAYOUT.md`; scope rules are in `AGENTS.md`.
 
+Current launcher/icon contract: [App Launcher and Application Icons](APP_LAUNCHER.md).
+
 ## Inventory
 
 | Component | Implementation | Supported extension |
