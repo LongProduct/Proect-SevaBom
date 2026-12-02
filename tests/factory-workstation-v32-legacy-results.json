@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-02T06:38:30.894508+00:00",
+  "url": "http://127.0.0.1:6226",
+  "suite": "tests/factory-monitor.cjs",
+  "status": "PASS",
+  "groups": 4,
+  "evidence": "Fresh terminal run in this V3.2 turn (session 1213), all four PASS groups, exit code 0. Suite reported no browser JavaScript errors."
+}

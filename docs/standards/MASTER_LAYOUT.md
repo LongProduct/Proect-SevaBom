@@ -57,7 +57,9 @@ No primary/secondary configuration means hidden elements of zero layout height.
 The original header is never replaced. `SEVAGO_SHARED_HEADER.configure` supplies
 module name/icon. `setSlot(owner, element)` attaches optional module content next to
 the title without adding a wrapper or changing header geometry. Owners hide/close
-slot overlays when their page/module deactivates. Production Scope remains Bag-owned.
+slot overlays when their page/module deactivates. Production Scope remains Bag-owned;
+Layout nhà máy 2 reuses the same control (`SEVAGO_BAG_SCOPE.create` optional `levels`,
+`options`, `path`, `id`) for its own Site → Tòa nhà → Tầng slot. Defaults are unchanged.
 
 App Launcher stays in `src/shell.js` / `src/shell.css`: full-height left drawer,
 4-column catalog grid, search, categories, active item, 60px normalized icons,

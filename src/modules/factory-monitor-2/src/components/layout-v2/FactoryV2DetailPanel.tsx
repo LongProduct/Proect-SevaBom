@@ -29,6 +29,10 @@ import {
   getStatusVisualByCode,
 } from '../../utils/vietnameseSearch';
 import { MachineIllustration2D, WorkerAvatar } from '../ResourceVisuals';
+import { machineOnOff } from '../../utils/machineTypes';
+import { machineEntityName, seatShortName, wcShortName } from '../../utils/displayNames';
+import { MACHINE_STATUS_COLOR } from '../object-library/machineV2Assets';
+import { isMachinePosition, machineMappingConflict } from '../../utils/componentCapabilities';
 
 type DetailTab = 'BAG' | 'RESOURCE' | 'INFO';
 
@@ -91,7 +95,8 @@ export const FactoryV2DetailPanel: React.FC<FactoryV2DetailPanelProps> = ({
     return (
       <aside
         aria-label="Chi tiết khu vực"
-        className="w-88 bg-white border-l border-slate-200 flex flex-col shrink-0 overflow-hidden"
+        data-testid="detail-panel"
+        className="w-full h-full md:w-[340px] lg:w-[380px] bg-white border-l border-slate-200 flex flex-col shrink-0 overflow-hidden"
       >
         <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
           <div className="min-w-0">
@@ -199,97 +204,100 @@ export const FactoryV2DetailPanel: React.FC<FactoryV2DetailPanelProps> = ({
   const { visual, hasMixedUnverifiedRule } = getSeatStatusVisual(seat.bags);
   const totalChildBags = seat.bags.reduce((sum, b) => sum + b.childBags.length, 0);
 
-  const primaryTitle =
-    seat.executionMode === 'HUMAN_MACHINE'
-      ? machine?.name ?? 'Chưa gán máy'
-      : worker?.fullName ?? 'Chưa gán công nhân';
-
-  const primaryCode =
-    seat.executionMode === 'HUMAN_MACHINE'
-      ? machine
-        ? worker
-          ? `${machine.assetCode} · ${worker.code}`
-          : machine.assetCode
-        : seat.code
-      : worker?.code ?? seat.code;
+  // Capability registry decides the summary (machine vs Worker Seat), not the WC execution mode.
+  const isMachineSeat = isMachinePosition(seat);
+  const mappingConflict = machineMappingConflict(seat);
+  const machineStatus = machineOnOff(machine?.runtimeStatus);
+  const summaryName = isMachineSeat
+    ? machineEntityName(machine, seat.code, workcenter)
+    : workcenter ? `${wcShortName(workcenter)} · ${seatShortName(seat.code)}` : seatShortName(seat.code);
+  const summaryCode = isMachineSeat ? machine?.assetCode : undefined;
+  const area = workcenter?.parentType === 'LINE' && line ? line.name : workcenter ? wcShortName(workcenter) : undefined;
+  const locationText = [floor?.shortLabel, area, seatShortName(seat.code)].filter(Boolean).join(' / ');
+  const primaryBag = seat.bags[0];
+  const activeSeconds = primaryBag && (primaryBag.status === 'ON' || primaryBag.status === 'SETUP') ? primaryBag.onSetupSeconds : 0;
+  const runTimeText = isMachineSeat
+    ? machine
+      ? `${machine.hoursPerDay} h/ngày${activeSeconds ? ` · phiên ${formatElapsed(activeSeconds)}` : ''}`
+      : '—'
+    : activeSeconds ? formatElapsed(activeSeconds) : '—';
 
   return (
     <>
       <aside
         aria-label="Chi tiết Seat"
-        className="w-96 bg-white border-l border-slate-200 flex flex-col shrink-0 overflow-hidden"
+        data-testid="detail-panel"
+        className="w-full h-full md:w-[340px] lg:w-[380px] bg-white border-l border-slate-200 flex flex-col shrink-0 overflow-hidden"
       >
-        {/* Priority Hero Header: Avatar/Machine + Name + Code + Status + Bag Count */}
-        <div className="p-4 border-b border-slate-200 space-y-3 shrink-0">
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-3 min-w-0">
-              {seat.executionMode === 'HUMAN_MACHINE' ? (
-                <div className="relative w-11 h-11 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
-                  <MachineIllustration2D
-                    machine={machine}
-                    hintText={workcenter?.operationName}
-                    isRunning={visual.shortLabel === 'ON'}
-                    isSetup={visual.shortLabel === 'SETUP'}
-                    className="w-7 h-7"
-                  />
-                  {worker && (
-                    <div className="absolute -bottom-1 -right-1">
-                      <WorkerAvatar worker={worker} size="xs" />
-                    </div>
-                  )}
-                </div>
+        {/* Summary (visible without switching tab): thumbnail, name, code, ON/OFF, location, operator, Bags, run time */}
+        <div className="p-4 border-b border-slate-200 space-y-3 shrink-0" data-testid="machine-summary">
+          <div className="flex items-start gap-3">
+            <div className="w-12 h-12 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
+              {isMachineSeat ? (
+                <MachineIllustration2D machine={machine} isRunning={machineStatus === 'ON'} className="w-10 h-10" />
               ) : worker ? (
                 <WorkerAvatar worker={worker} size="lg" />
               ) : (
-                <div className="w-9 h-9 rounded-full border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-slate-400 shrink-0">
-                  <User className="w-4 h-4" />
-                </div>
+                <User className="w-5 h-5 text-slate-400" />
               )}
-
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-xs">
-                  <span className="font-mono-tabular font-semibold text-slate-900">
-                    {primaryCode}
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm font-display font-semibold text-slate-900 truncate" title={summaryName} data-testid="summary-name">
+                {summaryName}
+              </h2>
+              {summaryCode && (
+                <div className="font-mono-tabular text-[11px] text-slate-500 truncate" title={summaryCode}>{summaryCode}</div>
+              )}
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                {isMachineSeat && (
+                  <span data-testid="summary-status" className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] font-semibold"
+                    style={{ color: MACHINE_STATUS_COLOR[machineStatus], borderColor: `${MACHINE_STATUS_COLOR[machineStatus]}55` }}>
+                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: MACHINE_STATUS_COLOR[machineStatus] }} />
+                    Máy {machineStatus}
                   </span>
-                  <span className="text-slate-300" aria-hidden="true">·</span>
-                  <span className="font-mono-tabular text-[11px] text-slate-500">
-                    {seat.code}
-                  </span>
-                </div>
-                <h2 className="text-sm font-display font-semibold text-slate-900 truncate mt-0.5">
-                  {primaryTitle}
-                </h2>
+                )}
+                {mappingConflict && (
+                  <span data-testid="summary-capability-conflict" title="Worker Seat của bàn sản xuất đang gán máy — cần xử lý mapping (Điều phối → Gỡ máy khỏi Worker Seat)."
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-amber-300 bg-amber-50 text-[11px] text-amber-800">Mapping máy cần xử lý</span>
+                )}
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-slate-200 text-[11px]" title="Trạng thái thực thi của nhân viên (theo Bag)">
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: visual.dotColor }} />
+                  <span style={{ color: visual.textColor }}>{seat.bags.length ? visual.label : 'Chưa thực thi'}</span>
+                </span>
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Đóng chi tiết Seat"
-              className="p-1.5 rounded hover:bg-slate-100 text-slate-500 shrink-0"
-            >
+            <button type="button" onClick={onClose} aria-label="Đóng chi tiết Seat"
+              className="p-1.5 rounded hover:bg-slate-100 text-slate-500 shrink-0">
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Priority Status & Bag Count Strip */}
-          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs">
-            <div className="flex items-center gap-2 min-w-0">
-              <span
-                className="w-2.5 h-2.5 rounded-full shrink-0"
-                style={{ backgroundColor: visual.dotColor }}
-              />
-              <span className="font-semibold truncate" style={{ color: visual.textColor }}>
-                {visual.label}
-              </span>
-            </div>
-            <div className="font-mono-tabular text-slate-700 shrink-0">
-              <strong className="text-slate-900">{seat.bags.length}</strong> Bag
-              {totalChildBags > 0 && (
-                <span className="text-slate-500"> ({totalChildBags} con)</span>
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 text-xs">
+            <dt className="text-slate-500">Vị trí</dt>
+            <dd className="text-slate-900 text-right truncate" title={locationText}>{locationText}</dd>
+            <dt className="text-slate-500">{isMachineSeat ? 'Người vận hành' : 'Nhân viên'}</dt>
+            <dd className="min-w-0 flex items-center justify-end gap-1.5" data-testid="summary-operator">
+              {worker ? (
+                <>
+                  <WorkerAvatar worker={worker} size="xs" />
+                  <span className="truncate text-slate-900" title={`${worker.fullName} · ${worker.code}`}>{worker.fullName}</span>
+                  <span className="font-mono-tabular text-[11px] text-slate-500 shrink-0">{worker.code}</span>
+                </>
+              ) : (
+                <span className="text-slate-400">Chưa gán nhân viên</span>
               )}
-            </div>
-          </div>
+            </dd>
+            <dt className="text-slate-500">Tổng Bag</dt>
+            <dd className="text-right" data-testid="summary-bags">
+              {seat.bags.length ? (
+                <span className="font-mono-tabular text-slate-900"><strong>{seat.bags.length}</strong> Bag{totalChildBags > 0 ? ` · ${totalChildBags} con` : ''}</span>
+              ) : (
+                <span className="text-slate-400">Chưa có Bag</span>
+              )}
+            </dd>
+            <dt className="text-slate-500">Thời gian hoạt động</dt>
+            <dd className="font-mono-tabular text-slate-900 text-right truncate">{runTimeText}</dd>
+          </dl>
         </div>
 
         {seatActions && <div className="px-4 pb-3 shrink-0">{seatActions}</div>}
@@ -512,8 +520,8 @@ export const FactoryV2DetailPanel: React.FC<FactoryV2DetailPanelProps> = ({
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
                   <User className="w-3.5 h-3.5 text-slate-500" />
                   <h3>
-                    {seat.executionMode === 'HUMAN_MACHINE'
-                      ? 'Công nhân vận hành (Overlay)'
+                    {isMachineSeat
+                      ? 'Người vận hành máy'
                       : 'Công nhân phụ trách'}
                   </h3>
                 </div>
@@ -541,15 +549,15 @@ export const FactoryV2DetailPanel: React.FC<FactoryV2DetailPanelProps> = ({
                   </div>
                 ) : (
                   <div className="p-3 rounded bg-slate-50 border border-slate-200/70 text-[11px] text-slate-500">
-                    {seat.executionMode === 'HUMAN_MACHINE'
+                    {isMachineSeat
                       ? 'Chưa có công nhân vận hành trên máy tại thời điểm hiện tại.'
                       : 'Seat chưa được gán công nhân.'}
                   </div>
                 )}
               </section>
 
-              {/* Machine section */}
-              {seat.executionMode === 'HUMAN_MACHINE' && (
+              {/* Machine section: Machine-hosted positions, or an existing (conflicting) machine mapping on a Worker Seat */}
+              {(isMachineSeat || mappingConflict) && (
                 <section className="space-y-2.5 pt-3 border-t border-slate-100">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
                     <Cpu className="w-3.5 h-3.5 text-slate-500" />
@@ -625,9 +633,12 @@ export const FactoryV2DetailPanel: React.FC<FactoryV2DetailPanelProps> = ({
                       : line?.name ?? '—'}
                   </dd>
                   <dt className="text-slate-500">Workcenter</dt>
-                  <dd className="font-mono-tabular text-slate-900 text-right truncate">
+                  <dd className="font-mono-tabular text-slate-900 text-right truncate" title={`${workcenter?.code ?? ''} · ${workcenter?.name ?? ''}`}>
                     {workcenter?.code} · {workcenter?.name}
                   </dd>
+                  <dt className="text-slate-500">Mã Seat</dt>
+                  <dd className="font-mono-tabular text-slate-900 text-right truncate" title={seat.code}>{seat.code}</dd>
+                  {machine && (<><dt className="text-slate-500">Mã máy</dt><dd className="font-mono-tabular text-slate-900 text-right truncate" title={machine.assetCode}>{machine.assetCode}</dd></>)}
                 </dl>
               </section>
 

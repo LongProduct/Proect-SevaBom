@@ -11,12 +11,26 @@ import { layoutStorage } from './layoutStorage';
 import { useEditorState } from './useEditorState';
 import { ObjectLibraryPanel } from './ObjectLibraryPanel';
 import { CanvasEditor } from './CanvasEditor';
+import {MachineOperatorProperties} from './MachineOperatorProperties';
+import {machineObjectType} from '../../utils/machineComponent';
 import { PropertiesPanel } from './PropertiesPanel';
+import { WorkstationConfigPanel, workstationKindOf } from './WorkstationConfigPanel';
 import { BusinessPanel } from './BusinessPanel';
 import { LayoutManager } from './LayoutManager';
 import { OBJECT_CATALOG } from '../object-library';
+import { WORKSTATION_KIND_BY_ID } from '../object-library/WorkstationV2';
+import { compositeKind, isComposite,specialWorkstationKind } from '../../utils/workstationRegistry';
+import {SpecialWorkstationProperties} from './SpecialWorkstationProperties';
+import { createComposite } from '../../data/compositeWorkstationData';
+import { MachineGridChildPanel, MachineGridProperties, machineDefaultSize } from './MachineGridProperties';
+import { MACHINE_GRID_TYPE, assignMachineToCells, createMachineGridObject, elementTypeForLibrary, isMachineGrid, snapChildToCell } from '../../utils/machineGrid';
+import { MACHINE_ELEMENT_LIBRARY } from '../../utils/machineTypes';
+import { NavigationProperties } from './NavigationProperties';
+import { NAV_KIND_BY_ID, defaultNavParams, isNavObject, snapNavObject } from '../../utils/navigation';
+import { componentClassOf, componentClassOfType, newCapabilityErrors } from '../../utils/componentCapabilities';
+import { compositeBounds } from '../../utils/compositeWorkstations';
 import {
-  Building, Floor, ProductionLine, ProductionUnit, Site, Workcenter,
+  Building, Floor, ProductionLine, ProductionUnit, Seat, Site, Workcenter,
 } from '../../types/mes';
 
 interface Props {
@@ -27,16 +41,19 @@ interface Props {
   lines: ProductionLine[];
   workcenters: Workcenter[];
   initialLayout?: LayoutDocument;
+  initialObject?: CanvasObject;
   onExitBuilder: () => void;
   onSaved?: (layout:LayoutDocument)=>void;
   registerExitGuard?: (guard:()=>boolean)=>void;
+  /** Live runtime Seats: workstation reconfiguration never removes an occupied Seat. */
+  liveSeats?: Seat[];
 }
 
 type RightTab = 'PROPERTIES' | 'BUSINESS';
 
 export const LayoutEditorPage: React.FC<Props> = ({
   sites, buildings, floors, units, lines, workcenters,
-  initialLayout, onExitBuilder, onSaved, registerExitGuard,
+  initialLayout, initialObject, onExitBuilder, onSaved, registerExitGuard, liveSeats = []
 }) => {
   const [currentLayout, setCurrentLayout] = useState<LayoutDocument | null>(initialLayout ?? null);
   const [showManager, setShowManager] = useState(!initialLayout);
@@ -47,7 +64,34 @@ export const LayoutEditorPage: React.FC<Props> = ({
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const [showInfo, setShowInfo] = useState(false);
 
-  const editor = useEditorState(currentLayout ?? createEmptyLayout());
+  const editor = useEditorState(currentLayout ?? createEmptyLayout(), liveSeats);
+  // Flexible Machine Grid: Cell selection of the selected grid (cleared when the selection changes).
+  const [gridSel, setGridSel] = useState<{ gridId: string; cellIds: string[] } | null>(null);
+  useEffect(() => {
+    if (gridSel && !(editor.state.selectedIds.length === 1 && editor.state.selectedIds[0] === gridSel.gridId)) setGridSel(null);
+  }, [editor.state.selectedIds, gridSel]);
+  const dropOnGridCell = useCallback((gridId: string, cellId: string, typeId: string) => {
+    const type = elementTypeForLibrary(MACHINE_ELEMENT_LIBRARY as Record<string, string>, typeId);
+    if (!type) return false;
+    const layout = editor.state.layout;
+    try {
+      editor.act({ type: 'REPLACE_LAYOUT', layout: assignMachineToCells(layout, gridId, [cellId], type, machineDefaultSize(type)) }, layout);
+      editor.selectIds([gridId]); setGridSel({ gridId, cellIds: [cellId] });
+    } catch (e) { notify((e as Error).message); }
+    return true;
+  }, [editor]);
+  const commitMove = useCallback((ids: string[]) => {
+    const layout = editor.state.layout;
+    const children = ids.filter(id => layout.objects.find(o => o.id === id)?.clusterId);
+    // Navigation paths released near another path's end snap to connect.
+    const paths = ids.length === 1 ? ids.filter(id => isNavObject(layout.objects.find(o => o.id === id))) : [];
+    if (!children.length && !paths.length) return;
+    let next = layout;
+    for (const id of children) next = snapChildToCell(next, id);
+    for (const id of paths) next = snapNavObject(next, id);
+    if (next === layout) return;
+    editor.act({ type: 'REPLACE_LAYOUT', layout: next }, layout);
+  }, [editor]);
 
   useEffect(()=>{
     const dirty=JSON.stringify(editor.state.layout)!==JSON.stringify(currentLayout);
@@ -61,6 +105,10 @@ export const LayoutEditorPage: React.FC<Props> = ({
   useEffect(() => {
     if (currentLayout) {
       editor.act({ type: 'SET_LAYOUT', layout: currentLayout }, editor.state.layout);
+      if(initialObject && !currentLayout.objects.some(o=>o.id===initialObject.id)) {
+        if(compositeKind(initialObject)||specialWorkstationKind(initialObject)){const next=createComposite(currentLayout,initialObject,liveSeats);editor.act({type:'REPLACE_LAYOUT',layout:next},currentLayout);editor.selectIds([initialObject.id]);}
+        else editor.addObject(initialObject,currentLayout);
+      }
     }
   }, [currentLayout?.id]);
 
@@ -112,11 +160,15 @@ export const LayoutEditorPage: React.FC<Props> = ({
     }
     const error=validateLayout(layout);
     if(error){notify(error);return;}
+    // Capability registry: block new mappings / children that the hosting component does not allow.
+    const capabilityErrors=newCapabilityErrors(layout,liveSeats,layoutStorage.get(layout.id)??currentLayout??undefined);
+    if(capabilityErrors.length){notify(`Không thể lưu: ${capabilityErrors[0].message}`);return;}
     try {
       let saved = layoutStorage.save(layout);
       commitBuilderMasters(saved);
       if(versionLabel)saved=layoutStorage.saveVersion(saved.id,versionLabel) ?? saved;
       editor.act({ type: 'SET_LAYOUT', layout: saved }, layout);
+      editor.selectIds(editor.state.selectedIds.filter(id=>saved.objects.some(o=>o.id===id)));
       setCurrentLayout(saved);
       editor.markClean();
       onSaved?.(saved);
@@ -163,6 +215,25 @@ export const LayoutEditorPage: React.FC<Props> = ({
   const handleDropObject = useCallback((typeId: string, x: number, y: number, w: number, h: number) => {
     const catalogItem = OBJECT_CATALOG.find(c => c.id === typeId);
     const maxZ = editor.state.layout.objects.reduce((mx, o) => Math.max(mx, o.zIndex), 0);
+    // A machine may never be placed into the seating positions of a production table.
+    if (componentClassOfType(typeId) === 'MACHINE') {
+      const cx = x + w / 2, cy = y + h / 2;
+      const table = editor.state.layout.objects.find(o => !o.hidden && componentClassOf(o) === 'PRODUCTION_WORKSTATION' && isComposite(o) && (() => { const b = compositeBounds(o, editor.state.layout.objects); return cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h; })());
+      if (table) { notify('Không thể đặt máy vào bàn sản xuất: vị trí ngồi của bàn chỉ là Worker Seat. Đặt máy ra ngoài bàn hoặc vào Cụm máy.'); return; }
+    }
+    const navKind = NAV_KIND_BY_ID[typeId];
+    if (navKind) {
+      // Navigation is drawn under machines / furniture: just above floor zones, rooms and areas.
+      const floorZ = editor.state.layout.objects.filter(o => o.config?.sourceKind === 'zone' || ['ROOM', 'AREA'].includes(String((o.config?.source as { type?: string })?.type))).reduce((mx, o) => Math.max(mx, o.zIndex), 0);
+      editor.addObject({ id: `nav-user-${crypto.randomUUID()}`, typeId, x, y, w, h, rotation: 0, locked: false, hidden: false, layer: 'PHYSICAL',
+        zIndex: floorZ + 0.7, config: { navigationVersion: 2, nav: defaultNavParams(navKind) } }, editor.state.layout);
+      return;
+    }
+    if (typeId === MACHINE_GRID_TYPE) {
+      // New grid: structure only, every Cell empty (no machine type required).
+      editor.addObject(createMachineGridObject({ id: `grid-${crypto.randomUUID()}`, x, y, zIndex: maxZ + 1 }, { rows: 1, cols: 4 }), editor.state.layout);
+      return;
+    }
     const obj: CanvasObject = {
       id: newObjectId(),
       typeId,
@@ -172,8 +243,12 @@ export const LayoutEditorPage: React.FC<Props> = ({
       hidden: false,
       zIndex: maxZ + 1,
       layer: catalogItem?.layer ?? 'PHYSICAL',
+      config:WORKSTATION_KIND_BY_ID[typeId]?{workstationVersion:2,workstationSeatIds:[]}:undefined,
     };
-    editor.addObject(obj, editor.state.layout);
+    if(compositeKind(obj)||specialWorkstationKind(obj)){
+      try{editor.act({type:'REPLACE_LAYOUT',layout:createComposite(editor.state.layout,obj,liveSeats)},editor.state.layout);editor.selectIds([obj.id]);}
+      catch(e){notify((e as Error).message);}
+    }else editor.addObject(obj, editor.state.layout);
   }, [editor]);
 
   const handleDragStart = useCallback((typeId: string, defaultW: number, defaultH: number, e: React.DragEvent) => {
@@ -210,6 +285,12 @@ export const LayoutEditorPage: React.FC<Props> = ({
   }
 
   const layout = editor.state.layout;
+  /** Mapping edits pass the capability registry before they reach the draft (shown, never silently saved). */
+  const guardedReplace = (next: LayoutDocument) => {
+    const errors = newCapabilityErrors(next, liveSeats, layout);
+    if (errors.length) { notify(`Mapping không hợp lệ: ${errors[0].message}`); return; }
+    editor.act({ type: 'REPLACE_LAYOUT', layout: next }, layout);
+  };
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-slate-50">
@@ -335,6 +416,7 @@ export const LayoutEditorPage: React.FC<Props> = ({
           canvasWidth={canvasWidth}
           canvasHeight={canvasHeight}
           objects={layout.objects}
+          seats={[...liveSeats,...(layout.mockMasterData?.seats??[])]}
           selectedIds={editor.state.selectedIds}
           snapToGrid={snapToGrid}
           onSelect={ids => editor.selectIds(ids)}
@@ -346,6 +428,10 @@ export const LayoutEditorPage: React.FC<Props> = ({
           reference={layout.reference}
           showReference={showReference}
           referenceOpacity={referenceOpacity}
+          gridCellSelection={gridSel}
+          onSelectGridCells={(gridId, cellIds) => setGridSel({ gridId, cellIds })}
+          onDropOnGridCell={dropOnGridCell}
+          onCommitMove={commitMove}
         />
 
         {/* Right: Properties + Business tabs */}
@@ -357,7 +443,7 @@ export const LayoutEditorPage: React.FC<Props> = ({
                 className={`flex-1 flex items-center justify-center gap-1 py-2 text-[10px] font-medium transition-colors ${
                   rightTab === tab ? 'border-b-2 border-blue-500 text-blue-700 bg-blue-50/40' : 'text-slate-500 hover:text-slate-700'
                 }`}>
-                {tab === 'PROPERTIES' ? <><Layers className="w-3 h-3" /> Props</> : <><Link className="w-3 h-3" /> Business</>}
+                {tab === 'PROPERTIES' ? <><Layers className="w-3 h-3" /> Thuộc tính</> : <><Link className="w-3 h-3" /> Mapping</>}
               </button>
             ))}
           </div>
@@ -369,17 +455,50 @@ export const LayoutEditorPage: React.FC<Props> = ({
                 selected={selectedObjects}
                 onUpdate={updates => editor.updateObjects(updates, layout)}
               />
-              <BusinessPanel selected={selectedObjects} layout={layout} workcenters={workcenters} units={units} lines={lines} seats={SEATS}
-                onReplace={next => editor.act({type:'REPLACE_LAYOUT',layout:next},layout)} /></>
+              {selectedObjects.length === 1 && workstationKindOf(selectedObjects[0]) && (
+                <WorkstationConfigPanel key={`ws-${selectedObjects[0].id}`} object={selectedObjects[0]} layout={layout}
+                  workcenters={workcenters} units={units} lines={lines} liveSeats={liveSeats}
+                  onReplace={next => editor.act({type:'REPLACE_LAYOUT',layout:next},layout)}
+                  onEditSeat={id=>editor.selectIds([id])}
+                  onUpdate={patch => editor.updateObjects([{ ...patch, id: selectedObjects[0].id }], layout)} />
+              )}
+              {selectedObjects.length === 1 && isNavObject(selectedObjects[0]) && (
+                <NavigationProperties key={`nav-${selectedObjects[0].id}`} object={selectedObjects[0]} layout={layout}
+                  onUpdate={patch => editor.updateObjects([{ ...patch, id: selectedObjects[0].id }], layout)}
+                  onReplace={next => editor.act({ type: 'REPLACE_LAYOUT', layout: next }, layout)} />
+              )}
+              {selectedObjects.length === 1 && isMachineGrid(selectedObjects[0]) && (
+                <MachineGridProperties key={`grid-${selectedObjects[0].id}`} object={selectedObjects[0]} layout={layout} liveSeats={liveSeats}
+                  workcenters={workcenters} units={units} lines={lines}
+                  selectedCells={gridSel?.gridId === selectedObjects[0].id ? gridSel.cellIds : []}
+                  onSelectCells={cellIds => setGridSel({ gridId: selectedObjects[0].id, cellIds })}
+                  onReplace={next => editor.act({ type: 'REPLACE_LAYOUT', layout: next }, layout)} />
+              )}
+              {selectedObjects.length === 1 && selectedObjects[0].clusterId && (
+                <MachineGridChildPanel key={`gridchild-${selectedObjects[0].id}`} object={selectedObjects[0]} layout={layout} liveSeats={liveSeats}
+                  onReplace={next => editor.act({ type: 'REPLACE_LAYOUT', layout: next }, layout)} onSelectGrid={id => editor.selectIds([id])} />
+              )}
+              {selectedObjects.length===1&&specialWorkstationKind(selectedObjects[0])&&<SpecialWorkstationProperties object={selectedObjects[0]} onChange={object=>editor.act({type:'REPLACE_LAYOUT',layout:{...layout,objects:layout.objects.map(o=>o.id===object.id?object:o)}},layout)}/>}
+              {selectedObjects.length===1&&machineObjectType(selectedObjects[0])&&<MachineOperatorProperties object={selectedObjects[0]} onChange={patch=>editor.updateObjects([{...patch,id:selectedObjects[0].id}],layout)}/>}
+              {selectedObjects.length === 1 && (
+                <details className="border-t border-slate-100" key={selectedObjects[0].id} data-testid="mapping-collapsible">
+                  <summary className="px-3 py-2 cursor-pointer text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Mapping nghiệp vụ</summary>
+                  <BusinessPanel selected={selectedObjects} layout={layout} workcenters={workcenters} units={units} lines={lines} seats={liveSeats}
+                    onReplace={guardedReplace} />
+                </details>
+              )}</>
             ) : (
-              <BusinessPanel selected={selectedObjects} layout={layout} workcenters={workcenters} units={units} lines={lines} seats={SEATS}
-                onReplace={next => editor.act({type:'REPLACE_LAYOUT',layout:next},layout)} />
+              <BusinessPanel selected={selectedObjects} layout={layout} workcenters={workcenters} units={units} lines={lines} seats={liveSeats}
+                onReplace={guardedReplace} />
             )}
           </div>
 
           {/* Footer info */}
           <div className="px-3 py-2 border-t border-slate-100 text-[9px] text-slate-400 shrink-0">
             {layout.objects.length} objects · {layout.wcMappings.length} WC mapped · {canvasWidth}×{canvasHeight}
+            {Boolean(layout.workstationMigration?.unresolved.length)&&<details className="text-amber-700 mt-1" data-testid="migration-unresolved"><summary className="cursor-pointer">{layout.workstationMigration!.unresolved.length} Seat chưa xác định Parent</summary>
+              {layout.workstationMigration!.unresolved.map(x=><button key={x.seatId} type="button" className="block text-left py-1" onClick={()=>{const o=layout.objects.find(o=>o.businessRef?.type==='SEAT'&&o.businessRef.id===x.seatId);if(o)editor.selectIds([o.id]);}}>{x.seatId} · {x.reason}</button>)}
+            </details>}
           </div>
         </div>
       </div>

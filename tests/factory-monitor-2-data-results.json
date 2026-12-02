@@ -1,11 +1,17 @@
 {
-  "at": "2026-12-01T10:42:09.798Z",
+  "at": "2026-12-02T09:06:39.805Z",
   "checks": [
     "Unique IDs/codes and complete Seat/WC/Unit hierarchy",
     "Every production anchor on all three floors maps to valid mock master data",
     "Resources and Bags have unique custody and matching reverse assignments",
     "Assignment/dispatch guards reject cross scope, active custody, missing and duplicated Bags",
     "Builder creates independent draft WC/Seats without changing existing master data or coordinates",
+    "Workstation V2 Seat sync: positions per side, no duplicates, occupied Seats are never removed",
+    "Machine Grid V3.1: stable Cell ids, independent machine Children, guarded shrink/clear, duplicate without runtime",
+    "Machine Grid migration (G/L1/L2) preserves coordinates, ids, mapping and Monitor elements; idempotent",
+    "Navigation Layer V2: PDF arrows → walkways on G/L1/L2 without moving anything, no wall/object crossing, demo marked, idempotent",
+    "Navigation Layer V2: ports follow rotation; nearby paths snap end-to-end",
+    "Compact rollback records restore the exact pre-migration documents (Machine Grid, Navigation)",
     "Unmapped duplicate frames/Seats remain visible geometry without cloning runtime entities"
   ],
   "floors": [

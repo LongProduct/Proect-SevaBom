@@ -33,7 +33,7 @@ export const DispatchConfirmDialog: React.FC<{ preview: DispatchPreview; onClose
         </div>
         <div className="px-5 py-4 space-y-3 text-xs">
           <p className="text-[11px] text-slate-500">Dữ liệu mock · Quy tắc điều phối demo chưa xác minh với BA.</p>
-          <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1.5">
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5">
             {preview.lines.map((l) => (
               <React.Fragment key={l.label}>
                 <dt className="text-slate-500 whitespace-nowrap">{l.label}</dt>

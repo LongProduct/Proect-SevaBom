@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-02T09:06:39.043Z",
+  "results": [
+    {
+      "name": "Registry: production tables allow Users/Bags/execution only; machines allow device + operator + motion; specials / navigation / architecture restricted",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual G/L1/L2: every table Seat is a Worker Seat; machines host only their own operator positions; renderer data unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared assignment guard: a table Worker Seat accepts Users but never a Machine; a machine-hosted position still accepts a Machine",
+      "status": "PASS"
+    },
+    {
+      "name": "Save guard: new wrong mappings are blocked; pre-existing reported issues do not block saving",
+      "status": "PASS"
+    }
+  ],
+  "audit": {
+    "fl-hcm-a-g": {
+      "tableSeats": 81,
+      "machineHosted": 241,
+      "machineLinkedToTableSeat": 0,
+      "machineAssignedToWorkerSeat": 53,
+      "humanMachineWorkerSeatsWithoutMachine": 6,
+      "layoutIssues": {}
+    },
+    "fl-hcm-a-1": {
+      "tableSeats": 381,
+      "machineHosted": 28,
+      "machineLinkedToTableSeat": 0,
+      "machineAssignedToWorkerSeat": 126,
+      "humanMachineWorkerSeatsWithoutMachine": 27,
+      "layoutIssues": {}
+    },
+    "fl-hcm-a-l2": {
+      "tableSeats": 364,
+      "machineHosted": 44,
+      "machineLinkedToTableSeat": 33,
+      "machineAssignedToWorkerSeat": 128,
+      "humanMachineWorkerSeatsWithoutMachine": 18,
+      "layoutIssues": {
+        "MACHINE_COMPANION_TABLE_SEAT": 33
+      }
+    }
+  }
+}

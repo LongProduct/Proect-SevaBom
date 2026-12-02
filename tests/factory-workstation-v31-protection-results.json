@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-02T05:59:59.480269+00:00",
+  "checkpoint": "/tmp/sevago-composite-v31-20261202-115721",
+  "changedSinceCheckpoint": [
+    "docs/modules/manufacturing-execution/factory-monitor/FACTORY_LAYOUT_2.md",
+    "src/modules/factory-monitor-2-bundle.html",
+    "src/modules/factory-monitor-2/src/App.tsx",
+    "src/modules/factory-monitor-2/src/components/FactoryCanvas2D.tsx",
+    "src/modules/factory-monitor-2/src/components/builder/BusinessPanel.tsx",
+    "src/modules/factory-monitor-2/src/components/builder/CanvasEditor.tsx",
+    "src/modules/factory-monitor-2/src/components/builder/LayoutEditorPage.tsx",
+    "src/modules/factory-monitor-2/src/components/builder/WorkstationConfigPanel.tsx",
+    "src/modules/factory-monitor-2/src/components/builder/builderTypes.ts",
+    "src/modules/factory-monitor-2/src/components/builder/existingLayouts.ts",
+    "src/modules/factory-monitor-2/src/components/builder/objectRenderer.tsx",
+    "src/modules/factory-monitor-2/src/components/builder/useEditorState.ts",
+    "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Page.tsx",
+    "src/modules/factory-monitor-2/src/components/object-library/ObjectLibraryPlayground.tsx",
+    "src/modules/factory-monitor-2/src/components/object-library/WorkstationPlayground.tsx",
+    "src/modules/factory-monitor-2/src/components/object-library/index.ts",
+    "src/modules/factory-monitor-2/src/components/object-library/renderLibraryObject.tsx",
+    "src/modules/factory-monitor-2/src/data/builderMasterData.ts",
+    "src/modules/factory-monitor-2/src/utils/functionalWorkstations.ts",
+    "tests/factory-monitor-2-builder-results.json",
+    "tests/factory-monitor-2-builder.cjs",
+    "tests/factory-monitor-2-data-results.json",
+    "tests/factory-monitor-2-results.json"
+  ],
+  "missingSinceCheckpoint": [],
+  "unexpectedChanges": [],
+  "unchangedProtectedAssets": [
+    "src/modules/factory-monitor-2/src/components/object-library/MachineV2.tsx",
+    "src/modules/factory-monitor-2/src/components/object-library/machineV2Assets.ts",
+    "src/modules/factory-monitor-2/src/components/object-library/WorkstationV2.tsx",
+    "src/modules/factory-monitor-2/src/components/MachineSeatNode.tsx",
+    "src/modules/factory-monitor-2/src/utils/machineTypes.ts"
+  ],
+  "status": "PASS"
+}

@@ -1,20 +1,30 @@
 import React from 'react';
 import { PhysicalElement, PhysicalBench, PhysicalElementType } from '../types/mes';
 import { LibraryObjectBox } from './object-library/renderLibraryObject';
+import { MACHINE_ELEMENT_LIBRARY } from '../utils/machineTypes';
+import { WorkstationV2Object } from './object-library/WorkstationV2';
 
 /** Physical element types drawn by the shared Object Library component. */
 export const ELEMENT_LIBRARY_TYPE: Partial<Record<PhysicalElementType, string>> = {
-  ROOM: 'room-container', AMANO: 'amano', RESTROOM: 'restroom', TRANSFER_TABLE: 'transfer-table',
+  ROOM: 'room-container', RESTROOM: 'restroom', TRANSFER_TABLE: 'transfer-table',
   SORTING_TABLE: 'sorting-table', ARROW_UP: 'directional-aisle', DIRECTIONAL_AISLE: 'directional-aisle',
   STAIRS: 'stairs', EMERGENCY_EXIT: 'emergency-exit', PARTITION_WALL: 'partition-wall', AREA: 'zone',
-  LINE_AREA: 'zone', SEAT_SLOT: 'empty-seat', CABINET: 'cabinet', LASER_UNIT: 'laser-machine',
-  POLISHING_MACHINE: 'polishing-machine', CASTING_MACHINE: 'casting-machine', GENERIC_MACHINE: 'generic-machine',
-  FURNACE: 'furnace', DRYING_UNIT: 'drying-unit', ULTRASONIC_UNIT: 'ultrasonic-unit', SPRAY_STATION: 'spray-station',
-  MIXING_UNIT: 'mixing-unit', HOT_WATER_TANK: 'hot-water-tank', OVERFLOW_TANK: 'overflow-tank',
-  STORAGE_TANK: 'storage-tank', BOMB_CAGE: 'bomb-cage', CUTTING_STATION: 'cutting-station',
+  LINE_AREA: 'zone', SEAT_SLOT: 'empty-seat', CABINET: 'cabinet', CUTTING_STATION: 'cutting-station',
   QC_WORKBENCH: 'qc-workbench', PACKING_TABLE: 'packing-table', SINGLE_BENCH: 'single-workbench',
-  DOUBLE_BENCH: 'double-workbench',
+  DOUBLE_BENCH: 'double-workbench', SUPERVISOR_DESK: 'supervisor-desk', RACK: 'bag-storage-rack',
+  // all 24 machine types → Machine Library V2
+  ...MACHINE_ELEMENT_LIBRARY,
 };
+
+/** Seat count drawn on a workbench: explicit Builder config, else one position per ~70 px of length. */
+function workstationDefaults(el: PhysicalElement): Record<string, unknown> {
+  if (el.workstation) return { ...el.workstation };
+  if (el.type === 'SINGLE_BENCH' || el.type === 'QC_WORKBENCH' || el.type === 'CUTTING_STATION' || el.type === 'DOUBLE_BENCH') {
+    const n = Math.max(1, Math.round(Math.max(el.w, el.h) / 70));
+    return el.type === 'DOUBLE_BENCH' ? { seatsA: n, seatsB: n } : { seatsA: n };
+  }
+  return {};
+}
 
 function elementTitle(el: PhysicalElement): string | undefined {
   const parts = [el.label, el.areaLabel, el.lineLabel].filter(Boolean) as string[];
@@ -38,7 +48,7 @@ export const PhysicalElementView: React.FC<{
     return (
       <div style={{ left, top, width: el.w, height: el.h }} className="absolute pointer-events-auto" data-element-type={el.type}>
         <LibraryObjectBox typeId={libType} w={el.w} h={el.h} label={label} title={elementTitle(el)}
-          config={{ unmapped: el.unmapped }} />
+          config={{ unmapped: el.unmapped, ...workstationDefaults(el) }} />
       </div>
     );
   }
@@ -211,6 +221,10 @@ export const PhysicalBenchView: React.FC<{
   offsetX: number;
   offsetY: number;
 }> = React.memo(({ bench, offsetX, offsetY }) => {
+  if (bench.workstation) return <div style={{position:'absolute',left:offsetX+bench.x,top:offsetY+bench.y,pointerEvents:'none'}}>
+    <WorkstationV2Object kind={bench.workstation.workstationKind ?? (bench.cols>1?'double':'single')}
+      width={bench.w} height={bench.h} seatsA={bench.workstation.seatsA} seatsB={bench.workstation.seatsB} />
+  </div>;
   const cells = bench.rows * bench.cols;
   return (
     <div
@@ -222,7 +236,7 @@ export const PhysicalBenchView: React.FC<{
         gridTemplateColumns: `repeat(${bench.cols}, minmax(0, 1fr))`,
         gridTemplateRows: `repeat(${bench.rows}, minmax(0, 1fr))`,
       }}
-      title={bench.wcId ? undefined : `${bench.label}${bench.lineLabel ? ` · ${bench.lineLabel}` : ''} · chưa mapping Workcenter`}
+      title={bench.wcId ? bench.label : `${bench.label}${bench.lineLabel ? ` · ${bench.lineLabel}` : ''} · chưa mapping Workcenter`}
       data-bench-unmapped={bench.wcId ? undefined : ''}
       className={`absolute grid border-[1.5px] border-slate-800 bg-white/95 ${bench.wcId ? 'pointer-events-none' : 'pointer-events-auto'}`}
     >
@@ -231,13 +245,16 @@ export const PhysicalBenchView: React.FC<{
           key={idx}
           className="border border-slate-400/80 flex items-center justify-center overflow-hidden px-0.5"
         >
-          <span
-            className={`text-[10px] font-medium text-slate-800 leading-none select-none ${
-              bench.w < 68 && bench.h > 140 ? '-rotate-90 whitespace-nowrap' : 'truncate'
-            }`}
-          >
-            {bench.label}
-          </span>
+          {/* process name is shown once per cluster (WC header); unmapped benches label their first cell only */}
+          {!bench.wcId && idx === 0 && (
+            <span
+              className={`text-[10px] font-medium text-slate-800 leading-none select-none ${
+                bench.w < 68 && bench.h > 140 ? '-rotate-90 whitespace-nowrap' : 'truncate'
+              }`}
+            >
+              {bench.label}
+            </span>
+          )}
         </div>
       ))}
     </div>

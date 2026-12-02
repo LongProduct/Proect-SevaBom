@@ -1,0 +1,243 @@
+{
+  "at": "2026-12-02T09:06:40.688Z",
+  "results": [
+    {
+      "name": "All 24 approved SVG assets and every mechanical keyframe match supplied V2 reference exactly",
+      "status": "PASS"
+    },
+    {
+      "name": "All G/L1/L2 metadata migrations back up first, preserve every geometry/id/mapping/entity/runtime and remain idempotent",
+      "status": "PASS"
+    },
+    {
+      "name": "Persisted companion ownership survives distance changes, and conflicting explicit ownership is never guessed",
+      "status": "PASS"
+    },
+    {
+      "name": "Every side and arbitrary rotation keeps small external anchors and projects compatibility Seat after standalone transforms",
+      "status": "PASS"
+    },
+    {
+      "name": "Mixed Grid uses same anchor projection through move/resize/rotate/mirror/side; duplicates never copy custody",
+      "status": "PASS"
+    },
+    {
+      "name": "Machine businessRef ownership never hides or moves the Parent as if it were a separate operator Seat",
+      "status": "PASS"
+    },
+    {
+      "name": "Standalone copy detaches companion ownership and Grid never creates a second Seat for an existing companion",
+      "status": "PASS"
+    },
+    {
+      "name": "New Grid Seat starts empty at its Machine anchor and does not create a second operator entity on reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Backup write failure prevents Machine Component migration writes",
+      "status": "PASS"
+    }
+  ],
+  "floors": [
+    {
+      "floor": "fl-hcm-a-g",
+      "machines": 243,
+      "owners": 241,
+      "unmapped": [
+        {
+          "id": "g-generic-machine-043",
+          "type": "GENERIC_MACHINE"
+        },
+        {
+          "id": "g-generic-machine-131",
+          "type": "GENERIC_MACHINE"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "floor": "fl-hcm-a-1",
+      "machines": 54,
+      "owners": 28,
+      "unmapped": [
+        {
+          "id": "l1-amano-001",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-002",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-003",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-004",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-005",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-006",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-007",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-008",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-009",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-010",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-011",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-012",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-013",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-014",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-015",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-016",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-017",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-018",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-amano-019",
+          "type": "AMANO"
+        },
+        {
+          "id": "l1-storage-tank-001",
+          "type": "STORAGE_TANK"
+        },
+        {
+          "id": "l1-bomb-cage-001",
+          "type": "BOMB_CAGE"
+        },
+        {
+          "id": "l1-overflow-tank-001",
+          "type": "OVERFLOW_TANK"
+        },
+        {
+          "id": "l1-overflow-tank-002",
+          "type": "OVERFLOW_TANK"
+        },
+        {
+          "id": "l1-overflow-tank-003",
+          "type": "OVERFLOW_TANK"
+        },
+        {
+          "id": "l1-bomb-cage-002",
+          "type": "BOMB_CAGE"
+        },
+        {
+          "id": "l1-hot-water-tank-001",
+          "type": "HOT_WATER_TANK"
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "floor": "fl-hcm-a-l2",
+      "machines": 93,
+      "owners": 77,
+      "unmapped": [
+        {
+          "id": "l2-amano-001",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-002",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-003",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-004",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-005",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-006",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-007",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-008",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-009",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-010",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-011",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-012",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-013",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-amano-014",
+          "type": "AMANO"
+        },
+        {
+          "id": "l2-storage-tank-001",
+          "type": "STORAGE_TANK"
+        },
+        {
+          "id": "l2-storage-tank-002",
+          "type": "STORAGE_TANK"
+        }
+      ],
+      "conflicts": []
+    }
+  ]
+}

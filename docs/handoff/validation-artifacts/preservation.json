@@ -1,0 +1,11 @@
+{
+  "checkpoint": "/tmp/sevago-handoff-checkpoint-20261202",
+  "checkedFiles": 349,
+  "changedExistingFiles": [
+    "docs/README.md"
+  ],
+  "allowedExistingChanges": [
+    "docs/README.md"
+  ],
+  "applicationFilesUnchanged": true
+}

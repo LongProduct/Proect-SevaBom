@@ -1,17 +1,20 @@
 {
-  "at": "2026-11-30T04:55:07.150Z",
+  "at": "2026-12-02T09:10:26.522Z",
   "results": [
     {
       "name": "Default primary All hides secondary without reserved height; 60 Bag IDs remain",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n2 !== 1\n"
     },
     {
       "name": "Independent primary configurations: 3 waiting tabs, 11 running tabs, and all 12 valid combinations",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '60 / 60 bản ghi'\n- '5 / 60 bản ghi'\n"
     },
     {
       "name": "Switching primary resets secondary to All; clicking current primary preserves current substatus",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Chờ điều phối'\n- ''\n"
     },
     {
       "name": "Every other primary hides secondary, clears its state, and has demo data",
@@ -19,23 +22,28 @@
     },
     {
       "name": "Primary/secondary reset pagination and prune checkbox selection outside new dataset",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Trang 2', exact: true })\n"
     },
     {
       "name": "Production Scope applies before primary/secondary; draft does not change result",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '60 / 60 bản ghi'\n- '0 / 60 bản ghi'\n"
     },
     {
       "name": "Advanced filter, search, sorting/grouping combine without clearing tab state",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#filter')\n    - locator resolved to <button id=\"filter\" class=\"filter\" data-popup-trigger=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
     },
     {
       "name": "Nested tab state, table configuration and single DOM instance survive module roundtrip",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n2 !== 1\n"
     },
     {
       "name": "Secondary row has symmetric padding and 56px height with 32px controls; keyboard and tablet horizontal scrolling",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   0\n-   36\n  ]\n"
     },
     {
       "name": "No JavaScript errors",

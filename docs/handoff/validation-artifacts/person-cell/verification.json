@@ -1,0 +1,15 @@
+{
+  "person-cell": "15 PASS / 0 FAIL",
+  "master-table-playground": "10 PASS / 0 FAIL",
+  "column-selection": "15 PASS / 0 FAIL",
+  "smart-cell-preview": "11 PASS / 0 FAIL",
+  "conditional-formatting": "10 PASS / 0 FAIL",
+  "multi-value-search": "8 PASS / 0 FAIL",
+  "adaptive-width": "9 PASS / 0 FAIL",
+  "advanced-filter-ui": "10 PASS / 0 FAIL",
+  "returns-page": "3 integration groups PASS (fresh stdout; waits for visible/resized page)",
+  "build": "python3 build.py PASS; generated HTML files byte-identical",
+  "Data contract": "Person/CreatedBy/ModifiedBy only; no fabricated employee ID/name; Group and ordinary Text excluded.",
+  "Handoff update": "17 Person checklist items added; source snapshot regenerated; old per-ID Dev checklist marks preserved.",
+  "standalone-handoff": "17 PASS / 0 FAIL; full standalone interaction suite"
+}

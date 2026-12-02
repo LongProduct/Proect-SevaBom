@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-02T04:55:24.987Z",
+  "url": "http://127.0.0.1:6224",
+  "results": [
+    {
+      "name": "All ten component previews have independent clickable Seats/capability controls, mode-specific runtime and native drag",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing workstation: actual pointer move, resize, rotate; independent Seat edit, undo/redo and reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Occupied workstation/Seat delete is rejected; duplicate detaches Seat identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Seven production components: native library drop, real Seat creation/linking and exact Seat clicks",
+      "status": "PASS"
+    },
+    {
+      "name": "Per-Bag IN/ON/OFF/OUT updates only selected Bag; custody guards, Canvas/KPI/resources and reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Supervisor responsibility and rack/transfer compartment Bags are functional demo records, saved/reloaded without production Seats",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

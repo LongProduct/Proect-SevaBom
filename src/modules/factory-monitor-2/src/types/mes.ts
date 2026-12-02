@@ -247,6 +247,8 @@ export interface PhysicalZone {
 
 export interface FloorLayout {
   extraObjects?: CanvasObject[];
+  /** Navigation Layer V2 paths (drawn under machines / furniture / workers, never interactive in Monitor). */
+  navigation?: CanvasObject[];
   floorId: string;
   canvasWidth: number;
   canvasHeight: number;
@@ -354,9 +356,21 @@ export type PhysicalElementType =
   | 'QC_WORKBENCH'
   | 'PACKING_TABLE'
   | 'SINGLE_BENCH'
-  | 'DOUBLE_BENCH';
+  | 'DOUBLE_BENCH'
+  // Machine Library V2 types without an earlier element type
+  | 'HTJ_CNC'
+  | 'HTJ_WIRE_CHAIN'
+  | 'WIRE_DRAWING'
+  | 'ROLLING_MILL'
+  | 'WIRE_WELDER'
+  | 'FORMING_MACHINE'
+  | 'PUK_MACHINE'
+  | 'CUTTING_MACHINE'
+  | 'WAX_INJECTOR'
+  | 'RESIN_PRINTER';
 
 export interface PhysicalElement {
+  operatorSide?:'bottom-right'|'left'|'right'|'top'|'bottom';
   rotation?: number;
   hidden?: boolean;
   id: string;
@@ -380,9 +394,12 @@ export interface PhysicalElement {
   wcId?: string;
   /** Seat created for this machine position (machines without a drawn chair). */
   seatId?: string;
+  /** Parametric workstation drawing (Builder: seats per side, facing, capacity). */
+  workstation?: { seatsA?: number; seatsB?: number; facing?: 'A' | 'B'; capacity?: number };
 }
 
 export interface PhysicalBench {
+  workstation?: { workstationKind?: import('../components/object-library/WorkstationV2').WorkstationKind; seatsA?: number; seatsB?: number };
   rotation?: number;
   hidden?: boolean;
   id: string;

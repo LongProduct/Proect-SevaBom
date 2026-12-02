@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-02T09:13:21.503Z",
+  "url": "http://127.0.0.1:6197",
+  "results": [
+    {
+      "name": "Actual G/L1/L2: one Machine owner per Seat, no stacked Seat Card, preserved saved geometry and entity custody",
+      "status": "PASS"
+    },
+    {
+      "name": "24 standalone assets: ON actually advances animation time/styles, OFF pauses, generic status lamp uses approved heat motion",
+      "status": "PASS"
+    },
+    {
+      "name": "All 24 operator avatars remain 20px/upright/outside drawing at all sides and rotations; zero Bags does not hide avatar",
+      "status": "PASS"
+    },
+    {
+      "name": "Mixed Grid preview uses same renderer in Edit and Monitor; actual ON/OFF and worker-with-zero-Bag controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual Machine click opens correct detail; Avatar opens resource; Builder operator side, move/resize/rotation save/reload preserve assignments",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic 24-type Canvas matrix on G/L1/L2: shared ownership, details, native standalone/Grid move-resize-rotate-duplicate and persistence",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

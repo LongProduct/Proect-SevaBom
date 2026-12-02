@@ -45,52 +45,52 @@
   "benchmarks": [
     {
       "scenario": "60",
-      "elapsedMs": 301,
+      "elapsedMs": 302,
       "records": 60,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "1200",
-      "elapsedMs": 339,
+      "elapsedMs": 348,
       "records": 1200,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "10000",
-      "elapsedMs": 618,
+      "elapsedMs": 655,
       "records": 10000,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "50",
-      "elapsedMs": 375,
+      "elapsedMs": 373,
       "records": 1200,
       "renderedRows": 34,
-      "renderedColumns": 10
+      "renderedColumns": 9
     },
     {
       "scenario": "long",
-      "elapsedMs": 306,
+      "elapsedMs": 301,
       "records": 60,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "mixed",
-      "elapsedMs": 296,
+      "elapsedMs": 299,
       "records": 60,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "grouped-pinned",
-      "elapsedMs": 451,
+      "elapsedMs": 399,
       "records": 1200,
       "renderedRows": 34,
-      "renderedColumns": 10
+      "renderedColumns": 9
     }
   ]
 }

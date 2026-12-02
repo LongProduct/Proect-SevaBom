@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-02T09:06:41.662Z",
+  "results": [
+    {
+      "name": "Backup before V3 migration; preserve all original geometry, Seat identities/mappings and runtime on G/L1/L2",
+      "status": "PASS"
+    },
+    {
+      "name": "All seven registry components drop with real empty child Seats; no live master mutation before Save",
+      "status": "PASS"
+    },
+    {
+      "name": "Auto Size 4 → 6 → 8 → 10, unequal sides, no collisions, Fixed Size minimum and anchor transforms",
+      "status": "PASS"
+    },
+    {
+      "name": "Left / Right / Both, Flip and orientation reuse all Seat IDs with occupied runtime and keep overlays upright",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate cluster creates fresh Parent/Seat IDs, preserves anchors and WC, never clones Worker/Machine/Bag custody",
+      "status": "PASS"
+    },
+    {
+      "name": "Upright Seat hit areas stay disjoint at 45 degrees; invalid Parent/Anchor/membership cannot save",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy name and Flip preserve the original table size and manual anchors without reflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Ambiguous unowned Seat remains unresolved; never grouped to the neighbouring table by a tie",
+      "status": "PASS"
+    },
+    {
+      "name": "Backup write failure stops migration before replacing a V2 document",
+      "status": "PASS"
+    }
+  ],
+  "migration": [
+    {
+      "floor": "fl-hcm-a-g",
+      "parents": 42,
+      "children": 81,
+      "unresolved": [
+        {
+          "seatId": "seat-af-262",
+          "reason": "Không có bàn cùng WC đủ gần.",
+          "candidates": []
+        },
+        {
+          "seatId": "seat-af-263",
+          "reason": "Không có bàn cùng WC đủ gần.",
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "floor": "fl-hcm-a-1",
+      "parents": 83,
+      "children": 381,
+      "unresolved": []
+    },
+    {
+      "floor": "fl-hcm-a-l2",
+      "parents": 57,
+      "children": 364,
+      "unresolved": []
+    }
+  ]
+}

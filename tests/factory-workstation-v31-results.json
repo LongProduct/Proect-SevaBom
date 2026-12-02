@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-02T09:14:24.381Z",
+  "url": "http://127.0.0.1:6197",
+  "results": [
+    {
+      "name": "Three-floor migration backs up V2 documents, preserves geometry/runtime and reports two unresolved Seats",
+      "status": "PASS"
+    },
+    {
+      "name": "Native drop of all seven registry components creates Parent and real child Seats immediately, with no runtime assignment",
+      "status": "PASS"
+    },
+    {
+      "name": "4 → 6 → 8 → 10, asymmetric sides, Auto/Fixed sizing, Flip and orientation preserve Seat IDs and provide whole-cluster selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Native pointer move/resize/rotate and duplicate operate on the whole cluster, undo/redo and Save/Reload preserve relative anchors",
+      "status": "PASS"
+    },
+    {
+      "name": "Assigned Worker/Bag follow Flip/rotation by identity, runtime stays upright, invalid reduction blocked and dispatch still works",
+      "status": "PASS"
+    },
+    {
+      "name": "Interactive Playground uses same base/registry with Auto Layout, placement, rotation and readable Worker/Bag previews",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

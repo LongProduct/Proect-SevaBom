@@ -13,6 +13,11 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
   isolation and compatibility policies formerly held in AGENTS.md. Read relevant sections.
 - [Page specification template](templates/PAGE_REDESIGN_TEMPLATE.md).
 
+## Developer handoff
+
+- [Visual Design & Functional Handoff](handoff/README.md): standalone visual specifications,
+  independent interactive demos, measured evidence and known limitations.
+
 ## Shared components and Master Table
 
 - [Shared Components](components/SHARED_COMPONENTS.md): composition/configuration APIs.

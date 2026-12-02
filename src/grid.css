@@ -151,3 +151,19 @@ body:has(main.detail-open) .floating-selection{display:none!important}
 .adaptive-tag-measure{display:inline-block;position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;width:max-content;max-width:none}
 /* Shared multi-value search: same 32px control / 320px toolbar allocation. */
 .toolbar .search button.search-values-chip{width:auto;min-width:64px;max-width:130px;flex:1;height:24px;padding:2px 7px;background:#e6eeed;color:var(--brand);border:1px solid #d2e0db;border-radius:4px;font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;justify-content:flex-start}.toolbar .search.search-multi input{display:none}.search-value-summary{font-size:12px;line-height:20px;margin:0 0 10px;color:#4c4d4d}.search-value-list{max-height:240px;overflow:auto;margin:8px 0 12px;overscroll-behavior:contain}.search-value-row{display:flex;align-items:center;gap:8px;min-height:32px;border-bottom:1px solid #edf0ef;font-size:12px}.search-value-row>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.search-value-row>small{font-size:10px;color:#737676;white-space:nowrap}.search-value-row>button{width:24px;height:24px;padding:4px;background:transparent;color:#737676;flex:none}.search-values-popover textarea{resize:vertical;min-height:64px;max-height:140px}.search-values-popover .panel-actions{margin-top:8px}.search-values-popover [data-value-query]{height:32px}
+
+/* Person v1.0: Avatar + [MSNV] - Full name. Identity stays a source value, never a row ordinal. */
+.person-cell{width:100%;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.person-avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;min-width:25px;flex:0 0 25px;border-radius:50%;overflow:hidden}
+.person-avatar .initials{display:flex;align-items:center;justify-content:center;width:25px;height:25px;min-width:25px;line-height:25px}
+.person-avatar .initials .ico{width:15px;height:15px}
+.person-avatar .person-avatar-photo{position:absolute;inset:0;width:25px;height:25px;object-fit:cover;border-radius:50%;background:#fff}
+.person-label{display:flex;align-items:center;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.person-code{flex:0 0 auto;min-width:0;max-width:100%;white-space:nowrap}
+.person-separator{flex:none;white-space:pre}
+.person-name{flex:1 1 auto;min-width:0;white-space:nowrap}
+.person-cell>.system-icon{flex:0 0 12px}
+.expanded-cell-content .person-cell{align-items:flex-start;flex-wrap:nowrap;overflow:visible;height:auto;max-height:none}
+.expanded-cell-content .person-avatar{flex:0 0 25px}
+.expanded-cell-content .person-label{display:block;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+.expanded-cell-content :is(.person-code,.person-name,.person-separator){display:inline;max-width:none;white-space:pre-wrap;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}

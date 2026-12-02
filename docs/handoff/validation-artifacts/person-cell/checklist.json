@@ -1,0 +1,2902 @@
+[
+  {
+    "id": "FN-WIDTH",
+    "group": "Master Table / Column",
+    "name": "Adaptive Column Width",
+    "description": "Resize vùng demo / ẩn một cột / so sánh header/body.",
+    "rule": "Flexible columns nhận phần dư theo base width × flexGrow. Utility 46px không giãn; fixed/max constraints được ưu tiên.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-RESIZE",
+    "group": "Master Table / Column",
+    "name": "Manual Column Resize",
+    "description": "Kéo cạnh phải header / thử 72px / Auto Fit rồi Reset.",
+    "rule": "User-defined base width tách computed display width; resize một cột, không đổi row density.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-AUTOFIT",
+    "group": "Master Table / Column",
+    "name": "Auto Fit / Reset Width",
+    "description": "Mở dropdown header / chọn Auto Fit / chọn khôi phục độ rộng.",
+    "rule": "Không lưu computed growth vào Saved View. Min width và schema lock vẫn có hiệu lực.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-REORDER",
+    "group": "Master Table / Column",
+    "name": "Column Reorder",
+    "description": "Kéo nội dung header qua cột bên cạnh / thả / kéo ra ngoài để hủy.",
+    "rule": "Source highlight giữ màu nội dung; blue drop indicator xuyên body; thứ tự chỉ đổi sau drop.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-PIN",
+    "group": "Master Table / Column",
+    "name": "Pin / Unpin / Sticky Columns",
+    "description": "Mở dropdown header / ghim / cuộn ngang / bỏ ghim.",
+    "rule": "Offset dựa display width thực; pinned columns tồn tại ổn định với virtualization.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-VISIBILITY",
+    "group": "Master Table / Column",
+    "name": "Show / Hide Columns",
+    "description": "Mở Cột / tìm trường / bỏ chọn và chọn lại.",
+    "rule": "Không ẩn required columns hoặc toàn bộ data columns; state theo ID.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-COLPANEL",
+    "group": "Master Table / Column",
+    "name": "Column Management",
+    "description": "Mở Cột / reorder bằng handle trong panel / pin / reset.",
+    "rule": "Handle chỉ dùng trong panel, không thêm handle vào header.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-LAYOUTRESET",
+    "group": "Master Table / Core",
+    "name": "Reset Table Layout",
+    "description": "Đặt filter rồi thay width / More → Khôi phục cấu hình bảng.",
+    "rule": "Reset width/order/pin/hidden về page defaults; giữ search/filter/sort/group/rules/views.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-GROUPHEADER",
+    "group": "Master Table / Core",
+    "name": "Grouped Header",
+    "description": "Quan sát band / resize và pin cột / cuộn ngang.",
+    "rule": "Band 24px, leaf 36px; labels/segments theo live column geometry.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-CELL",
+    "group": "Master Table / Selection",
+    "name": "Active Cell & Active Row",
+    "description": "Click một ô / click ô khác / nhấn ESC.",
+    "rule": "Active row light blue không tích checkbox, không mở row bulk bar.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-RANGE",
+    "group": "Master Table / Selection",
+    "name": "Mouse Range Selection",
+    "description": "Pointer down trên ô / kéo sang ô khác / copy / ESC.",
+    "rule": "Range dựa stable record/column IDs; kéo range đóng preview.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-COLUMN",
+    "group": "Master Table / Selection",
+    "name": "Single Column Selection",
+    "description": "Click header content / click header khác / ESC.",
+    "rule": "Highlight header và mọi body cell kể cả blank; không recolor badge/text.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-MULTICOLUMN",
+    "group": "Master Table / Selection",
+    "name": "Shift + Click Multi-column",
+    "description": "Click header đầu / Shift-click header cuối / thử chiều ngược.",
+    "rule": "Anchor ID ban đầu; selection theo IDs sau reorder; chỉ kéo cột trực tiếp.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-ROWS",
+    "group": "Master Table / Selection",
+    "name": "Row Checkbox & Select All",
+    "description": "Hover ordinal / tick một row / tick header checkbox / bỏ chọn.",
+    "rule": "Row IDs riêng với cell/column state; chỉ checkbox kích hoạt contextual bar.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-CONTEXT",
+    "group": "Master Table / Selection",
+    "name": "Contextual Selection Bar",
+    "description": "Tick hai rows / Copy mã / clear bằng X.",
+    "rule": "Business action được page cấu hình, cùng validation với toolbar; không xuất hiện cho range/column.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-KEYBOARD",
+    "group": "Master Table / Keyboard",
+    "name": "Keyboard Navigation",
+    "description": "Click cell / arrows/Home/End/Cmd-Home/PageDown / Tab thoát.",
+    "rule": "Focus chỉ trong table; không chiếm input/modal; no inline edit / delete.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-KEYRANGE",
+    "group": "Master Table / Keyboard",
+    "name": "Keyboard Range Selection",
+    "description": "Focus cell / Shift-arrows để mở/thu range / Ctrl/Cmd-C.",
+    "rule": "Anchor cố định, end di chuyển; auto-scroll; footer đếm ô; ESC bỏ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-COPYCELL",
+    "group": "Master Table / Clipboard",
+    "name": "Copy Cell / Full Value",
+    "description": "Focus ô long text / Ctrl/Cmd-C / dán vào vùng kiểm tra.",
+    "rule": "Copy từ source raw value; ellipsis/preview không cắt dữ liệu.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-COPYRANGE",
+    "group": "Master Table / Clipboard",
+    "name": "Copy Range / Excel TSV",
+    "description": "Kéo range / Ctrl/Cmd-C / dán kiểm tra.",
+    "rule": "TSV theo logical rows/columns, xử lý tab/newline bằng flattening hiện tại.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-COPYCOLUMN",
+    "group": "Master Table / Clipboard",
+    "name": "Copy Column / Multiple Columns",
+    "description": "Click/Shift-click headers / Ctrl/Cmd-C.",
+    "rule": "Copy visible selected IDs theo display order trong page source, không header/STT/Actions.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-SEARCH",
+    "group": "Master Table / Search",
+    "name": "Single Search",
+    "description": "Nhập PG-00002 / Next/Previous / clear.",
+    "rule": "Default find/highlight; không ẩn các records; giữ searchable column config.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-MULTISEARCH",
+    "group": "Master Table / Search",
+    "name": "Multi-value Search",
+    "description": "Copy Table A / Paste vào Search Table B / click chip / bật Lọc kết quả.",
+    "rule": "Newline/tab/comma/semicolon; trim/dedupe; OR; identifier exact ưu tiên, giữ 0 đầu.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-SEARCHNAV",
+    "group": "Master Table / Search",
+    "name": "Search Match Navigation",
+    "description": "Tìm mã có nhiều cell / Next/Previous / xem counts riêng.",
+    "rule": "Values matched, cells matched và records matched là ba số khác nhau; incomplete source không báo not-found.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-FILTER",
+    "group": "Master Table / Filter",
+    "name": "Advanced Filter / Draft Apply",
+    "description": "Mở Bộ lọc / thêm điều kiện / đổi value / Hủy / mở lại và Áp dụng.",
+    "rule": "Draft riêng applied; outside/ESC hủy; valid mới enable Apply; reset page 1.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-FILTERLOGIC",
+    "group": "Master Table / Filter",
+    "name": "AND / OR & Nested Groups",
+    "description": "Thêm hai điều kiện / chọn OR / thêm nhóm AND / Áp dụng.",
+    "rule": "Scope/quyền/status áp độc lập trước filter; OR không vượt scope; nesting max 2.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-QUICKFILTER",
+    "group": "Master Table / Filter",
+    "name": "Column Quick Filter",
+    "description": "Dropdown header → Lọc theo trường / chọn typed operator/value.",
+    "rule": "Mở cùng Advanced Filter, focus đúng field; header dot không dịch title.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-SORT",
+    "group": "Master Table / Sort",
+    "name": "Multi-column Sorting",
+    "description": "Mở Sắp xếp / thêm 2 fields / drag item đổi priority / Apply.",
+    "rule": "Typed stable sort; no duplicate; null/empty last; custom comparator/order theo schema.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-QUICKSORT",
+    "group": "Master Table / Sort",
+    "name": "Column Quick Sort",
+    "description": "Dropdown → tăng/giảm/bỏ sort trường này.",
+    "rule": "Giữ các sort khác theo priority; title click dành selection.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-GROUP",
+    "group": "Master Table / Group",
+    "name": "Grouping / Collapse",
+    "description": "Mở Nhóm / chọn status / Apply / collapse/expand group.",
+    "rule": "Group không thay source hoặc checkbox IDs; copy không giới hạn DOM.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-VIEWS",
+    "group": "Master Table / Saved Views",
+    "name": "Saved Views Lifecycle",
+    "description": "More → chế độ xem / tạo/lưu / đổi tên/nhân bản/default/xóa personal.",
+    "rule": "User/module/page/table/view/schema identity; không lưu row/cell/column selection hoặc business data.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-FORMATTING",
+    "group": "Master Table / Conditional Formatting",
+    "name": "Conditional Formatting Rule Manager",
+    "description": "More → Tô màu / thêm Cell/Row rules / reorder / Hủy hoặc Apply.",
+    "rule": "First matching rule ưu tiên; 8 pastel colors; selection thắng; reset layout giữ rules.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-REFRESH",
+    "group": "Master Table / Refresh",
+    "name": "Manual Refresh / Error / Retry",
+    "description": "More → Làm mới / thử mô phỏng lỗi / retry.",
+    "rule": "Dedupe requests; preserve valid page/scroll/IDs/config; lastUpdated chỉ khi success; không polling.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-PAGE",
+    "group": "Master Table / Core",
+    "name": "Pagination / Show All",
+    "description": "Chuyển page / đổi 50/100/all / filter thu hẹp kết quả.",
+    "rule": "Counts theo filtered source; scroll/range reset đúng context; row height 36px.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-VIRTUAL",
+    "group": "Master Table / Performance",
+    "name": "Row & Column Virtualization",
+    "description": "Chọn 1200 hoặc 10000 records / cuộn dọc/ngang / copy non-DOM.",
+    "rule": "36px math; bounded overscan; optional column tracks; pin/header alignment; không fake cells.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-TAGS",
+    "group": "Master Table / Overflow",
+    "name": "Adaptive Multi-tag Display",
+    "description": "Kéo width slider / thay số tags / click +N / resize header.",
+    "rule": "Đo actual tag/gap/+N; maximum leading items fit; không +0; preview typed full tags.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-IMAGES",
+    "group": "Master Table / Media",
+    "name": "Multiple Images Overflow",
+    "description": "Resize Images column / thử 1/2/3 images / click gallery.",
+    "rule": "Implementation hiện tại hardcode tối đa 2 thumbnails và in +length−2. Expected adaptive chưa được triển khai.",
+    "implementation": "PARTIAL",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-PREVIEW01",
+    "group": "Master Table / Preview",
+    "name": "Smart Preview 01 — Short Value",
+    "description": "Click ô ngắn / quan sát active border / không overlay.",
+    "rule": "All-fit values chỉ focus; không tăng row height.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-PREVIEW02",
+    "group": "Master Table / Preview",
+    "name": "Smart Preview 02 — Open Down",
+    "description": "Click long text ở dòng đầu.",
+    "rule": "Top align source; same actual width; pre-wrap / break long string.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-PREVIEW03",
+    "group": "Master Table / Preview",
+    "name": "Smart Preview 03 — Open Up",
+    "description": "Click long text ở cuối viewport hoặc cuộn xuống trước.",
+    "rule": "Bottom align source nếu phía dưới không đủ, phía trên đủ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-PREVIEW04",
+    "group": "Master Table / Preview",
+    "name": "Smart Preview 04 — Internal Scroll",
+    "description": "Click nội dung 30 dòng / wheel bên trong preview.",
+    "rule": "Height=min(natural,240px/config cap,available side); overscroll contain; không horizontal scroll.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-PREVIEW05",
+    "group": "Master Table / Preview",
+    "name": "Smart Preview 05 — Reposition / Dismiss",
+    "description": "Mở preview / resize column / scroll / ẩn source / drag header.",
+    "rule": "Reposition theo body viewport; source occluded/removed thì close; range/drag/ESC close.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-IMAGE",
+    "group": "Master Table / Media",
+    "name": "Image Preview / Fixed Gallery Modal",
+    "description": "Click thumbnail / Next/Previous/keyboard qua tỷ lệ khác / ESC.",
+    "rule": "800×640 max viewport−48; header/footer64; image contain; full backdrop, focus restore.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-BARCODE",
+    "group": "Master Table / Media",
+    "name": "Barcode / QR Scannable Preview",
+    "description": "Click icon/action / đọc full raw / copy / thử invalid / QR.",
+    "rule": "Shared 480×480 SVG black/white; quiet zones; invalid/unfittable báo lỗi; physical scanner UNVERIFIED.",
+    "implementation": "EXISTING",
+    "notes": "Software SVG support có trong source; quét bằng thiết bị nhà máy vẫn UNVERIFIED.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-EXPORT",
+    "group": "Master Table / Core",
+    "name": "Export / Business Actions",
+    "description": "Xem page-owned callback source và phạm vi demo.",
+    "rule": "More → Xuất CSV · Dữ liệu đã lọc. Xuất các data columns đang hiển thị theo thứ tự, raw values của S.filtered; UTF-8 BOM, quote/escape và CRLF; prefix giá trị bắt đầu = + - @ để tránh formula injection.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-STATE",
+    "group": "Master Table / Core",
+    "name": "Independent Table State / Lifecycle",
+    "description": "Thay cấu hình trong demo / reset / đối chiếu module/page IDs.",
+    "rule": "Mounted instance riêng; suspend/resume overlays; no shared data/config singleton.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FN-READONLY",
+    "group": "Master Table / Core",
+    "name": "Read-only Data Protection",
+    "description": "Focus ô / nhấn Enter/Delete/Backspace / copy.",
+    "rule": "No inline edit, paste writer, fill handle, auto refresh, custom row density.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-text",
+    "group": "Cell Renderers",
+    "name": "Text / Văn bản",
+    "description": "Column Schema type='text'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-longtext",
+    "group": "Cell Renderers",
+    "name": "Long Text / Ghi chú dài",
+    "description": "Column Schema type='longtext'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-number",
+    "group": "Cell Renderers",
+    "name": "Number / Số lượng",
+    "description": "Column Schema type='number'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Formatter maximumFractionDigits=2; raw giữ precision. Chưa có schema precision API.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-currency",
+    "group": "Cell Renderers",
+    "name": "Currency / Giá trị",
+    "description": "Column Schema type='currency'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Locale vi-VN, maximum 2 decimals, ₫ suffix cố định. Không tự coi là hỗ trợ multi-currency.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-select",
+    "group": "Cell Renderers",
+    "name": "Single Select / Trạng thái",
+    "description": "Column Schema type='select'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-multiselect",
+    "group": "Cell Renderers",
+    "name": "Multi Select / Nhiều nhãn",
+    "description": "Column Schema type='multiselect'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-person",
+    "group": "Cell Renderers",
+    "name": "Person / Người phụ trách",
+    "description": "Shared Person: ảnh đại diện / fallback + mã nhân viên và họ tên từ dữ liệu nguồn.",
+    "rule": "Avatar + [MSNV] - Họ và tên. MSNV là chuỗi giữ số 0 đầu; ưu tiên avatar/code, ellipsis tên; typed Smart Preview; search/filter/copy full canonical label.",
+    "implementation": "EXISTING",
+    "notes": "Thiếu phần nào chỉ hiển thị phần có thật; không tự sinh code/name. Group và Text không áp dụng. Không phải backend employee resolver.",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "CELL-group",
+    "group": "Cell Renderers",
+    "name": "Group / Nhóm phụ trách",
+    "description": "Column Schema type='group'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-date",
+    "group": "Cell Renderers",
+    "name": "Date / Ngày",
+    "description": "Column Schema type='date'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-datetime",
+    "group": "Cell Renderers",
+    "name": "DateTime / Ngày giờ",
+    "description": "Column Schema type='datetime'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-checkbox",
+    "group": "Cell Renderers",
+    "name": "Checkbox / Đã duyệt",
+    "description": "Column Schema type='checkbox'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-image",
+    "group": "Cell Renderers",
+    "name": "Image / Ảnh",
+    "description": "Column Schema type='image'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Broken image trong cell chưa shared fallback; modal có error state.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-images",
+    "group": "Cell Renderers",
+    "name": "Multiple Images / Nhiều ảnh",
+    "description": "Column Schema type='images'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "PARTIAL: hardcode 2 thumbnails, +length−2 gây +0/+-1. Chưa adaptive.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-attachment",
+    "group": "Cell Renderers",
+    "name": "Attachment / Tệp đính kèm",
+    "description": "Column Schema type='attachment'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-url",
+    "group": "Cell Renderers",
+    "name": "URL / Website",
+    "description": "Column Schema type='url'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-email",
+    "group": "Cell Renderers",
+    "name": "Email / Email",
+    "description": "Column Schema type='email'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-phone",
+    "group": "Cell Renderers",
+    "name": "Phone / Điện thoại",
+    "description": "Column Schema type='phone'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-barcode",
+    "group": "Cell Renderers",
+    "name": "Barcode / Mã vạch",
+    "description": "Column Schema type='barcode'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-formula",
+    "group": "Cell Renderers",
+    "name": "Formula / Thành tiền",
+    "description": "Column Schema type='formula'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Display giá trị đã có; không có calculation engine.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-lookup",
+    "group": "Cell Renderers",
+    "name": "Lookup / Tra cứu",
+    "description": "Column Schema type='lookup'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Display giá trị đã có; không có resolver.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-relation",
+    "group": "Cell Renderers",
+    "name": "Relation / Bản ghi liên quan",
+    "description": "Column Schema type='relation'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Array/text linked display; không backend relationship resolver.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-oneway",
+    "group": "Cell Renderers",
+    "name": "One-way Link / Liên kết một chiều",
+    "description": "Column Schema type='oneway'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Display liên kết; không mutation/resolver.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-twoway",
+    "group": "Cell Renderers",
+    "name": "Two-way Link / Liên kết hai chiều",
+    "description": "Column Schema type='twoway'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Display liên kết; không mutation/resolver.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-progress",
+    "group": "Cell Renderers",
+    "name": "Progress / Tiến độ",
+    "description": "Column Schema type='progress'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Hiển thị percent + bar; không renderer percentage độc lập.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-rating",
+    "group": "Cell Renderers",
+    "name": "Rating / Đánh giá",
+    "description": "Column Schema type='rating'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-location",
+    "group": "Cell Renderers",
+    "name": "Location / Vị trí",
+    "description": "Column Schema type='location'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-signature",
+    "group": "Cell Renderers",
+    "name": "Signature / Chữ ký",
+    "description": "Column Schema type='signature'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Display chuỗi, không ký điện tử.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-flow",
+    "group": "Cell Renderers",
+    "name": "Flow / Luồng duyệt",
+    "description": "Column Schema type='flow'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Display badge, không workflow mutation.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-button",
+    "group": "Cell Renderers",
+    "name": "Button / Hành động",
+    "description": "Column Schema type='button'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Chi tiết record; thiếu per-record disabled API.",
+    "implementation": "PARTIAL",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-numbering",
+    "group": "Cell Renderers",
+    "name": "Numbering / Số thứ tự",
+    "description": "Column Schema type='numbering'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-createdby",
+    "group": "Cell Renderers",
+    "name": "Created By / Người tạo",
+    "description": "Shared Person: ảnh đại diện / fallback + mã nhân viên và họ tên từ dữ liệu nguồn.",
+    "rule": "Avatar + [MSNV] - Họ và tên. MSNV là chuỗi giữ số 0 đầu; ưu tiên avatar/code, ellipsis tên; typed Smart Preview; search/filter/copy full canonical label.",
+    "implementation": "EXISTING",
+    "notes": "Thiếu phần nào chỉ hiển thị phần có thật; không tự sinh code/name. Group và Text không áp dụng. Không phải backend employee resolver.",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "CELL-modifiedby",
+    "group": "Cell Renderers",
+    "name": "Modified By / Người sửa",
+    "description": "Shared Person: ảnh đại diện / fallback + mã nhân viên và họ tên từ dữ liệu nguồn.",
+    "rule": "Avatar + [MSNV] - Họ và tên. MSNV là chuỗi giữ số 0 đầu; ưu tiên avatar/code, ellipsis tên; typed Smart Preview; search/filter/copy full canonical label.",
+    "implementation": "EXISTING",
+    "notes": "Thiếu phần nào chỉ hiển thị phần có thật; không tự sinh code/name. Group và Text không áp dụng. Không phải backend employee resolver.",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "CELL-createdtime",
+    "group": "Cell Renderers",
+    "name": "Created Time / Thời gian tạo",
+    "description": "Column Schema type='createdtime'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-modifiedtime",
+    "group": "Cell Renderers",
+    "name": "Modified Time / Thời gian sửa",
+    "description": "Column Schema type='modifiedtime'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CELL-qrcode",
+    "group": "Cell Renderers",
+    "name": "QR Code / Mã QR",
+    "description": "Column Schema type='qrcode'. Hiển thị bằng renderer đã có, không dùng renderer tài liệu riêng.",
+    "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+    "implementation": "EXISTING",
+    "notes": "Null / undefined / empty → —; copy full raw value. Xem trường tương ứng trong Cell Types.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SHELL-01",
+    "group": "Layout & Shell",
+    "name": "Global Header",
+    "description": "Giữ header, logo, tên ứng dụng và các controls hiện tại.",
+    "rule": "Header 56px; nội dung không thay khi chuyển tab bàn giao.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-02",
+    "group": "Layout & Shell",
+    "name": "Application Icon & Title",
+    "description": "Component dùng gear tím; tên Component trên header.",
+    "rule": "Cùng asset registry với App Launcher; icon slot 32px, title actual 16px/600.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-03",
+    "group": "Layout & Shell",
+    "name": "App Launcher",
+    "description": "Mở menu ứng dụng hiện có, search tên/mô tả.",
+    "rule": "Drawer 604px max viewport; 4 columns; ESC/outside đóng; giữ registry.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-04",
+    "group": "Layout & Shell",
+    "name": "Application search",
+    "description": "Tìm Component và tên ứng dụng có/không dấu.",
+    "rule": "Accent-insensitive; name + description; count tự tính; empty state rõ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-05",
+    "group": "Layout & Shell",
+    "name": "Notification / Profile",
+    "description": "Controls hiện tại mở thông báo môi trường demo.",
+    "rule": "Không phải notification service hoặc authorization backend.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-06",
+    "group": "Layout & Shell",
+    "name": "Sidebar / active page",
+    "description": "Sidebar Component chỉ có Master Table Demo.",
+    "rule": "Giữ active menu và label; không di chuyển page nghiệp vụ khác.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-07",
+    "group": "Layout & Shell",
+    "name": "Collapse / Expand Sidebar",
+    "description": "Ẩn/mở điều hướng bằng control có sẵn.",
+    "rule": "240px / 64px; main/table ResizeObserver cập nhật chiều rộng.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-08",
+    "group": "Layout & Shell",
+    "name": "Main Content / H1",
+    "description": "Container và title dùng shared layout hiện tại.",
+    "rule": "padding 0 16px 16px; H1 height56, margin0, font20/24, weight600.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-09",
+    "group": "Layout & Shell",
+    "name": "Primary Tabs",
+    "description": "Cell Types / Table Features / UI States / Layout Test / Stress Test.",
+    "rule": "Shared tabs 48px; active indicator; scenario config trên cùng mounted table.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-10",
+    "group": "Layout & Shell",
+    "name": "Secondary Tabs",
+    "description": "Scenario phụ theo từng primary.",
+    "rule": "Container56; item32; padding12; gap10; không thêm toolbar.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-11",
+    "group": "Layout & Shell",
+    "name": "Toolbar order / compact",
+    "description": "Giữ controls, labels, search, More và Demo Controls.",
+    "rule": "32px controls; gap12; search320px; không ép search fill toàn toolbar.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-12",
+    "group": "Layout & Shell",
+    "name": "Record Count / Footer",
+    "description": "Count theo filtered source; range count chỉ khi có range.",
+    "rule": "Footer48px; pagination bên phải; không thêm metric.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-13",
+    "group": "Layout & Shell",
+    "name": "Mounted instance / two handoff tabs",
+    "description": "Chuyển Layout Demo ↔ Feature Checklist rồi quay lại.",
+    "rule": "Không recreate table; giữ filter/sort/selection/scroll trong cùng phiên.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "COL-01",
+    "group": "Column / schema protection",
+    "name": "Fixed / widthLocked",
+    "description": "Cột fixed hoặc user locked không nhận auto growth.",
+    "rule": "Fixed constraints và maxWidth thắng adaptive fill; không ghi computed width vào config.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-02",
+    "group": "Column / schema protection",
+    "name": "Flex Grow / fallback",
+    "description": "Phân bổ phần dư theo baseWidth × grow.",
+    "rule": "Ưu tiên flexible chưa custom; fallback có headroom. Nếu mọi cột fixed/capped, không thể fill bằng toán học.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-03",
+    "group": "Column / schema protection",
+    "name": "Min / Max width",
+    "description": "Tôn trọng schema bounds và user width.",
+    "rule": "Data min72; utility46; manual max theo schema hoặc1200.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-04",
+    "group": "Column / schema protection",
+    "name": "Required / hideable:false",
+    "description": "Không cho ẩn required columns.",
+    "rule": "Không cho ẩn toàn bộ data columns; utility ngoài schema giữ ổn định.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-05",
+    "group": "Column / schema protection",
+    "name": "reorderable:false",
+    "description": "Không di chuyển locked columns.",
+    "rule": "Reconcile vị trí mặc định cho locked columns; panel và header cùng quy tắc.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-06",
+    "group": "Column / schema protection",
+    "name": "Suspended pin on narrow viewport",
+    "description": "Tạm cho cột ghim cuộn khi tổng ghim vượt budget.",
+    "rule": "Không xóa cấu hình pinned; mở rộng màn hình khôi phục.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-07",
+    "group": "Column / schema protection",
+    "name": "Header dropdown hit area",
+    "description": "Hover/focus hiển thị menu button không layout shift.",
+    "rule": "Dropdown không chọn cột/reorder/resize; anchor đúng header, clamp viewport.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-08",
+    "group": "Column / schema protection",
+    "name": "Click vs Drag 5px",
+    "description": "Phân biệt pointer click, drag reorder và resize.",
+    "rule": "Không trailing click sau drag; không header handle mới.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-09",
+    "group": "Column / schema protection",
+    "name": "Reorder drag preview / drop indicator",
+    "description": "Nguồn highlight; preview và line xanh xuyên body.",
+    "rule": "Thứ tự chỉ đổi khi drop; cancel/ESC xóa indicator và giữ order.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-10",
+    "group": "Column / schema protection",
+    "name": "Hidden selected IDs",
+    "description": "Ẩn cột đang được chọn rồi show lại.",
+    "rule": "Selection theo ID; hidden không highlight/copy, membership giữ cho tới khi context reset.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-11",
+    "group": "Column / schema protection",
+    "name": "Header sort priority / filter dot",
+    "description": "Hiển thị trạng thái sort/filter tương ứng config.",
+    "rule": "Không chiếm chỗ icon datatype hoặc đẩy title; priority index khi multisort.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-01",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Blank cells selected",
+    "description": "Chọn cả cột chứa cell rỗng.",
+    "rule": "Highlight cả ô rỗng và row mới mount; không recolor nội dung.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-02",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Original Shift anchor",
+    "description": "Shift-click nhiều lần từ cùng anchor.",
+    "rule": "Hỗ trợ hai chiều, expand/shrink; reorder bám Column IDs.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-03",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Independent selection states",
+    "description": "Cell/range/columns/rows không dùng chung collection.",
+    "rule": "Click body chuyển column mode sang cell; chỉ checkbox tạo row bulk bar.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-04",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Shift row checkbox",
+    "description": "Chọn dải rows bằng checkbox theo anchor.",
+    "rule": "Không dùng range cell để kích hoạt business action.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-05",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Select All / indeterminate",
+    "description": "Chọn/bỏ toàn bộ theo engine page/source scope.",
+    "rule": "Đối chiếu selected stable IDs, checkbox indeterminate và count; không nhầm cell selection.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-06",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Full raw TSV copy",
+    "description": "Copy raw data theo logical display order.",
+    "rule": "Tab/newline flatten theo selectedText; không copy +N / ellipsis / DOM-only values.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-07",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Column copy current page",
+    "description": "Copy một/nhiều selected visible columns.",
+    "rule": "Không title/STT/Actions; Show All dùng full filtered page source, không giới hạn DOM.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-08",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Copy feedback / fallback",
+    "description": "Copy success toast hoặc fallback khi Clipboard bị chặn.",
+    "rule": "Không giả báo thành công; browser permission có thể khác ở file://.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-09",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Tab enter / exit",
+    "description": "Tab đi vào và ra khỏi vùng table.",
+    "rule": "Không keyboard trap; không chiếm key khi nhập input/modal.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-10",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Home / End / command Home-End",
+    "description": "Di chuyển đầu/cuối dòng hoặc toàn page.",
+    "rule": "Bỏ qua hidden fields; clamp valid row/column; auto-scroll.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-11",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Page Up / Down",
+    "description": "Di chuyển theo số row vùng nhìn.",
+    "rule": "36px row math; giữ active cell trong viewport.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-12",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Escape context",
+    "description": "Đóng transient, preview hoặc bỏ selection/search theo engine.",
+    "rule": "Overlay/menu đóng theo context; không đổi source business records.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEL-13",
+    "group": "Selection / Clipboard / Keyboard",
+    "name": "Read-only Enter/Delete/Backspace",
+    "description": "Không inline edit/paste/delete vào cell.",
+    "rule": "Playground onOpenRecord mở JSON Read-only; không business mutation.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-01",
+    "group": "Search / Multi-value",
+    "name": "Clipboard before input sanitation",
+    "description": "Đọc text/plain từ paste event trước input single-line.",
+    "rule": "Newline/tab/comma/semicolon, quoted Excel; trim/empty/dedupe.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-02",
+    "group": "Search / Multi-value",
+    "name": "Identifier whitespace parsing",
+    "description": "Chỉ tách khoảng trắng nếu nhận diện danh sách IDs.",
+    "rule": "Cụm từ thông thường có khoảng trắng vẫn Single Search.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-03",
+    "group": "Search / Multi-value",
+    "name": "Exact ID / leading zero",
+    "description": "Ưu tiên exact match identifier, giữ raw string.",
+    "rule": "000001 khác 0000010; không Number() mã tìm kiếm.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-04",
+    "group": "Search / Multi-value",
+    "name": "OR multiple values",
+    "description": "Một trong các giá trị khớp đủ để đánh dấu cell.",
+    "rule": "Một cell có thể khớp nhiều terms nhưng cell count không double-count.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-05",
+    "group": "Search / Multi-value",
+    "name": "Chip N giá trị",
+    "description": "Multi mode thay input bằng chip cùng control.",
+    "rule": "Không đưa cả list dài vào input; height32 không tăng.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-06",
+    "group": "Search / Multi-value",
+    "name": "Values popover management",
+    "description": "Xem/tìm/thêm/xóa từng giá trị, xóa tất cả.",
+    "rule": "UI list window ban đầu100, xem thêm; mọi giá trị vẫn tham gia search.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-07",
+    "group": "Search / Multi-value",
+    "name": "Distinct counts",
+    "description": "Đếm matched/unmatched values, cells, records riêng.",
+    "rule": "Không gộp ba đại lượng; miss chỉ kết luận trong phạm vi filtered source hoàn chỉnh.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-08",
+    "group": "Search / Multi-value",
+    "name": "Previous / Next cross pages",
+    "description": "Điều hướng hit qua các trang đã tải.",
+    "rule": "Enter/ShiftEnter; tự page/scroll/focus đúng cell; không chỉ page hiện tại.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-09",
+    "group": "Search / Multi-value",
+    "name": "Optional Lọc kết quả",
+    "description": "Search settings bật/tắt filter results.",
+    "rule": "Default off: chỉ find/highlight; clear không xóa Advanced Filters.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-10",
+    "group": "Search / Multi-value",
+    "name": "searchable:false / field scope",
+    "description": "Tôn trọng schema searchable và field chọn trong Search Menu.",
+    "rule": "Không tìm field bị exclude; current engine default dùng visible searchable columns.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-11",
+    "group": "Search / Multi-value",
+    "name": "Incomplete source safety",
+    "description": "sourceComplete:false không khẳng định mã không tồn tại.",
+    "rule": "unmatchedValues=null, unverifiedValues có số; global server fetch chưa triển khai.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SEARCH-12",
+    "group": "Search / Multi-value",
+    "name": "Search cache invalidation",
+    "description": "Manual refresh/data version làm mới hits.",
+    "rule": "Giữ query, cập nhật counts; kết hợp sort/filter/group/page không stale.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Text-contains",
+    "group": "Filter operators / Text",
+    "name": "Chứa · Text",
+    "description": "Lọc theo field type Text; operator contains.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Text-notcontains",
+    "group": "Filter operators / Text",
+    "name": "Không chứa · Text",
+    "description": "Lọc theo field type Text; operator notcontains.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Text-eq",
+    "group": "Filter operators / Text",
+    "name": "Bằng · Text",
+    "description": "Lọc theo field type Text; operator eq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Text-neq",
+    "group": "Filter operators / Text",
+    "name": "Không bằng · Text",
+    "description": "Lọc theo field type Text; operator neq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Text-starts",
+    "group": "Filter operators / Text",
+    "name": "Bắt đầu bằng · Text",
+    "description": "Lọc theo field type Text; operator starts.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Text-ends",
+    "group": "Filter operators / Text",
+    "name": "Kết thúc bằng · Text",
+    "description": "Lọc theo field type Text; operator ends.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Text-empty",
+    "group": "Filter operators / Text",
+    "name": "Trống · Text",
+    "description": "Lọc theo field type Text; operator empty.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Text-notempty",
+    "group": "Filter operators / Text",
+    "name": "Không trống · Text",
+    "description": "Lọc theo field type Text; operator notempty.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-eq",
+    "group": "Filter operators / Number",
+    "name": "Bằng · Number",
+    "description": "Lọc theo field type Number; operator eq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-neq",
+    "group": "Filter operators / Number",
+    "name": "Không bằng · Number",
+    "description": "Lọc theo field type Number; operator neq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-gt",
+    "group": "Filter operators / Number",
+    "name": "Lớn hơn · Number",
+    "description": "Lọc theo field type Number; operator gt.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-gte",
+    "group": "Filter operators / Number",
+    "name": "Lớn hơn hoặc bằng · Number",
+    "description": "Lọc theo field type Number; operator gte.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-lt",
+    "group": "Filter operators / Number",
+    "name": "Nhỏ hơn · Number",
+    "description": "Lọc theo field type Number; operator lt.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-lte",
+    "group": "Filter operators / Number",
+    "name": "Nhỏ hơn hoặc bằng · Number",
+    "description": "Lọc theo field type Number; operator lte.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-between",
+    "group": "Filter operators / Number",
+    "name": "Trong khoảng · Number",
+    "description": "Lọc theo field type Number; operator between.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-empty",
+    "group": "Filter operators / Number",
+    "name": "Trống · Number",
+    "description": "Lọc theo field type Number; operator empty.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Number-notempty",
+    "group": "Filter operators / Number",
+    "name": "Không trống · Number",
+    "description": "Lọc theo field type Number; operator notempty.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Date-eq",
+    "group": "Filter operators / Date",
+    "name": "Là ngày · Date",
+    "description": "Lọc theo field type Date; operator eq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Date-before",
+    "group": "Filter operators / Date",
+    "name": "Trước ngày · Date",
+    "description": "Lọc theo field type Date; operator before.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Date-after",
+    "group": "Filter operators / Date",
+    "name": "Sau ngày · Date",
+    "description": "Lọc theo field type Date; operator after.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Date-between",
+    "group": "Filter operators / Date",
+    "name": "Khoảng thời gian · Date",
+    "description": "Lọc theo field type Date; operator between.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Date-empty",
+    "group": "Filter operators / Date",
+    "name": "Trống · Date",
+    "description": "Lọc theo field type Date; operator empty.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Date-notempty",
+    "group": "Filter operators / Date",
+    "name": "Không trống · Date",
+    "description": "Lọc theo field type Date; operator notempty.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Select-User-eq",
+    "group": "Filter operators / Select-User",
+    "name": "Là · Select-User",
+    "description": "Lọc theo field type Select-User; operator eq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Select-User-neq",
+    "group": "Filter operators / Select-User",
+    "name": "Không phải · Select-User",
+    "description": "Lọc theo field type Select-User; operator neq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Select-User-in",
+    "group": "Filter operators / Select-User",
+    "name": "Thuộc một trong · Select-User",
+    "description": "Lọc theo field type Select-User; operator in.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Select-User-notin",
+    "group": "Filter operators / Select-User",
+    "name": "Không thuộc · Select-User",
+    "description": "Lọc theo field type Select-User; operator notin.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Select-User-contains",
+    "group": "Filter operators / Select-User",
+    "name": "Chứa · Select-User",
+    "description": "Lọc theo field type Select-User; operator contains.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Select-User-empty",
+    "group": "Filter operators / Select-User",
+    "name": "Trống · Select-User",
+    "description": "Lọc theo field type Select-User; operator empty.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Select-User-notempty",
+    "group": "Filter operators / Select-User",
+    "name": "Không trống · Select-User",
+    "description": "Lọc theo field type Select-User; operator notempty.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Boolean-eq",
+    "group": "Filter operators / Boolean",
+    "name": "Là · Boolean",
+    "description": "Lọc theo field type Boolean; operator eq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "OP-Boolean-neq",
+    "group": "Filter operators / Boolean",
+    "name": "Không phải · Boolean",
+    "description": "Lọc theo field type Boolean; operator neq.",
+    "rule": "Dùng cùng Advanced Filter engine; typed input; between cần đủ bounds hợp lệ; empty/notempty không cần value; đóng chưa Apply thì hủy draft.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FILTER-01",
+    "group": "Advanced Filter",
+    "name": "Progressive AND/OR UI",
+    "description": "Zero / một / nhiều điều kiện.",
+    "rule": "0 empty+Add;1 ẩn root connector/logic;>=2 show Thỏa mãn AND/OR; giữ state hợp lệ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FILTER-02",
+    "group": "Advanced Filter",
+    "name": "Nested groups max2",
+    "description": "Thêm/xóa nhóm, AND/OR riêng từng nhóm.",
+    "rule": "Không vượt scope/quyền/status; compact indentation; empty group invalid.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FILTER-03",
+    "group": "Advanced Filter",
+    "name": "Draft / Apply / Cancel",
+    "description": "Chỉnh điều kiện chưa đổi results cho tới Apply.",
+    "rule": "ESC/outside/Hủy bỏ draft; Reset chỉ draft defaults; Apply reset page1.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FILTER-04",
+    "group": "Advanced Filter",
+    "name": "Searchable field picker",
+    "description": "Tìm field bằng tên trong selector.",
+    "rule": "Keyboard arrows/Enter/ESC; không đổi Search state của table.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FILTER-05",
+    "group": "Advanced Filter",
+    "name": "Typed input / validation",
+    "description": "Number/date/bounds/single/multi-select/boolean đúng kiểu.",
+    "rule": "Không dùng text cho mọi type; invalid value/range disable Apply và giải thích.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FILTER-06",
+    "group": "Advanced Filter",
+    "name": "Filter count / indicators",
+    "description": "Count mọi leaf conditions và quick status/date.",
+    "rule": "Applied count, header dot, source rows/record count và pagination đồng bộ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "FILTER-07",
+    "group": "Advanced Filter",
+    "name": "Popover geometry",
+    "description": "Neo Filter, adapt640/680/700/720, clamp/flip viewport.",
+    "rule": "Only body scroll; header/footer stable; controls32; field184/operator112 desktop.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "QUERY-01",
+    "group": "Sort & Group",
+    "name": "Sort priority reorder",
+    "description": "Drag item trong sort popover.",
+    "rule": "No duplicate fields; first item highest priority; không thêm header handle.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "QUERY-02",
+    "group": "Sort & Group",
+    "name": "Typed / stable / null sort",
+    "description": "Number/date/customOrder/customComparator thực tế.",
+    "rule": "Null/empty cuối; ties giữ stable source order; không mutation original source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "QUERY-03",
+    "group": "Sort & Group",
+    "name": "Quick sort remove only field",
+    "description": "Dropdown tăng/giảm/bỏ sort một field.",
+    "rule": "Không xóa sort khác; sync toolbar; page1 sau change.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "QUERY-04",
+    "group": "Sort & Group",
+    "name": "Group cấp1 / cấp2",
+    "description": "Chọn hai field khác nhau để grouping.",
+    "rule": "Group rows riêng data rows; không tính headings như records.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "QUERY-05",
+    "group": "Sort & Group",
+    "name": "Expand / collapse group",
+    "description": "Mở/thu một hoặc mọi groups.",
+    "rule": "Copy current page source không bị giới hạn cell đang mount hoặc group collapse.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-01",
+    "group": "Saved Views",
+    "name": "Mặc định hệ thống",
+    "description": "Luôn tồn tại; không xóa system view.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-02",
+    "group": "Saved Views",
+    "name": "Lưu View mới",
+    "description": "Lưu current configuration, không business records.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-03",
+    "group": "Saved Views",
+    "name": "Cập nhật View",
+    "description": "Chỉ enabled cho personal view đang tồn tại.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-04",
+    "group": "Saved Views",
+    "name": "Đổi tên View",
+    "description": "Tên trim/max80, không rỗng và không trùng.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-05",
+    "group": "Saved Views",
+    "name": "Nhân bản View",
+    "description": "Tạo stable View ID mới, giữ cấu hình.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-06",
+    "group": "Saved Views",
+    "name": "Xóa personal View",
+    "description": "Confirm; giữ data và views khác; default cá nhân invalid được reconcile.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-07",
+    "group": "Saved Views",
+    "name": "Đặt mặc định cá nhân",
+    "description": "Lần load sau áp personal default nếu hợp lệ.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-08",
+    "group": "Saved Views",
+    "name": "Schema migration",
+    "description": "Bỏ fieldIDs cũ không còn, giữ new fields an toàn.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-09",
+    "group": "Saved Views",
+    "name": "Scope identity",
+    "description": "User/module/page/table/mode/schema; không ảnh hưởng page khác.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "VIEW-10",
+    "group": "Saved Views",
+    "name": "Transient exclusion",
+    "description": "Không lưu row/cell/range/column selection, popup hoặc bản sao data.",
+    "rule": "Dùng More → Chế độ xem và viewConfig/reconcileConfig/persistViews; giữ rule formatting, pageSize và cột/query được hỗ trợ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CF-01",
+    "group": "Conditional Formatting",
+    "name": "Rule CRUD / stable IDs",
+    "description": "Thêm/chỉnh/xóa/xóa tất cả nhiều rules.",
+    "rule": "Draft only trước Apply; validation field/operator/value, no reload data.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CF-02",
+    "group": "Conditional Formatting",
+    "name": "Priority drag first-match",
+    "description": "Đổi thứ tự rule bằng handle trong manager.",
+    "rule": "First matching rule cho mỗi cell; không blend colors hoặc dựa DOM order.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CF-03",
+    "group": "Conditional Formatting",
+    "name": "Scope Ô / Dòng",
+    "description": "Tô field matching hoặc toàn row khi field matching.",
+    "rule": "Row áp cả pinned/utility; không tick checkbox hoặc kích hoạt bulk action.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CF-04",
+    "group": "Conditional Formatting",
+    "name": "Pastel palette / Smart Color",
+    "description": "8 shared pastel colors; tự phân bổ draft colors.",
+    "rule": "Không màu tùy ý/AI; không đổi field/operator/value/scope.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CF-05",
+    "group": "Conditional Formatting",
+    "name": "Selection wins",
+    "description": "Active row/range/column/checked row ưu tiên selection color.",
+    "rule": "Bỏ selection khôi phục conditional background; giữ text/badge/border; preview white.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CF-06",
+    "group": "Conditional Formatting",
+    "name": "View integration / layout reset",
+    "description": "Rules thuộc Saved View configuration.",
+    "rule": "Reset layout chỉ cột không xóa rules; restore view dùng rules tương ứng.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "CF-07",
+    "group": "Conditional Formatting",
+    "name": "Overdue conditional operator",
+    "description": "Chỉ hiện khi reference date hợp lệ.",
+    "rule": "Không tự tạo reference date/business formula nếu chưa cấu hình.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "REFRESH-01",
+    "group": "Refresh & Data State",
+    "name": "Manual / deduplicated request",
+    "description": "Nhấn refresh gọi reloadData/dataSource callback hiện tại.",
+    "rule": "Không polling; không request trùng; loading/refreshing state.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "REFRESH-02",
+    "group": "Refresh & Data State",
+    "name": "Success preservation",
+    "description": "Success set rows và lastUpdated.",
+    "rule": "Giữ config, valid page/scroll và valid selected stable IDs; prune deleted IDs.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "REFRESH-03",
+    "group": "Refresh & Data State",
+    "name": "Error preservation / retry",
+    "description": "Lỗi giữ old valid data và last success time.",
+    "rule": "Toast phù hợp, thử lại được; timestamp không đổi thành thời điểm failure.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "REFRESH-04",
+    "group": "Refresh & Data State",
+    "name": "Page-size50/100/all",
+    "description": "Chọn số record mỗi trang.",
+    "rule": "Show All vẫn virtualize; đổi page clears focus/range như hiện tại.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "REFRESH-05",
+    "group": "Refresh & Data State",
+    "name": "Source stability",
+    "description": "Stable unique record IDs bắt buộc khi refresh.",
+    "rule": "Duplicate/missing IDs bị reject; source records tách config.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "REFRESH-06",
+    "group": "Refresh & Data State",
+    "name": "Read-only demo role",
+    "description": "Viewer/editor/admin frontend simulation.",
+    "rule": "Viewer disabled controls thực tế; không thay thế authorization server.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-01",
+    "group": "Preview / Media",
+    "name": "Preview no-fit detection",
+    "description": "Short fitting cell chỉ focus, không overlay.",
+    "rule": "Truncate/multiline/hidden values mới expand; full raw typed content.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-02",
+    "group": "Preview / Media",
+    "name": "Preview down/up/best-side",
+    "description": "Dùng cell rect và body viewport giữa sticky header/footer.",
+    "rule": "Same actual width; min(content,max240,available side); không ngang che cột khác.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-03",
+    "group": "Preview / Media",
+    "name": "Preview wrap/internal scroll",
+    "description": "Giữ newline, break long string, typed full tags/refs.",
+    "rule": "Vertical overflow auto, horizontal hidden, overscroll contain; row vẫn36.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-04",
+    "group": "Preview / Media",
+    "name": "Preview reposition / dismiss",
+    "description": "Resize/sidebar/scroll/pin/hide/source removed.",
+    "rule": "Source visible: recompute; occluded: close; outside/ESC/range/column drag close.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-05",
+    "group": "Preview / Media",
+    "name": "Multi-tag count",
+    "description": "Đo actual chip widths/gaps/+N, preserve order.",
+    "rule": "Không limit1/2/3; reserve badge; N=total−visible; omit+0; long first ellipsis.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-06",
+    "group": "Preview / Media",
+    "name": "Image fixed stage",
+    "description": "Ảnh vuông/ngang/dọc/loading/error cùng frame.",
+    "rule": "800×640 cap viewport−48; header/footer64; contain; no layout shift.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-07",
+    "group": "Preview / Media",
+    "name": "Image single vs gallery",
+    "description": "Một ảnh ẩn nav/count; nhiều ảnh Prev/Next/arrows.",
+    "rule": "Clamp endpoints; giữ modal/stage/header/footer; current counter đúng.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-08",
+    "group": "Preview / Media",
+    "name": "Modal lifecycle",
+    "description": "Full viewport backdrop, ESC/X/outside, scroll lock.",
+    "rule": "Focus/scroll/active state khôi phục; reduced-motion; one active portal.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-09",
+    "group": "Preview / Media",
+    "name": "Barcode / QR actual SVG",
+    "description": "Encoder bwip-js offline theo raw value/schema.",
+    "rule": "Black/white, quiet zone, no arbitrary stretch; invalid/unfittable rõ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-10",
+    "group": "Preview / Media",
+    "name": "Barcode actions",
+    "description": "Copy exact raw; download/print chỉ opt-in.",
+    "rule": "Print cần business callback; no new code/mutation; physical scanner UNVERIFIED.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-11",
+    "group": "Preview / Media",
+    "name": "Attachment viewer/download",
+    "description": "Tệp demo local theo metadata/raw fixture.",
+    "rule": "Không file server backend; long filename ellipsis; preview/download source hiện có.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-12",
+    "group": "Preview / Media",
+    "name": "URL/email/phone/reference previews",
+    "description": "Click renderer mở read-only preview phù hợp.",
+    "rule": "Không convert thành inline editor hoặc resolver API mới.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "MEDIA-13",
+    "group": "Preview / Media",
+    "name": "Tag hover tooltip",
+    "description": "Hover delayed450ms hiển thị list tags đầy đủ.",
+    "rule": "Không mở khi menu/drag; viewport clamped; mouseout/cancel hide.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "PERF-01",
+    "group": "Performance / Lifecycle",
+    "name": "Row virtualization overscan",
+    "description": "Render chỉ viewport + overscan trên logical page.",
+    "rule": "36px math; khoảng start−7, thêm16 rows; no stretching hoặc fake data rows.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "PERF-02",
+    "group": "Performance / Lifecycle",
+    "name": "Column virtualization flag / threshold",
+    "description": "Window visible columns khi dataset/wide cần.",
+    "rule": "Không force tất cả bảng nhỏ; giữ pinned/utility/drag header mounted.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "PERF-03",
+    "group": "Performance / Lifecycle",
+    "name": "Logical IDs off-DOM",
+    "description": "Focus/range/column/copy dựa data IDs và source.",
+    "rule": "Không giới hạn vào DOM; custom source getCellText có thể giữ full copy.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "PERF-04",
+    "group": "Performance / Lifecycle",
+    "name": "Geometry sync",
+    "description": "ResizeObserver/header/body/group/pinned/overlay.",
+    "rule": "Header/body aligned; computed widths không ghi đè user base; group band24.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "PERF-05",
+    "group": "Performance / Lifecycle",
+    "name": "Suspend / resume / destroy",
+    "description": "Controller lifecycle đóng transient/drag/modal đúng owner.",
+    "rule": "Không destroy mounted page khi chỉ đổi module; independent root Document.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "PERF-06",
+    "group": "Performance / Lifecycle",
+    "name": "60/1200/10000 &50columns",
+    "description": "Stress fixtures có thể tái lập.",
+    "rule": "Bounded DOM, scroll/copy/query vẫn đúng; kiểm perf trên thiết bị mục tiêu.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "PERF-07",
+    "group": "Performance / Lifecycle",
+    "name": "Public API",
+    "description": "snapshot/getRows/getSearchRows/getSelection/setData/configure/refresh/views.",
+    "rule": "Không truy cập private singleton để sửa business state; root Document độc lập.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "SC-cells-all",
+    "group": "Playground / cells",
+    "name": "Tất cả",
+    "description": "Scenario hiện có trong cells.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-cells-basic",
+    "group": "Playground / cells",
+    "name": "Basic",
+    "description": "Scenario hiện có trong cells.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-cells-advanced",
+    "group": "Playground / cells",
+    "name": "Advanced",
+    "description": "Scenario hiện có trong cells.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-cells-overflow",
+    "group": "Playground / cells",
+    "name": "Overflow",
+    "description": "Scenario hiện có trong cells.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-cells-null",
+    "group": "Playground / cells",
+    "name": "Empty / Null",
+    "description": "Scenario hiện có trong cells.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-columns",
+    "group": "Playground / features",
+    "name": "Quản lý cột",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-selection",
+    "group": "Playground / features",
+    "name": "Selection",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-clipboard",
+    "group": "Playground / features",
+    "name": "Clipboard",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-query",
+    "group": "Playground / features",
+    "name": "Search / Filter / Sort / Group",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-popovers",
+    "group": "Playground / features",
+    "name": "Popover",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-views",
+    "group": "Playground / features",
+    "name": "Saved Views",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-formatting",
+    "group": "Playground / features",
+    "name": "Tô màu điều kiện",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-refresh",
+    "group": "Playground / features",
+    "name": "Manual Refresh",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-default",
+    "group": "Playground / states",
+    "name": "Default",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-loading",
+    "group": "Playground / states",
+    "name": "Loading",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-refreshing",
+    "group": "Playground / states",
+    "name": "Refreshing",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-empty",
+    "group": "Playground / states",
+    "name": "Empty",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-no-search",
+    "group": "Playground / states",
+    "name": "No Search Results",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-no-filter",
+    "group": "Playground / states",
+    "name": "No Filter Results",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-error",
+    "group": "Playground / states",
+    "name": "Error",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-disabled",
+    "group": "Playground / states",
+    "name": "Disabled / Viewer",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-permissions",
+    "group": "Playground / states",
+    "name": "Permission / Viewer",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-range",
+    "group": "Playground / states",
+    "name": "Cell Range",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-selected-cell",
+    "group": "Playground / states",
+    "name": "Selected Cell",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-selected-row",
+    "group": "Playground / states",
+    "name": "Selected Row",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-selected-column",
+    "group": "Playground / states",
+    "name": "Selected Column",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-states-preview",
+    "group": "Playground / states",
+    "name": "Expanded Preview",
+    "description": "Scenario hiện có trong states.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-few",
+    "group": "Playground / layout",
+    "name": "Ít cột",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-many",
+    "group": "Playground / layout",
+    "name": "Nhiều cột",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-one",
+    "group": "Playground / layout",
+    "name": "1 bản ghi",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-sparse",
+    "group": "Playground / layout",
+    "name": "Ít bản ghi",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-empty",
+    "group": "Playground / layout",
+    "name": "Không bản ghi",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-grouped",
+    "group": "Playground / layout",
+    "name": "Grouped Header",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-pinned",
+    "group": "Playground / layout",
+    "name": "Pinned",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-hidden",
+    "group": "Playground / layout",
+    "name": "Hidden",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-fixed",
+    "group": "Playground / layout",
+    "name": "Fixed Width",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-flexible",
+    "group": "Playground / layout",
+    "name": "Flexible Width",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-no-tabs",
+    "group": "Playground / layout",
+    "name": "Không Tabs",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-primary-only",
+    "group": "Playground / layout",
+    "name": "Primary Tabs",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-both",
+    "group": "Playground / layout",
+    "name": "Primary + Secondary",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-stress-60",
+    "group": "Playground / stress",
+    "name": "60 bản ghi",
+    "description": "Scenario hiện có trong stress.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-stress-1200",
+    "group": "Playground / stress",
+    "name": "1.200 bản ghi",
+    "description": "Scenario hiện có trong stress.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-stress-10000",
+    "group": "Playground / stress",
+    "name": "10.000 bản ghi",
+    "description": "Scenario hiện có trong stress.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-stress-50",
+    "group": "Playground / stress",
+    "name": "50 cột",
+    "description": "Scenario hiện có trong stress.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-stress-long",
+    "group": "Playground / stress",
+    "name": "Long Content",
+    "description": "Scenario hiện có trong stress.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-stress-mixed",
+    "group": "Playground / stress",
+    "name": "Tag / Avatar / Reference",
+    "description": "Scenario hiện có trong stress.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-stress-grouped-pinned",
+    "group": "Playground / stress",
+    "name": "Grouped + Pinned",
+    "description": "Scenario hiện có trong stress.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "GAP-265",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Percentage Cell",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Progress có phần trăm + bar; chưa standalone percentage.",
+    "implementation": "MISSING",
+    "notes": "Progress có phần trăm + bar; chưa standalone percentage.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "GAP-266",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Time Cell",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Chưa renderer giờ độc lập.",
+    "implementation": "MISSING",
+    "notes": "Chưa renderer giờ độc lập.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "GAP-267",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Duration Cell",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Chưa renderer thời lượng độc lập.",
+    "implementation": "MISSING",
+    "notes": "Chưa renderer thời lượng độc lập.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "GAP-268",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Multiple Users Cell",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Person hiện single; chưa adaptive multi-avatar +N.",
+    "implementation": "MISSING",
+    "notes": "Person hiện single; chưa adaptive multi-avatar +N.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "GAP-269",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Icon Cell",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Có icons trong renderer khác, chưa standalone generic Icon.",
+    "implementation": "MISSING",
+    "notes": "Có icons trong renderer khác, chưa standalone generic Icon.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "GAP-270",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Hierarchy Cell",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Chưa generic hierarchy renderer.",
+    "implementation": "MISSING",
+    "notes": "Chưa generic hierarchy renderer.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "GAP-271",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Disabled Row Action",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Thiếu per-record disabled Button renderer API.",
+    "implementation": "MISSING",
+    "notes": "Thiếu per-record disabled Button renderer API.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "GAP-272",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Server global Search / Pagination",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Không backend API trong prototype; sourceComplete flag chỉ tránh kết luận sai.",
+    "implementation": "MISSING",
+    "notes": "Không backend API trong prototype; sourceComplete flag chỉ tránh kết luận sai.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "GAP-273",
+    "group": "Chưa triển khai / Chưa xác minh",
+    "name": "Physical barcode scan",
+    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
+    "rule": "Chưa quét thực tế với thiết bị nhà máy; software SVG không thay thế test này.",
+    "implementation": "UNVERIFIED",
+    "notes": "Chưa quét thực tế với thiết bị nhà máy; software SVG không thay thế test này.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "PERSON-01",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Canonical display",
+    "description": "Avatar + [00521] - Nguyễn Văn An.",
+    "rule": "person/createdby/modifiedby dùng cùng formatter và renderer.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-02",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Source data contract",
+    "description": "{employeeId, fullName, avatarUrl}; code/name/avatar aliases có tài liệu.",
+    "rule": "Không lấy generic object.id/record ordinal làm MSNV; không gán avatar tĩnh cho tenKH.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-03",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Leading zero preservation",
+    "description": "00007, 00521, 00000 giữ nguyên.",
+    "rule": "Không parseInt/pad/generate ID; numeric upstream không thể khôi phục số 0 đã mất.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-04",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Real avatar / shared fallback",
+    "description": "Dùng per-record photo hoặc initials từ chữ trong tên / silhouette.",
+    "rule": "Slot25px, không fallback bằng số thứ tự hoặc chữ số.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-05",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Broken avatar recovery",
+    "description": "Ảnh lỗi bị ẩn, fallback giữ cùng slot.",
+    "rule": "Không tăng row hoặc layout shift, không dùng ảnh nhân viên khác.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-06",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Identity missing parts",
+    "description": "Code-only, name-only, null/empty hoặc avatar không identity.",
+    "rule": "Không tự tạo phần thiếu; code-only [MSNV]; name-only tên; no identity —.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-07",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Legacy strings",
+    "description": "Chuỗi tên cũ hoặc chuỗi [MSNV] - Name.",
+    "rule": "Giữ tương thích; không suy diễn mã từ chuỗi thường.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-08",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Name-first ellipsis",
+    "description": "MSNV và họ tên cùng dòng, avatar/code ưu tiên.",
+    "rule": "72px không đủ avatar+code: code ellipsis sau cùng; full raw không mất.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-09",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Typed Smart Preview",
+    "description": "Click Person bị rút gọn mở đầy đủ avatar/code/name.",
+    "rule": "Same actual width, up/down/internal scroll; active row, no checkbox selection.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-10",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Search by ID and name",
+    "description": "Single substring / multi exact ID, name matching.",
+    "rule": "Giữ schema search policy; không match005210 khi multi term00521; không [object Object].",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-11",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Typed Person filters",
+    "description": "eq/neq/in/notin chấp nhận mã/tên/full label; contains/empty.",
+    "rule": "Choice labels canonical; không đổi Group/Text filtering.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-12",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Full identity copy",
+    "description": "Cell, range, column và CSV lấy [MSNV] - Họ và tên.",
+    "rule": "Không copy ảnh/URL, initials, ellipsis hoặc object serialization.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-13",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Sort/group/formatting",
+    "description": "Canonical labels cho sort/group; terms cho conditions.",
+    "rule": "Selection vẫn thắng conditional background; Source records không mutation.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-14",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Saved Views isolation",
+    "description": "Lưu rules/filters/columns theo identity hiện tại.",
+    "rule": "Không lưu employee records hoặc photo URLs vào View.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-15",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Fixed density compatibility",
+    "description": "Resize, Auto Fit, adaptive, pin/hide/virtual rows/refresh/keyboard.",
+    "rule": "Row36px, avatar25px, min data column72px; header/body aligned.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-16",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Component fixtures",
+    "description": "Tên và mã giả lập + ảnh demo local, fallback/broken/missing/long names.",
+    "rule": "Không sử dụng source nhân viên thật; không đổi data/business logic page khác.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  },
+  {
+    "id": "PERSON-17",
+    "group": "Person Cell / PERSON-DISPLAY",
+    "name": "Group / Text exclusion",
+    "description": "Giữ Group Cell và Text Cell thông thường.",
+    "rule": "Chỉ ba schema types Person được áp dụng theo type, không dựa vào tên cột.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/shared-person.js / src/grid.js"
+  }
+]

@@ -4,6 +4,14 @@ export type CanvasLayer = 'PHYSICAL' | 'PRODUCTION' | 'RUNTIME';
 export type LayoutStatus = 'DRAFT' | 'PUBLISHED';
 
 export interface CanvasObject {
+  /** Presentation owner only; Seat business identity/mapping remain independent. */
+  operatorMachineId?:string;
+  /** V3 composite ownership; x/y remain a compatibility projection of this local anchor. */
+  parentId?: string;
+  seatAnchor?: { x:number; y:number; side:'A'|'B'; index:number; custom?:boolean };
+  /** Flexible Machine Grid V3.1: Parent grid id and stable Cell id of a machine Child. */
+  clusterId?: string;
+  cellId?: string;
   id: string;
   typeId: string; // from OBJECT_CATALOG
   x: number;
@@ -11,7 +19,10 @@ export interface CanvasObject {
   w: number;
   h: number;
   rotation: number; // degrees
+  /** Label/business code coming from the source data (bench label, WC code, Seat code…). */
   label?: string;
+  /** Editable display name (F2 / double-click). Never changes businessRef, entity id or business code. */
+  displayName?: string;
   locked: boolean;
   hidden: boolean;
   zIndex: number;
@@ -39,8 +50,14 @@ export interface LayoutVersion {
 }
 
 export interface LayoutDocument {
+  machineComponentVersion?:number;
+  workstationEnhancementVersion?:3.2;
+  machineGridMigration?: { version: number; grids: number };
+  /** Factory Navigation Layer V2 migration marker. */
+  navigationVersion?: number;
+  workstationMigration?: { version:3.1; unresolved:{seatId:string;reason:string;candidates:string[]}[] };
   /** Draft definitions become master data only after the layout is saved. */
-  mockMasterData?: { workcenters: import('../../types/mes').Workcenter[]; seats: import('../../types/mes').Seat[] };
+  mockMasterData?: { workcenters: import('../../types/mes').Workcenter[]; seats: import('../../types/mes').Seat[]; removedSeatIds?: string[] };
   id: string;
   name: string;
   version: number;

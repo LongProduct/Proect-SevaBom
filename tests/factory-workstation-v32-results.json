@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-02T09:23:23.789Z",
+  "url": "http://127.0.0.1:6197",
+  "results": [
+    {
+      "name": "All-floor V3.2 migration preserves V3.1 geometry/runtime and registers all existing special objects without production Seats",
+      "status": "PASS"
+    },
+    {
+      "name": "Native drops of all five production families grow equipment one-for-one with Seats, preserve IDs and do not stretch fixed equipment motifs",
+      "status": "PASS"
+    },
+    {
+      "name": "Native cluster move/resize/rotate, duplicate and reload keep all five equipment families and independent empty Seat identities",
+      "status": "PASS"
+    },
+    {
+      "name": "All five Playground types preview independent Workers/Bags, guard reductions, Flip and rotate with upright runtime and hidden Edit overlays",
+      "status": "PASS"
+    },
+    {
+      "name": "Special Playground configures management positions, transfer trays and rack grids with guarded mock custody and clean insertion into Builder",
+      "status": "PASS"
+    },
+    {
+      "name": "Supervisor responsibility and stored Bag slots persist after Save/Reload; occupied shrink is blocked and duplicates are empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Native library drops, move/resize/rotate and reload work for all three special composites without creating production Seats",
+      "status": "PASS"
+    },
+    {
+      "name": "Every new production family opens its independent Seat detail; Packing dispatch/execution changes only its selected Bag and survives Reload",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

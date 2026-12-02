@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01T10:42:11.388Z",
+  "at": "2026-12-02T08:37:42.589Z",
   "url": "http://127.0.0.1:6197",
   "results": [
     {
@@ -23,7 +23,15 @@
       "status": "PASS"
     },
     {
-      "name": "Physical object detail and confirmed Reset restore baseline while preserving layouts",
+      "name": "Monitor: background objects not selectable, machine drawing opens its Seat; confirmed Reset restores baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "Global Header Production Scope: Site/Tòa nhà/Tầng only in the header, two-way sync, no KPI bar, canvas fills, other pages unaffected",
+      "status": "PASS"
+    },
+    {
+      "name": "Machine V2.1: undistorted 24 assets at several scales, semantic-zoom overlays, independent status, Detail summary and responsive panel",
       "status": "PASS"
     }
   ],

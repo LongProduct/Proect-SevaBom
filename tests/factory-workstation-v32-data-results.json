@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-02T09:06:42.655Z",
+  "results": [
+    {
+      "name": "V3.2 backs up all floors and preserves V3.1 geometry, entity IDs, mappings, runtime and source plans",
+      "status": "PASS"
+    },
+    {
+      "name": "All five production types reuse V3.1 auto layout with one equipment zone per independent Seat and stable identities",
+      "status": "PASS"
+    },
+    {
+      "name": "Management, transfer and rack create independent real slots with no production Seats or master mutations",
+      "status": "PASS"
+    },
+    {
+      "name": "Storage grid expansion preserves slot IDs and Bag custody; shrink is guarded; resize and rotation use the common geometry path",
+      "status": "PASS"
+    },
+    {
+      "name": "Management positions support per-position responsibility, protected reduction and empty duplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy 60-slot storage, assigned supervisor and stored Bag migrate without footprint or custody loss",
+      "status": "PASS"
+    },
+    {
+      "name": "V3.2 backup failure leaves the prior V3.1 documents intact",
+      "status": "PASS"
+    }
+  ],
+  "migration": [
+    {
+      "floor": "fl-hcm-a-g",
+      "productionParents": 42,
+      "specialParents": 0,
+      "storageOrManagementSlots": 0,
+      "children": 81
+    },
+    {
+      "floor": "fl-hcm-a-1",
+      "productionParents": 83,
+      "specialParents": 9,
+      "storageOrManagementSlots": 86,
+      "children": 381
+    },
+    {
+      "floor": "fl-hcm-a-l2",
+      "productionParents": 57,
+      "specialParents": 11,
+      "storageOrManagementSlots": 55,
+      "children": 364
+    }
+  ]
+}

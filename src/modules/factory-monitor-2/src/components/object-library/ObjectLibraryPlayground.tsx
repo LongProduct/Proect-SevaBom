@@ -1,5 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { renderLibraryObject } from './renderLibraryObject';
+import { WorkstationPlayground } from './WorkstationPlayground';
+import {MachinePlayground} from './MachinePlayground';
+import { MachineGridPlayground } from './MachineGridPlayground';
+import { ComponentGuidelines } from './ComponentGuidelines';
 import {
   ArrowLeft,
   Grid,
@@ -45,7 +49,7 @@ import {
   PlaygroundSampleConfig,
 } from './playgroundSamples';
 
-type PlaygroundTab = 'ALL' | ObjectLayerCategory | 'WORKCENTER';
+type PlaygroundTab = 'ALL' | ObjectLayerCategory | 'WORKCENTER' | 'WORKSTATION' | 'MACHINE_GRID' | 'MACHINE' | 'GUIDELINES';
 type AvatarDemoMode = 'PHOTO' | 'INITIALS' | 'BROKEN_URL';
 type WorkcenterPreset = 'LASER_PUK' | 'SETTING_BENCH' | 'POLISH_CAST';
 
@@ -62,6 +66,7 @@ const SCALE_PRESETS = [0.75, 1, 1.25, 1.5, 2];
 const ROTATION_PRESETS = [0, 90, 180, 270];
 
 interface ObjectLibraryPlaygroundProps {
+  onAddWorkstation?: (value:import('./WorkstationPlayground').WorkstationPreviewConfig)=>void;
   onExit: () => void;
 }
 
@@ -194,6 +199,7 @@ function renderCatalogObject(params: {
 }
 
 export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = ({
+  onAddWorkstation,
   onExit,
 }) => {
   const [activeTab, setActiveTab] = useState<PlaygroundTab>('ALL');
@@ -256,6 +262,7 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
       },
     ];
 
+    if (activeTab === 'WORKSTATION' || activeTab === 'MACHINE_GRID' || activeTab === 'MACHINE' || activeTab === 'GUIDELINES') return [];
     if (activeTab === 'PHYSICAL' || activeTab === 'PRODUCTION' || activeTab === 'RUNTIME') {
       return groups.filter((g) => g.layer === activeTab);
     }
@@ -309,7 +316,7 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
               Factory Map Object Library &amp; Playground
             </h2>
             <p className="text-xs text-slate-500 truncate">
-              Minimal 2D Top-down Vector SVG · 25 Reusable Components · Physical / Production / Runtime Layers
+              Minimal 2D Top-down Vector SVG · {OBJECT_CATALOG.length} Reusable Components · {OBJECT_CATALOG.filter((o) => o.machineCategory).length} Machine Library V2 · Physical / Production / Runtime Layers
             </p>
           </div>
         </div>
@@ -322,11 +329,15 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
         >
           {(
             [
-              { id: 'ALL', label: 'Tất cả (25)' },
-              { id: 'PHYSICAL', label: 'Physical (9)' },
-              { id: 'PRODUCTION', label: 'Production (9)' },
-              { id: 'RUNTIME', label: 'Runtime (7)' },
+              { id: 'ALL', label: `Tất cả (${OBJECT_CATALOG.length})` },
+              { id: 'PHYSICAL', label: `Physical (${OBJECT_CATALOG.filter((o) => o.layer === 'PHYSICAL').length})` },
+              { id: 'PRODUCTION', label: `Production (${OBJECT_CATALOG.filter((o) => o.layer === 'PRODUCTION').length})` },
+              { id: 'RUNTIME', label: `Runtime (${OBJECT_CATALOG.filter((o) => o.layer === 'RUNTIME').length})` },
               { id: 'WORKCENTER', label: 'Workcenter Preview' },
+              { id: 'WORKSTATION', label: 'Workstation V3.2' },
+              { id: 'MACHINE_GRID', label: 'Machine Grid V3.1' },
+              { id: 'GUIDELINES', label: 'Component Guidelines' },
+              { id:'MACHINE',label:'Machine · Motion & Anchor' },
             ] as { id: PlaygroundTab; label: string }[]
           ).map((tab) => (
             <button
@@ -348,7 +359,7 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
       </div>
 
       {/* Global Interactive Toolbar */}
-      <div className="bg-white border-b border-slate-200 px-5 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="bg-white border-b border-slate-200 px-5 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0" hidden={activeTab === 'WORKSTATION' || activeTab === 'MACHINE_GRID' || activeTab === 'MACHINE' || activeTab === 'GUIDELINES'}>
         <div className="flex flex-wrap items-center gap-3">
           {/* Interactive State Selector */}
           <div className="flex items-center gap-1.5">
@@ -468,6 +479,10 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
       <div className="flex-1 flex min-h-0 overflow-hidden">
         <div className="flex-1 overflow-y-auto mes-scroll p-6 space-y-8">
           {/* Combined Workcenter Preview Section (shown on ALL and WORKCENTER tabs) */}
+          {activeTab === 'WORKSTATION' && <WorkstationPlayground onAdd={onAddWorkstation} />}
+          {activeTab === 'MACHINE_GRID' && <MachineGridPlayground />}
+          {activeTab === 'GUIDELINES' && <ComponentGuidelines catalog={OBJECT_CATALOG} />}
+          {activeTab === 'MACHINE' && <MachinePlayground />}
           {(activeTab === 'WORKCENTER' || activeTab === 'ALL') && (
             <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
               <div className="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
@@ -1057,7 +1072,7 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
         </div>
 
         {/* Right Side: Interactive Object Inspector & 6-State Matrix */}
-        <aside className="w-[340px] shrink-0 bg-white border-l border-slate-200 flex flex-col min-h-0 overflow-y-auto mes-scroll">
+        <aside hidden={activeTab === 'WORKSTATION' || activeTab === 'MACHINE_GRID' || activeTab === 'MACHINE' || activeTab === 'GUIDELINES'} className="w-[340px] shrink-0 bg-white border-l border-slate-200 flex flex-col min-h-0 overflow-y-auto mes-scroll">
           <div className="px-4 py-3.5 border-b border-slate-200">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-display font-semibold text-slate-900">

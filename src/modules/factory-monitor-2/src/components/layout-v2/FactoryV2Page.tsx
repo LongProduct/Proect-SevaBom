@@ -1,5 +1,6 @@
+import { WorkstationSpecialLayer } from '../WorkstationSpecialLayer';
 import { BUILDINGS, FLOORS, PRODUCTION_UNITS, PRODUCTION_LINES, WORKCENTERS } from '../../data/mockFactoryData';
-import { LayoutDocument } from '../builder/builderTypes';
+import { CanvasObject, LayoutDocument } from '../builder/builderTypes';
 import { LayoutManager } from '../builder/LayoutManager';
 import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -32,6 +33,7 @@ import { DispatchBagQueuePanel } from '../DispatchBagQueuePanel';
 import { DispatchTargetPanel } from '../DispatchTargetPanel';
 import { ObjectLibraryPlayground } from '../object-library/ObjectLibraryPlayground';
 import { FactoryV2Header } from './FactoryV2Header';
+import { HostScope, useHostScopeBridge } from './hostScopeBridge';
 import { FactoryV2Toolbar } from './FactoryV2Toolbar';
 import { FactoryV2DetailPanel } from './FactoryV2DetailPanel';
 import { LayoutEditorPage } from '../builder/LayoutEditorPage';
@@ -176,10 +178,6 @@ export interface FactoryV2PageProps {
   onConfirmAssignMachine: (seatId: string, machineId: string) => void;
   /** Monitor dispatch actions for the selected Seat (rendered inside the Seat detail panel). */
   seatActionsNode?: React.ReactNode;
-  /** Physical object selection: replaces the business detail panel while set. */
-  physicalPanelNode?: React.ReactNode;
-  selectedPhysicalId?: string | null;
-  onSelectPhysical?: (o: import('./PhysicalObjectDetailPanel').SelectedPhysicalObject) => void;
   /** Modal overlays (Preview → Confirm). */
   overlayNode?: React.ReactNode;
   onResetDemoData?: () => void;
@@ -198,6 +196,7 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
   // Ref captures the layout synchronously before React re-renders LayoutEditorPage
   const pendingEditorLayout=React.useRef<LayoutDocument|undefined>(undefined);
   const [editorKey,setEditorKey]=React.useState(0);
+  const [libraryInsertion,setLibraryInsertion]=React.useState<CanvasObject|undefined>();
   const {
     sites,
     buildingsInSite,
@@ -286,9 +285,22 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
     dispatchHintMap,
   } = props;
 
+  // Production Scope lives in the SEVAGO Global Header when embedded (no duplicate in-page selectors).
+  const applyHostScope=(a:HostScope)=>changeScope(()=>{
+    const site=a.site||'ALL_SITES';
+    props.onChangeSite(site);
+    if(site==='ALL_SITES')return;
+    if(!a.building){props.onChangePhysicalViewMode('SITE_OVERVIEW');return;}
+    props.onChangeBuilding(a.building);
+    if(!a.floor){props.onChangePhysicalViewMode('BUILDING_OVERVIEW');return;}
+    props.onSelectFloor(a.floor,a.building);
+  });
+  const hostScope=useHostScopeBridge({sites,buildings:BUILDINGS,floors:FLOORS,selectedSiteId,buildingId:activeBuilding?.id,floorId:activeFloor?.id,physicalViewMode,apply:applyHostScope});
+
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       <FactoryV2Header
+        hideScopeSelectors={hostScope}
         sites={sites}
         buildings={buildingsInSite}
         buildingFloors={buildingFloors}
@@ -312,6 +324,7 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
         onChangePageMode={mode=>{
           if(pageMode==='BUILDER'&&mode!=='BUILDER'&&!editorExitGuard.current())return;
           if(mode==='BUILDER'&&pageMode!=='BUILDER'){
+            setLibraryInsertion(undefined);
             // Capture synchronously via ref so LayoutEditorPage always receives
             // the current floor's layout on first mount, even before setState settles
             pendingEditorLayout.current=props.currentLayout;
@@ -331,14 +344,19 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
         onToggleObjectLibrary={()=>{if(pageMode!=='BUILDER'||editorExitGuard.current())props.onToggleObjectLibrary();}}
       />
 
-      {managerOpen && <LayoutManager sites={sites} buildings={BUILDINGS} floors={FLOORS} onEdit={layout=>{pendingEditorLayout.current=layout;setEditorLayout(layout);setEditorKey(k=>k+1);setManagerOpen(false);props.onChangePageMode('BUILDER');}} onClose={()=>setManagerOpen(false)}/>}
+      {managerOpen && <LayoutManager sites={sites} buildings={BUILDINGS} floors={FLOORS} onEdit={layout=>{setLibraryInsertion(undefined);pendingEditorLayout.current=layout;setEditorLayout(layout);setEditorKey(k=>k+1);setManagerOpen(false);props.onChangePageMode('BUILDER');}} onClose={()=>setManagerOpen(false)}/>}
       {isObjectLibraryOpen ? (
-        <ObjectLibraryPlayground onExit={props.onCloseObjectLibrary} />
+        <ObjectLibraryPlayground onExit={props.onCloseObjectLibrary} onAddWorkstation={value=>{
+          const base=props.currentLayout;if(!base)return;
+          const object={id:`obj-${crypto.randomUUID()}`,typeId:value.typeId,x:base.canvasWidth/2,y:base.canvasHeight/2,w:value.w,h:value.h,rotation:value.rotation,label:value.label,config:{...value.config,workstationVersion:2,workstationSeatIds:[]},locked:false,hidden:false,zIndex:Math.max(0,...base.objects.map(o=>o.zIndex))+1,layer:'PHYSICAL' as const};
+          setLibraryInsertion(object);pendingEditorLayout.current=base;setEditorLayout(base);setEditorKey(k=>k+1);props.onCloseObjectLibrary();props.onChangePageMode('BUILDER');
+        }} />
       ) : pageMode === 'BUILDER' ? (
         <LayoutEditorPage
           key={editorKey}
           registerExitGuard={registerExitGuard}
           initialLayout={pendingEditorLayout.current ?? editorLayout ?? props.currentLayout}
+          initialObject={libraryInsertion}
           onSaved={props.onLayoutSaved}
           sites={sites}
           buildings={BUILDINGS}
@@ -347,6 +365,7 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
           lines={PRODUCTION_LINES}
           workcenters={WORKCENTERS}
           onExitBuilder={() => props.onChangePageMode('MONITOR')}
+          liveSeats={liveSeats}
         />
       ) : (
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
@@ -431,6 +450,8 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
             )}
 
             <FactoryCanvas2D
+              workstationDocument={props.currentLayout}
+              workstationOverlay={props.currentLayout && <WorkstationSpecialLayer layout={props.currentLayout} workers={siteWorkers} dispatch={pageMode==='DISPATCH'} onSaved={props.onLayoutSaved} />}
               uiMode="MINIMAL"
               physicalViewMode={physicalViewMode}
               sites={sites}
@@ -479,8 +500,6 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
               dispatchMatchedSeatIds={dispatchMatchedSeatIds}
               dispatchHintMap={dispatchHintMap}
               onDropOnSeat={props.onDropOnSeat}
-              onSelectPhysical={props.onSelectPhysical}
-              selectedPhysicalId={props.selectedPhysicalId}
               onSelectSeatResource={props.onSelectSeatResource}
               onSelectSeat={props.onSelectSeat}
               onSelectWc={props.onSelectWc}
@@ -512,11 +531,9 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
                 onConfirmAssignWorker={props.onConfirmAssignWorker}
                 onConfirmAssignMachine={props.onConfirmAssignMachine}
                 onClearTarget={props.onClearSelection}
+                seatActions={props.seatActionsNode}
               />
             ) : (
-              props.physicalPanelNode && !isEmptyScenario ? (
-                <div className="flex shrink-0 h-full overflow-hidden">{props.physicalPanelNode}</div>
-              ) : (
               <AnimatePresence>
                 {(selectedSeat || detailWc || detailLine) && !isEmptyScenario && (
                   <motion.div
@@ -525,7 +542,8 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
                     animate={{ x: 0, opacity: 1 }}
                     exit={motionEnabled ? { x: 24, opacity: 0 } : { opacity: 0 }}
                     transition={{ duration: motionEnabled ? 0.18 : 0, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex shrink-0 h-full overflow-hidden"
+                    // Desktop/tablet: right panel (380 / 340 px). Mobile: bottom sheet over the map.
+                    className="flex shrink-0 overflow-hidden fixed inset-x-0 bottom-0 z-40 h-[78vh] rounded-t-xl shadow-2xl md:static md:h-full md:rounded-none md:shadow-none"
                   >
                     <FactoryV2DetailPanel
                       site={detailSite}
@@ -547,12 +565,10 @@ export const FactoryV2Page: React.FC<FactoryV2PageProps> = (props) => {
                           : scopedSeats
                       }
                       onClose={props.onClearSelection}
-                      seatActions={selectedSeat ? props.seatActionsNode : undefined}
                     />
                   </motion.div>
                 )}
               </AnimatePresence>
-              )
             )}
           </div>
 

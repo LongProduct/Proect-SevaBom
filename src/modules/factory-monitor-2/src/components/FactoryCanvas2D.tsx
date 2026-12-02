@@ -1,5 +1,4 @@
 import { PhysicalElementView, PhysicalBenchView } from './PhysicalLayoutObjects';
-import type { SelectedPhysicalObject } from './layout-v2/PhysicalObjectDetailPanel';
 import { renderObjectSVG } from './builder/objectRenderer';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -45,9 +44,22 @@ import {
   getSemanticZoomTier,
 } from '../utils/vietnameseSearch';
 import { SeatCard } from './SeatCard';
+import {MachineComponent} from './MachineComponent';
+import {machineBindings,operatorSide,machinePresentation} from '../utils/machineComponent';
+import { machineOperatorSeats } from '../utils/componentCapabilities';
+import {variantForElementType,machineOnOff,MACHINE_SHORT_NAME} from '../utils/machineTypes';
+import { WorkstationDetailContext } from './object-library/WorkstationV2';
+import { AUX_MACHINE_TYPES, MACHINE_ELEMENT_TYPES, resolveMachineType } from '../utils/machineTypes';
+import { wcShortName } from '../utils/displayNames';
 import { LiveActivityFeed } from './LiveActivityFeed';
 import { FloorSwitcherOverlay } from './FloorSwitcherOverlay';
 import { OverviewCanvasViews } from './OverviewCanvasViews';
+import type { LayoutDocument } from './builder/builderTypes';
+import { isComposite,isWorkstationComposite } from '../utils/workstationRegistry';
+import { compositeBounds } from '../utils/compositeWorkstations';
+import { WorkstationBase } from './object-library/WorkstationBase';
+import { NavigationPath } from './object-library/NavigationObjects';
+import { navParams } from '../utils/navigation';
 
 export interface CanvasFocusRequest {
   x: number;
@@ -62,6 +74,8 @@ export interface CanvasFocusRequest {
 }
 
 interface FactoryCanvas2DProps {
+  workstationDocument?:LayoutDocument;
+  workstationOverlay?: React.ReactNode;
   physicalViewMode: PhysicalViewMode;
   sites: Site[];
   buildings: Building[];
@@ -111,9 +125,6 @@ interface FactoryCanvas2DProps {
   onDropOnSeat?: (seat: Seat, e: React.DragEvent<HTMLDivElement>) => void;
   onSelectSeatResource?: (seat:Seat) => void;
   onSelectSeat: (seat: Seat) => void;
-  /** Click on any physical object (walls, rooms, machines, benches…). */
-  onSelectPhysical?: (o: SelectedPhysicalObject) => void;
-  selectedPhysicalId?: string | null;
   onSelectWc: (wc: Workcenter) => void;
   onSelectLine: (line: ProductionLine) => void;
   onSelectBuildingOverview: () => void;
@@ -403,6 +414,8 @@ const MinimapCanvasBackdrop: React.FC<{
  * CAD Layer 1 Renderer: Static Physical Architectural Elements (Physical Layout Mode)
  */
 export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
+  workstationDocument,
+  workstationOverlay,
   physicalViewMode,
   sites,
   buildings,
@@ -452,8 +465,6 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
   onDropOnSeat,
   onSelectSeat,
   onSelectSeatResource,
-  onSelectPhysical,
-  selectedPhysicalId,
   onSelectWc,
   onSelectLine,
   onSelectBuildingOverview,
@@ -487,6 +498,8 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
   const [showPhysicalLayer, setShowPhysicalLayer] = useState(true);
   const [showResourceLayer, setShowResourceLayer] = useState(true);
   const [showRuntimeLayer, setShowRuntimeLayer] = useState(true);
+  // Navigation Layer V2 (walkways / arrows) — under machines, furniture and workers; never interactive.
+  const [showNavigationLayer, setShowNavigationLayer] = useState(true);
   const [showWcHeatmap, setShowWcHeatmap] = useState(false);
   const [displayMenuOpen, setDisplayMenuOpen] = useState(false);
   const [minimapOpen, setMinimapOpen] = useState(uiMode !== 'MINIMAL');
@@ -543,6 +556,19 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
     }
     return map;
   }, [seats]);
+
+  // Seats that live at a machine position are drawn by the machine itself (Unified Machine Component).
+  const seatById = useMemo(() => new Map(seats.map((s) => [s.id, s])), [seats]);
+  // Binding is independent of display-layer toggles and distance after Grid movement.
+  const bindings=machineBindings(workstationDocument?.objects??[],seats);
+  // Capability registry: a Seat is drawn by a Machine only when the Machine hosts it. Seats of production
+  // tables stay Worker Seats even if a machine links to them (that link is reported, never drawn twice).
+  const operatorSeats=machineOperatorSeats(workstationDocument??{objects:[],floorId:''},seats);
+  const machineBoundSeatIds=new Set(operatorSeats.byMachine.values());
+
+  const compositeRoots=workstationDocument?.objects.filter(isWorkstationComposite)??[];
+  const compositeRootIds=new Set(compositeRoots.map(o=>o.id));
+  const compositeRuntimeIds=new Set((workstationDocument?.objects??[]).filter(o=>o.parentId&&compositeRootIds.has(o.parentId)&&o.businessRef?.type==='SEAT'&&!machineBoundSeatIds.has(o.businessRef.id)).map(o=>o.businessRef!.id));
 
   const wcsByLineId = useMemo(() => {
     const map = new Map<string, Workcenter[]>();
@@ -698,13 +724,8 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
     });
   };
 
-  // distinguishes a click on an object from the end of a pan drag
-  const downPosRef = useRef({ x: 0, y: 0 });
-  const isRealClick = (e: React.MouseEvent) =>
-    Math.hypot(e.clientX - downPosRef.current.x, e.clientY - downPosRef.current.y) < 5;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    downPosRef.current = { x: e.clientX, y: e.clientY };
     if (e.button !== 0 && e.button !== 1) return;
     if (isAnimatingCamera) setIsAnimatingCamera(false);
     setIsPanning(true);
@@ -985,9 +1006,8 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                             height: zone.h,
                             borderColor: `${zone.color}55`,
                           }}
-                          onClick={e=>{if(!onSelectPhysical||!isRealClick(e))return;e.stopPropagation();onSelectPhysical({id:zone.id,kind:'zone',type:'AREA',label:zone.name,x:zone.x,y:zone.y,w:zone.w,h:zone.h});}}
                           title={`${zone.code} · ${zone.name}`}
-                          className="absolute rounded-md border border-dashed bg-slate-50/25 cursor-pointer"
+                          className="absolute rounded-md border border-dashed bg-slate-50/25 pointer-events-none"
                         >
                           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-white/95 border-b border-r border-slate-200 rounded-tl-md rounded-br-md text-[10px] font-semibold text-slate-800">
                             <span
@@ -1001,9 +1021,23 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                         </div>
                       ))}
 
+                    {showNavigationLayer && activeFloorLayout?.navigation?.map((o) => {
+                      if (!isBoxInViewport(o.x - o.h, o.y - o.w, o.w + o.h * 2, o.h + o.w * 2)) return null;
+                      // Far zoom keeps the walkway background; arrows and centre lines appear when zooming in.
+                      const detail = zoomTier === 'SITE_OVERVIEW' ? 'bg' : zoomTier === 'UNIT_OVERVIEW' ? 'line' : 'full';
+                      return (
+                        <div key={o.id} data-nav-object={o.id} aria-hidden="true"
+                          style={{ position: 'absolute', left: o.x, top: o.y, width: o.w, height: o.h, transform: o.rotation ? `rotate(${o.rotation}deg)` : undefined, pointerEvents: 'none', lineHeight: 0 }}>
+                          <NavigationPath width={o.w} height={o.h} params={navParams(o)} detail={detail} showDemo={zoomTier === 'SEAT_DETAIL'} />
+                        </div>
+                      );
+                    })}
+
                     {showPhysicalLayer && activeFloorLayout && (
-                      <>
+                      // Workstations follow the same semantic zoom as Machine V2 (simplified when zoomed out).
+                      <WorkstationDetailContext.Provider value={zoomTier === 'SITE_OVERVIEW' || zoomTier === 'UNIT_OVERVIEW' ? 'low' : 'full'}>
                         {activeFloorLayout.elements.map((el) => {
+                          if(compositeRootIds.has(el.id)||MACHINE_ELEMENT_TYPES.includes(el.type))return null;
                           if (
                             !isBoxInViewport(
                               el.x,
@@ -1015,27 +1049,21 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                             return null;
                           }
                           return (
-                            <div key={el.id} data-layout-object={el.id}
-                              role="button" title={`${el.label ?? el.type} · ${el.wcId ? 'Đã mapping mock' : 'Thông tin vật thể'}`} aria-label={`${el.label ?? el.type} (vật thể mặt bằng)`}
-                              onClick={(e) => {
-                                if (!onSelectPhysical || !isRealClick(e)) return;
-                                e.stopPropagation();
-                                onSelectPhysical({ id: el.id, kind: 'element', type: el.type, label: el.label, x: el.x, y: el.y, w: el.w, h: el.h,
-                                  rotation: el.rotation, areaLabel: el.areaLabel, lineLabel: el.lineLabel, wcId: el.wcId, seatId: el.seatId, inferredFromArea: el.inferredFromArea });
-                              }}
-                              className={onSelectPhysical ? 'cursor-pointer' : undefined}
-                              style={{position: 'absolute', left:el.x, top:el.y, width:el.w, height:el.h, transform:`rotate(${el.rotation ?? 0}deg)`, display:el.hidden ? 'none' : undefined,
-                                outline: selectedPhysicalId === el.id ? '2px solid #2563EB' : undefined, outlineOffset: 2}}><PhysicalElementView
-                              key={el.id}
-                              el={{...el,x:0,y:0}}
-                              offsetX={0}
-                              offsetY={0}
-                              showDimensions={false}
-                            /></div>
+                            (() => {
+                              const type=el.type;
+                              // Architecture / auxiliary objects are background: not selectable in Monitor & Dispatch.
+                              return (
+                                <div key={el.id} data-layout-object={el.id} aria-hidden="true"
+                                  style={{position: 'absolute', left:el.x, top:el.y, width:el.w, height:el.h, transform:`rotate(${el.rotation ?? 0}deg)`, display:el.hidden ? 'none' : undefined, pointerEvents: 'none'}}>
+                                  <PhysicalElementView el={{...el, type, x:0, y:0}} offsetX={0} offsetY={0} showDimensions={false} />
+                                </div>
+                              );
+                            })()
                           );
                         })}
 
                         {activeFloorLayout.benches.map((bench) => {
+                          if(compositeRootIds.has(bench.id))return null;
                           const parentWc = wcMap.get(bench.wcId);
                           // Physical benches without a Workcenter mapping (digitised plans) are still drawn.
                           if (!parentWc && bench.wcId) return null;
@@ -1051,17 +1079,8 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                             return null;
                           }
                           return (
-                            <div key={bench.id} data-layout-object={bench.id}
-                              role="button" title={`Bàn ${bench.label} · ${bench.rows}×${bench.cols}`} aria-label={`Bàn ${bench.label}`}
-                              onClick={(e) => {
-                                if (!onSelectPhysical || !isRealClick(e)) return;
-                                e.stopPropagation();
-                                onSelectPhysical({ id: bench.id, kind: 'bench', type: 'BENCH', label: bench.label, x: bench.x, y: bench.y, w: bench.w, h: bench.h,
-                                  rotation: bench.rotation, lineLabel: bench.lineLabel, wcId: bench.wcId || undefined, rows: bench.rows, cols: bench.cols });
-                              }}
-                              className={onSelectPhysical ? 'cursor-pointer' : undefined}
-                              style={{position:'absolute',left:bench.x,top:bench.y,width:bench.w,height:bench.h,transform:`rotate(${bench.rotation ?? 0}deg)`,display:bench.hidden ? 'none' : undefined,
-                                outline: selectedPhysicalId === bench.id ? '2px solid #2563EB' : undefined, outlineOffset: 2}}><PhysicalBenchView
+                            <div key={bench.id} data-layout-object={bench.id} aria-hidden="true"
+                              style={{position:'absolute',left:bench.x,top:bench.y,width:bench.w,height:bench.h,transform:`rotate(${bench.rotation ?? 0}deg)`,display:bench.hidden ? 'none' : undefined,pointerEvents:'none'}}><PhysicalBenchView
                               key={bench.id}
                               bench={{...bench,x:0,y:0}}
                               offsetX={0}
@@ -1069,13 +1088,57 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                             /></div>
                           );
                         })}
-                      </>
+                      </WorkstationDetailContext.Provider>
                     )}
 
+                    {(showPhysicalLayer||showRuntimeLayer)&&(activeFloorLayout?.elements??[]).filter(el=>MACHINE_ELEMENT_TYPES.includes(el.type)&&!el.hidden).map(el=>{
+                      // Hosted operator Seat → operator overlay + Bags; a linked table Seat only supplies status / detail.
+                      const ownSid=operatorSeats.byMachine.get(el.id),sid=ownSid??operatorSeats.linkedOnly.get(el.id),linkedSeat=sid?seatById.get(sid):undefined;
+                      const seat=ownSid?linkedSeat:undefined;
+                      const machine=linkedSeat?.machineId?machineMap.get(linkedSeat.machineId):undefined,wc=el.wcId?wcMap.get(el.wcId):undefined;
+                      if(wc&&(collapsedWcs[wc.id]||wc.parentType==='LINE'&&collapsedLines[wc.parentId]))return null;
+                      const type=resolveMachineType(el.type,wc,machine),variant=variantForElementType(type),bounds=machinePresentation(variant,el,operatorSide(el as any),scale).bounds;
+                      if(!isBoxInViewport(el.x+bounds.x-40/scale,el.y+bounds.y-40/scale,bounds.w+80/scale,bounds.h+80/scale))return null;
+                      const wid=seat?.overlayWorkerId??seat?.workerId,match=seat&&(matchedSeatIds.has(seat.id)||matchedWcIds.has(seat.wcId)),eligible=seat&&isDispatchMode&&dispatchHasActiveSelection&&Boolean(dispatchMatchedSeatIds?.has(seat.id));
+                      return <MachineComponent key={el.id} id={el.id} variant={variant} x={el.x} y={el.y} w={el.w} h={el.h} rotation={el.rotation} side={operatorSide(el as any)}
+                        seatId={seat?.id} machineId={machine?.id} status={machineOnOff(machine?.runtimeStatus)} worker={wid?workerMap.get(wid):undefined} bagCount={seat?.bags.length??0}
+                        mode={isDispatchMode?'DISPATCH':'MONITOR'} scale={scale} zoomTier={zoomTier} motionEnabled={motionEnabled} showVisual={showPhysicalLayer} showRuntime={showRuntimeLayer}
+                        name={MACHINE_SHORT_NAME[type]??el.label} title={seat?`${el.label??MACHINE_SHORT_NAME[type]} · ${seat.code} · ${wid?workerMap.get(wid)?.fullName:'Chưa có người vận hành'} · ${seat.bags.length} Bag`:'Chưa mapping Seat / thiết bị'}
+                        selected={Boolean(seat&&selectedSeatId===seat.id)} dimmed={Boolean((hasActiveHighlightOrFilter&&!match)||(isDispatchMode&&dispatchHasActiveSelection&&!eligible))}
+                        pulsing={Boolean(seat&&pulsingTargetId===`seat:${seat.id}`)} highlighted={Boolean(eligible)} onSelect={seat?()=>onSelectSeat(seat):undefined}
+                        onSelectWorker={seat?()=>onSelectSeatResource?.(seat):undefined} onDrop={seat&&onDropOnSeat?e=>onDropOnSeat(seat,e):undefined}/>;
+                    })}
+                    {workstationOverlay}
+                    {(showPhysicalLayer||showRuntimeLayer)&&compositeRoots.map(root=>{
+                      if(root.hidden)return null;
+                      const wcId=String(root.config?.workstationWcId??''),wc=wcMap.get(wcId);
+                      if(isComposite(root)&&(!wc||collapsedWcs[wc.id]||wc.parentType==='LINE'&&collapsedLines[wc.parentId]))return null;
+                      const bounds=compositeBounds(root,workstationDocument!.objects);
+                      if(!isBoxInViewport(bounds.x,bounds.y,bounds.w,bounds.h))return null;
+                      const children=showRuntimeLayer?workstationDocument!.objects.filter(o=>o.parentId===root.id&&o.businessRef?.type==='SEAT'&&compositeRuntimeIds.has(o.businessRef.id)&&seatMap.has(o.businessRef.id)&&!o.hidden):[];
+                      return <div key={root.id} data-layout-object={root.id} style={{position:'absolute',left:root.x,top:root.y,zIndex:2,pointerEvents:'none'}}>
+                        <WorkstationDetailContext.Provider value={zoomTier==='SITE_OVERVIEW'||zoomTier==='UNIT_OVERVIEW'?'low':'full'}>
+                          <WorkstationBase object={root} seats={children} equipmentSeats={workstationDocument!.objects.filter(o=>o.parentId===root.id)} showTable={showPhysicalLayer} mode={isDispatchMode?'DISPATCH':'MONITOR'} renderSeat={child=>{
+                            const seat=seatMap.get(child.businessRef!.id)!;
+                            const workerId=seat.executionMode==='HUMAN_MACHINE'?seat.overlayWorkerId??seat.workerId:seat.workerId;
+                            const match=matchedSeatIds.has(seat.id)||matchedWcIds.has(seat.wcId)||(wc?.parentType==='LINE'&&matchedLineIds.has(wc.parentId));
+                            const eligible=isDispatchMode&&dispatchHasActiveSelection&&Boolean(dispatchMatchedSeatIds?.has(seat.id));
+                            // Production table position = Worker Seat only (capability registry): never a Machine Card.
+                            return <SeatCard seat={{...seat,x:0,y:0,layoutGeometry:{...seat.layoutGeometry!,rotation:0}}} worker={workerId?workerMap.get(workerId):undefined}
+                              machine={undefined} workerSeatOnly zoomTier={zoomTier} displayMode={displayMode} motionEnabled={motionEnabled}
+                              isSelected={selectedSeatId===seat.id} isDimmed={(hasActiveHighlightOrFilter&&!match)||(isDispatchMode&&dispatchHasActiveSelection&&!eligible)}
+                              isSearchMatch={hasActiveHighlightOrFilter&&match} isPulsing={pulsingTargetId===`seat:${seat.id}`}
+                              arrivalPulseKey={arrivalPulseMap[seat.id]??0} updatePulseKey={updatePulseMap[seat.id]??0} badgePulseKey={badgePulseMap[seat.id]??0} resourcePulseKey={resourcePulseMap[seat.id]??0}
+                              isTransferEndpoint={activeTransfer?.fromSeatId===seat.id?'SOURCE':activeTransfer?.toSeatId===seat.id?'DEST':null}
+                              isDispatchMode={isDispatchMode} isDispatchHighlighted={eligible} dispatchHint={dispatchHintMap?.[seat.id]}
+                              onDropOnSeat={onDropOnSeat} onSelectResource={onSelectSeatResource} onSelect={onSelectSeat}/>;
+                          }}/>
+                        </WorkstationDetailContext.Provider>
+                      </div>;
+                    })}
                     {/* Objects added from the Object Library in Builder (drawn above the physical layer) */}
-                    {activeFloorLayout?.extraObjects?.filter(o => !o.hidden).map(o => <div key={o.id} data-layout-object={o.id} role="button" title={o.label??o.typeId}
-                      onClick={e=>{if(!onSelectPhysical||!isRealClick(e))return;e.stopPropagation();onSelectPhysical({id:o.id,kind:'library',type:o.typeId,label:o.label,x:o.x,y:o.y,w:o.w,h:o.h,rotation:o.rotation,wcId:o.config?.mockWcId as string|undefined});}}
-                      style={{position:'absolute',left:o.x,top:o.y,width:o.w,height:o.h,transform:`rotate(${o.rotation}deg)`,cursor:'pointer'}}>{renderObjectSVG(o.typeId,o.w,o.h,o.label,o.config)}</div>)}
+                    {activeFloorLayout?.extraObjects?.filter(o => !o.hidden&&!compositeRootIds.has(o.id)).map(o => <div key={o.id} data-layout-object={o.id} aria-hidden="true" title={o.label??o.typeId}
+                      style={{position:'absolute',left:o.x,top:o.y,width:o.w,height:o.h,transform:`rotate(${o.rotation}deg)`,pointerEvents:'none'}}>{renderObjectSVG(o.typeId,o.w,o.h,o.label,o.config)}</div>)}
 
                     {showResourceLayer &&
                       lines.map((line) => {
@@ -1205,11 +1268,12 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                       const isWcCollapsed = Boolean(collapsedWcs[wc.id]);
                       const wcH = isWcCollapsed ? 76 : wcBox.h;
 
-                      if (!isBoxInViewport(wcBox.x, wcBox.y, wcBox.w, wcH)) {
+                      const wcSeats = seatsByWcId.get(wc.id) ?? [];
+                      // Independent workstation Seats can sit outside the original WC frame after an edit.
+                      if (!isBoxInViewport(wcBox.x, wcBox.y, wcBox.w, wcH) &&
+                          (isWcCollapsed || !wcSeats.some(s=>isBoxInViewport(wcBox.x+s.x,wcBox.y+s.y,44,44)))) {
                         return null;
                       }
-
-                      const wcSeats = seatsByWcId.get(wc.id) ?? [];
                       let onCount = 0;
                       let wcTotalBags = 0;
                       let anySeatMatched = false;
@@ -1247,7 +1311,7 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                           }}
                           className={`absolute rounded transition-[opacity,background-color,border-color] duration-300 pointer-events-none ${
                             showResourceLayer || effectiveHeatmapVisible
-                              ? selectedWcId === wc.id
+                              ? selectedWcId === wc.id && !selectedSeatId
                                 ? 'border-[1.5px] border-blue-500 bg-blue-50/10'
                                 : wc.parentType === 'UNIT'
                                 ? 'border border-dashed border-teal-500/50 bg-teal-50/10'
@@ -1286,8 +1350,8 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                                   <ChevronDown className="w-3 h-3" />
                                 )}
                               </button>
-                              <span className="font-mono-tabular font-semibold text-slate-900">
-                                {wc.code}
+                              <span className="font-semibold text-slate-900">
+                                {wcShortName(wc)}
                               </span>
                               <span className="font-mono-tabular text-slate-500">
                                 {effectiveHeatmapVisible
@@ -1317,6 +1381,7 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                             showRuntimeLayer && (
                               <div className="relative w-full h-full pointer-events-none">
                                 {wcSeats.map((seat) => {
+                                  if (machineBoundSeatIds.has(seat.id)||compositeRuntimeIds.has(seat.id)) return null;
                                   const absSeatX = wcBox.x + seat.x;
                                   const absSeatY = wcBox.y + seat.y;
                                   if (!isBoxInViewport(absSeatX, absSeatY, 44, 44)) {
@@ -1359,10 +1424,11 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
 
                                   return (
                                     <div key={seat.id} className="pointer-events-auto">
-                                      <SeatCard
+                                      {/* Independent Seat object = Worker Seat (capability registry); machines are drawn only by Machine Components. */}<SeatCard
                                         seat={seat}
                                         worker={worker}
-                                        machine={machine}
+                                        machine={undefined}
+                                        workerSeatOnly
                                         zoomTier={zoomTier}
                                         displayMode={displayMode}
                                         motionEnabled={motionEnabled}
@@ -1707,6 +1773,16 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                         />
                       </label>
                       <label className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-slate-50 cursor-pointer">
+                        <span className="text-slate-700">Đường đi</span>
+                        <input
+                          type="checkbox"
+                          aria-label="Đường đi"
+                          checked={showNavigationLayer}
+                          onChange={(e) => setShowNavigationLayer(e.target.checked)}
+                          className="rounded border-slate-300"
+                        />
+                      </label>
+                      <label className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-slate-50 cursor-pointer">
                         <span className="text-slate-700">Khung Line / Workcenter</span>
                         <input
                           type="checkbox"
@@ -1805,6 +1881,18 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                   }`}
                 >
                   Mặt bằng
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowNavigationLayer((v) => !v)}
+                  aria-pressed={showNavigationLayer}
+                  className={`px-1.5 py-0.5 rounded transition-colors ${
+                    showNavigationLayer
+                      ? 'bg-slate-100 text-slate-900 font-medium'
+                      : 'text-slate-400 hover:text-slate-700'
+                  }`}
+                >
+                  Đường đi
                 </button>
                 <button
                   type="button"

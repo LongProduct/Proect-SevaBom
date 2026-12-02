@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-02T04:54:13.001Z",
+  "results": [
+    {
+      "name": "Migrate every G/L1/L2 workstation; preserve every original position, identity, mapping and runtime",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeated migration/reload does not duplicate Seats or change ids",
+      "status": "PASS"
+    },
+    {
+      "name": "Move/resize/rotate a workstation transforms independent Seats atomically and preserves runtime",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate/paste detach all Seat, WC, worker responsibility and WIP identities",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing-table Seat reduction blocks Worker, Machine and Bag custody; repeated sync keeps unique Seats",
+      "status": "PASS"
+    },
+    {
+      "name": "Per-side Seat identities survive A-side count changes without shifting B-side mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "IN/ON/OFF/OUT state machine guards individual Bag custody, active sibling, absence and invalid mapping",
+      "status": "PASS"
+    }
+  ],
+  "counts": [
+    {
+      "floor": "fl-hcm-a-g",
+      "workstations": 42,
+      "production": 42,
+      "linkedSeats": 81,
+      "seats": 330
+    },
+    {
+      "floor": "fl-hcm-a-1",
+      "workstations": 92,
+      "production": 83,
+      "linkedSeats": 381,
+      "seats": 409
+    },
+    {
+      "floor": "fl-hcm-a-l2",
+      "workstations": 68,
+      "production": 57,
+      "linkedSeats": 364,
+      "seats": 409
+    }
+  ]
+}

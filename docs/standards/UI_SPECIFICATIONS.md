@@ -288,3 +288,29 @@ default off. Search does not hide rows unless this option is explicitly enabled.
 No changes to 36px rows, header/body geometry, selection colors or existing table
 interactions. Full parsing/matching/completeness rules and public APIs have one source:
 [Shared Multi-value Search](../components/SHARED_COMPONENTS.md#shared-multi-value-search--search-multi--2026-12-01).
+
+## Person Cell Display — PERSON-DISPLAY / 2026-12-02
+
+`person`, `createdby`, `modifiedby`: **Avatar + [MSNV] - Họ và tên**, read-only.
+The complete data/legacy/query contract has one source:
+[Shared Person Cell](../components/SHARED_COMPONENTS.md#shared-person-cell--person-display--2026-12-02).
+
+| Element | Actual shared UI rule |
+| --- | --- |
+| Data row / body cell | Fixed 36px; existing typography, padding and density |
+| Avatar slot / image | 25×25px, circular, image object-fit cover; never a row number |
+| Avatar fallback | Existing initials surface; Unicode name letters only; shared silhouette when no letters |
+| Avatar → identity gap | Existing 7px `.person-cell` gap |
+| Employee ID | Brackets retain original source string / leading zeroes; code stays visible ahead of name |
+| Separator | Literal ` - ` only when both code and name exist |
+| Name | Same horizontal row; flexible region; single line + ellipsis first |
+| Extremely narrow column | Keep 25px avatar; code ellipsis only when code itself cannot fit; full preview/copy |
+| Created/Modified system icon | Existing 12px icon retained; no change to header icons |
+| Empty identity | Existing `—`; no fake employee or empty brackets |
+| Expanded Preview | Same actual cell width; typed avatar retained; identity wraps; existing smart up/down/internal scroll |
+
+No change to Group Cell, Text Cell, table engine density, global tokens or page layout.
+Real/broken/missing photos use the same reserved slot and cannot shift adjacent content.
+Conditional Formatting changes backgrounds only; selection and active borders retain
+priority. Resize/adaptive widths/pins/hide/show/virtualization use actual cell geometry.
+Regression includes 72/120/180/700px widths, row 36px and full-value copy/filter/search.

@@ -797,3 +797,74 @@ before search; search is not authorization.
 Fresh browser results and machine timings: `tests/multi-value-search-results.json`.
 See [Search report](../reports/MULTI_VALUE_SEARCH_REPORT.md) and
 `tests/multi-value-search.cjs` for actual clipboard, pagination and partial-source cases.
+
+## Shared Person Cell — PERSON-DISPLAY / 2026-12-02
+
+Applies to schema types `person`, `createdby`, `modifiedby` in the existing shared
+renderer. Labels such as Người phụ trách / Công nhân / Người khai báo do not change
+this contract. `group`, ordinary `text` and page-specific business data are excluded.
+
+### Data contract and compatibility
+
+Canonical value (employee identity is source data, not a row ordinal):
+
+```js
+{ employeeId: '00521', fullName: 'Nguyễn Văn An', avatarUrl: '/avatars/demo.jpg' }
+```
+
+- `src/shared-person.js` exposes stateless `SEVAGO_PERSON.isType`, `normalize`,
+  `format`, `terms`, `initials` and `render`; `build.py` loads it before the existing grid.
+- Supported aliases: `employeeCode` / `msnv` / `code`; `name`; `avatar`.
+  Generic object `id` is deliberately not inferred to be MSNV.
+- Preserve IDs as strings. A numeric upstream ID cannot recover already-lost leading
+  zeroes; the renderer never pads/generates a code or substitutes a record ID.
+- Complete identity formats as **`[00521] - Nguyễn Văn An`**. Code-only becomes
+  `[00521]`; name-only remains its actual name; no identity becomes the existing `—`.
+  An orphan avatar without identity is empty, not an invented employee.
+- Legacy plain strings remain name/label-only. Explicit `[MSNV] - Name` strings are
+  parsed; no MSNV is guessed from a plain name or a digit-only legacy label.
+- The old `tenKH` fixed brand-avatar exception is removed for Person cells. Avatar
+  now comes from the actual Person value, never a global/static substitute.
+
+### Display, fallback and preview
+
+Use one 25×25px circular avatar slot with the existing avatar/fallback surface.
+A real per-record image overlays initials derived only from supplied name letters;
+without letters use the shared person silhouette. Digits/row numbers never become
+initials. A delegated captured image-error handler hides a broken photo to reveal
+that same fallback; image loading/error does not change geometry.
+
+Avatar → `[MSNV]` → ` - ` → full name occupy one line. Name flexes/ellipsizes first;
+code retains its intrinsic width while space permits. If even avatar + code cannot
+fit (for example a 72px cell with 18px horizontal padding), code ellipsis is the last
+resort; do not overflow into adjacent cells, shrink the avatar, invent a shorter ID,
+change minimum column width or increase row height. Preview/copy retain full data.
+
+Smart Expanded Cell Preview uses the same typed avatar/identity renderer, exact
+source-cell width, wrapped name/code, existing body-viewport positioning and max-height
+configuration. Overflow detection includes a name reduced to zero visible width.
+Active row/cell, selection colors and read-only behavior remain those of the grid.
+
+### Query, clipboard and configuration
+
+- `raw()` uses the same `SEVAGO_PERSON.format` for Search, full cell/range/column copy,
+  CSV, grouping and label-based sort. No `[object Object]` text or avatar URL is copied.
+- Search includes source employee ID and name. Single Search retains substring rules;
+  multi-value Search matches employee ID exactly and permits name matching. Explicit
+  schema `searchMatch` / `identifier` policy remains authoritative.
+- Person equality/membership accepts the supplied ID, name or complete formatted label;
+  contains operates on the complete label. Filter/formatting choice lists
+  derive canonical labels from values. Old scalar saved conditions remain usable.
+- Empty identity matches Empty. Sorting compares canonical labels unless a schema
+  comparator is supplied. Conditional Formatting uses the same typed match function.
+- Saved Views store configuration, not Person records/photos. No schema keys, page
+  identities, source records or business permissions are changed by this migration.
+
+Demo fixtures in `src/modules/playground-data.js` contain fictional string IDs,
+Vietnamese names, reused local demo portraits, missing/broken photos, missing identity
+parts and long names for all three Person types. Business-page sources remain intact;
+name-only existing pages intentionally do not acquire fabricated employee IDs.
+
+Fresh acceptance: `tests/person-cell.cjs` / `tests/person-cell-results.json`.
+See [UI specification](../standards/UI_SPECIFICATIONS.md#person-cell-display--person-display--2026-12-02)
+and [feature checklist](../master-table/MASTER_TABLE_CHECKLIST.md#person-display--shared-person-cell--2026-12-02).

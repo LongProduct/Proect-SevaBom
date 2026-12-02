@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-02T04:51:45.538386+00:00",
+  "checkpoint": "/tmp/sevago-workstation-functional-20261202-112743",
+  "protectedFilesUnchanged": {
+    "src/modules/factory-monitor-2/src/components/object-library/MachineV2.tsx": true,
+    "src/modules/factory-monitor-2/src/components/object-library/machineV2Assets.ts": true,
+    "src/modules/factory-monitor-2/src/components/MachineSeatNode.tsx": true,
+    "src/modules/factory-monitor-2/src/utils/machineTypes.ts": true,
+    "src/grid.css": true,
+    "src/grid.js": true,
+    "src/shared-person.js": true,
+    "/Users/longho04157/Documents/Project SEVA BOM/src/modules/factory-monitor.css": true
+  },
+  "unrelatedPreexistingChanges": []
+}

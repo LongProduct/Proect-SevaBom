@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Cog, Plus, UserPlus } from 'lucide-react';
+import { Cog, Plus } from 'lucide-react';
 import {
   DisplayMode,
   Machine,
@@ -13,6 +13,7 @@ import {
   getSeatStatusVisual,
 } from '../utils/vietnameseSearch';
 import { MachineIllustration2D, WorkerAvatar } from './ResourceVisuals';
+import { machineOnOff } from '../utils/machineTypes';
 
 interface SeatCardProps {
   seat: Seat;
@@ -36,6 +37,10 @@ interface SeatCardProps {
   onDropOnSeat?: (seat: Seat, e: React.DragEvent<HTMLDivElement>) => void;
   onSelectResource?: (seat: Seat) => void;
   onSelect: (seat: Seat) => void;
+  /** The machine of this HUMAN_MACHINE Seat is drawn by its own V2 machine component next to the chair. */
+  machineDrawnSeparately?: boolean;
+  /** Capability registry: the position is a Worker Seat (table / standalone) — never draws a machine glyph or machine status. */
+  workerSeatOnly?: boolean;
 }
 
 /**
@@ -67,6 +72,8 @@ export const SeatCard: React.FC<SeatCardProps> = React.memo(({
   onDropOnSeat,
   onSelect,
   onSelectResource,
+  machineDrawnSeparately = false,
+  workerSeatOnly = false,
 }) => {
   const [hovered, setHovered] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -75,8 +82,10 @@ export const SeatCard: React.FC<SeatCardProps> = React.memo(({
 
   const isInactiveConfig = seat.configStatus === 'INACTIVE';
   const isDraftConfig = seat.configStatus === 'DRAFT';
-  const isMachineMode = seat.executionMode === 'HUMAN_MACHINE';
+  // When the machine has its own drawing, the Seat shows only the operator (no second machine glyph).
+  const isMachineMode = seat.executionMode === 'HUMAN_MACHINE' && !machineDrawnSeparately && !workerSeatOnly;
   const isEmptyResource = isMachineMode ? !machine : !worker;
+  const machineIsOn = machineOnOff(machine?.runtimeStatus) === 'ON';
 
   const elapsedSeconds = primaryBag
     ? primaryBag.status === 'PAUSE'
@@ -257,17 +266,13 @@ export const SeatCard: React.FC<SeatCardProps> = React.memo(({
           }`}
         >
           {isEmptyResource ? (
-            isDispatchMode ? (
-              <Plus className="w-4 h-4 text-sky-600" />
-            ) : (
-              <UserPlus className="w-3.5 h-3.5 text-slate-400" />
-            )
+            <Plus className={`w-4 h-4 ${isDispatchMode ? 'text-sky-600' : 'text-slate-400'}`} />
           ) : isMachineMode ? (
             <MachineIllustration2D
               machine={machine}
               hintText={`${wcHint(seat)}`}
-              isRunning={effectiveStatus === 'ON'}
-              isSetup={effectiveStatus === 'SETUP'}
+              isRunning={machineIsOn}
+              isSetup={false}
               className="w-5 h-5"
             />
           ) : worker ? (
@@ -288,7 +293,7 @@ export const SeatCard: React.FC<SeatCardProps> = React.memo(({
           )}
 
           {/* Bag Count Indicator */}
-          {displayMode !== 'PHYSICAL_LAYOUT' && (seat.bags.length > 0 || !isEmptyResource) && (
+          {displayMode !== 'PHYSICAL_LAYOUT' && seat.bags.length > 0 && (
             <span
               key={`u-badge-${badgePulseKey}`}
               style={{
@@ -410,30 +415,14 @@ export const SeatCard: React.FC<SeatCardProps> = React.memo(({
           >
             {/* Visual Content: Empty Placeholder vs Machine 2D Illustration vs Worker Avatar */}
             {isEmptyResource ? (
-              <div className="flex flex-col items-center justify-center">
-                {isDispatchMode ? (
-                  <>
-                    <Plus className="w-3.5 h-3.5 text-sky-600" />
-                    <span className="text-[7px] font-semibold text-sky-700 leading-none mt-0.5">
-                      Gán
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <UserPlus className="w-3.5 h-3.5 text-slate-400" />
-                    <span className="text-[7px] font-mono-tabular text-slate-400 leading-none mt-0.5">
-                      Trống
-                    </span>
-                  </>
-                )}
-              </div>
+              <Plus aria-label="Vị trí trống" className={`w-4 h-4 ${isDispatchMode ? 'text-sky-600' : 'text-slate-400'}`} />
             ) : isMachineMode ? (
               <div className="relative flex items-center justify-center">
                 <MachineIllustration2D
                   machine={machine}
                   hintText={wcHint(seat)}
-                  isRunning={effectiveStatus === 'ON'}
-                  isSetup={effectiveStatus === 'SETUP'}
+                  isRunning={machineIsOn}
+                  isSetup={false}
                   className="w-[22px] h-[22px]"
                 />
                 {showMachineGear && (
@@ -478,8 +467,8 @@ export const SeatCard: React.FC<SeatCardProps> = React.memo(({
               />
             )}
 
-            {/* Bag Count Badge (bottom-right) */}
-            {displayMode !== 'PHYSICAL_LAYOUT' && (
+            {/* Bag Count Badge (bottom-right) — hidden when the Seat holds no Bag */}
+            {displayMode !== 'PHYSICAL_LAYOUT' && seat.bags.length > 0 && (
               <span
                 key={`badge-${badgePulseKey}`}
                 style={{
@@ -499,37 +488,6 @@ export const SeatCard: React.FC<SeatCardProps> = React.memo(({
             )}
           </div>
 
-          {/* LINE_WC Compact Code Pill (Employee Code / Machine Code) */}
-          {zoomTier === 'LINE_WC' && !isEmptyResource && (
-            <div className="pointer-events-none absolute top-[41px] left-1/2 -translate-x-1/2 whitespace-nowrap px-1 py-px rounded bg-white/95 border border-slate-200/90 text-[8px] font-mono-tabular font-semibold text-slate-700 leading-none shadow-2xs">
-              {primaryResourceCode}
-            </div>
-          )}
-
-          {/* SEAT_DETAIL Micro-Callout Tag (at deep zoom >= 118%) */}
-          {zoomTier === 'SEAT_DETAIL' && displayMode !== 'PHYSICAL_LAYOUT' && (
-            <div className="pointer-events-none absolute top-full mt-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.5 rounded bg-white/95 border border-slate-200 shadow-xs text-[9px] font-mono-tabular text-slate-800 flex items-center gap-1">
-              <span className="font-semibold">
-                {primaryResourceCode}
-                {isMachineMode && worker ? `+${worker.code.replace('SVG-', '')}` : ''}
-              </span>
-              {primaryBag && (
-                <>
-                  <span className="text-slate-300">·</span>
-                  <span
-                    style={{ color: visual.textColor }}
-                    className="font-semibold transition-colors duration-300"
-                  >
-                    {visual.shortLabel}
-                  </span>
-                  <span className="text-slate-300">·</span>
-                  <span className="inline-block min-w-[34px] text-right">
-                    {formatElapsed(elapsedSeconds)}
-                  </span>
-                </>
-              )}
-            </div>
-          )}
         </div>
       )}
 

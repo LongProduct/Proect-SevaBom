@@ -129,7 +129,7 @@ export function resolveObjectStateVisual(
   }
 }
 
-export type ObjectCatalogGroup = 'ARCHITECTURE' | 'EQUIPMENT' | 'FURNITURE' | 'RUNTIME';
+export type ObjectCatalogGroup = 'ARCHITECTURE' | 'NAVIGATION' | 'EQUIPMENT' | 'FURNITURE' | 'RUNTIME';
 
 export interface ObjectCatalogItem {
   id: string;
@@ -137,6 +137,10 @@ export interface ObjectCatalogItem {
   layer: ObjectLayerCategory;
   /** Library panel group (Architecture / Equipment / Furniture / Runtime). */
   group?: ObjectCatalogGroup;
+  /** Machine Library V2 category (HTJ – Sản xuất vàng, Gia công, …) for machine components. */
+  machineCategory?: string;
+  /** Business capability: what the object can carry at runtime (Seat, Machine, WIP, Supervisor). */
+  capability?: 'PRODUCTION_WORKSTATION' | 'MACHINE_EQUIPMENT' | 'WIP_STORAGE' | 'MANAGEMENT' | 'SUPPORT';
   defaultWidth: number;
   defaultHeight: number;
   summary: string;

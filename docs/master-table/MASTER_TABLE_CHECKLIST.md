@@ -248,3 +248,29 @@ Fresh evidence: `tests/multi-value-search.cjs` and `tests/multi-value-search-res
 (repository-relative paths); [report](../reports/MULTI_VALUE_SEARCH_REPORT.md).
 Prior notes describing Search as highlight-only remain historical; optional result
 filtering is now an explicit menu choice, with highlight-only still the default.
+
+## PERSON-DISPLAY — Shared Person Cell / 2026-12-02
+
+Scope GLOBAL_SHARED; types Person / Created By / Modified By only. Configuration/data
+contract: [Shared Person Cell](../components/SHARED_COMPONENTS.md#shared-person-cell--person-display--2026-12-02).
+
+| Acceptance | Status / fresh evidence |
+| --- | --- |
+| Avatar + `[MSNV] - Full Name`, source string IDs with leading zeroes | PASS — person-cell suite |
+| Per-record photo, Unicode name initials, generic-person fallback, broken-photo recovery | PASS — no row number fallback |
+| Name ellipsis before code, avatar retained; 72/120/180/700px, rows 36px | PASS |
+| Missing code/name/identity and legacy formatted/plain strings without fabrication | PASS |
+| Same-width typed Smart Preview, including a name with zero visible width | PASS |
+| Search by name/ID; multi-ID exactness; no object serialization | PASS |
+| Typed filter equality/membership/contains/empty and option labels | PASS |
+| Cell/range/column full-value copy | PASS |
+| Sort/group/Conditional Formatting/Saved View integration | PASS |
+| Manual resize/Auto Fit/keyboard/pins/virtualization/refresh | PASS |
+| Group and ordinary Text remain excluded | PASS |
+| Complete Component fixtures and missing-data/photo edge cases | PASS |
+| Upstream API employee identity completeness | UNVERIFIED — no Production API changed |
+
+Runner and fresh results: `tests/person-cell.cjs`, `tests/person-cell-results.json`.
+Developer handoff: `docs/handoff/SEVAGO_Master_Table_Handoff.html` has matching Person
+rules/checklist entries and embeds the newly built current app. Existing Dev tick
+state remains identity-keyed; newly added checklist entries start unchecked.

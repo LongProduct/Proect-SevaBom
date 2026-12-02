@@ -27,6 +27,8 @@ import {
 } from '../../types/mes';
 
 interface FactoryV2HeaderProps {
+  /** Site / Building / Floor are chosen in the Global Header Production Scope (embedded host). */
+  hideScopeSelectors?: boolean;
   sites: Site[];
   buildings: Building[];
   buildingFloors: Floor[];
@@ -60,6 +62,7 @@ interface FactoryV2HeaderProps {
 }
 
 export const FactoryV2Header: React.FC<FactoryV2HeaderProps> = ({
+  hideScopeSelectors = false,
   sites,
   buildings,
   buildingFloors,
@@ -125,7 +128,7 @@ export const FactoryV2Header: React.FC<FactoryV2HeaderProps> = ({
   };
 
   return (
-    <header className="bg-white border-b border-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
+    <header className="relative z-50 bg-white border-b border-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
       {/* Left: Explorer Toggle + Title + Unified Scope Group (Site · Building · Floor) */}
       <div className="flex flex-wrap items-center gap-2.5 min-w-0">
         {pageMode === 'MONITOR' && !isObjectLibraryOpen && (
@@ -148,6 +151,7 @@ export const FactoryV2Header: React.FC<FactoryV2HeaderProps> = ({
           Layout nhà máy 2
         </h1>
 
+        {!hideScopeSelectors && <>
         <div className="h-4 w-px bg-slate-200 hidden sm:block shrink-0" />
 
         {/* Unified Scope Selection Group: Site · Building · Floor */}
@@ -198,6 +202,7 @@ export const FactoryV2Header: React.FC<FactoryV2HeaderProps> = ({
             ))}
           </select>
         </div>
+        </>}
       </div>
 
       {/* Right: 3 Operating Modes + Mode-Contextual Actions + Demo Settings + Fullscreen */}

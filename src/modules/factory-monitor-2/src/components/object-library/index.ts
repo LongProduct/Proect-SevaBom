@@ -1,4 +1,11 @@
+import { NAV_LIBRARY } from '../../utils/navigation';
 import { ObjectCatalogGroup, ObjectCatalogItem } from './types';
+import { MACHINE_V2_CATALOG } from './machineV2Assets';
+import { MACHINE_LIBRARY_VARIANT } from './MachineV2';
+import { WORKSTATION_V2_CATALOG } from './WorkstationV2';
+import { WORKSTATION_REGISTRY, compositeGeometry,WORKSTATION_COMPONENT_REGISTRY,specialGeometry,type SpecialParameters,type SpecialWorkstationKind } from '../../utils/workstationRegistry';
+export { WORKSTATION_REGISTRY,WORKSTATION_COMPONENT_REGISTRY } from '../../utils/workstationRegistry';
+export { WorkstationBase } from './WorkstationBase';
 
 export * from './types';
 export { ObjectFrame } from './ObjectFrame';
@@ -14,38 +21,28 @@ export {
   ZoneObject,
 } from './PhysicalObjects';
 export {
-  SingleWorkbenchObject,
-  DoubleWorkbenchObject,
-  AssemblyBenchObject,
-  LaserMachineObject,
-  PUKMachineObject,
-  PolishingMachineObject,
-  CastingMachineObject,
-  SupervisorDeskObject,
-  BagStorageRackObject,
 } from './ProductionObjects';
 export {
   RoomContainerObject,
   EmergencyExitObject,
   RestroomObject,
   DirectionalAisleObject,
-  AmanoObject,
-  FurnaceObject,
-  DryingUnitObject,
-  UltrasonicUnitObject,
-  SprayStationObject,
-  MixingUnitObject,
-  HotWaterTankObject,
-  OverflowTankObject,
-  StorageTankObject,
-  BombCageObject,
-  CuttingStationObject,
-  GenericMachineObject,
-  TransferTableObject,
-  SortingTableObject,
-  QCWorkbenchObject,
-  PackingTableObject,
 } from './FactoryFloorObjects';
+export {
+  MachineV2Object, MACHINE_LIBRARY_VARIANT,
+  HtjCncObject, HtjWireChainObject, WireDrawingObject, RollingMillObject, WireWelderObject, FormingMachineObject,
+  LaserMachineObject, PUKMachineObject, PolishingMachineObject, CuttingMachineObject,
+  CastingMachineObject, WaxInjectorObject, ResinPrinterObject,
+  UltrasonicUnitObject, SprayStationObject, MixingUnitObject, FurnaceObject, DryingUnitObject,
+  HotWaterTankObject, OverflowTankObject, StorageTankObject, AmanoObject, BombCageObject, GenericMachineObject,
+} from './MachineV2';
+export { MACHINE_V2_CATALOG } from './machineV2Assets';
+export {
+  WorkstationV2Object, WORKSTATION_V2_CATALOG, WORKSTATION_KIND_BY_ID, CAPABILITY_LABEL, WorkstationDetailContext,
+  SingleWorkbenchObject, DoubleWorkbenchObject, AssemblyBenchObject, SupervisorDeskObject, BagStorageRackObject,
+  CuttingStationObject, TransferTableObject, SortingTableObject, QCWorkbenchObject, PackingTableObject,
+} from './WorkstationV2';
+export type { ObjectCapability, WorkstationKind, WorkstationParams } from './WorkstationV2';
 export { renderLibraryObject, LibraryObjectBox } from './renderLibraryObject';
 export {
   WorkerAvatarObject,
@@ -297,4 +294,44 @@ const GROUP_BY_ID: Record<string, ObjectCatalogGroup> = {
 };
 for (const item of OBJECT_CATALOG) {
   item.group ??= GROUP_BY_ID[item.id] ?? (item.layer === 'PHYSICAL' ? 'ARCHITECTURE' : item.layer === 'RUNTIME' ? 'RUNTIME' : 'EQUIPMENT');
+}
+
+/**
+ * Machine Library V2: exactly 24 machine components. Existing catalog ids keep
+ * their id (Layouts and Builder objects reference them); missing ones are added.
+ */
+for (const m of MACHINE_V2_CATALOG) {
+  const id = Object.keys(MACHINE_LIBRARY_VARIANT).find((k) => MACHINE_LIBRARY_VARIANT[k] === m.variant)!;
+  const existing = OBJECT_CATALOG.find((c) => c.id === id);
+  const patch = { name: m.name, group: 'EQUIPMENT' as const, machineCategory: m.group, summary: `${m.group} · Motion: ${m.motion}.` };
+  if (existing) Object.assign(existing, patch);
+  else OBJECT_CATALOG.push({ id, layer: 'PRODUCTION', defaultWidth: 72, defaultHeight: 75, ...patch });
+}
+// "Bàn cắt ru" is a workbench (furniture), distinct from the V2 "Máy cắt ru" machine.
+const cuttingBench = OBJECT_CATALOG.find((c) => c.id === 'cutting-station');
+if (cuttingBench) Object.assign(cuttingBench, { name: 'Bàn cắt ru', group: 'FURNITURE' as const });
+// Keep machines in the approved V2 catalogue order.
+const machineOrder = MACHINE_V2_CATALOG.map((m) => Object.keys(MACHINE_LIBRARY_VARIANT).find((k) => MACHINE_LIBRARY_VARIANT[k] === m.variant)!);
+const machines = machineOrder.map((id) => OBJECT_CATALOG.find((c) => c.id === id)!);
+for (const m of machines) OBJECT_CATALOG.splice(OBJECT_CATALOG.indexOf(m), 1);
+OBJECT_CATALOG.splice(OBJECT_CATALOG.findIndex((c) => c.layer === 'RUNTIME'), 0, ...machines);
+
+/** Workstation Library V2: the 10 production furniture components (names + capability). */
+for (const w of WORKSTATION_V2_CATALOG) {
+  const item = OBJECT_CATALOG.find((c) => c.id === w.id);
+  if (item) Object.assign(item, { name: w.name, group: 'FURNITURE' as const, capability: w.capability, summary: `${w.note}` });
+  if(item){const entry=WORKSTATION_COMPONENT_REGISTRY[w.id],d=entry.production?compositeGeometry(WORKSTATION_REGISTRY[w.id].defaults):specialGeometry(entry.defaults as SpecialParameters,w.kind as SpecialWorkstationKind);Object.assign(item,{defaultWidth:d.w,defaultHeight:d.h,summary:entry.production?'Composite V3.2 · Seat & dụng cụ theo từng vị trí':'Composite V3.2 · Vị trí quản lý / Storage Slots · không tạo Seat sản xuất'});}
+}
+/** Flexible Machine Grid V3.1 (Machine Cluster): an Equipment structure reusing the 24 machine assets. */
+OBJECT_CATALOG.splice(OBJECT_CATALOG.findIndex((c) => c.layer === 'RUNTIME'), 0, {
+  id: 'machine-grid', layer: 'PRODUCTION', name: 'Cụm máy (Grid)', group: 'EQUIPMENT', capability: 'MACHINE_EQUIPMENT',
+  defaultWidth: 336, defaultHeight: 84,
+  summary: 'Flexible Machine Grid V3.1 · tạo ô trước, đặt từng loại máy (24 Machine Assets) vào ô; mỗi máy độc lập.',
+});
+/** Factory Navigation Layer V2: eight parametric navigation components. */
+for (const n of NAV_LIBRARY) OBJECT_CATALOG.push({ id: n.id, layer: 'PHYSICAL', name: n.name, group: 'NAVIGATION', defaultWidth: n.w, defaultHeight: n.h, summary: n.summary });
+const AUX_EQUIPMENT = new Set(['hot-water-tank', 'overflow-tank', 'storage-tank', 'amano', 'bomb-cage']);
+for (const item of OBJECT_CATALOG) {
+  item.capability ??= item.machineCategory ? (AUX_EQUIPMENT.has(item.id) ? 'SUPPORT' : 'MACHINE_EQUIPMENT')
+    : item.layer === 'RUNTIME' ? undefined : 'SUPPORT';
 }

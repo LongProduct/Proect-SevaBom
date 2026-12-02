@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  BarChart3,
   ChevronDown,
   ChevronUp,
   Search,
@@ -99,7 +98,6 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
   const [searchOpen, setSearchOpen] = useState(false);
   const [highlightedIdx, setHighlightedIdx] = useState(0);
   const [advOpen, setAdvOpen] = useState(false);
-  const [kpiDetailsOpen, setKpiDetailsOpen] = useState(false);
 
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -210,92 +208,7 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
 
   return (
     <div className="bg-white border-b border-slate-200 shrink-0">
-      {/* Row 1: Ultra-compact single-line KPI Summary + Expandable Distribution */}
-      <div className="px-4 py-1.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-600">
-          <span className="font-mono-tabular">
-            <strong className="text-slate-900">
-              {statusCounts.ON + statusCounts.SETUP}/{activeSeats.length}
-            </strong>{' '}
-            Seat chạy
-          </span>
-          <span className="text-slate-300" aria-hidden="true">·</span>
-          <span className="font-mono-tabular">
-            <strong className="text-slate-900">{effectiveLines.length}</strong> Line ·{' '}
-            <strong className="text-slate-900">{effectiveWcs.length}</strong> WC
-          </span>
-          <span className="text-slate-300 hidden sm:inline" aria-hidden="true">·</span>
-          <span className="font-mono-tabular hidden sm:inline">
-            <strong className="text-slate-900">{workingWorkers}</strong> NV làm
-          </span>
-          <span className="text-slate-300 hidden md:inline" aria-hidden="true">·</span>
-          <span className="font-mono-tabular hidden md:inline">
-            <strong className="text-slate-900">{runningMachines}/{isEmptyScenario ? 0 : machines.length}</strong> Máy
-          </span>
-          <span className="text-slate-300 hidden lg:inline" aria-hidden="true">·</span>
-          <span className="font-mono-tabular hidden lg:inline">
-            <strong className="text-slate-900">{totalParentBags}</strong> Bag ({totalChildBags} con)
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <div className="hidden xl:flex items-center gap-2.5 text-[11px] font-mono-tabular text-slate-600">
-            <span>
-              <span className="text-green-700 font-semibold">ON</span> {statusCounts.ON}
-            </span>
-            <span>
-              <span className="text-blue-700 font-semibold">SETUP</span> {statusCounts.SETUP}
-            </span>
-            <span>
-              <span className="text-amber-600 font-semibold">IN</span> {statusCounts.IN}
-            </span>
-            <span>
-              <span className="text-orange-600 font-semibold">OFF</span> {statusCounts.OFF}
-            </span>
-            <span>
-              <span className="text-slate-600 font-semibold">OUT</span> {statusCounts.OUT}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setKpiDetailsOpen((v) => !v)}
-            className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
-          >
-            <BarChart3 className="w-3 h-3" />
-            <span>Tỷ trọng</span>
-            {kpiDetailsOpen ? (
-              <ChevronUp className="w-3 h-3" />
-            ) : (
-              <ChevronDown className="w-3 h-3" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {kpiDetailsOpen && (
-        <div className="px-4 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11px]">
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-slate-500">Phân bổ trạng thái Seat:</span>
-            <div className="w-64 h-2 bg-slate-200 rounded-sm overflow-hidden flex">
-              {effectiveSeats.length > 0 && (
-                <>
-                  <div style={{ width: `${(statusCounts.ON / effectiveSeats.length) * 100}%` }} className="bg-green-600 h-full" />
-                  <div style={{ width: `${(statusCounts.SETUP / effectiveSeats.length) * 100}%` }} className="bg-blue-600 h-full" />
-                  <div style={{ width: `${(statusCounts.IN / effectiveSeats.length) * 100}%` }} className="bg-yellow-500 h-full" />
-                  <div style={{ width: `${(statusCounts.OFF / effectiveSeats.length) * 100}%` }} className="bg-orange-600 h-full" />
-                  <div style={{ width: `${(statusCounts.OUT / effectiveSeats.length) * 100}%` }} className="bg-slate-500 h-full" />
-                </>
-              )}
-            </div>
-            <span className="font-mono-tabular text-slate-600">
-              ON {statusCounts.ON} · SETUP {statusCounts.SETUP} · IN {statusCounts.IN} · OFF {statusCounts.OFF} · OUT {statusCounts.OUT}
-            </span>
-          </div>
-          <span className="text-slate-400">Số liệu theo phạm vi mặt bằng đang chọn</span>
-        </div>
-      )}
-
+      {/* KPI summary row removed from the UI (2026-12-02 UI update); its counts are still computed above. */}
       {/* Row 2: Contextual Mode-Aware Toolbar (Search + Compact Status + Advanced Filter) */}
       <div className="px-4 py-1.5 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2.5">
         {/* Left: Search */}

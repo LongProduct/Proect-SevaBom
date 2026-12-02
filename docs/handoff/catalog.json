@@ -1,0 +1,2652 @@
+{
+  "sections": [
+    {
+      "id": "INDEX",
+      "name": "Bắt đầu & phạm vi bàn giao",
+      "group": "Design Foundation",
+      "kind": "overview"
+    },
+    {
+      "id": "FD-COLOR",
+      "name": "Color Tokens",
+      "group": "Design Foundation",
+      "kind": "foundation",
+      "match": "color"
+    },
+    {
+      "id": "FD-TYPE",
+      "name": "Typography",
+      "group": "Design Foundation",
+      "kind": "foundation",
+      "match": "font"
+    },
+    {
+      "id": "FD-SPACE",
+      "name": "Spacing & Sizing",
+      "group": "Design Foundation",
+      "kind": "foundation",
+      "match": "padding"
+    },
+    {
+      "id": "FD-SURFACE",
+      "name": "Border, Radius & Shadow",
+      "group": "Design Foundation",
+      "kind": "foundation",
+      "match": "border"
+    },
+    {
+      "id": "FD-ICONS",
+      "name": "Application Icons",
+      "group": "Design Foundation",
+      "kind": "foundation",
+      "match": "icons"
+    },
+    {
+      "id": "CMP-header",
+      "name": "Global Header",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "header",
+      "source": "src/shared-header.js",
+      "rule": "56px; logo slot 32px; gap 12px",
+      "anatomy": "App Launcher → Application Icon → Application Title → Notification → Profile"
+    },
+    {
+      "id": "CMP-appButton",
+      "name": "App Launcher Trigger",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "appButton",
+      "source": "src/shell.js",
+      "rule": "Click mở drawer; ESC/outside đóng",
+      "anatomy": "Nút launcher → icon → aria-expanded"
+    },
+    {
+      "id": "CMP-applicationIcon",
+      "name": "Application Logo / Icon",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "applicationIcon",
+      "source": "src/application-icons.js",
+      "rule": "Slot 32px header / 60px launcher; Logistics giữ icon cũ theo xác nhận",
+      "anatomy": "Slot → artwork wrapper → SVG / layers"
+    },
+    {
+      "id": "CMP-applicationTitle",
+      "name": "Application Title",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "applicationTitle",
+      "source": "src/shared-header.js",
+      "rule": "Đổi theo module; ellipsis, giữ icon đồng nhất",
+      "anatomy": "Text title → optional header slot"
+    },
+    {
+      "id": "CMP-notification",
+      "name": "Notification",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "notification",
+      "source": "src/shared-header.js",
+      "rule": "Thông báo demo; không phải service Production",
+      "anatomy": "Trigger → icon → indicator → popover"
+    },
+    {
+      "id": "CMP-profile",
+      "name": "User Profile",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "profile",
+      "source": "src/shared-header.js",
+      "rule": "Role demo không phải phân quyền backend",
+      "anatomy": "Avatar → tên → vai trò → menu"
+    },
+    {
+      "id": "CMP-sidebar",
+      "name": "Sidebar Navigation",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "sidebar",
+      "source": "src/shared-sidebar.js",
+      "rule": "240px / collapsed 64px; giữ active và expanded theo module",
+      "anatomy": "Menu item → child group → collapse action"
+    },
+    {
+      "id": "CMP-main",
+      "name": "Main Content Container",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "main",
+      "source": "src/shell.css",
+      "rule": "padding: 0 16px 16px; không thêm inset riêng cho page",
+      "anatomy": "Page Title → Tabs → Grid slot"
+    },
+    {
+      "id": "CMP-pageTitle",
+      "name": "Page Title / H1",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "pageTitle",
+      "source": "src/shared-data-page.js",
+      "rule": "56px; 20px / 24px; weight 600; margin 0",
+      "anatomy": "Shared H1 → title string"
+    },
+    {
+      "id": "CMP-primaryTabs",
+      "name": "Primary Tabs",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "primaryTabs",
+      "source": "src/shared-data-page.css",
+      "rule": "48px; Hug Content; active bottom indicator",
+      "anatomy": "Tab strip → title → active indicator"
+    },
+    {
+      "id": "CMP-secondaryTabs",
+      "name": "Secondary Tabs",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "secondaryTabs",
+      "source": "src/shared-data-page.css",
+      "rule": "56px container; 32px item; 12px padding; gap 10px",
+      "anatomy": "Secondary strip → selectable items"
+    },
+    {
+      "id": "CMP-launcher",
+      "name": "App Launcher / Menu List",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "launcher",
+      "source": "src/shell.js",
+      "rule": "604px max viewport; four columns; search name/description; 27 apps",
+      "anatomy": "Fixed header → searchable scroll body → fixed footer"
+    },
+    {
+      "id": "CMP-launcherTile",
+      "name": "Application Tile",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "launcherTile",
+      "source": "src/shell.css",
+      "rule": "60px art; gap 8px; long labels wrap",
+      "anatomy": "Artwork → name → description → active state"
+    },
+    {
+      "id": "CMP-toolbar",
+      "name": "Shared Table Toolbar",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "toolbar",
+      "source": "src/shared-data-page.js",
+      "rule": "32px; gap 12px; fixed 320px search; no extra row",
+      "anatomy": "Filter → Sort → Group → Search → Columns → More → business actions"
+    },
+    {
+      "id": "CMP-footer",
+      "name": "Table Footer",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "footer",
+      "source": "src/grid.js",
+      "rule": "48px; record count left, pagination right; range count only when range",
+      "anatomy": "Record summary → range count → pagination → page size"
+    },
+    {
+      "id": "CMP-button",
+      "name": "Button / Ghost / Secondary",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "button",
+      "source": "src/grid.css",
+      "rule": "Hover/focus/disabled không đổi kích thước",
+      "anatomy": "Hit area → optional icon → label"
+    },
+    {
+      "id": "CMP-primaryButton",
+      "name": "Primary Button",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "primaryButton",
+      "source": "src/grid.css",
+      "rule": "Business handler do page cung cấp; read-only table",
+      "anatomy": "Icon → label → disabled / loading"
+    },
+    {
+      "id": "CMP-input",
+      "name": "Input",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "input",
+      "source": "src/grid.css",
+      "rule": "Native text/number/date controls theo field type",
+      "anatomy": "Border → input value → placeholder → focus"
+    },
+    {
+      "id": "CMP-control",
+      "name": "Select / Typed Control",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "control",
+      "source": "src/grid.css",
+      "rule": "32px compact; typed number/date/select/between",
+      "anatomy": "Field → value → options → validation"
+    },
+    {
+      "id": "CMP-checkbox",
+      "name": "Checkbox",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "checkbox",
+      "source": "src/grid.css",
+      "rule": "Chỉ row checkbox thay đổi selectedRowIDs; Boolean cell read-only",
+      "anatomy": "Input → checked indicator → focus ring"
+    },
+    {
+      "id": "CMP-search",
+      "name": "Search Control",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "search",
+      "source": "src/grid.js",
+      "rule": "320px × 32px trong adapter; giá trị chip không tăng chiều cao",
+      "anatomy": "Icon → input/chip → count → prev/next → menu"
+    },
+    {
+      "id": "CMP-filter",
+      "name": "Advanced Filter Popover",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "filter",
+      "source": "src/grid.js",
+      "rule": "640–720px; draft/apply; AND/OR; nested max 2 levels",
+      "anatomy": "Header/help → body conditions → footer"
+    },
+    {
+      "id": "CMP-sort",
+      "name": "Sorting Popover",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "sort",
+      "source": "src/grid.js",
+      "rule": "Stable typed multi-sort; item drag priority",
+      "anatomy": "Field → direction → remove → apply"
+    },
+    {
+      "id": "CMP-group",
+      "name": "Grouping Popover",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "group",
+      "source": "src/grid.js",
+      "rule": "Giữ phạm vi dữ liệu; groups không phải records",
+      "anatomy": "Field → group configuration → apply"
+    },
+    {
+      "id": "CMP-columns",
+      "name": "Column Management Panel",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "columns",
+      "source": "src/grid.js",
+      "rule": "Search/count/show/hide/pin/order/reset; schema locks thắng",
+      "anatomy": "Header → search → column list → reset"
+    },
+    {
+      "id": "CMP-more",
+      "name": "More Actions / View Selector",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "more",
+      "source": "src/grid.js",
+      "rule": "Saved Views, reset layout, formatting, refresh trên cùng toolbar",
+      "anatomy": "Menu → submenus → actions"
+    },
+    {
+      "id": "CMP-headerCell",
+      "name": "Column Header",
+      "group": "Advanced Data Table",
+      "kind": "component",
+      "measure": "headerCell",
+      "source": "src/grid.js",
+      "rule": "36px; content/select/reorder, dropdown, resize; threshold 5px",
+      "anatomy": "Title content → dropdown → right resize edge"
+    },
+    {
+      "id": "CMP-bodyCell",
+      "name": "Data Cell",
+      "group": "Advanced Data Table",
+      "kind": "component",
+      "measure": "bodyCell",
+      "source": "src/grid.js",
+      "rule": "Height 36px; one line + ellipsis; min data width 72px",
+      "anatomy": "Cell box → inner renderer → selection border"
+    },
+    {
+      "id": "CMP-row",
+      "name": "Data Row",
+      "group": "Advanced Data Table",
+      "kind": "component",
+      "measure": "row",
+      "source": "src/grid.css",
+      "rule": "Mọi interaction giữ đúng 36px; không wrap/stretch",
+      "anatomy": "STT/checkbox → business cells → Actions"
+    },
+    {
+      "id": "CMP-table",
+      "name": "Table Anatomy / Viewport",
+      "group": "Advanced Data Table",
+      "kind": "component",
+      "measure": "table",
+      "source": "src/grid-host.js",
+      "rule": "Same factory in isolated Document; mounted per page",
+      "anatomy": "Toolbar → sticky header → body viewport → footer"
+    },
+    {
+      "id": "CMP-pagination",
+      "name": "Pagination",
+      "group": "Advanced Data Table",
+      "kind": "component",
+      "measure": "pagination",
+      "source": "src/grid.js",
+      "rule": "50/100/Show All; query thay đổi quay về page 1",
+      "anatomy": "First/Previous → pages → Next/Last → page size"
+    },
+    {
+      "id": "CMP-pageSize",
+      "name": "Page Size / Show All",
+      "group": "Advanced Data Table",
+      "kind": "component",
+      "measure": "pageSize",
+      "source": "src/grid.js",
+      "rule": "50 default; 100; all; virtualization giữ 36px",
+      "anatomy": "Select → current value → option list"
+    },
+    {
+      "id": "CMP-tag",
+      "name": "Tag / Multi-tag Token",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "tag",
+      "source": "src/grid.css",
+      "rule": "24px; gap 4px; màu sắc giữ nguyên khi selected",
+      "anatomy": "Chip surface → label → overflow count"
+    },
+    {
+      "id": "CMP-badge",
+      "name": "Status Badge / Single Select",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "badge",
+      "source": "src/grid.js",
+      "rule": "Generic badge mapping theo giá trị; page có thể custom status renderer",
+      "anatomy": "Background → label → semantic style"
+    },
+    {
+      "id": "CMP-avatar",
+      "name": "Avatar / Initials",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "avatar",
+      "source": "src/grid.js",
+      "rule": "Single Person initials; không giả lập multi-users",
+      "anatomy": "Avatar circle → initials → name"
+    },
+    {
+      "id": "CMP-thumbnail",
+      "name": "Image Thumbnail",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "thumbnail",
+      "source": "src/grid.js",
+      "rule": "28×28px; single line; không tăng row height",
+      "anatomy": "Thumbnail → gallery action"
+    },
+    {
+      "id": "CMP-progress",
+      "name": "Progress Indicator",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "progress",
+      "source": "src/grid.js",
+      "rule": "Read-only percentage + bar; raw source",
+      "anatomy": "Track → fill → percentage"
+    },
+    {
+      "id": "CMP-boolean",
+      "name": "Read-only Boolean",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "boolean",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi dữ liệu khi click",
+      "anatomy": "Checkbox appearance → aria-readonly"
+    },
+    {
+      "id": "CMP-loading",
+      "name": "Loading / Skeleton",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "loading",
+      "source": "src/grid.js",
+      "rule": "Loading overlay trong grid; giữ geometry",
+      "anatomy": "Status region → loading visual"
+    },
+    {
+      "id": "CMP-emptyState",
+      "name": "Empty / No Results",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "emptyState",
+      "source": "src/grid.js",
+      "rule": "Header giữ nguyên; không fake row",
+      "anatomy": "Status visual → message → recovery"
+    },
+    {
+      "id": "CMP-errorState",
+      "name": "Error / Retry",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "errorState",
+      "source": "src/grid.js",
+      "rule": "Previous data retained khi refresh error",
+      "anatomy": "Error message → retry action"
+    },
+    {
+      "id": "CMP-selectionBar",
+      "name": "Contextual Action Bar",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "selectionBar",
+      "source": "src/shared-data-page.js",
+      "rule": "Chỉ checkbox-selected rows; không range/column selection",
+      "anatomy": "Count → page actions → clear"
+    },
+    {
+      "id": "CMP-expandedPreview",
+      "name": "Expanded Cell Preview Surface",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "expandedPreview",
+      "source": "src/grid.js",
+      "rule": "Same actual cell width; max 240px; body-clamped",
+      "anatomy": "Full typed content → internal scroll"
+    },
+    {
+      "id": "CMP-modal",
+      "name": "Global Modal Portal",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "modal",
+      "source": "src/shared-modal-portal.js",
+      "rule": "Native top layer, full viewport backdrop, scroll lock, focus restore",
+      "anatomy": "Trigger → content → interaction boundary",
+      "status": "SOURCE_AUDITED"
+    },
+    {
+      "id": "CMP-imageModal",
+      "name": "Image Preview Modal",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "imageModal",
+      "source": "src/shared-image-preview.js",
+      "rule": "800×640; fixed header/footer64; contain; loading/error",
+      "anatomy": "Trigger → content → interaction boundary",
+      "status": "SOURCE_AUDITED"
+    },
+    {
+      "id": "CMP-barcodeModal",
+      "name": "Barcode / QR Preview Modal",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "barcodeModal",
+      "source": "src/shared-barcode-preview.js",
+      "rule": "480×480; SVG from raw; optional actions",
+      "anatomy": "Trigger → content → interaction boundary",
+      "status": "SOURCE_AUDITED"
+    },
+    {
+      "id": "CMP-tooltip",
+      "name": "Tooltip / Hover Help",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "tooltip",
+      "source": "src/grid.css",
+      "rule": "Native title plus shared tag tooltip; no standalone universal tooltip API",
+      "anatomy": "Trigger → content → interaction boundary",
+      "status": "SOURCE_AUDITED"
+    },
+    {
+      "id": "CMP-toast",
+      "name": "Toast / Feedback",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "toast",
+      "source": "src/grid.js",
+      "rule": "Transient engine feedback; role=status; copy/refresh/errors",
+      "anatomy": "Trigger → content → interaction boundary",
+      "status": "SOURCE_AUDITED"
+    },
+    {
+      "id": "CMP-dropdown",
+      "name": "Column Action Dropdown",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "dropdown",
+      "source": "src/grid.js",
+      "rule": "Own anchored popup; isolate header selection/reorder/resize",
+      "anatomy": "Trigger → content → interaction boundary",
+      "status": "SOURCE_AUDITED"
+    },
+    {
+      "id": "FN-WIDTH",
+      "name": "Adaptive Column Width",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Resize vùng demo",
+        "ẩn một cột",
+        "so sánh header/body."
+      ],
+      "rule": "Flexible columns nhận phần dư theo base width × flexGrow. Utility 46px không giãn; fixed/max constraints được ưu tiên.",
+      "scenario": "few",
+      "demo": "width",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-RESIZE",
+      "name": "Manual Column Resize",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Kéo cạnh phải header",
+        "thử 72px",
+        "Auto Fit rồi Reset."
+      ],
+      "rule": "User-defined base width tách computed display width; resize một cột, không đổi row density.",
+      "scenario": "query",
+      "demo": "resize",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-AUTOFIT",
+      "name": "Auto Fit / Reset Width",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Mở dropdown header",
+        "chọn Auto Fit",
+        "chọn khôi phục độ rộng."
+      ],
+      "rule": "Không lưu computed growth vào Saved View. Min width và schema lock vẫn có hiệu lực.",
+      "scenario": "query",
+      "demo": "resize",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-REORDER",
+      "name": "Column Reorder",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Kéo nội dung header qua cột bên cạnh",
+        "thả",
+        "kéo ra ngoài để hủy."
+      ],
+      "rule": "Source highlight giữ màu nội dung; blue drop indicator xuyên body; thứ tự chỉ đổi sau drop.",
+      "scenario": "query",
+      "demo": "reorder",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-PIN",
+      "name": "Pin / Unpin / Sticky Columns",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Mở dropdown header",
+        "ghim",
+        "cuộn ngang",
+        "bỏ ghim."
+      ],
+      "rule": "Offset dựa display width thực; pinned columns tồn tại ổn định với virtualization.",
+      "scenario": "wide",
+      "demo": "pin",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-VISIBILITY",
+      "name": "Show / Hide Columns",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Mở Cột",
+        "tìm trường",
+        "bỏ chọn và chọn lại."
+      ],
+      "rule": "Không ẩn required columns hoặc toàn bộ data columns; state theo ID.",
+      "scenario": "query",
+      "demo": "columns",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-COLPANEL",
+      "name": "Column Management",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Mở Cột",
+        "reorder bằng handle trong panel",
+        "pin",
+        "reset."
+      ],
+      "rule": "Handle chỉ dùng trong panel, không thêm handle vào header.",
+      "scenario": "query",
+      "demo": "columns",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-LAYOUTRESET",
+      "name": "Reset Table Layout",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Đặt filter rồi thay width",
+        "More → Khôi phục cấu hình bảng."
+      ],
+      "rule": "Reset width/order/pin/hidden về page defaults; giữ search/filter/sort/group/rules/views.",
+      "scenario": "query",
+      "demo": "more",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-GROUPHEADER",
+      "name": "Grouped Header",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Quan sát band",
+        "resize và pin cột",
+        "cuộn ngang."
+      ],
+      "rule": "Band 24px, leaf 36px; labels/segments theo live column geometry.",
+      "scenario": "grouped",
+      "demo": "grouped",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-CELL",
+      "name": "Active Cell & Active Row",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click một ô",
+        "click ô khác",
+        "nhấn ESC."
+      ],
+      "rule": "Active row light blue không tích checkbox, không mở row bulk bar.",
+      "scenario": "query",
+      "demo": "cell",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-RANGE",
+      "name": "Mouse Range Selection",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Pointer down trên ô",
+        "kéo sang ô khác",
+        "copy",
+        "ESC."
+      ],
+      "rule": "Range dựa stable record/column IDs; kéo range đóng preview.",
+      "scenario": "query",
+      "demo": "range",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-COLUMN",
+      "name": "Single Column Selection",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click header content",
+        "click header khác",
+        "ESC."
+      ],
+      "rule": "Highlight header và mọi body cell kể cả blank; không recolor badge/text.",
+      "scenario": "query",
+      "demo": "column",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-MULTICOLUMN",
+      "name": "Shift + Click Multi-column",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click header đầu",
+        "Shift-click header cuối",
+        "thử chiều ngược."
+      ],
+      "rule": "Anchor ID ban đầu; selection theo IDs sau reorder; chỉ kéo cột trực tiếp.",
+      "scenario": "query",
+      "demo": "column",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-ROWS",
+      "name": "Row Checkbox & Select All",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Hover ordinal",
+        "tick một row",
+        "tick header checkbox",
+        "bỏ chọn."
+      ],
+      "rule": "Row IDs riêng với cell/column state; chỉ checkbox kích hoạt contextual bar.",
+      "scenario": "query",
+      "demo": "rows",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-CONTEXT",
+      "name": "Contextual Selection Bar",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Tick hai rows",
+        "Copy mã",
+        "clear bằng X."
+      ],
+      "rule": "Business action được page cấu hình, cùng validation với toolbar; không xuất hiện cho range/column.",
+      "scenario": "query",
+      "demo": "rows",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-KEYBOARD",
+      "name": "Keyboard Navigation",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click cell",
+        "arrows/Home/End/Cmd-Home/PageDown",
+        "Tab thoát."
+      ],
+      "rule": "Focus chỉ trong table; không chiếm input/modal; no inline edit / delete.",
+      "scenario": "query",
+      "demo": "keyboard",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-KEYRANGE",
+      "name": "Keyboard Range Selection",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Focus cell",
+        "Shift-arrows để mở/thu range",
+        "Ctrl/Cmd-C."
+      ],
+      "rule": "Anchor cố định, end di chuyển; auto-scroll; footer đếm ô; ESC bỏ.",
+      "scenario": "query",
+      "demo": "keyboard",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-COPYCELL",
+      "name": "Copy Cell / Full Value",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Focus ô long text",
+        "Ctrl/Cmd-C",
+        "dán vào vùng kiểm tra."
+      ],
+      "rule": "Copy từ source raw value; ellipsis/preview không cắt dữ liệu.",
+      "scenario": "overflow",
+      "demo": "clipboard",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-COPYRANGE",
+      "name": "Copy Range / Excel TSV",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Kéo range",
+        "Ctrl/Cmd-C",
+        "dán kiểm tra."
+      ],
+      "rule": "TSV theo logical rows/columns, xử lý tab/newline bằng flattening hiện tại.",
+      "scenario": "query",
+      "demo": "clipboard",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-COPYCOLUMN",
+      "name": "Copy Column / Multiple Columns",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click/Shift-click headers",
+        "Ctrl/Cmd-C."
+      ],
+      "rule": "Copy visible selected IDs theo display order trong page source, không header/STT/Actions.",
+      "scenario": "query",
+      "demo": "clipboard",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-SEARCH",
+      "name": "Single Search",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Nhập PG-00002",
+        "Next/Previous",
+        "clear."
+      ],
+      "rule": "Default find/highlight; không ẩn các records; giữ searchable column config.",
+      "scenario": "query",
+      "demo": "search",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-MULTISEARCH",
+      "name": "Multi-value Search",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Copy Table A",
+        "Paste vào Search Table B",
+        "click chip",
+        "bật Lọc kết quả."
+      ],
+      "rule": "Newline/tab/comma/semicolon; trim/dedupe; OR; identifier exact ưu tiên, giữ 0 đầu.",
+      "scenario": "query",
+      "demo": "search",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-SEARCHNAV",
+      "name": "Search Match Navigation",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Tìm mã có nhiều cell",
+        "Next/Previous",
+        "xem counts riêng."
+      ],
+      "rule": "Values matched, cells matched và records matched là ba số khác nhau; incomplete source không báo not-found.",
+      "scenario": "query",
+      "demo": "search",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-FILTER",
+      "name": "Advanced Filter / Draft Apply",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Mở Bộ lọc",
+        "thêm điều kiện",
+        "đổi value",
+        "Hủy",
+        "mở lại và Áp dụng."
+      ],
+      "rule": "Draft riêng applied; outside/ESC hủy; valid mới enable Apply; reset page 1.",
+      "scenario": "query",
+      "demo": "filter",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-FILTERLOGIC",
+      "name": "AND / OR & Nested Groups",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Thêm hai điều kiện",
+        "chọn OR",
+        "thêm nhóm AND",
+        "Áp dụng."
+      ],
+      "rule": "Scope/quyền/status áp độc lập trước filter; OR không vượt scope; nesting max 2.",
+      "scenario": "query",
+      "demo": "filter",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-QUICKFILTER",
+      "name": "Column Quick Filter",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Dropdown header → Lọc theo trường",
+        "chọn typed operator/value."
+      ],
+      "rule": "Mở cùng Advanced Filter, focus đúng field; header dot không dịch title.",
+      "scenario": "query",
+      "demo": "quickfilter",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-SORT",
+      "name": "Multi-column Sorting",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Mở Sắp xếp",
+        "thêm 2 fields",
+        "drag item đổi priority",
+        "Apply."
+      ],
+      "rule": "Typed stable sort; no duplicate; null/empty last; custom comparator/order theo schema.",
+      "scenario": "query",
+      "demo": "sort",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-QUICKSORT",
+      "name": "Column Quick Sort",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Dropdown → tăng/giảm/bỏ sort trường này."
+      ],
+      "rule": "Giữ các sort khác theo priority; title click dành selection.",
+      "scenario": "query",
+      "demo": "quicksort",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-GROUP",
+      "name": "Grouping / Collapse",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Mở Nhóm",
+        "chọn status",
+        "Apply",
+        "collapse/expand group."
+      ],
+      "rule": "Group không thay source hoặc checkbox IDs; copy không giới hạn DOM.",
+      "scenario": "query",
+      "demo": "group",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-VIEWS",
+      "name": "Saved Views Lifecycle",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "More → chế độ xem",
+        "tạo/lưu",
+        "đổi tên/nhân bản/default/xóa personal."
+      ],
+      "rule": "User/module/page/table/view/schema identity; không lưu row/cell/column selection hoặc business data.",
+      "scenario": "query",
+      "demo": "views",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-FORMATTING",
+      "name": "Conditional Formatting Rule Manager",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "More → Tô màu",
+        "thêm Cell/Row rules",
+        "reorder",
+        "Hủy hoặc Apply."
+      ],
+      "rule": "First matching rule ưu tiên; 8 pastel colors; selection thắng; reset layout giữ rules.",
+      "scenario": "query",
+      "demo": "formatting",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-REFRESH",
+      "name": "Manual Refresh / Error / Retry",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "More → Làm mới",
+        "thử mô phỏng lỗi",
+        "retry."
+      ],
+      "rule": "Dedupe requests; preserve valid page/scroll/IDs/config; lastUpdated chỉ khi success; không polling.",
+      "scenario": "query",
+      "demo": "refresh",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-PAGE",
+      "name": "Pagination / Show All",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Chuyển page",
+        "đổi 50/100/all",
+        "filter thu hẹp kết quả."
+      ],
+      "rule": "Counts theo filtered source; scroll/range reset đúng context; row height 36px.",
+      "scenario": "paged",
+      "demo": "pagination",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-VIRTUAL",
+      "name": "Row & Column Virtualization",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Chọn 1200 hoặc 10000 records",
+        "cuộn dọc/ngang",
+        "copy non-DOM."
+      ],
+      "rule": "36px math; bounded overscan; optional column tracks; pin/header alignment; không fake cells.",
+      "scenario": "stress",
+      "demo": "virtual",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-TAGS",
+      "name": "Adaptive Multi-tag Display",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Kéo width slider",
+        "thay số tags",
+        "click +N",
+        "resize header."
+      ],
+      "rule": "Đo actual tag/gap/+N; maximum leading items fit; không +0; preview typed full tags.",
+      "scenario": "tags",
+      "demo": "tags",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-IMAGES",
+      "name": "Multiple Images Overflow",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Resize Images column",
+        "thử 1/2/3 images",
+        "click gallery."
+      ],
+      "rule": "Implementation hiện tại hardcode tối đa 2 thumbnails và in +length−2. Expected adaptive chưa được triển khai.",
+      "scenario": "images",
+      "demo": "images",
+      "source": "src/grid.js",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "FN-PREVIEW01",
+      "name": "Smart Preview 01 — Short Value",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click ô ngắn",
+        "quan sát active border",
+        "không overlay."
+      ],
+      "rule": "All-fit values chỉ focus; không tăng row height.",
+      "scenario": "short",
+      "demo": "preview",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-PREVIEW02",
+      "name": "Smart Preview 02 — Open Down",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click long text ở dòng đầu."
+      ],
+      "rule": "Top align source; same actual width; pre-wrap / break long string.",
+      "scenario": "overflow",
+      "demo": "preview",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-PREVIEW03",
+      "name": "Smart Preview 03 — Open Up",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click long text ở cuối viewport hoặc cuộn xuống trước."
+      ],
+      "rule": "Bottom align source nếu phía dưới không đủ, phía trên đủ.",
+      "scenario": "overflow",
+      "demo": "preview",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-PREVIEW04",
+      "name": "Smart Preview 04 — Internal Scroll",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click nội dung 30 dòng",
+        "wheel bên trong preview."
+      ],
+      "rule": "Height=min(natural,240px/config cap,available side); overscroll contain; không horizontal scroll.",
+      "scenario": "overflow",
+      "demo": "preview",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-PREVIEW05",
+      "name": "Smart Preview 05 — Reposition / Dismiss",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Mở preview",
+        "resize column",
+        "scroll",
+        "ẩn source",
+        "drag header."
+      ],
+      "rule": "Reposition theo body viewport; source occluded/removed thì close; range/drag/ESC close.",
+      "scenario": "overflow",
+      "demo": "preview",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-IMAGE",
+      "name": "Image Preview / Fixed Gallery Modal",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click thumbnail",
+        "Next/Previous/keyboard qua tỷ lệ khác",
+        "ESC."
+      ],
+      "rule": "800×640 max viewport−48; header/footer64; image contain; full backdrop, focus restore.",
+      "scenario": "images",
+      "demo": "image",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-BARCODE",
+      "name": "Barcode / QR Scannable Preview",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Click icon/action",
+        "đọc full raw",
+        "copy",
+        "thử invalid / QR."
+      ],
+      "rule": "Shared 480×480 SVG black/white; quiet zones; invalid/unfittable báo lỗi; physical scanner UNVERIFIED.",
+      "scenario": "barcode",
+      "demo": "barcode",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-EXPORT",
+      "name": "Export / Business Actions",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Xem page-owned callback source và phạm vi demo."
+      ],
+      "rule": "Export không phải generic permission: Bags/Print Rejections xuất demo XLSX theo page; không Production API.",
+      "scenario": "query",
+      "demo": "export",
+      "source": "src/grid.js",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "FN-STATE",
+      "name": "Independent Table State / Lifecycle",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Thay cấu hình trong demo",
+        "reset",
+        "đối chiếu module/page IDs."
+      ],
+      "rule": "Mounted instance riêng; suspend/resume overlays; no shared data/config singleton.",
+      "scenario": "query",
+      "demo": "state",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "FN-READONLY",
+      "name": "Read-only Data Protection",
+      "group": "Master Table Features",
+      "kind": "feature",
+      "steps": [
+        "Focus ô",
+        "nhấn Enter/Delete/Backspace",
+        "copy."
+      ],
+      "rule": "No inline edit, paste writer, fill handle, auto refresh, custom row density.",
+      "scenario": "query",
+      "demo": "readonly",
+      "source": "src/grid.js",
+      "status": "SOURCE_AUDITED / BROWSER_DEMO_AVAILABLE"
+    },
+    {
+      "id": "CELL-text",
+      "name": "Text / Văn bản",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "text",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "text"
+    },
+    {
+      "id": "CELL-longtext",
+      "name": "Long Text / Ghi chú dài",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "longtext",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "longtext"
+    },
+    {
+      "id": "CELL-number",
+      "name": "Number / Số lượng",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "number",
+      "source": "src/grid.js",
+      "rule": "Formatter maximumFractionDigits=2; raw giữ precision. Chưa có schema precision API.",
+      "status": "PARTIAL",
+      "scenario": "number"
+    },
+    {
+      "id": "CELL-currency",
+      "name": "Currency / Giá trị",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "currency",
+      "source": "src/grid.js",
+      "rule": "Locale vi-VN, maximum 2 decimals, ₫ suffix cố định. Không tự coi là hỗ trợ multi-currency.",
+      "status": "PARTIAL",
+      "scenario": "currency"
+    },
+    {
+      "id": "CELL-select",
+      "name": "Single Select / Trạng thái",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "select",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "select"
+    },
+    {
+      "id": "CELL-multiselect",
+      "name": "Multi Select / Nhiều nhãn",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "multiselect",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "multiselect"
+    },
+    {
+      "id": "CELL-person",
+      "name": "Person / Người phụ trách",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "person",
+      "source": "src/grid.js",
+      "rule": "Initials mặc định; tenKH dùng avatar tĩnh chung, chưa multi-users.",
+      "status": "PARTIAL",
+      "scenario": "person"
+    },
+    {
+      "id": "CELL-group",
+      "name": "Group / Nhóm phụ trách",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "group",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "group"
+    },
+    {
+      "id": "CELL-date",
+      "name": "Date / Ngày",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "date",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "date"
+    },
+    {
+      "id": "CELL-datetime",
+      "name": "DateTime / Ngày giờ",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "datetime",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "datetime"
+    },
+    {
+      "id": "CELL-checkbox",
+      "name": "Checkbox / Đã duyệt",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "checkbox",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "checkbox"
+    },
+    {
+      "id": "CELL-image",
+      "name": "Image / Ảnh",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "image",
+      "source": "src/grid.js",
+      "rule": "Broken image trong cell chưa shared fallback; modal có error state.",
+      "status": "PARTIAL",
+      "scenario": "image"
+    },
+    {
+      "id": "CELL-images",
+      "name": "Multiple Images / Nhiều ảnh",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "images",
+      "source": "src/grid.js",
+      "rule": "PARTIAL: hardcode 2 thumbnails, +length−2 gây +0/+-1. Chưa adaptive.",
+      "status": "PARTIAL",
+      "scenario": "images"
+    },
+    {
+      "id": "CELL-attachment",
+      "name": "Attachment / Tệp đính kèm",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "attachment",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "attachment"
+    },
+    {
+      "id": "CELL-url",
+      "name": "URL / Website",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "url",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "url"
+    },
+    {
+      "id": "CELL-email",
+      "name": "Email / Email",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "email",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "email"
+    },
+    {
+      "id": "CELL-phone",
+      "name": "Phone / Điện thoại",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "phone",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "phone"
+    },
+    {
+      "id": "CELL-barcode",
+      "name": "Barcode / Mã vạch",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "barcode",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "barcode"
+    },
+    {
+      "id": "CELL-formula",
+      "name": "Formula / Thành tiền",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "formula",
+      "source": "src/grid.js",
+      "rule": "Display giá trị đã có; không có calculation engine.",
+      "status": "PARTIAL",
+      "scenario": "formula"
+    },
+    {
+      "id": "CELL-lookup",
+      "name": "Lookup / Tra cứu",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "lookup",
+      "source": "src/grid.js",
+      "rule": "Display giá trị đã có; không có resolver.",
+      "status": "PARTIAL",
+      "scenario": "lookup"
+    },
+    {
+      "id": "CELL-relation",
+      "name": "Relation / Bản ghi liên quan",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "relation",
+      "source": "src/grid.js",
+      "rule": "Array/text linked display; không backend relationship resolver.",
+      "status": "PARTIAL",
+      "scenario": "relation"
+    },
+    {
+      "id": "CELL-oneway",
+      "name": "One-way Link / Liên kết một chiều",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "oneway",
+      "source": "src/grid.js",
+      "rule": "Display liên kết; không mutation/resolver.",
+      "status": "PARTIAL",
+      "scenario": "oneway"
+    },
+    {
+      "id": "CELL-twoway",
+      "name": "Two-way Link / Liên kết hai chiều",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "twoway",
+      "source": "src/grid.js",
+      "rule": "Display liên kết; không mutation/resolver.",
+      "status": "PARTIAL",
+      "scenario": "twoway"
+    },
+    {
+      "id": "CELL-progress",
+      "name": "Progress / Tiến độ",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "progress",
+      "source": "src/grid.js",
+      "rule": "Hiển thị percent + bar; không renderer percentage độc lập.",
+      "status": "PARTIAL",
+      "scenario": "progress"
+    },
+    {
+      "id": "CELL-rating",
+      "name": "Rating / Đánh giá",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "rating",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "rating"
+    },
+    {
+      "id": "CELL-location",
+      "name": "Location / Vị trí",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "location",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "location"
+    },
+    {
+      "id": "CELL-signature",
+      "name": "Signature / Chữ ký",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "signature",
+      "source": "src/grid.js",
+      "rule": "Display chuỗi, không ký điện tử.",
+      "status": "PARTIAL",
+      "scenario": "signature"
+    },
+    {
+      "id": "CELL-flow",
+      "name": "Flow / Luồng duyệt",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "flow",
+      "source": "src/grid.js",
+      "rule": "Display badge, không workflow mutation.",
+      "status": "PARTIAL",
+      "scenario": "flow"
+    },
+    {
+      "id": "CELL-button",
+      "name": "Button / Hành động",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "button",
+      "source": "src/grid.js",
+      "rule": "Chi tiết record; thiếu per-record disabled API.",
+      "status": "PARTIAL",
+      "scenario": "button"
+    },
+    {
+      "id": "CELL-numbering",
+      "name": "Numbering / Số thứ tự",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "numbering",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "numbering"
+    },
+    {
+      "id": "CELL-createdby",
+      "name": "Created By / Người tạo",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "createdby",
+      "source": "src/grid.js",
+      "rule": "Display metadata; không phải identity backend.",
+      "status": "PARTIAL",
+      "scenario": "createdby"
+    },
+    {
+      "id": "CELL-modifiedby",
+      "name": "Modified By / Người sửa",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "modifiedby",
+      "source": "src/grid.js",
+      "rule": "Display metadata; không phải identity backend.",
+      "status": "PARTIAL",
+      "scenario": "modifiedby"
+    },
+    {
+      "id": "CELL-createdtime",
+      "name": "Created Time / Thời gian tạo",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "createdtime",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "createdtime"
+    },
+    {
+      "id": "CELL-modifiedtime",
+      "name": "Modified Time / Thời gian sửa",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "modifiedtime",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "modifiedtime"
+    },
+    {
+      "id": "CELL-qrcode",
+      "name": "QR Code / Mã QR",
+      "group": "Cell Renderers",
+      "kind": "cell",
+      "type": "qrcode",
+      "source": "src/grid.js",
+      "rule": "Dùng shared renderer hiện tại; null/undefined/empty → “—”; copy full raw; read-only; row 36px.",
+      "status": "SOURCE_AUDITED",
+      "scenario": "qrcode"
+    },
+    {
+      "id": "UI-DEFAULT",
+      "name": "Default / Hover / Focus",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "query",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "UI-LOADING",
+      "name": "Loading State",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "loading",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "UI-REFRESHING",
+      "name": "Refreshing State",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "query",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "UI-EMPTY",
+      "name": "Empty State",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "empty",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "UI-NOSEARCH",
+      "name": "No Search Results",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "query",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "UI-NOFILTER",
+      "name": "No Filter Results",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "query",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "UI-ERROR",
+      "name": "Error / Retry",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "error",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "UI-DISABLED",
+      "name": "Disabled / Viewer",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "viewer",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "UI-SELECTED",
+      "name": "Selection States",
+      "group": "UI States",
+      "kind": "state",
+      "scenario": "query",
+      "source": "src/grid.js",
+      "rule": "Không thay đổi density/geometry. Demo state không đại diện API Production. Reset chỉ khôi phục instance tài liệu."
+    },
+    {
+      "id": "RESPONSIVE",
+      "name": "Desktop / Tablet / Narrow Viewport",
+      "group": "Responsive",
+      "kind": "responsive"
+    },
+    {
+      "id": "PAGES",
+      "name": "Redesigned Pages & Module Inventory",
+      "group": "Acceptance Checklist",
+      "kind": "pages"
+    },
+    {
+      "id": "MISSING",
+      "name": "Gaps, Conflicts & Unverified",
+      "group": "Acceptance Checklist",
+      "kind": "gaps"
+    },
+    {
+      "id": "ACCEPTANCE",
+      "name": "Acceptance & Verification Matrix",
+      "group": "Acceptance Checklist",
+      "kind": "acceptance"
+    },
+    {
+      "id": "SOURCES",
+      "name": "Source Index / Offline Evidence",
+      "group": "Acceptance Checklist",
+      "kind": "sources"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--brand",
+      "value": "#07554b",
+      "source": "backups/figma-v1/styles.css",
+      "line": 1,
+      "selector": ":root"
+    },
+    {
+      "name": "--border",
+      "value": "#e4e6e6",
+      "source": "backups/figma-v1/styles.css",
+      "line": 1,
+      "selector": ":root"
+    },
+    {
+      "name": "--text",
+      "value": "#000",
+      "source": "backups/figma-v1/styles.css",
+      "line": 1,
+      "selector": ":root"
+    },
+    {
+      "name": "--muted",
+      "value": "#4c4d4d",
+      "source": "backups/figma-v1/styles.css",
+      "line": 1,
+      "selector": ":root"
+    },
+    {
+      "name": "--surface",
+      "value": "#f5f6f7",
+      "source": "backups/figma-v1/styles.css",
+      "line": 1,
+      "selector": ":root"
+    },
+    {
+      "name": "--sidebar",
+      "value": "240px",
+      "source": "backups/figma-v1/styles.css",
+      "line": 1,
+      "selector": ":root"
+    },
+    {
+      "name": "--sidebar",
+      "value": "64px",
+      "source": "backups/figma-v1/styles.css",
+      "line": 2,
+      "selector": ".workspace.collapsed"
+    },
+    {
+      "name": "--sidebar",
+      "value": "64px",
+      "source": "backups/figma-v1/styles.css",
+      "line": 3,
+      "selector": ":root"
+    },
+    {
+      "name": "--grid-border",
+      "value": "#e5e7eb",
+      "source": "src/grid.css",
+      "line": 1,
+      "selector": "/* Preserve the Figma shell; extend only the grid and its functional controls. */\n:root"
+    },
+    {
+      "name": "--row-height",
+      "value": "36px",
+      "source": "src/grid.css",
+      "line": 1,
+      "selector": "/* Preserve the Figma shell; extend only the grid and its functional controls. */\n:root"
+    },
+    {
+      "name": "--header-height",
+      "value": "36px",
+      "source": "src/grid.css",
+      "line": 1,
+      "selector": "/* Preserve the Figma shell; extend only the grid and its functional controls. */\n:root"
+    },
+    {
+      "name": "--cell-active-border",
+      "value": "#316bff",
+      "source": "src/grid.css",
+      "line": 13,
+      "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
+    },
+    {
+      "name": "--cell-selection-bg",
+      "value": "#ebf1ff",
+      "source": "src/grid.css",
+      "line": 13,
+      "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
+    },
+    {
+      "name": "--cell-selection-border",
+      "value": "#adc5ff",
+      "source": "src/grid.css",
+      "line": 13,
+      "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
+    },
+    {
+      "name": "--cell-expanded-bg",
+      "value": "#fff",
+      "source": "src/grid.css",
+      "line": 13,
+      "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
+    },
+    {
+      "name": "--cell-expanded-border",
+      "value": "#316bff",
+      "source": "src/grid.css",
+      "line": 13,
+      "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
+    },
+    {
+      "name": "--sevago-main-content-padding",
+      "value": "0 16px 16px",
+      "source": "src/shell.css",
+      "line": 30,
+      "selector": ".sevago-module-host"
+    },
+    {
+      "name": "--sidebar",
+      "value": "240px",
+      "source": "src/shell.css",
+      "line": 72,
+      "selector": ".me-workspace"
+    },
+    {
+      "name": "--sidebar",
+      "value": "64px",
+      "source": "src/shell.css",
+      "line": 73,
+      "selector": ".me-workspace.collapsed"
+    },
+    {
+      "name": "--image-modal-backdrop",
+      "value": "var(--modal-backdrop,rgba(0,0,0,.45))",
+      "source": "src/shared-image-preview.css",
+      "line": 1,
+      "selector": "/* Top-layer image preview only; generic dialogs/popovers retain their styles. */\n.sevago-image-modal"
+    }
+  ],
+  "sources": {
+    "build.py": {
+      "hash": "1fa3ecb4279ad701e2e7e5e433407b9d9c16d65c6648c6eb7895286f49c3459d",
+      "lines": 51
+    },
+    "styles.css": {
+      "hash": "53e3d456fab68206dbf0ec8adc8029efde8c67a6325f002c0cee37a1c993cfbc",
+      "lines": 3
+    },
+    "CHANGELOG.md": {
+      "hash": "8ab870bab1d809d2b9592bc1d2792652260ba0cf6ba1a1b2b712bce179819494",
+      "lines": 60
+    },
+    "asset-manifest.js": {
+      "hash": "5a144d76c7a7fd6a0e1ea0a169c75b7e7188702b88d6cb8fd6227b513010ee52",
+      "lines": 1
+    },
+    "README.md": {
+      "hash": "41d5372ffd29c6588e1972f16a2aab8ca4f92e3a4997d45f0ca46b3a921d38ff",
+      "lines": 116
+    },
+    "AGENTS.md": {
+      "hash": "393cd549141ba47d0e831090c74f8a8e0f4ff50a8658949bc666dfcba26fd689",
+      "lines": 40
+    },
+    "app.js": {
+      "hash": "60ec30918d35f8ddb662261aab66fdf816faf4d61ac392fa5ddb203d7219d817",
+      "lines": 67
+    },
+    "tests/manufacturing-execution.cjs": {
+      "hash": "90dd4420e76b4311381bff3ae6fdc0c394f2091be5b7a29bbb32f74f6ba8a830",
+      "lines": 11
+    },
+    "tests/grid-adapter.cjs": {
+      "hash": "b99e3f274e54769c2677f4b2b3a216cae46fdcdb5682caa89df7fadb4fd5f8d3",
+      "lines": 8
+    },
+    "tests/grid-smoke.cjs": {
+      "hash": "27f69e6d63a4e3b66a00ea3322ed9c9010f73e94b70cfa5f46ec27ca03a93d29",
+      "lines": 18
+    },
+    "tests/master-table-playground.cjs": {
+      "hash": "a45eaff9249bb12a9046714caa19599f8e4d908e468b514914d1210b948edd0b",
+      "lines": 18
+    },
+    "tests/launcher-drawer.cjs": {
+      "hash": "a1c697215c4c1e9915827b88ebe92c4ae494317790e5dfb44287b2176faaeac2",
+      "lines": 9
+    },
+    "tests/grid-row-numbers.cjs": {
+      "hash": "f310a493cc5915c58d6e1024a67c069062f9872201995c9d455b2514b274b5bb",
+      "lines": 9
+    },
+    "tests/master-table-benchmark.cjs": {
+      "hash": "11cd396e3e887f4d496265bee104be312a1401de79d97866b2b44840722de1f4",
+      "lines": 2
+    },
+    "tests/adaptive-multi-tags.cjs": {
+      "hash": "4990317363c65808315721d1fdfcae481da1fecb8ed1aff04d7f3e297e2ff4f8",
+      "lines": 15
+    },
+    "tests/grid-ui-refinements.cjs": {
+      "hash": "c107b381a52b9b1b5b18c6f5e476cba4c6b2088d11c8b728f2009ecb17ae6d55",
+      "lines": 25
+    },
+    "tests/master-table-v12.cjs": {
+      "hash": "e810f0d216b4490573b426eb6e6e6d6445df9c7e6ab73951dd0554bcd0fbc2b0",
+      "lines": 23
+    },
+    "tests/smart-cell-preview.cjs": {
+      "hash": "6a38552a5d1ed101d9c3c96c253b72e36598fdc1b7a83a935c9e1e6e19223de9",
+      "lines": 23
+    },
+    "tests/master-layout-api.cjs": {
+      "hash": "a2a3877c277a248571cf850581980de606fb521195455ad5ad14ecf948038a8f",
+      "lines": 11
+    },
+    "tests/bag-weighing.cjs": {
+      "hash": "a7f2e9f8d46e9c790a2c0ff68370c17075373f55cd263e4018bb87ceba5261fb",
+      "lines": 10
+    },
+    "tests/fixed-image-modal.cjs": {
+      "hash": "3a9fb78a4f414ac9d3fad8ce326fecfe4f1a82b30287e52a793cc2a7f580e376",
+      "lines": 11
+    },
+    "tests/multi-value-search.cjs": {
+      "hash": "645e8971d3df0add86aab9f65d72019b75ca6f5d27f1f80f1936dfc4de50fac2",
+      "lines": 16
+    },
+    "tests/grid-edge-cases.cjs": {
+      "hash": "c6f924006e4322d963542719022ecfde122af853970fdd7528f8dbcf16adceb7",
+      "lines": 21
+    },
+    "tests/grid-acceptance.cjs": {
+      "hash": "c8e8c666d85420ee90c977285d2b311638455592d2a905caa1d276c52512a0ca",
+      "lines": 36
+    },
+    "tests/advanced-filter-ui.cjs": {
+      "hash": "76017436c36aa199d2fb4cffadf9709b3843a047877c94a462e3dd79f16d4b60",
+      "lines": 20
+    },
+    "tests/build_report.py": {
+      "hash": "33bb8ea589bb105b2ae816006cd2a4f45bfefcd634474db0bac64fc66b759b18",
+      "lines": 15
+    },
+    "tests/bag-fields.cjs": {
+      "hash": "a2edf165d3693151bf353f871b4e412dec388df69317283757474ff4bda564b8",
+      "lines": 10
+    },
+    "tests/returns-page.cjs": {
+      "hash": "b42d40c4cd53c8c40fc39d2f618ba8cc4bd53b7d6b331849a58b661932b44cb3",
+      "lines": 5
+    },
+    "tests/bag-nested-tabs.cjs": {
+      "hash": "a434974be6689b0f47d8ad4af1630b92eebb1219ab424bbae5dff2e8e84523c5",
+      "lines": 12
+    },
+    "tests/bag-toolbar.cjs": {
+      "hash": "989b5d4fb85d5e9377364b3420495c69eb0916331888afe187aef375a00a9d22",
+      "lines": 11
+    },
+    "tests/build_module_report.py": {
+      "hash": "a53e533cb92cb4b59118c98634021ab77098c3ba5ab5a4ed879b955c1e3f4252",
+      "lines": 14
+    },
+    "tests/factory-monitor-2-data.ts": {
+      "hash": "826181ca72b49ffab23f6b13df23ca438a42a981b7205069f5344f46b845910b",
+      "lines": 73
+    },
+    "tests/master-layout-visual.cjs": {
+      "hash": "a9329885b53a08c9291bd336f23060eb224b8daa05a1e5857fc89b4bedb48206",
+      "lines": 2
+    },
+    "tests/global-image-preview.cjs": {
+      "hash": "9db36513c024a59e2b56e111637535b3bd7891e281f57497bb20d5f52321ab68",
+      "lines": 14
+    },
+    "tests/print-rejections.cjs": {
+      "hash": "c8e547fe317320788421efdf2bac1f8a8e256dc2d08fb388a12ce9f98d24b515",
+      "lines": 6
+    },
+    "tests/factory-monitor.cjs": {
+      "hash": "a42e90fde7168bc1a42d19b9cb5cb62d572b94d634074bb4aa942cff2fcb74fa",
+      "lines": 6
+    },
+    "tests/grid-final.cjs": {
+      "hash": "2c3551faa5d6f900f95bfd798a1359e7c99b0bb4e9fb9701dc7bb4e2eb8b1345",
+      "lines": 11
+    },
+    "tests/column-selection.cjs": {
+      "hash": "5de7fc2e5590a77fa72b48c5215fe7b4d2da1b3e162f1c6ec3504dff64a73851",
+      "lines": 21
+    },
+    "tests/conditional-formatting.cjs": {
+      "hash": "5110d4216c51c09a3aab6d2324e400e13a9360dde4e5843a910f11f5d0d287b0",
+      "lines": 21
+    },
+    "tests/column-selection-visual.cjs": {
+      "hash": "66b6d66f4fa21a21b23aea4d82661559e97410cd737c45dd96908f0ff98ce6da",
+      "lines": 2
+    },
+    "tests/build_master_report.py": {
+      "hash": "20eb538b062daf397586024c728643c805804cd49d15418ec1f1b6636d6bee7f",
+      "lines": 22
+    },
+    "tests/module-shell.cjs": {
+      "hash": "cf5ad02f295745ddc68bc5a2ff9105a2b599c9f1d70ea042c06d31fc6345d5d5",
+      "lines": 61
+    },
+    "tests/launcher-component.cjs": {
+      "hash": "6938f931da32ea023092613e94bfe52c94d87e3a86c10efab1df74f981e21c65",
+      "lines": 19
+    },
+    "tests/barcode-preview.cjs": {
+      "hash": "16ef3380f752a0b0ff75f51b7609243a64a6890bcc12615a03553c81a90c3c3d",
+      "lines": 15
+    },
+    "tests/bags-page.cjs": {
+      "hash": "04e05538320d5aa30588f83b71cd084aaeb6f1e95c8b9575b203fa4e19913945",
+      "lines": 19
+    },
+    "tests/factory-monitor-2.cjs": {
+      "hash": "f8621cf986296ecdb574d1336b9b7c909f30c88031284370e94044ee06e3679c",
+      "lines": 101
+    },
+    "tests/factory-monitor-2-builder.cjs": {
+      "hash": "f059a3fa1fa02744530a3a4a8583387feffa2758c9730a97e6d9eaafe55a143b",
+      "lines": 69
+    },
+    "tests/module-business-regression.cjs": {
+      "hash": "f7767248057c8c8d2e7e151f14efb02aac27f78d8b1573c015531c5de4884ba0",
+      "lines": 8
+    },
+    "tests/adaptive-width.cjs": {
+      "hash": "c9fcde42217528503b82572bb106f75793528f974c0059264b81f1edf3017ca9",
+      "lines": 16
+    },
+    "docs/README.md": {
+      "hash": "88ddb8214a114dc86bb4a6ca3374d6a1d5ec5355532eb551661abe5da05bf238",
+      "lines": 61
+    },
+    "docs/master-table/MASTER_TABLE_PLAYGROUND.md": {
+      "hash": "b6cbffbff89e70bd2e601da79a69162efea70d8feb2ebe2fa1e1e4861c863e46",
+      "lines": 226
+    },
+    "docs/master-table/MASTER_TABLE_CHECKLIST.md": {
+      "hash": "7c50bd5a2ca4a64d033c3003a4846c597927a7d483ac30b1307851859e0d4c31",
+      "lines": 250
+    },
+    "docs/components/SHARED_COMPONENTS.md": {
+      "hash": "51e69e4c98235ba17243c6d457cc0ff6ad3b3a076215963dc487e456267d29fa",
+      "lines": 799
+    },
+    "docs/components/APP_LAUNCHER.md": {
+      "hash": "86d1b803900ff698698864cf02a36dac46521205aee5e8888d3f950ac7c04ee5",
+      "lines": 52
+    },
+    "docs/templates/PAGE_REDESIGN_TEMPLATE.md": {
+      "hash": "b5af9501f039bdc159e7f15cab9f996682c1476a758b160dbf8dd9766c29575c",
+      "lines": 51
+    },
+    "docs/modules/MODULE_ARCHITECTURE.md": {
+      "hash": "f409acc59d6fb09999598d152dbb7130abfc35a63d352e80790f87df9fc616a4",
+      "lines": 103
+    },
+    "docs/modules/manufacturing-execution/README.md": {
+      "hash": "71b40ad59ade0f8ef081ac314770d74f0a17ccc2d6935e75ac4176801b02bf61",
+      "lines": 12
+    },
+    "docs/modules/manufacturing-execution/return-management/PAGE_SPECIFICATION.md": {
+      "hash": "263835d146d6d72a7bd2caba8cb0df0ddeb252220928c13f4e030bb5e0349a95",
+      "lines": 118
+    },
+    "docs/modules/manufacturing-execution/return-management/README.md": {
+      "hash": "b9ea6569933f4065350d0c5b04cdf76e40bcaab7fe5fd39798077dcee1b3da99",
+      "lines": 6
+    },
+    "docs/modules/manufacturing-execution/bag-weighing/README.md": {
+      "hash": "2dfab062be827c5ea4c664d5bfbe2d2563d069b31ec93e7a102cd8db27df920c",
+      "lines": 6
+    },
+    "docs/modules/manufacturing-execution/factory-monitor/PAGE_SPECIFICATION.md": {
+      "hash": "047eed9082c3da38b1b64403d3c41b8579000ea02fb97197b12dea1fe113e33f",
+      "lines": 150
+    },
+    "docs/modules/manufacturing-execution/factory-monitor/MES_Layout_Factory_Monitor_Requirements.md": {
+      "hash": "fb4501181e54f063fff2fa4454ef4cd94c1c826477508991d379aaaf8d05465b",
+      "lines": 105
+    },
+    "docs/modules/manufacturing-execution/factory-monitor/FACTORY_LAYOUT_2.md": {
+      "hash": "dc4400cf459851cf95716e3d4e45604c5fbaed63bbfd5806c3d69d2bd1fdf558",
+      "lines": 164
+    },
+    "docs/modules/manufacturing-execution/print-rejections/PRINT_REJECTIONS_PAGE.md": {
+      "hash": "c4779586cf8180eba7b0e74523404b9bcabfcee5c009ebf46a6e236f9036e2fc",
+      "lines": 35
+    },
+    "docs/modules/component/README.md": {
+      "hash": "8bb2faa52d2b47647bdd2a86a89a318431164f4f208e7c0e73d1afdb79106f53",
+      "lines": 28
+    },
+    "docs/reports/DOCUMENTATION_CLEANUP_REPORT.md": {
+      "hash": "ddf8b3741dd4dac86d1a31e17a556f10de732a027d5e8377c5164bdc3d43ad2c",
+      "lines": 74
+    },
+    "docs/reports/APP_LAUNCHER_COMPONENT_REPORT.md": {
+      "hash": "57411b15e1a679bb16dffe1e5b01f8fd06a5dcfd5b736b2f596264388bd65ed6",
+      "lines": 69
+    },
+    "docs/reports/MULTI_VALUE_SEARCH_REPORT.md": {
+      "hash": "fb2c8ac8de7e6ba76d2a5007e758fa151ce6acce02e25f88991b677efc35f717",
+      "lines": 73
+    },
+    "docs/reports/SMART_CELL_PREVIEW_REPORT.md": {
+      "hash": "35fa76f1947e2d20616d0bd1611e348311cafee0517e34e097e83eea181b57e3",
+      "lines": 61
+    },
+    "docs/reports/MASTER_TABLE_V12_REPORT.md": {
+      "hash": "22b554d24a1443e3a0a30fe540caa6a5a693dc11ce380916fe9996dfb6949885",
+      "lines": 90
+    },
+    "docs/reports/ADVANCED_FILTER_UI_REPORT.md": {
+      "hash": "0b8ee37e2035710a4887b341921d4867fe283fdd80746e793e164dd7257ccab4",
+      "lines": 104
+    },
+    "docs/reports/CONDITIONAL_FORMATTING_REPORT.md": {
+      "hash": "88e7cc8c8ef7393abe68fc07d3a8a571eafa5537fd5ff1179bd6b3a0b6f527c0",
+      "lines": 108
+    },
+    "docs/standards/UI_SPECIFICATIONS.md": {
+      "hash": "8feac818092e7dd20bc8761e4707cc93bde427f30adb869f964b8091c2e89676",
+      "lines": 290
+    },
+    "docs/standards/DEVELOPMENT_CONTRACT.md": {
+      "hash": "9d0d0eeb226dd5e2a0cd4687b1dd2fb5f676f93dd0b1a07122dd90e943440a23",
+      "lines": 133
+    },
+    "docs/standards/PAGE_REDESIGN_STANDARD.md": {
+      "hash": "262aea5845483b60b2ce69bff90a342cdab6b3eb7967787abf0c4543338776e8",
+      "lines": 124
+    },
+    "docs/standards/MASTER_LAYOUT.md": {
+      "hash": "749b6da0f9bfaf0a45ae028be6da48d065d70c422846b297c1add32e48c1c513",
+      "lines": 281
+    },
+    "scripts/build_factory_monitor_2.py": {
+      "hash": "55f949d063537bfa65723ff795ddf9ba9709bbefc752665b3f2f776600e2ac8e",
+      "lines": 22
+    },
+    "scripts/factory-floor-plans/extract_l1.py": {
+      "hash": "a3ba1ac095300c7527307ea1cad09491c3a7a131c903699cd1895a9176816f70",
+      "lines": 300
+    },
+    "scripts/factory-floor-plans/fp_common.py": {
+      "hash": "5c0f3dd104caed38f7354d4f3032ab00b73d08abd8b36be03cc914c410c577ae",
+      "lines": 172
+    },
+    "scripts/factory-floor-plans/generate_ts.py": {
+      "hash": "fd66304cc28bb6ace8ef9f2a9e7c304f16477e974efb28673e6a7d6cf26a9e28",
+      "lines": 80
+    },
+    "scripts/factory-floor-plans/README.md": {
+      "hash": "9372185f7a7668978dd3fbfc523d9339926e97f914b2c3a0efb143b9be964f03",
+      "lines": 37
+    },
+    "scripts/factory-floor-plans/overlay_check.py": {
+      "hash": "5ca538886f54fe129ccf7e974d5a0b965cbf21826d5e5f4efdee171673a35a28",
+      "lines": 35
+    },
+    "scripts/factory-floor-plans/extract_g.py": {
+      "hash": "f2a3ccb19d0962a28950b7f8a9a76ac0af9492d64a5df995d90774da842f88b8",
+      "lines": 202
+    },
+    "scripts/factory-floor-plans/extract_l2.py": {
+      "hash": "cfe165f6d356f4c7113b9bcc5d425b5a89fb12a4883cf7324a3946ccddb6b04b",
+      "lines": 326
+    },
+    "assets/launcher/v2/README.md": {
+      "hash": "2c95973f7cc4b029d7b6ac01262ced09a411795f84717818b3db5e97e90a1675",
+      "lines": 50
+    },
+    "assets/playground/README.md": {
+      "hash": "9d5619510b9eb9fc609d9edb9e99e37a0ae1397399775155ba5e7e45785284ce",
+      "lines": 13
+    },
+    "src/shell.js": {
+      "hash": "d7a17e2a4626d4ac921124872e7ca364e411b54b50891fc66f057704bc80990d",
+      "lines": 135
+    },
+    "src/shared-data-page.js": {
+      "hash": "ce3b782a297608e5fb80dff4321d1c25b0572e738e20a97e15efd1b0284e0863",
+      "lines": 138
+    },
+    "src/shared-data-page.css": {
+      "hash": "de82986f01c98f147d51bbcd0861fe73fb378e24db191ca4b6d8ca8c2183051a",
+      "lines": 27
+    },
+    "src/grid.css": {
+      "hash": "fd872db97b8448b8a40a907f325c12cc7ab272a2c5d8ab8036581529b66ff285",
+      "lines": 153
+    },
+    "src/grid.js": {
+      "hash": "2af842c4300070b45de2ce3a14f23c7ff9e6b8911480b05fc935f2a2b1a435ec",
+      "lines": 767
+    },
+    "src/shared-header.js": {
+      "hash": "b4cb2f8657ac274e29c6b08b79ea00d15b1aed1e604e1db4adda32074950dd61",
+      "lines": 10
+    },
+    "src/shared-sidebar.js": {
+      "hash": "0dcccbf1fdc1f13243b7b889ff9de1c870929d7d4bad624ad4ce8101db633704",
+      "lines": 28
+    },
+    "src/shell.css": {
+      "hash": "e67e12a5ddd306fb66e2bedd3ea82bfc8c2456964fab4154aa0b0d81aa320fa0",
+      "lines": 90
+    },
+    "src/shared-modal-portal.js": {
+      "hash": "4f8c84648afb26993280c0368f437909010e7916f87bd9781c58ddcb12f5e908",
+      "lines": 34
+    },
+    "src/shared-image-preview.css": {
+      "hash": "37d2b0d92995cdc2f5f164a0e9d4377bae5c5ec12b11fc04ec93f30a475446c4",
+      "lines": 20
+    },
+    "src/grid-host.js": {
+      "hash": "56e3408a7984d8c613fb4d43db0cf6a01e34b02ca9411ed8a6d22e746d7c0dea",
+      "lines": 20
+    },
+    "src/application-icons.js": {
+      "hash": "a381d8cd0d5d65251f4c11cec62a3010d8a9fe53d8dc995cf63ab0090792bf44",
+      "lines": 28
+    },
+    "src/shared-modal-portal.css": {
+      "hash": "176575025df916b22a3b729691c6f0e5bcb3b6f427018bfcb911885cce06fc2b",
+      "lines": 5
+    },
+    "src/shared-barcode-preview.js": {
+      "hash": "42f4b25c3dbfca5b4672bd0b8c5ab50f2e13e41a2039317dc3f8af19b1c7b242",
+      "lines": 42
+    },
+    "src/shared-image-preview.js": {
+      "hash": "1c541ebd86223c7fb8281543501f97e6292b7fa30e87b9a7389d2338ae848385",
+      "lines": 26
+    },
+    "src/shared-barcode-preview.css": {
+      "hash": "fa6974f5614b1c5243996978ca7f388389ffb74e0639083f980c299e503625fd",
+      "lines": 22
+    },
+    "src/modules/bags-scope.js": {
+      "hash": "16c3afe826bfda2a05b8259d1029f303d80ea6122dda07b177cbfeabb7d3a461",
+      "lines": 21
+    },
+    "src/modules/playground-page.js": {
+      "hash": "fb194148039d0d7bcf95989d3df804e227030ba5d600c96119e52594763d8a7a",
+      "lines": 37
+    },
+    "src/modules/factory-monitor-2.css": {
+      "hash": "789dee43d1e0656b72adf0eee6458702bdd042ca794a4148c0365ea6c9a1901c",
+      "lines": 29
+    },
+    "src/modules/factory-monitor-2-data.js": {
+      "hash": "bc9b9d4b2660a1288659a3b561a3bf362c70fee104a2230de8306b4d16c76aff",
+      "lines": 37
+    },
+    "src/modules/factory-monitor-page.js": {
+      "hash": "029d9b1a164093208b767f2bd0239a5ddbde4e52471fc24bad18fa1534d347f7",
+      "lines": 78
+    },
+    "src/modules/bags-page.js": {
+      "hash": "5b6e74dd3887d582382e29044d03ed0bbd8de02f55985a72b433dd181f67c129",
+      "lines": 45
+    },
+    "src/modules/print-rejections-page.js": {
+      "hash": "36b198ad181e3f209a03474b8f6f6d5d7a768045200fa90b687cef857ca70f87",
+      "lines": 31
+    },
+    "src/modules/factory-monitor.css": {
+      "hash": "cedd8624b63d0dd53c9d5ecf8798aea629137147b9094a8764bf71c0f84d480c",
+      "lines": 6
+    },
+    "src/modules/bag-weighing-page.js": {
+      "hash": "7dee65321cb22b6cd55452fa4aeceec21131cba739e1695b506f82603e120948",
+      "lines": 41
+    },
+    "src/modules/manufacturing-execution.js": {
+      "hash": "d09d95aefb5c39feab77ce4d4ca5fb37f4bf7a336ac35cd8c8fcc573affdef4f",
+      "lines": 67
+    },
+    "src/modules/factory-monitor-2-page.js": {
+      "hash": "753492c830ed770150f5c0704d409f923cf8e4ff2dfd3bbcae39955e53d38fe3",
+      "lines": 48
+    },
+    "src/modules/factory-monitor-data.js": {
+      "hash": "7f3c8f15a738f96be56bf8a81582ffb4c4b7cf65db6a9b0576c8d3def2d07135",
+      "lines": 26
+    },
+    "src/modules/bags-export.js": {
+      "hash": "400bac56a1b1a53e6058a75218df94c51dc8d0717c960aa3c41069cc770feae3",
+      "lines": 14
+    },
+    "src/modules/playground-data.js": {
+      "hash": "bcc2764f06d07decc3f729bcb803dc91a52380b6ee2f6f8f023c5f6a06d4b00b",
+      "lines": 13
+    },
+    "src/modules/bags-data.js": {
+      "hash": "196c035b1704631dc386402a2a3a7996bf6b793d2ff6445f6098be468787f6e9",
+      "lines": 475
+    },
+    "src/modules/bags.css": {
+      "hash": "b4c96e624eed29a222b36c85fb72b35bae9f33dceafe4d1b721f9129fc4c2415",
+      "lines": 20
+    },
+    "src/modules/returns-page.js": {
+      "hash": "2cf3c0c1f06f79efeeab6afdf00378344a8730be45036088b0c1b9d97efba295",
+      "lines": 23
+    },
+    "src/modules/factory-monitor-2/vite.config.ts": {
+      "hash": "5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d",
+      "lines": 44
+    },
+    "src/modules/factory-monitor-2/dist/assets/index-K_fAEeNH.js": {
+      "hash": "7d89dd4e3bddb164b3d5cec592e187643bcd0979c703b9fd2f8dade633de9990",
+      "lines": 18
+    },
+    "src/modules/factory-monitor-2/dist/assets/index-ClgaMyU3.css": {
+      "hash": "4e5ad90ef8f24057e13272943f1120d46089cb36f898290ec9f66fe852b78bbf",
+      "lines": 2
+    },
+    "src/modules/factory-monitor-2/src/App.tsx": {
+      "hash": "316a9d982aa69e3c04c5256c58b58d80850a11f282a328b8e5c32062b2b978a6",
+      "lines": 1915
+    },
+    "src/modules/factory-monitor-2/src/main.tsx": {
+      "hash": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3",
+      "lines": 5
+    },
+    "src/modules/factory-monitor-2/src/index.css": {
+      "hash": "29fe000855442636e521cef14ea6914b16231768f66015bac61b9628708579d5",
+      "lines": 245
+    },
+    "src/modules/factory-monitor-2/src/types/mes.ts": {
+      "hash": "896a495142258da99cc157cc927360ddd77114b1137ff2950f48b2597a9537d9",
+      "lines": 490
+    },
+    "src/modules/factory-monitor-2/src/utils/displayNames.ts": {
+      "hash": "a0f2bc4cd0e005a82560f98e565986257ff5c36bb89bf4c81756065f701b08d8",
+      "lines": 15
+    },
+    "src/modules/factory-monitor-2/src/utils/dispatchRules.ts": {
+      "hash": "8c3ccfc8fa4570191e54f7745b3c74db1b1a20940f63446a97572f53207d7341",
+      "lines": 461
+    },
+    "src/modules/factory-monitor-2/src/utils/vietnameseSearch.ts": {
+      "hash": "1328f6740fe575bbf3a64a9af2d7b4e897045e816a712b1f3c6f0bc1bba8e2f0",
+      "lines": 543
+    },
+    "src/modules/factory-monitor-2/src/utils/machineTypes.ts": {
+      "hash": "4116c80997277249f6f58aa4e3fc0e10c47fa99163ba8a5f4f598cbbfcb8ef9b",
+      "lines": 40
+    },
+    "src/modules/factory-monitor-2/src/components/MachineSeatNode.tsx": {
+      "hash": "5280ad7b792ca619788d06669754efae6b8772858c5794795eed833fc2517679",
+      "lines": 100
+    },
+    "src/modules/factory-monitor-2/src/components/FactoryCanvas2D.tsx": {
+      "hash": "2d5afddfdfeb518104c346b6e40758e7543821f3a26a50d3c72c9bf376e512c4",
+      "lines": 2021
+    },
+    "src/modules/factory-monitor-2/src/components/ResourcePanel.tsx": {
+      "hash": "dc532e42e5dcfc497dd6fbd60213032acc20e62504e3e798e20c88ed71137337",
+      "lines": 451
+    },
+    "src/modules/factory-monitor-2/src/components/LiveActivityFeed.tsx": {
+      "hash": "786163f615aca0687129a1481f5ebe6722ffa05448a415c67e59c4b9fe8dbfd0",
+      "lines": 138
+    },
+    "src/modules/factory-monitor-2/src/components/MasterLayout.tsx": {
+      "hash": "d3cb445a15b4589c403dd52bc974f01fff868cfa49029d985b2838ce81e4a366",
+      "lines": 231
+    },
+    "src/modules/factory-monitor-2/src/components/LayoutExplorer.tsx": {
+      "hash": "9188c3e892b31287a6147afed46632b4dde053ec4b59d9a85485e7c689169971",
+      "lines": 347
+    },
+    "src/modules/factory-monitor-2/src/components/DetailPanel.tsx": {
+      "hash": "5d362280a0d8a2ad5d7599f8a6c73554d23c684d099e4a133076786228b83762",
+      "lines": 625
+    },
+    "src/modules/factory-monitor-2/src/components/KpiOverviewBar.tsx": {
+      "hash": "56883ac10b6e4f509d2437361c981ca878e5d95c2d265cf9aa0ed6204c2d1dec",
+      "lines": 297
+    },
+    "src/modules/factory-monitor-2/src/components/PhysicalLayoutObjects.tsx": {
+      "hash": "29223a49db175733477f988c7620255619ee26faef03f0eeb83667f9257195fc",
+      "lines": 248
+    },
+    "src/modules/factory-monitor-2/src/components/OverviewCanvasViews.tsx": {
+      "hash": "bcfd08640c99d2f68f16d699fd6167e599c31aff79e2b279096dfabf33df6833",
+      "lines": 358
+    },
+    "src/modules/factory-monitor-2/src/components/SeatCard.tsx": {
+      "hash": "7a3c2ebab7384bcff824582b7cb119081a0d2c6babef299c492f268e93202e4b",
+      "lines": 582
+    },
+    "src/modules/factory-monitor-2/src/components/DispatchTargetPanel.tsx": {
+      "hash": "d369bc82e212603059bede1a6ae745d881509f63e876fc1f8c47b6ce3994a8e8",
+      "lines": 582
+    },
+    "src/modules/factory-monitor-2/src/components/ResourceVisuals.tsx": {
+      "hash": "35955ad01438338b3aaecdeaeb7f2d07ca8e3961fd2bf80c71b0056be60649b6",
+      "lines": 192
+    },
+    "src/modules/factory-monitor-2/src/components/BuilderPreviewMode.tsx": {
+      "hash": "d8140256225e009a588d2cd7bbfb65209fd5008ff3bef1085b4fbbad02528af5",
+      "lines": 780
+    },
+    "src/modules/factory-monitor-2/src/components/FloorSwitcherOverlay.tsx": {
+      "hash": "91ea59dded5287aad995806ec5293844732dcf3822382ca27169a14ef856933d",
+      "lines": 128
+    },
+    "src/modules/factory-monitor-2/src/components/SearchToolbar.tsx": {
+      "hash": "b75a02c6111488ead892bbe3892bdad6db0162632722bd4b82fbc82082b02121",
+      "lines": 313
+    },
+    "src/modules/factory-monitor-2/src/components/DispatchBagQueuePanel.tsx": {
+      "hash": "90a61928fff9cb06e46a4f9c28f7b28a6b2ae3bbe765db80597e4c8fb93a95c6",
+      "lines": 490
+    },
+    "src/modules/factory-monitor-2/src/components/FactoryHeader.tsx": {
+      "hash": "2b8f5606b6b59c8fcb9b2b17b695cff360f4b33e11c3ccdf847b1f9634761bbe",
+      "lines": 440
+    },
+    "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Page.tsx": {
+      "hash": "34b6b57e6ee121c6e1edcfd37d98e1d2c792ee254549e6a9585665cb5d5b764e",
+      "lines": 566
+    },
+    "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Header.tsx": {
+      "hash": "c025ad8dd5e5f56d6d4ba2044de94885c6c58ea593770b1b8e4de76b8ee08856",
+      "lines": 429
+    },
+    "src/modules/factory-monitor-2/src/components/layout-v2/SeatActions.tsx": {
+      "hash": "87486749dc8775f0f1505348b08ad95f202ec514d4489b330b00349e0352836e",
+      "lines": 202
+    },
+    "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2DetailPanel.tsx": {
+      "hash": "dd9d315232be66bdd4ba65f570ec95da37f35b8e42e93d5b3808eea437deb26c",
+      "lines": 767
+    },
+    "src/modules/factory-monitor-2/src/components/layout-v2/DispatchConfirmDialog.tsx": {
+      "hash": "9b82e762447f5ab59fd9b314294e13518d77feb5cd51affe33dffbd37266d710",
+      "lines": 67
+    },
+    "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Toolbar.tsx": {
+      "hash": "433399ce57303144e5a94a5645c88ac0ee18a2e1d56bac5d1fff9e235fc2e980",
+      "lines": 546
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/playgroundSamples.ts": {
+      "hash": "8896e234c9660fcd3b334c49d2a9a5eaeeee58ac07b95e23f224d15e2f6f4e0a",
+      "lines": 46
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/RuntimeObjects.tsx": {
+      "hash": "4e203a58cca46fffa4b72d3accc1eccb6ade455f17ecb4b95c30e713d21f8ef3",
+      "lines": 639
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/ObjectFrame.tsx": {
+      "hash": "993bab958dc94ec9e0730ef7e316c24d320de1607a7976f5d3cfce4692a81c9d",
+      "lines": 142
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/PhysicalObjects.tsx": {
+      "hash": "91634b4ef2c47bf84456437afb74b77981471320c5266ac2b1b0b2379b364af6",
+      "lines": 481
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/types.ts": {
+      "hash": "66ee53bc59124c57fb41179d03d9778833cc0afca8e0c4fe8d8af8443000ece1",
+      "lines": 143
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/renderLibraryObject.tsx": {
+      "hash": "88a573d3f0d3c799574ee58997ce848c8a535d96b62decd05367171ba60259e1",
+      "lines": 99
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/ObjectLibraryPlayground.tsx": {
+      "hash": "5ad783d743a9cca11aa2de89b0dbc8b2693706de1f0a75ade4cb35f1b3488a55",
+      "lines": 1295
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/index.ts": {
+      "hash": "079f2c65a4357f6b05a08161cc7dfa16cc01248e6cf13c019d8fc867f9c159bc",
+      "lines": 300
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/ProductionObjects.tsx": {
+      "hash": "ea11b50c0b3f4c4b12382d665ad84ca850c9fe3512a4d9537473d1abc9f93c6f",
+      "lines": 620
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/FactoryFloorObjects.tsx": {
+      "hash": "9ba3928943a1024a0178065729c1e98a6024e2dcfbdc248ca54e627fd0acaf15",
+      "lines": 278
+    },
+    "src/modules/factory-monitor-2/src/components/builder/PropertiesPanel.tsx": {
+      "hash": "e6e6c8e898f4dc33665385d0e1ab9789d8b0d1bf53403203812d7baf1d70e67e",
+      "lines": 222
+    },
+    "src/modules/factory-monitor-2/src/components/builder/ObjectLibraryPanel.tsx": {
+      "hash": "e297778047f2fe9fc3f6c9cba3204541702a9139b61f8cae46cc2fd8036a7779",
+      "lines": 123
+    },
+    "src/modules/factory-monitor-2/src/components/builder/objectRenderer.tsx": {
+      "hash": "6fdf444819967b3cac956f8d26fb28e9a6e2038802c3c643c584a03b6f491a99",
+      "lines": 35
+    },
+    "src/modules/factory-monitor-2/src/components/builder/BusinessPanel.tsx": {
+      "hash": "8ab300737ccb595b95ce224c9da792cf5efb1e54485ea8c09ccddb4f370be13a",
+      "lines": 59
+    },
+    "src/modules/factory-monitor-2/src/components/builder/useEditorState.ts": {
+      "hash": "4918dd5876f10cc57a856b84a9ba251c54b55fe28d0a2960a95007a76cbeff84",
+      "lines": 209
+    },
+    "src/modules/factory-monitor-2/src/components/builder/LayoutEditorPage.tsx": {
+      "hash": "935d388af7bb3de0a1e56c42eaafde99225e07b6827287c4e6183a14158a622c",
+      "lines": 430
+    },
+    "src/modules/factory-monitor-2/src/components/builder/CanvasEditor.tsx": {
+      "hash": "f78b31d630d9e0ccb60f62f4f7d272b93d5a410cb89207d6a45e4c0b5b8f84b3",
+      "lines": 504
+    },
+    "src/modules/factory-monitor-2/src/components/builder/LayoutManager.tsx": {
+      "hash": "2113eff2c32e7473b6591978fbf1ba9c8fc052573ecb6be31288b2aaf367c710",
+      "lines": 291
+    },
+    "src/modules/factory-monitor-2/src/components/builder/layoutStorage.ts": {
+      "hash": "87599063f693c9c0e0522f16e35a8268c32f6b59b1414f8a40a9f91d322ae3d7",
+      "lines": 136
+    },
+    "src/modules/factory-monitor-2/src/components/builder/existingLayouts.ts": {
+      "hash": "6c4ad5c492b55ac6a6ba8ac837e3ce62a712cb0ebe8ad0e360edf30243a2d89d",
+      "lines": 120
+    },
+    "src/modules/factory-monitor-2/src/components/builder/builderTypes.ts": {
+      "hash": "233b8a3731cb0233ef612b9a1852ca39b0528742504c9d418b46313e15f870d2",
+      "lines": 102
+    },
+    "src/modules/factory-monitor-2/src/data/actualFloorPlans.ts": {
+      "hash": "be75b158a39ad8df495acea63d68f5e134d25ee64b1643c10c2a30af647d2dd3",
+      "lines": 142
+    },
+    "src/modules/factory-monitor-2/src/data/actualFloorPlans.generated.ts": {
+      "hash": "3ddcdb04ca2f736ebf7ddd8547e40500867fc2263507405ac9b0650a69b7ebb3",
+      "lines": 16
+    },
+    "src/modules/factory-monitor-2/src/data/builderMasterData.ts": {
+      "hash": "27a6cfd6ac965e1c1317c1d3a191fe4db069ca3497b0cff0459bc5d5d53f26af",
+      "lines": 47
+    },
+    "src/modules/factory-monitor-2/src/data/runtimeStore.ts": {
+      "hash": "bb3aa352202e17eeaf5fccbbb41130b2d636c62f3fdf43fc8877e5a249f4efc8",
+      "lines": 131
+    },
+    "src/modules/factory-monitor-2/src/data/mockFactoryData.ts": {
+      "hash": "9634936767b859d91fec7c6a4d2da3933a323caa51127db9d015a3262d3becda",
+      "lines": 2261
+    },
+    "src/modules/factory-monitor-2/src/data/actualMasterData.ts": {
+      "hash": "b1671c8726b5f5c0d88fabedbdf2cbb11330f8a3bbcda6d37f0aeed91225c668",
+      "lines": 532
+    },
+    "src/vendor/bwip-js-min.js": {
+      "hash": "fcebb451031fddc0d72aedaaf1476012f591b4dbcb79812122dc177bbf94311b",
+      "lines": 75
+    },
+    "src/vendor/README.md": {
+      "hash": "4259a64e2d99cbe8edd2a1dd8daf7fba9cbfe40ba2b6afe123946295509438c0",
+      "lines": 30
+    }
+  }
+}

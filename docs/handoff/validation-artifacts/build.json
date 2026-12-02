@@ -1,0 +1,13 @@
+{
+  "mode": "Isolated output; application files unchanged",
+  "outputs": {
+    "index.html": {
+      "sha256": "92471f04d36b515d810cbfada65202fc4fe95d210c52a715d3240591893e6d5b",
+      "matchesCurrent": true
+    },
+    "SEVAGO_Advanced_Data_Table.html": {
+      "sha256": "92471f04d36b515d810cbfada65202fc4fe95d210c52a715d3240591893e6d5b",
+      "matchesCurrent": true
+    }
+  }
+}

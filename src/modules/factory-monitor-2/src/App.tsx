@@ -1,5 +1,7 @@
+import { evaluateWorkstationExecution } from './utils/workstationExecution';
 import { restoreBuilderMasters } from './data/builderMasterData';
 import { ensureExistingLayouts, currentLayout, activateLayout, floorFromDocument, projectSeats } from './components/builder/existingLayouts';
+import { buildSeatHostRegistry, registerSeatHosts } from './utils/componentCapabilities';
 import type { LayoutDocument } from './components/builder/builderTypes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -60,7 +62,6 @@ import {
 } from './data/runtimeStore';
 import { DispatchConfirmDialog, DispatchPreview } from './components/layout-v2/DispatchConfirmDialog';
 import { DispatchRequest, SeatActions } from './components/layout-v2/SeatActions';
-import { PhysicalObjectDetailPanel, SelectedPhysicalObject } from './components/layout-v2/PhysicalObjectDetailPanel';
 import { MasterLayout } from './components/MasterLayout';
 import { FactoryHeader } from './components/FactoryHeader';
 import { KpiOverviewBar } from './components/KpiOverviewBar';
@@ -99,7 +100,14 @@ function defaultFloorOf(buildingId: string) {
 
 export default function App() {
   const [layoutRevision,setLayoutRevision]=useState(0);
-  useEffect(()=>{ensureExistingLayouts();setLayoutRevision(v=>v+1);},[]);
+  const [migrationError,setMigrationError]=useState('');
+  useEffect(()=>{
+    try{ensureExistingLayouts();}catch{setMigrationError('Chưa thể hoàn tất migration / backup Layout. Kiểm tra dung lượng localStorage rồi tải lại. Dữ liệu đã lưu vẫn được giữ.');}
+    setLiveSeats(prev=>[...prev,...SEATS.filter(s=>!prev.some(p=>p.id===s.id))]);
+    const fresh=buildInitialDispatchQueue().filter(b=>!INITIAL_QUEUE.some(q=>q.id===b.id));
+    INITIAL_QUEUE.push(...fresh);setPendingDispatchBags(prev=>[...prev,...fresh]);
+    setLayoutRevision(v=>v+1);
+  },[]);
   const documents=useMemo(()=>FLOORS.map(f=>currentLayout(f.id)),[layoutRevision]);
   const effectiveLayouts=useMemo(()=>Object.fromEntries(documents.map(d=>[d.floorId,floorFromDocument(d)])),[documents]);
   const handleLayoutSaved = (layout:LayoutDocument) => {
@@ -107,7 +115,8 @@ export default function App() {
     const freshQueue=buildInitialDispatchQueue().filter(b=>!INITIAL_QUEUE.some(q=>q.id===b.id));
     INITIAL_QUEUE.push(...freshQueue);
     setPendingDispatchBags(prev=>[...prev,...freshQueue]);
-    setLiveSeats(prev=>[...prev,...SEATS.filter(s=>!prev.some(p=>p.id===s.id))]);
+    // add Seats created in Builder; drop Builder Seats removed by a workstation reconfiguration (only free ones are removable)
+    setLiveSeats(prev=>[...prev.filter(s=>!s.id.startsWith('seat-builder-')||SEATS.some(x=>x.id===s.id)),...SEATS.filter(s=>!prev.some(p=>p.id===s.id))]);
     setLayoutRevision(v=>v+1);
     setSelectedSiteId(layout.siteId);setSelectedBuildingId(layout.buildingId);setSelectedFloorId(layout.floorId);setPhysicalViewMode('FLOOR_LAYOUT');
   };
@@ -151,6 +160,9 @@ export default function App() {
   // Live Seat, Worker & Machine state: granular updates keep unaffected Seat references strictly identical
   const [baseLiveSeats, setLiveSeats] = useState<Seat[]>(() => hydrateSeats(SEATS));
   const liveSeats=useMemo(()=>projectSeats(baseLiveSeats,documents),[baseLiveSeats,documents]);
+  // Component Capability Registry: which component hosts each Seat (machine / table / standalone), all floors.
+  // Shared by renderer, Detail Panel, Dispatch, Resource Picker and drag & drop through dispatchRules.
+  const seatHostRegistry=useMemo(()=>{const index=buildSeatHostRegistry(documents,baseLiveSeats);registerSeatHosts(index);return index;},[documents,baseLiveSeats.length]);
   const [liveWorkers, setLiveWorkers] = useState<Worker[]>(() => hydrateWorkers(WORKERS));
   const [liveMachines, setLiveMachines] = useState<Machine[]>(() => hydrateMachines(MACHINES));
   const [activeTransfer, setActiveTransfer] = useState<BagTransferEvent | null>(null);
@@ -184,8 +196,6 @@ export default function App() {
   const [dispatchPreview, setDispatchPreview] = useState<DispatchPreview | null>(null);
   const resettingDemoRef = useRef(false);
   const [resourceDetailSeatId,setResourceDetailSeatId] = useState<string|null>(null);
-  const [selectedPhysical, setSelectedPhysical] = useState<SelectedPhysicalObject | null>(null);
-  useEffect(() => { setSelectedPhysical(null); }, [selectedFloorId, pageMode, layoutRevision]);
 
   // Persist runtime (assignments, Bag custody, queue, activity) — debounced, diff-only.
   useEffect(() => {
@@ -406,9 +416,7 @@ export default function App() {
 
   const siteSeats = useMemo(
     () =>
-      selectedSiteId === 'ALL_SITES'
-        ? liveSeats
-        : liveSeats.filter((s) => s.siteId === selectedSiteId),
+      liveSeats.filter(s=>!s.layoutGeometry?.hidden && (selectedSiteId==='ALL_SITES'||s.siteId===selectedSiteId)),
     [liveSeats, selectedSiteId]
   );
 
@@ -1037,7 +1045,21 @@ export default function App() {
     const workerOf = (id?: string | null) => (id ? liveWorkersRef.current.find((w) => w.id === id) : undefined);
     const machineOf = (id?: string | null) => (id ? liveMachinesRef.current.find((m) => m.id === id) : undefined);
     let preview: DispatchPreview | null = null;
-    if (req.kind === 'ASSIGN_WORKER') {
+    if (pageMode !== 'DISPATCH') { showDispatchNotice('error','Chuyển sang Điều phối để thực hiện thao tác.'); return; }
+    if (req.kind === 'EXECUTE_BAG') {
+      const evaluate = () => { const seat=liveSeatsRef.current.find(s=>s.id===req.seatId);
+        return {seat,check:evaluateWorkstationExecution(seat,wcOf(seat),workerOf(seat && effectiveWorkerIdOf(seat)),machineOf(seat?.machineId),req.bagId,req.action)}; };
+      const {seat,check}=evaluate(); if(!seat)return;
+      const bag=seat.bags.find(b=>b.id===req.bagId);
+      preview={title:`Thực thi Bag · ${req.action}`,lines:[{label:'Bag',value:bag?.code??req.bagId},{label:'Seat',value:seat.code}],check,confirmLabel:`Xác nhận ${req.action}`,
+        run:()=>{const current=evaluate();if(!current.check.eligible){showDispatchNotice('error',current.check.reason);return;}
+          const actor=workerOf(effectiveWorkerIdOf(current.seat!));
+          setLiveSeats(prev=>prev.map(s=>s.id!==req.seatId?s:{...s,bags:s.bags.map(b=>b.id!==req.bagId?b:{...b,status:req.action,
+            ...(req.action==='ON'?{startedBy:actor?.fullName}:req.action==='OFF'||req.action==='OUT'?{stoppedBy:actor?.fullName}:{})})}));
+          pushActivity({type:'STATUS_CHANGE',title:`${bag?.code} · ${req.action}`,detail:current.check.reason,seatId:seat.id,wcId:seat.wcId,unitId:seat.unitId,floorId:seat.floorId,buildingId:seat.buildingId,statusColor:getStatusVisualByCode(req.action).dotColor});
+          showDispatchNotice('success',`Đã ${req.action} Bag ${bag?.code}.`);
+        }};
+    } else if (req.kind === 'ASSIGN_WORKER') {
       const seat = seatOf(req.seatId); const worker = workerOf(req.workerId);
       if (!seat || !worker) return;
       const check = evaluateWorkerAssignment({ seat, wc: wcOf(seat), worker, allSeats: seats });
@@ -1081,7 +1103,7 @@ export default function App() {
         check, confirmLabel: 'Xác nhận giao Bag', run: () => handleConfirmBagDispatch(seat.id, req.bagIds) };
     }
     if (preview) setDispatchPreview(preview);
-  }, [execTransferBags, execUnassignMachine, execUnassignWorker, handleConfirmAssignMachine, handleConfirmAssignWorker, handleConfirmBagDispatch, pendingDispatchBags]);
+  }, [execTransferBags, execUnassignMachine, execUnassignWorker, handleConfirmAssignMachine, handleConfirmAssignWorker, handleConfirmBagDispatch, pendingDispatchBags, pageMode, showDispatchNotice, pushActivity]);
 
   simulationRequestRef.current = (step) => {
     const pool = liveSeatsRef.current.filter(s => s.floorId === activeFloor?.id && s.configStatus === 'ACTIVE');
@@ -1443,21 +1465,18 @@ export default function App() {
   // Stable callbacks for React.memo children
   const handleCanvasSelectSeat = useCallback((seat: Seat) => {
     setResourceDetailSeatId(null);
-    setSelectedPhysical(null);
     setSelectedSeatId(seat.id);
     setSelectedWcId(seat.wcId);
     setSelectedLineId(null);
   }, []);
 
   const handleCanvasSelectWc = useCallback((wc: Workcenter) => {
-    setSelectedPhysical(null);
     setSelectedSeatId(null);
     setSelectedWcId(wc.id);
     setSelectedLineId(null);
   }, []);
 
   const handleCanvasSelectLine = useCallback((line: ProductionLine) => {
-    setSelectedPhysical(null);
     setSelectedSeatId(null);
     setSelectedWcId(null);
     setSelectedLineId(line.id);
@@ -1466,7 +1485,6 @@ export default function App() {
   // Focus helpers for Explorer, Resource Panel & Activity Feed (auto-switch Floor if needed)
   const handleFocusSeat = useCallback(
     (seat: Seat) => {
-      setSelectedPhysical(null);
       const wc = WORKCENTERS.find((w) => w.id === seat.wcId);
       const targetFloorId = seat.floorId ?? wc?.floorId;
       const targetBuildingId = seat.buildingId ?? wc?.buildingId;
@@ -1511,7 +1529,6 @@ export default function App() {
 
   const handleFocusWc = useCallback(
     (wc: Workcenter) => {
-      setSelectedPhysical(null);
       const targetFloorId = wc.floorId;
       const willSwitch =
         physicalViewMode !== 'FLOOR_LAYOUT' ||
@@ -1544,7 +1561,6 @@ export default function App() {
 
   const handleFocusLine = useCallback(
     (line: ProductionLine) => {
-      setSelectedPhysical(null);
       const targetFloorId = line.floorId;
       const willSwitch =
         physicalViewMode !== 'FLOOR_LAYOUT' ||
@@ -1717,13 +1733,14 @@ export default function App() {
   useEffect(() => {
     const host=window as unknown as {SEVAGO_FM2_INSPECT?:()=>unknown};
     host.SEVAGO_FM2_INSPECT=()=>JSON.parse(JSON.stringify({
-      selectedFloorId, pageMode, selectedSeatId, units:PRODUCTION_UNITS, lines:PRODUCTION_LINES,
+      selectedFloorId, physicalViewMode, pageMode, selectedSeatId, units:PRODUCTION_UNITS, lines:PRODUCTION_LINES,
       workcenters:WORKCENTERS,seats:liveSeats,workers:liveWorkers,machines:liveMachines,
+      seatHosts:Object.fromEntries([...seatHostRegistry].map(([id,h])=>[id,h.cls])),
       queue:pendingDispatchBags,activity:activityEvents,layouts:effectiveLayouts,
       counts:{seats:scopedSeats.length,bags:scopedSeats.reduce((n,s)=>n+s.bags.length,0)},
     }));
     return ()=>{delete host.SEVAGO_FM2_INSPECT;};
-  },[selectedFloorId,pageMode,selectedSeatId,liveSeats,liveWorkers,liveMachines,pendingDispatchBags,activityEvents,effectiveLayouts,scopedSeats]);
+  },[selectedFloorId,physicalViewMode,pageMode,selectedSeatId,liveSeats,liveWorkers,liveMachines,pendingDispatchBags,activityEvents,effectiveLayouts,scopedSeats]);
 
   return (
     <div className="h-full w-full overflow-hidden bg-slate-50 flex flex-col">
@@ -1731,19 +1748,7 @@ export default function App() {
           resourceDetailSeatId={resourceDetailSeatId}
           onSelectSeatResource={seat=>{handleCanvasSelectSeat(seat);setResourceDetailSeatId(seat.id);}}
           onResetDemoData={handleResetDemoData}
-          overlayNode={dispatchPreview && <DispatchConfirmDialog preview={dispatchPreview} onClose={() => setDispatchPreview(null)} />}
-          selectedPhysicalId={selectedPhysical?.id}
-          onSelectPhysical={(object) => {
-            setSelectedPhysical(object);
-            setSelectedSeatId(null); setSelectedWcId(null); setSelectedLineId(null);
-          }}
-          physicalPanelNode={selectedPhysical && <PhysicalObjectDetailPanel
-            object={selectedPhysical} floor={activeFloor} mmPerPx={activeFloorLayout?.reference ? 1 / 0.075 : undefined}
-            workcenter={WORKCENTERS.find(w => w.id === selectedPhysical.wcId)}
-            line={PRODUCTION_LINES.find(l => l.id === WORKCENTERS.find(w => w.id === selectedPhysical.wcId)?.parentId)}
-            seat={liveSeats.find(s => s.id === selectedPhysical.seatId)}
-            onOpenWorkcenter={handleCanvasSelectWc} onOpenSeat={handleCanvasSelectSeat}
-            onClose={() => setSelectedPhysical(null)} />}
+          overlayNode={<>{migrationError&&<div role="alert" className="fixed bottom-4 left-4 z-[70] max-w-lg border border-amber-300 bg-white rounded p-3 text-xs text-amber-800">{migrationError}<button type="button" className="ml-3 underline" onClick={()=>setMigrationError('')}>Đóng</button></div>}{dispatchPreview && <DispatchConfirmDialog preview={dispatchPreview} onClose={() => setDispatchPreview(null)} />}</>}
           seatActionsNode={selectedSeat && <SeatActions key={selectedSeat.id}
             seat={selectedSeat} wc={detailWc} worker={detailWorker} machine={detailMachine}
             workers={siteWorkers} machines={siteMachines} floorSeats={siteSeats}
@@ -1885,7 +1890,6 @@ export default function App() {
           onSelectWc={handleCanvasSelectWc}
           onSelectLine={handleCanvasSelectLine}
           onClearSelection={() => {
-            setSelectedPhysical(null);
             setSelectedSeatId(null);
             setSelectedWcId(null);
             setSelectedLineId(null);

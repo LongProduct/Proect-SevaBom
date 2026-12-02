@@ -55,8 +55,7 @@ EXISTING shared renderers, all present in **Cell Types → Tất cả**:
 Additional fixture fields exercise decimals, zero, negative and large numbers,
 priority/single-tag via Select, multi-line text, an unbroken 800–899 character string,
 multiple references, missing values, fixed width and flexible descriptions.
-Rows vary reproducibly by index. Emails/links use example.invalid; names are
-synthetic Demo User labels. Media uses bundled real photo fixtures (square/landscape/portrait), embedded once
+Rows vary reproducibly by index. Emails/links use example.invalid; Person values use fictional employee identities with string codes and names. Media uses bundled real photo fixtures (square/landscape/portrait), embedded once
 and exposed as Blob URLs to keep stress records compact. Broken-image fixtures
 are embedded invalid data, requiring no network. See assets/playground/README.md.
 
@@ -69,9 +68,9 @@ are embedded invalid data, requiring no network. See assets/playground/README.md
 | Time / Duration | MISSING | No dedicated renderer; not fabricated as Text. |
 | Priority / single tag | EXISTING via Select | Uses existing badge renderer, not a separate priority engine. |
 | Multiple Users +N | MISSING | Person is single-user; no fake array/avatar renderer added. |
-| Avatar | PARTIAL | Initials supported; special `tenKH` renderer uses a fixed shared avatar rather than per-record image. |
+| Avatar / Person format | EXISTING | Per-record photo + shared fallback, `[MSNV] - Full Name`; missing identity preserved; see Shared Person Cell contract (2026-12-02). |
 | Multiple Images | PARTIAL | Existing renderer shows `+-1` for one image and `+0` for two. Fixtures deliberately expose this defect. |
-| Broken Image fallback | PARTIAL | Browser broken image is visible; shared fallback component absent. |
+| Broken Image fallback | PARTIAL | Image thumbnails retain their prior limitation. Person portraits now recover to the shared initials/silhouette fallback. |
 | Formula / Lookup | PARTIAL | Display provided values, not a calculation/resolution engine. |
 | Reference | PARTIAL | Existing linked-value rendering and full-value preview; no new linked-object resolver. |
 | Attachments | PARTIAL | Viewer/download uses existing fixture metadata fields; independent aliases are supplied. Not a real file backend. |

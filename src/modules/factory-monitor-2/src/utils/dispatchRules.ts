@@ -1,3 +1,4 @@
+import { capabilityCheck } from './componentCapabilities';
 import {
   DispatchPendingBag,
   DispatchTargetEligibility,
@@ -97,6 +98,9 @@ export function evaluateBagDispatchTarget(params: {
   allSeats: Seat[];
 }): DispatchTargetEligibility {
   const { seat, wc, selectedBags, worker, machine, allSeats } = params;
+  // Component capability (shared registry): the hosting component decides what may be assigned here.
+  const capability = capabilityCheck(params.seat.id, 'BAG');
+  if (!capability.ok) return { eligible: false, reason: capability.reason };
 
   if (selectedBags.length === 0) {
     return { eligible: false, reason: 'Chưa chọn Bag chờ điều phối.' };
@@ -205,6 +209,9 @@ export function evaluateWorkerAssignment(params: {
   allSeats: Seat[];
 }): DispatchTargetEligibility {
   const { seat, wc, worker, allSeats } = params;
+  // Component capability (shared registry): the hosting component decides what may be assigned here.
+  const capability = capabilityCheck(params.seat.id, 'WORKER');
+  if (!capability.ok) return { eligible: false, reason: capability.reason };
 
   if (worker.siteId !== seat.siteId || worker.unitId !== seat.unitId) {
     return { eligible: false, reason: 'Nhân viên và Seat phải thuộc cùng Site / Unit (quy tắc demo).' };
@@ -297,6 +304,9 @@ export function evaluateMachineAssignment(params: {
   allSeats: Seat[];
 }): DispatchTargetEligibility {
   const { seat, wc, machine, allSeats } = params;
+  // Component capability (shared registry): the hosting component decides what may be assigned here.
+  const capability = capabilityCheck(params.seat.id, 'MACHINE');
+  if (!capability.ok) return { eligible: false, reason: capability.reason };
 
   if (machine.siteId !== seat.siteId || machine.unitId !== seat.unitId) {
     return { eligible: false, reason: 'Máy và Seat phải thuộc cùng Site / Unit (quy tắc demo).' };

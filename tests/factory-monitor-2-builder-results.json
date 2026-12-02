@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01T10:41:46.391Z",
+  "at": "2026-12-02T09:12:18.627Z",
   "url": "http://127.0.0.1:6197",
   "results": [
     {
@@ -12,6 +12,46 @@
     },
     {
       "name": "Save As preserves original; Cancel discards edits; mapping validates current floor; reference overlay works",
+      "status": "PASS"
+    },
+    {
+      "name": "Machine Library V2: 24 machine components in the Object Library, static (no runtime) in Edit",
+      "status": "PASS"
+    },
+    {
+      "name": "F2 rename changes display name only; short labels, no duplicate labels; mapping and ids preserved after Save/Reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Workstation V3.1: playground lists 10 workstations with capabilities; parametric Double workbench creates/updates Seats without duplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "Workstation V3.1 in Monitor: furniture is not selectable; Edit mode draws furniture without runtime overlays",
+      "status": "PASS"
+    },
+    {
+      "name": "Flexible Machine Grid V3.1: empty grid, rows/cols keep Cell ids, mixed machines by row + drag-drop, swap, move/rotate, Save/Reload, duplicate without runtime",
+      "status": "PASS"
+    },
+    {
+      "name": "Machine Grid in Monitor & Dispatch: each migrated machine stays individually clickable with its own status; mapping preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Machine Grid Playground: rows/cols, spacing, rotation, operator, walkway, Cell placement (click / row / drag), ON/OFF, motion, Worker & Bag preview",
+      "status": "PASS"
+    },
+    {
+      "name": "Navigation Layer V2 in Monitor/Dispatch: under machines, not interactive, Đường đi toggle, far zoom keeps background only",
+      "status": "PASS"
+    },
+    {
+      "name": "Navigation Layer V2 in Edit: 8 library components; drop, resize width, arrows, colour, connect paths, rotate; Save/Reload keeps configuration",
+      "status": "PASS"
+    },
+    {
+      "name": "Component capabilities: production tables show Worker Seats only, accept Users not Machines, refuse dropped machines; Guidelines come from the registry",
       "status": "PASS"
     }
   ],

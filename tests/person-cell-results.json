@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-02T03:38:12.954Z",
+  "measurements": {
+    "personAvatar": {
+      "rect": {
+        "width": 25,
+        "height": 25
+      },
+      "computed": {
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "marginTop": "0px",
+        "marginRight": "0px",
+        "marginBottom": "0px",
+        "marginLeft": "0px",
+        "gap": "normal",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      }
+    },
+    "personLabel": {
+      "rect": {
+        "width": 204,
+        "height": 18
+      },
+      "computed": {
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "marginTop": "0px",
+        "marginRight": "0px",
+        "marginBottom": "0px",
+        "marginLeft": "0px",
+        "gap": "normal",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      }
+    },
+    "personCode": {
+      "rect": {
+        "width": 50.421875,
+        "height": 18
+      },
+      "computed": {
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "marginTop": "0px",
+        "marginRight": "0px",
+        "marginBottom": "0px",
+        "marginLeft": "0px",
+        "gap": "normal",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "Canonical/legacy/aliases preserve IDs and never manufacture missing identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Person/CreatedBy/ModifiedBy show real photo or shared fallback with full formatted identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Broken avatar, code-only/name-only/empty and Group/Text exclusion",
+      "status": "PASS"
+    },
+    {
+      "name": "Width prioritizes avatar and employee ID; 72px / 180px / 700px keep 36px rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Smart Preview typed full identity/photo, exact width and active row without checkbox",
+      "status": "PASS"
+    },
+    {
+      "name": "Single search ID/name and multi ID exactness retain leading zeroes",
+      "status": "PASS"
+    },
+    {
+      "name": "Typed filter choices / eq, contains, membership and empty work with ID and name",
+      "status": "PASS"
+    },
+    {
+      "name": "Cell/range/column copy uses full format rather than DOM truncation or object serialization",
+      "status": "PASS"
+    },
+    {
+      "name": "Sort/group/formatting and Saved View configuration use canonical labels, no avatars stored",
+      "status": "PASS"
+    },
+    {
+      "name": "Resize/auto-fit/hidden/pin/keyboard preserve selection and person rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "Virtualized structured Person rows, refresh and readonly selection remain stable",
+      "status": "PASS"
+    },
+    {
+      "name": "Component fixture contains full synthetic employee/photo/edge cases, independent of business pages",
+      "status": "PASS"
+    },
+    {
+      "name": "Explicit schema searchMatch contains remains authoritative for Person IDs",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing Bag / Weighing / Returns inherit Person; print-worker Text remains untouched",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

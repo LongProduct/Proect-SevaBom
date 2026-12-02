@@ -23,6 +23,7 @@ import {
   evaluateWorkerAssignment,
 } from '../utils/dispatchRules';
 import { MachineIllustration2D, WorkerAvatar } from './ResourceVisuals';
+import { isMachinePosition } from '../utils/componentCapabilities';
 
 interface DispatchTargetPanelProps {
   selectedSeat: Seat | null;
@@ -41,6 +42,8 @@ interface DispatchTargetPanelProps {
   onConfirmAssignWorker: (seatId: string, workerId: string) => void;
   onConfirmAssignMachine: (seatId: string, machineId: string) => void;
   onClearTarget: () => void;
+  /** Per-resource assign / remove / move / replace menus + primary "Giao Bag" for the selected Seat. */
+  seatActions?: React.ReactNode;
 }
 
 export const DispatchTargetPanel: React.FC<DispatchTargetPanelProps> = ({
@@ -60,6 +63,7 @@ export const DispatchTargetPanel: React.FC<DispatchTargetPanelProps> = ({
   onConfirmAssignWorker,
   onConfirmAssignMachine,
   onClearTarget,
+  seatActions,
 }) => {
   const [rightTab, setRightTab] = useState<'BAG_DISPATCH' | 'RESOURCE_ASSIGN'>('BAG_DISPATCH');
   const [pickedWorkerId, setPickedWorkerId] = useState<string>('');
@@ -137,7 +141,7 @@ export const DispatchTargetPanel: React.FC<DispatchTargetPanelProps> = ({
   }, [selectedSeat, workers]);
 
   const candidateMachines = useMemo(() => {
-    if (!selectedSeat || selectedSeat.executionMode !== 'HUMAN_MACHINE') return [];
+    if (!selectedSeat || !isMachinePosition(selectedSeat)) return [];
     return machines
       .filter(
         (m) =>
@@ -236,6 +240,8 @@ export const DispatchTargetPanel: React.FC<DispatchTargetPanelProps> = ({
       </div>
 
       <div className="flex-1 overflow-y-auto p-3.5 space-y-4 mes-scroll text-xs">
+        {selectedSeat && seatActions}
+
         {/* Selected Target Seat Summary Card */}
         {selectedSeat ? (
           <section className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
@@ -456,8 +462,8 @@ export const DispatchTargetPanel: React.FC<DispatchTargetPanelProps> = ({
               </div>
             ) : (
               <>
-                {/* Machine Assignment (only HUMAN_MACHINE) */}
-                {selectedSeat.executionMode === 'HUMAN_MACHINE' && (
+                {/* Machine Assignment (only Machine-hosted positions — capability registry) */}
+                {isMachinePosition(selectedSeat) && (
                   <div className="space-y-2 p-2.5 rounded-lg border border-slate-200 bg-white">
                     <div className="flex items-center gap-1.5 font-semibold text-slate-900 text-[11px]">
                       <Cpu className="w-3.5 h-3.5 text-sky-600" />

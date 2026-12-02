@@ -11,3 +11,14 @@ for checking aspect ratios, not production records. JPEG assets are embedded by
 build.py and converted once to Blob URLs by the Playground fixture configuration;
 opening or stress-testing the application requires no external image request.
 Invalid embedded PNG values intentionally test the broken-image state.
+
+## Person fixtures — 2026-12-02
+
+`avatar-craftsman.jpg` and `avatar-technician.jpg` are byte-identical copies of the
+existing Factory Monitor demo portrait illustrations in
+`src/modules/factory-monitor-2/src/assets/images/worker_avatar_*.jpg`.
+Their names/codes in Playground are fictional fixtures, not assertions about the
+identity of the depicted person. The original Factory Monitor files are unchanged.
+Portraits are embedded by build.py and reused as Blob URLs, not repeated per row.
+Person fixtures cover complete identity/photo, fallback, broken photo, long names,
+missing employee ID, missing name and empty identity. Employee IDs are strings.
