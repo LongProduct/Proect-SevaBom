@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
 import {SEATS,MACHINES,WORKERS,WORKCENTERS,FLOOR_LAYOUTS} from '../src/modules/factory-monitor-2/src/data/mockFactoryData';
 import {ensureExistingLayouts,currentLayout,floorFromDocument} from '../src/modules/factory-monitor-2/src/components/builder/existingLayouts';
-import {MACHINE_V2_CATALOG,machineAssetMarkup} from '../src/modules/factory-monitor-2/src/components/object-library/machineV2Assets';
+import {MACHINE_V2_CATALOG,machineAssetMarkup,HTJ_MACHINE_SVG,HTJ_MACHINE_TRANSFORM} from '../src/modules/factory-monitor-2/src/components/object-library/machineV2Assets';
 import {machineBindings,attachMachineOperators,restoreMachineOperators,detachedMachineConfig,machineObjectType,machinePresentation,operatorSide,projectOperatorChanges,OPERATOR_SIDES} from '../src/modules/factory-monitor-2/src/utils/machineComponent';
 import {rollbackNavigation} from '../src/modules/factory-monitor-2/src/utils/navigation';
 import {variantForElementType} from '../src/modules/factory-monitor-2/src/utils/machineTypes';
@@ -12,11 +12,24 @@ const initial=JSON.parse(JSON.stringify([SEATS,MACHINES,WORKERS,FLOOR_LAYOUTS]))
 const machine=(id:string,seatId?:string)=>({id,typeId:'furnace',x:100,y:200,w:100,h:110,rotation:0,locked:false,hidden:false,zIndex:1,layer:'PRODUCTION',config:{sourceKind:'element',source:{type:'FURNACE',seatId}}} as any);
 const seatObj=(s:any)=>({id:`seat:${s.id}`,typeId:'existing-seat',x:170,y:200,w:44,h:44,rotation:0,locked:false,hidden:false,zIndex:2,layer:'RUNTIME',businessRef:{type:'SEAT',id:s.id}} as any);
 const assertAnchor=(d:any,id:string)=>{const m=d.objects.find((o:any)=>o.id===id),sid=m.config.source.seatId??m.config.companionSeatId,s=d.objects.find((o:any)=>o.businessRef?.id===sid),p=machinePresentation(variantForElementType(machineObjectType(m)!),m,operatorSide(m)).anchor;assert(Math.abs(s.x+s.w/2-m.x-p.x)<1e-7);assert(Math.abs(s.y+s.h/2-m.y-p.y)<1e-7);assert.equal(s.operatorMachineId,m.id);};
-test('All 24 approved SVG assets and every mechanical keyframe match supplied V2 reference exactly',()=>{
- const html=fs.readFileSync(process.env.SEVAGO_MACHINE_REFERENCE??'/Users/longho04157/Downloads/SEVAGO_Machine_Library_V2.html','utf8'),script=html.split('<script>')[1].split('function svg(')[0];const ctx=vm.createContext({});vm.runInContext(script,ctx);
- for(const {variant} of MACHINE_V2_CATALOG){const reference=vm.runInContext(`asset('${variant}')`,ctx),actual=machineAssetMarkup(variant).replaceAll('mv2-','');assert.equal(actual,reference,variant);}
+test('All 24 approved V2 SVG assets and every mechanical keyframe match supplied V2 reference exactly',()=>{
+ const html=fs.readFileSync(process.env.SEVAGO_MACHINE_REFERENCE??['/Users/longho04157/Downloads/SEVAGO_Machine_Library_V2.html','/Users/longho04157/Downloads/ERP/SEVAGO_Machine_Library_V2.html'].find(p=>fs.existsSync(p))??'/Users/longho04157/Downloads/SEVAGO_Machine_Library_V2.html','utf8'),script=html.split('<script>')[1].split('function svg(')[0];const ctx=vm.createContext({});vm.runInContext(script,ctx);
+ for(const {variant} of MACHINE_V2_CATALOG.filter(m=>m.variant!=='htj')){const reference=vm.runInContext(`asset('${variant}')`,ctx),actual=machineAssetMarkup(variant).replaceAll('mv2-','');assert.equal(actual,reference,variant);}
  const css=fs.readFileSync('src/modules/factory-monitor-2/src/index.css','utf8').replaceAll('mv2-',''),refCss=html.split('<style>')[1].split('</style>')[0];
  for(const name of ['spin','flow','scan','slide','press','wave','heat','flash','bubble']){const pattern=new RegExp('@keyframes '+name+'\\{(?:[^{}]|\\{[^{}]*\\})*\\}');assert.equal(css.match(pattern)?.[0],refCss.match(pattern)?.[0],name);}
+});
+test('HTJ Machine (V2.1): SVG body, colours and Motion are verbatim from SEVAGO_HTJ_Machine.html; same overlay frame as V2',()=>{
+ const file=process.env.SEVAGO_HTJ_REFERENCE??['/Users/longho04157/Downloads/SEVAGO_HTJ_Machine.html','/Users/longho04157/Downloads/ERP/SEVAGO_HTJ_Machine.html'].find(p=>fs.existsSync(p))!;
+ const html=fs.readFileSync(file,'utf8'),svg=html.slice(html.indexOf('<svg id="htj"'));const body=svg.slice(svg.indexOf('>')+1,svg.indexOf('<g id="runtime">')).trim();
+ const markup=machineAssetMarkup('htj');assert.equal(markup,`<g transform="${HTJ_MACHINE_TRANSFORM}">${HTJ_MACHINE_SVG}</g>`);assert.equal(HTJ_MACHINE_TRANSFORM,'translate(5 3) scale(0.5)','uniform scale only');
+ // only the motion class names are prefixed and the screen id became a class
+ const restored=HTJ_MACHINE_SVG.replace('class="mv2-htj-glow mv2-htj-screen"','class="indicator" id="screen"').replace('class="mv2-htj-wheel"','class="wheel-motion"').replace('class="mv2-htj-head"','class="head-motion"').replace('class="mv2-htj-wire"','class="wire-motion"');
+ assert.equal(restored,body);assert(!/ id="/.test(HTJ_MACHINE_SVG),'no element id repeated on the canvas');
+ const css=fs.readFileSync('src/modules/factory-monitor-2/src/index.css','utf8'),refCss=html.split('<style>')[1].split('</style>')[0];
+ for(const [name,ref] of [['wheel','htjWheel'],['head','htjHead'],['wire','htjWire'],['glow','htjGlow']]){const kf=(src:string,n:string)=>src.match(new RegExp('@keyframes '+n+'\\{((?:[^{}]|\\{[^{}]*\\})*)\\}'))?.[1];assert.equal(kf(css,'mv2-htj-'+name),kf(refCss,ref),name);}
+ for(const [cls,dur] of [['wheel','.65s linear'],['head','.7s ease-in-out'],['wire','.8s linear'],['glow','2s ease-in-out']])assert(css.includes(`.mv2-htj-${cls}{animation:mv2-htj-${cls} ${dur} infinite}`),cls);
+ assert(css.includes('.mv2-stopped .mv2-htj-screen{fill:#64748b}'),'OFF screen colour from the file');
+ const e=MACHINE_V2_CATALOG.find(m=>m.variant==='htj')!;assert.equal(e.group,'HTJ – Sản xuất vàng');assert.equal(variantForElementType('HTJ_MACHINE'),'htj');
 });
 test('All G/L1/L2 metadata migrations back up first, preserve every geometry/id/mapping/entity/runtime and remain idempotent',()=>{
  const backups=JSON.parse(store.get('sevago_factory2_machine_component_backups_v1')!);assert(backups.__state);for(const [i,list] of [SEATS,MACHINES,WORKERS].entries())for(const before of initial[i])assert.deepEqual(JSON.parse(JSON.stringify(list.find(x=>x.id===before.id))),before);assert.deepEqual(JSON.parse(JSON.stringify(FLOOR_LAYOUTS)),initial[3]);

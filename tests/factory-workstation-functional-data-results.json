@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T04:54:13.001Z",
+  "at": "2026-12-03T05:19:37.410Z",
   "results": [
     {
       "name": "Migrate every G/L1/L2 workstation; preserve every original position, identity, mapping and runtime",
@@ -10,7 +10,11 @@
       "status": "PASS"
     },
     {
-      "name": "Move/resize/rotate a workstation transforms independent Seats atomically and preserves runtime",
+      "name": "Legacy V2 transforms still move/resize/rotate independent Seats and respect explicitly moved children",
+      "status": "PASS"
+    },
+    {
+      "name": "Current Composite transform path moves whole clusters on G/L1/L2, preserves child anchors/ids/custody and never double-transforms",
       "status": "PASS"
     },
     {

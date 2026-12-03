@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-02T09:23:23.789Z",
-  "url": "http://127.0.0.1:6197",
+  "at": "2026-12-03T05:23:29.540Z",
+  "url": "http://127.0.0.1:6211",
   "results": [
     {
       "name": "All-floor V3.2 migration preserves V3.1 geometry/runtime and registers all existing special objects without production Seats",

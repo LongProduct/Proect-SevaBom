@@ -1,0 +1,121 @@
+{
+  "family": "Material Symbols Rounded",
+  "style": "Rounded",
+  "license": "Apache-2.0",
+  "downloadedAt": "2026-12-03T07:59:09.694599+00:00",
+  "cssSource": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded%3Aopsz%2Cwght%2CFILL%2CGRAD%4020..24%2C100..700%2C0..1%2C-50..200&icon_names=account_tree%2Cadd%2Capps%2Cassignment_return%2Cattach_file%2Cbar_chart%2Cbarcode%2Ccalendar_today%2Ccall%2Ccheck%2Ccheck_circle%2Cchevron_left%2Cchevron_right%2Cclose%2Ccontent_copy%2Cdelete%2Cdescription%2Cdiamond%2Cdownload%2Cedit%2Cerror%2Cexpand_less%2Cexpand_more%2Cfactory%2Cfilter_alt%2Cfirst_page%2Cfullscreen%2Cfullscreen_exit%2Cgrid_view%2Chelp%2Cimage%2Cinfo%2Cinventory_2%2Ckeep%2Ckeyboard_double_arrow_left%2Clabel%2Clast_page%2Clink%2Clocation_on%2Clock%2Cmail%2Cmore_horiz%2Cnotifications%2Copen_in_new%2Cperson%2Cprecision_manufacturing%2Cprint%2Cprint_disabled%2Crefresh%2Crotate_right%2Csave%2Cscale%2Cschedule%2Csearch%2Csettings%2Cshopping_bag%2Csort%2Cstar%2Cswap_horiz%2Ctable_rows%2Ctag%2Ctitle%2Cupload%2Cview_column%2Cview_quilt%2Cvisibility%2Cvisibility_off%2Cwarning%2Czoom_in%2Czoom_out&display=block",
+  "fontSource": "https://fonts.gstatic.com/l/font?kit=sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190FjzaqkNCeEVJ4mebX2zMbW66NAXElqylpJ5iBehz2u99FsIlVnSjLmwUWNsPYuYPwGQOs6XO4aROBCehyY_C0d4MAVCYFYOUSMOlezlDQ4LLUAASjftHz6-mPznmdRg_S3yCkUdic9t2cfHVV3yFNwg-9X-&skey=70ddea8fe54d532e&v=v390",
+  "upstreamCommit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+  "codepointsSource": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.codepoints",
+  "licenseSource": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/LICENSE",
+  "sha256": "b93c6263dc2eb4571e27ee3aefe58bcc774c8440f17b53d48cf0025967441170",
+  "bytes": 88752,
+  "axes": {
+    "FILL": [
+      0,
+      1
+    ],
+    "wght": [
+      100,
+      700
+    ],
+    "GRAD": [
+      -50,
+      200
+    ],
+    "opsz": [
+      20,
+      48
+    ]
+  },
+  "glyphs": {
+    "account_tree": "e97a",
+    "add": "e145",
+    "apps": "e5c3",
+    "assignment_return": "e860",
+    "attach_file": "e226",
+    "bar_chart": "e26b",
+    "barcode": "e70b",
+    "calendar_today": "e935",
+    "call": "f0d4",
+    "check": "e668",
+    "check_circle": "f0be",
+    "chevron_left": "e5cb",
+    "chevron_right": "e5cc",
+    "close": "e5cd",
+    "content_copy": "e14d",
+    "delete": "e92e",
+    "description": "e873",
+    "diamond": "ead5",
+    "download": "f090",
+    "edit": "f097",
+    "error": "f8b6",
+    "expand_less": "e5ce",
+    "expand_more": "e5cf",
+    "factory": "ebbc",
+    "filter_alt": "ef4f",
+    "first_page": "e5dc",
+    "fullscreen": "e5d0",
+    "fullscreen_exit": "e5d1",
+    "grid_view": "e9b0",
+    "help": "e8fd",
+    "image": "e3f4",
+    "info": "e88e",
+    "inventory_2": "e1a1",
+    "keep": "f027",
+    "keyboard_double_arrow_left": "eac3",
+    "label": "e893",
+    "last_page": "e5dd",
+    "link": "e250",
+    "location_on": "f1db",
+    "lock": "e899",
+    "mail": "e159",
+    "more_horiz": "e5d3",
+    "notifications": "e7f5",
+    "open_in_new": "e89e",
+    "person": "f0d3",
+    "precision_manufacturing": "f049",
+    "print": "e8ad",
+    "print_disabled": "e9cf",
+    "refresh": "e5d5",
+    "rotate_right": "e41a",
+    "save": "e161",
+    "scale": "eb5f",
+    "schedule": "efd6",
+    "search": "ef7a",
+    "settings": "e8b8",
+    "shopping_bag": "f1cc",
+    "sort": "e164",
+    "star": "f09a",
+    "swap_horiz": "e8d4",
+    "table_rows": "f101",
+    "tag": "e9ef",
+    "title": "e264",
+    "upload": "f09b",
+    "view_column": "e8ec",
+    "view_quilt": "e8f1",
+    "visibility": "e8f4",
+    "visibility_off": "e8f5",
+    "warning": "f083",
+    "zoom_in": "e8ff",
+    "zoom_out": "e900"
+  },
+  "requestedAxes": {
+    "FILL": [
+      0,
+      1
+    ],
+    "wght": [
+      100,
+      700
+    ],
+    "GRAD": [
+      -50,
+      200
+    ],
+    "opsz": [
+      20,
+      24
+    ]
+  }
+}

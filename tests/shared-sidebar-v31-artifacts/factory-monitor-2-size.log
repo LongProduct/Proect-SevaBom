@@ -1,0 +1,11 @@
+PASS Three floors, computed counts, width/sidebar and mounted page isolation
+PASS Cross-floor search, empty Seat detail and Worker assign/move/remove with Preview → Confirm
+PASS Bag click-to-assign, multi-Bag drop, custody guard, transfer, detail, KPI and persistence
+PASS Machine assign, transfer and remove maintain one-to-one mapping
+PASS Resource glyph, child Bag detail and guarded simulation keep identity and persist clocks
+PASS Monitor: background objects not selectable, machine drawing opens its Seat; confirmed Reset restores baseline
+PASS Global Header Production Scope: Site/Tòa nhà/Tầng only in the header, two-way sync, no KPI bar, canvas fills, other pages unaffected
+detail 1900 {"w":380,"vw":1654,"overflow":false,"closeIn":true}
+detail 1200 {"w":340,"vw":954,"overflow":false,"closeIn":true}
+detail 760 {"w":514,"vw":514,"overflow":false,"closeIn":true}
+PASS Machine V2.1: undistorted 24 assets at several scales, semantic-zoom overlays, independent status, Detail summary and responsive panel

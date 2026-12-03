@@ -26,3 +26,7 @@ is migrated. Selection/transient state is never saved as a new business record.
 
 `?legacy=1` intentionally retains the historical ERP bootstrap for regression tests;
 it does not mount the Playground. No Manufacturing page is moved into Component.
+
+Summary Row (2026-12-03): **Table Features → Summary Row** demonstrates the shared
+table's optional Summary Row (default OFF) with live Demo Controls; no new tab or page.
+See [Master Table Playground](../../master-table/MASTER_TABLE_PLAYGROUND.md#table-features--summary-row--2026-12-03).

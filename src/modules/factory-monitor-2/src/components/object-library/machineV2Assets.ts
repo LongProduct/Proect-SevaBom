@@ -8,7 +8,7 @@
  */
 
 export type MachineVariant =
-  | 'cnc' | 'chain' | 'wire' | 'rolling' | 'weld' | 'form'
+  | 'cnc' | 'chain' | 'htj' | 'wire' | 'rolling' | 'weld' | 'form'
   | 'laser' | 'puk' | 'polish' | 'cut'
   | 'casting' | 'wax' | 'resin'
   | 'ultra' | 'spray' | 'mix'
@@ -23,10 +23,11 @@ export interface MachineVariantInfo {
   motion: string;
 }
 
-/** The 24 approved machine components, in the V2 catalogue order. */
+/** The approved machine components (V2.1: 24 + HTJ Machine), in catalogue order. */
 export const MACHINE_V2_CATALOG: MachineVariantInfo[] = [
   ['HTJ CNC', 'HTJ – Sản xuất vàng', 'cnc', 'Trục gia công quay'],
   ['HTJ Dây', 'HTJ – Sản xuất vàng', 'chain', 'Cuộn dây và luồng dây chuyển động'],
+  ['Máy HTJ', 'HTJ – Sản xuất vàng', 'htj', 'Băng dẫn, đầu gia công và luồng dây chuyển động'],
   ['Máy kéo dây', 'HTJ – Sản xuất vàng', 'wire', 'Dây chạy qua con lăn'],
   ['Máy cán vàng', 'HTJ – Sản xuất vàng', 'rolling', 'Hai trục cán quay'],
   ['Máy hàn dây', 'HTJ – Sản xuất vàng', 'weld', 'Xung sáng tại điểm hàn'],
@@ -78,8 +79,18 @@ const water = (x: number, y: number, w: number, h: number, hot = false) =>
     path(`M${x + 10} ${y + 12 + (i * (h - 20)) / 4} q6 -4 12 0 t12 0 t12 0 t12 0`, hot ? '#c77d49' : '#6eaebf', 1.2, 'mv2-wave')).join('');
 
 /** Static SVG markup (inner content of a 130×136 viewBox) for one machine variant. */
+/**
+ * HTJ Machine — verbatim body of SEVAGO_HTJ_Machine.html (viewBox 0 0 240 280), without its
+ * demo runtime group / caption. Only the motion classes carry the `mv2-htj-` prefix and the
+ * screen's element id became a class (ids would repeat on the canvas). The drawing is placed
+ * in the V2 frame at uniform scale 0.5 so the shared runtime overlay keeps the V2.1 proportions.
+ */
+export const HTJ_MACHINE_SVG = "<rect x=\"24\" y=\"18\" width=\"196\" height=\"218\" rx=\"11\" fill=\"#aebdc5\" stroke=\"#94a3b8\"/><rect x=\"20\" y=\"13\" width=\"196\" height=\"218\" rx=\"11\" fill=\"#edf1ee\" stroke=\"#82938b\" stroke-width=\"1.5\"/><rect x=\"27\" y=\"20\" width=\"182\" height=\"204\" rx=\"8\" fill=\"#c7d9ac\" stroke=\"#91a580\"/><rect x=\"45\" y=\"43\" width=\"128\" height=\"135\" rx=\"5\" fill=\"#9eb47d\" stroke=\"#6f8565\" stroke-width=\"1.5\"/><rect x=\"50\" y=\"50\" width=\"64\" height=\"79\" rx=\"4\" fill=\"#b9cd94\" stroke=\"#81966e\"/><path d=\"M50 104 H114\" stroke=\"#81966e\"/><circle cx=\"91\" cy=\"114\" r=\"3.5\" fill=\"#52665e\"/><path d=\"M72 18 H119 V43\" stroke=\"#394d51\" stroke-width=\"9\" fill=\"none\" stroke-linejoin=\"round\"/><rect x=\"65\" y=\"9\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#52666c\" stroke=\"#34474c\"/><rect x=\"116\" y=\"13\" width=\"10\" height=\"36\" rx=\"2\" fill=\"#52666c\" stroke=\"#34474c\"/><rect x=\"150\" y=\"28\" width=\"11\" height=\"19\" rx=\"2\" fill=\"#52666c\" stroke=\"#34474c\"/><rect x=\"111\" y=\"43\" width=\"58\" height=\"17\" rx=\"3\" fill=\"#394e54\"/><rect x=\"111\" y=\"59\" width=\"15\" height=\"51\" rx=\"2\" fill=\"#52666c\"/><rect x=\"135\" y=\"62\" width=\"24\" height=\"26\" rx=\"2\" fill=\"#cbd5d9\" stroke=\"#82949c\"/><circle cx=\"147\" cy=\"72\" r=\"3.5\" fill=\"#647780\"/><path d=\"M147 88 V105\" stroke=\"#475b62\" stroke-width=\"9\"/><path d=\"M161 104 H187\" stroke=\"#34474c\" stroke-width=\"13\"/><rect x=\"157\" y=\"88\" width=\"15\" height=\"31\" rx=\"2\" fill=\"#b9c7ce\" stroke=\"#82949c\"/><circle cx=\"164\" cy=\"96\" r=\"2\" fill=\"#647780\"/><circle cx=\"164\" cy=\"111\" r=\"2\" fill=\"#647780\"/><rect x=\"183\" y=\"54\" width=\"20\" height=\"91\" rx=\"5\" fill=\"#8297a4\" stroke=\"#52666c\"/><rect x=\"186\" y=\"57\" width=\"14\" height=\"85\" rx=\"4\" fill=\"#c5d3dc\"/><path class=\"mv2-htj-wheel\" d=\"M193 61 V138\" stroke=\"#f5f8fa\" stroke-width=\"9\" stroke-dasharray=\"8 4\" opacity=\".8\"/><path d=\"M41 93 H61\" stroke=\"#52666c\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M89 145 C90 126 57 95 64 66 C71 43 102 47 112 66 L130 94\" stroke=\"#7f9696\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M89 145 C90 126 57 95 64 66 C71 43 102 47 112 66 L130 94\" stroke=\"#e6eded\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><g class=\"mv2-htj-head\"><rect x=\"124\" y=\"91\" width=\"17\" height=\"11\" rx=\"2\" fill=\"#8297a4\" stroke=\"#475b62\" transform=\"rotate(35 132 97)\"/><circle cx=\"143\" cy=\"107\" r=\"6\" fill=\"#62767d\" stroke=\"#34474c\"/><rect x=\"118\" y=\"115\" width=\"39\" height=\"15\" rx=\"3\" fill=\"#b9cd94\" stroke=\"#6f8565\"/><rect x=\"108\" y=\"133\" width=\"49\" height=\"10\" rx=\"2\" fill=\"#71867d\" stroke=\"#475b62\"/></g><rect x=\"81\" y=\"140\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#647780\" stroke=\"#475b62\"/><path class=\"mv2-htj-wire\" d=\"M94 145 Q106 142 121 131 L143 111\" stroke=\"#c5a35a\" stroke-width=\"2.5\" stroke-dasharray=\"4 2\" fill=\"none\"/><rect x=\"81\" y=\"158\" width=\"68\" height=\"17\" rx=\"2\" fill=\"#71867d\" stroke=\"#475b62\"/><path d=\"M32 155 H47 L66 177 H168 L190 155 H204 V204 H32 Z\" fill=\"#4c6069\" stroke=\"#34474c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M39 195 L66 177 H168 L197 195 Z\" fill=\"#5f737b\"/><rect x=\"45\" y=\"207\" width=\"146\" height=\"17\" rx=\"4\" fill=\"#dce3df\" stroke=\"#81966e\"/><circle cx=\"56\" cy=\"215\" r=\"4\" fill=\"#ad6965\" stroke=\"#647780\"/><circle cx=\"68\" cy=\"215\" r=\"4\" fill=\"#bf7470\" stroke=\"#647780\"/><circle cx=\"80\" cy=\"215\" r=\"3\" fill=\"#647780\"/><rect x=\"99\" y=\"210\" width=\"43\" height=\"10\" rx=\"2\" fill=\"#475b62\"/><rect class=\"mv2-htj-glow mv2-htj-screen\" x=\"102\" y=\"213\" width=\"37\" height=\"4\" rx=\"1\" fill=\"#a6d9b9\"/><circle cx=\"175\" cy=\"215\" r=\"4\" fill=\"#ad6965\" stroke=\"#647780\"/>";
+export const HTJ_MACHINE_TRANSFORM = 'translate(5 3) scale(0.5)';
+
 export function machineAssetMarkup(t: MachineVariant): string {
   switch (t) {
+    case 'htj': return `<g transform="${HTJ_MACHINE_TRANSFORM}">${HTJ_MACHINE_SVG}</g>`;
     case 'cnc': return casing() + rect(23, 21, 65, 69, '#354b5b', 4) + rect(28, 26, 55, 59, '#aec5cd', 3) + rotor(55, 55, 21, true) + path('M30 36 H79 V74', '#e6f0f1', 2) + panel(94, 25) + vent(29, 99, 70, 8);
     case 'chain': return casing() + rect(22, 22, 86, 67, '#c8d4dc') + rotor(43, 43, 19, true) + rect(71, 22, 31, 47, '#758a99') + rotor(86, 36, 10, false, 'mv2-fastrot') + rotor(86, 57, 9) + path('M43 62 V79 H86 V65', '#b58b39', 3, 'mv2-flow') + panel(25, 91, 31, 16);
     case 'wire': return casing(10, 22, 110, 82) + rect(17, 30, 96, 49, '#c3cfd7') + [0, 1, 2, 3].map((i) => rotor(29 + i * 24, 53, 11, i === 0)).join('') + path('M17 53 H113', '#d5af57', 2.5, 'mv2-flow') + panel(78, 83, 32, 15);
@@ -116,6 +127,7 @@ export function machineAssetMarkup(t: MachineVariant): string {
 export const MACHINE_VISUAL_BOUNDS: Record<MachineVariant, [number, number, number, number]> = {
   cnc: [14, 11, 105, 106],
   chain: [14, 11, 105, 106],
+  htj: [14, 6.5, 102, 115.5], // getBBox 20 9 200 227 × 0.5 + translate(5 3), +1 unit
   wire: [9, 21, 115, 88],
   rolling: [9, 17, 115, 97],
   weld: [11, 15, 111, 102],

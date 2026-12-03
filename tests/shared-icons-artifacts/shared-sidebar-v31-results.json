@@ -1,0 +1,87 @@
+{
+  "url": "http://127.0.0.1:6223",
+  "date": "2026-12-03T08:09:23.973Z",
+  "results": [
+    {
+      "name": "V3.1 dimensions, brand, typography and fixed footer; unchanged header and natural content flow",
+      "pass": true
+    },
+    {
+      "name": "Original menu order/labels/routes and six children; empty group hidden; no third level",
+      "pass": true
+    },
+    {
+      "name": "Direct level 2 route highlights child/parent; group toggles without navigation; 160ms submenu",
+      "pass": true
+    },
+    {
+      "name": "Level 1 active, hover, rounded indicator and keyboard focus with prescribed timing",
+      "pass": true
+    },
+    {
+      "name": "Truncated level 1 tooltip uses full original label, outside clipping area, no native duplicate",
+      "pass": true
+    },
+    {
+      "name": "Collapse retains module state, 56px width, icon-only active and full label tooltip",
+      "pass": true
+    },
+    {
+      "name": "Collapsed flyout selects child without expanding and active route survives Back/Forward",
+      "pass": true
+    },
+    {
+      "name": "Flyout keyboard navigation, Escape focus return, outside click, Tab and resize dismiss",
+      "pass": true
+    },
+    {
+      "name": "Footer stays fixed and independent nav scroll dismisses tooltip/flyout",
+      "pass": true
+    },
+    {
+      "name": "Factory layout 2 content/header geometry and iframe instance survive sidebar interactions",
+      "pass": true
+    },
+    {
+      "name": "Initial permission loading renders no unverified menu; no disabled/locked items",
+      "pass": true
+    },
+    {
+      "name": "Resolved access hides denied entries, empty groups and third level; one child preserves hierarchy",
+      "pass": true
+    },
+    {
+      "name": "Level 2 and parent full-label tooltips wrap, clamp to viewport and preserve original source",
+      "pass": true
+    },
+    {
+      "name": "Collapsed flyout uses filtered children; revocation/loading close popup immediately",
+      "pass": true
+    },
+    {
+      "name": "Denied children hide parent; empty/error/throw/unknown access are fail closed",
+      "pass": true
+    },
+    {
+      "name": "Independent instances, unique controls, retained scroll/active and full callback IDs",
+      "pass": true
+    },
+    {
+      "name": "Responsive 320/375/650/768/1024/1440: fixed footer, no Sidebar overflow, clamped flyout/tooltip",
+      "pass": true
+    },
+    {
+      "name": "Reduced motion disables only Sidebar transitions; component disposal removes portals/listeners",
+      "pass": true
+    },
+    {
+      "name": "Component Playground consumer shares renderer, collapse works and mounted MES state remains independent",
+      "pass": true
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

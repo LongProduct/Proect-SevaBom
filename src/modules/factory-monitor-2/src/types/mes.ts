@@ -268,6 +268,8 @@ export interface FloorReferenceImage {
   w: number;
   h: number;
   source: string;
+  /** Drawing shown turned by this angle (deg) inside the box, e.g. 270 for the landscape G floor. */
+  rotation?: number;
 }
 
 export type PhysicalViewMode = 'SITE_OVERVIEW' | 'BUILDING_OVERVIEW' | 'FLOOR_LAYOUT';
@@ -342,6 +344,7 @@ export type PhysicalElementType =
   | 'LASER_UNIT'
   | 'POLISHING_MACHINE'
   | 'CASTING_MACHINE'
+  | 'HTJ_MACHINE'
   | 'GENERIC_MACHINE'
   | 'FURNACE'
   | 'DRYING_UNIT'

@@ -59,3 +59,5 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 Do not copy layout/table rules into page specifications or the template. Use links to
 the owning standard/component. Existing historical summaries remain preserved; known
 contradictions are recorded in the organization report, not resolved by behavior changes.
+
+Shared generic UI icons: [Material Symbols Rounded contract](components/ICON_SYSTEM.md), [phase 2 mapping audit](reports/ICON_SYSTEM_MIGRATION_AUDIT_20261203.md). New Pages/Components use `SEVAGO_ICON`; specialized visuals/brand assets stay outside generic icon migration, and existing generic consumers await phase 2 review.

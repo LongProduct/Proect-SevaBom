@@ -1,0 +1,7 @@
+PASS Chrome 100% and DevTools computed width/height confirm exact border-box measurements
+PASS Reference/live retain 214px Sidebar and 202 × 44px menu; new shared icon standard is 20px
+PASS Level 2 matches reference: 202 × 40px, 13px font and same visual indentation
+PASS Global button dimensions cannot inflate either menu level
+PASS Collapsed Sidebar matches 56px reference with 44 × 44px icon items
+PASS Responsive widths retain exact Sidebar/menu dimensions with no clipping overflow
+PASS Header remains 56px and browser reports no JavaScript errors

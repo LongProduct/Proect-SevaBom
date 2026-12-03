@@ -337,7 +337,7 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
               { id: 'WORKSTATION', label: 'Workstation V3.2' },
               { id: 'MACHINE_GRID', label: 'Machine Grid V3.1' },
               { id: 'GUIDELINES', label: 'Component Guidelines' },
-              { id:'MACHINE',label:'Machine · Motion & Anchor' },
+              { id:'MACHINE',label:'Machine Library V2' },
             ] as { id: PlaygroundTab; label: string }[]
           ).map((tab) => (
             <button

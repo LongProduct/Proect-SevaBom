@@ -10,10 +10,11 @@ import { PRODUCTION_UNITS } from '../../data/mockFactoryData';
 import { workstationSeatPositions } from '../../utils/workstationSeats';
 import { migrateCompositeLayout, projectCompositeChildren } from '../../utils/compositeWorkstations';
 import { isComposite, worldFromAnchor } from '../../utils/workstationRegistry';
-import {upgradeWorkstationsV32,validateSpecialObject} from '../../utils/specialWorkstations';
+import {upgradeWorkstationsV32,validateSpecialObject,assignManagementSeating,MANAGEMENT_ANCHOR_VERSION} from '../../utils/specialWorkstations';
 import { MACHINE_GRID_VERSION, isMachineGrid, machineGridDelta, migrateMachineGrids, validateMachineGrids } from '../../utils/machineGrid';
 import { NAVIGATION_VERSION, isNavObject, migrateNavigation, navigationDelta } from '../../utils/navigation';
 import {attachMachineOperators,backupMachineOperators,machineObjectType,operatorSide} from '../../utils/machineComponent';
+import {LAYOUT_RESTORATION_VERSION,restoreFactoryLayout,restorationDelta} from '../../utils/layoutRestoration';
 
 /** Floors whose built-in geometry now comes from the digitised PDFs. */
 const ACTUAL_FLOORS = new Set(Object.values(ACTUAL_FLOOR_ID));
@@ -156,6 +157,25 @@ export function ensureExistingLayouts() {
     layoutStorage.save(attachMachineOperators(doc,SEATS));
   }
   runAdditive(additive[1]);
+  // Supervisor desk User Anchors: choose a free seating side for existing desks (metadata only).
+  for(const doc of layoutStorage.list()){
+    if(doc.id.startsWith('backup:')||!ACTUAL_FLOORS.has(doc.floorId)||doc.managementAnchorVersion===MANAGEMENT_ANCHOR_VERSION)continue;
+    const {layout,changed}=assignManagementSeating(doc);
+    const key='sevago_factory2_management_anchor_backups_v1',backups=JSON.parse(localStorage.getItem(key)??'{}');
+    if(!backups[doc.id]){backups[doc.id]={at:new Date().toISOString(),kind:'delta',seatingAddedTo:changed};localStorage.setItem(key,JSON.stringify(backups));}
+    layoutStorage.save(layout);
+  }
+  // Factory Layout Restoration v1: PDF equipment names, G landscape, free operator sides.
+  // Compact before-delta (rollbackRestoration) is stored before the document is replaced.
+  for(const doc of layoutStorage.list()){
+    if(doc.id.startsWith('backup:')||!ACTUAL_FLOORS.has(doc.floorId)||doc.layoutRestorationVersion===LAYOUT_RESTORATION_VERSION)continue;
+    const {layout,report}=restoreFactoryLayout(doc,SEATS);
+    const key='sevago_factory2_restoration_backups_v1',backups=JSON.parse(localStorage.getItem(key)??'{}');
+    // One record per restoration version (an earlier version's record is never overwritten).
+    const slot=!backups[doc.id]?doc.id:backups[doc.id].version===LAYOUT_RESTORATION_VERSION?undefined:`${doc.id}#v${LAYOUT_RESTORATION_VERSION}`;
+    if(slot&&!backups[slot]){backups[slot]={at:new Date().toISOString(),version:LAYOUT_RESTORATION_VERSION,report:{identified:report.identified.length,rotated:report.rotated,operatorMoves:report.operatorMoves.length,seatMoves:report.seatMoves.length},...restorationDelta(doc,layout)};localStorage.setItem(key,JSON.stringify(backups));}
+    layoutStorage.save(layout);
+  }
 }
 function activeIds():Record<string,string> {try{return JSON.parse(localStorage.getItem(ACTIVE_KEY)??'{}');}catch{return {};}}
 export function currentLayout(floorId:string):LayoutDocument {

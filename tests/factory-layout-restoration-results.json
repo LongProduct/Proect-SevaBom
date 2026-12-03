@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-03T05:20:23.170Z",
+  "url": "http://127.0.0.1:6211",
+  "results": [
+    {
+      "name": "Only G / L1 / L2 in building A (Floor Navigation and Global Header scope); demo T2–T4 not restored",
+      "status": "PASS"
+    },
+    {
+      "name": "Tầng trệt in landscape: rooms upright, Phòng xử bottom-right, Monitor canvas wider than tall",
+      "status": "PASS"
+    },
+    {
+      "name": "Equipment uses the approved asset named on the PDF; flagged items show the PDF name and a review note",
+      "status": "PASS"
+    },
+    {
+      "name": "Builder reference overlay turns with the floor; Edit → Save → Reload keeps the landscape layout and ids",
+      "status": "PASS"
+    },
+    {
+      "name": "Monitor and Dispatch still work on the turned floor (machine click opens its Seat)",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

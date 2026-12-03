@@ -35,3 +35,9 @@ operator position stays physical and is flagged "chưa mapping". Equipment
 without readable symbol text is a Generic Machine; inside named process areas
 on the ground floor (lò nung, xịt, đúc, khuấy, cắt ru) the area's component is
 used and flagged `inferredFromArea`.
+
+Equipment names: the PDFs draw symbol names as CAD stroke text, so the extractor keeps
+those symbols as Generic Machines. Their names were read by hand from thin-stroke
+re-renders and live in `src/modules/factory-monitor-2/src/data/actualEquipmentLabels.ts`
+(applied by the Layout restoration, presentation only). The G drawing is sideways on its
+page; the app shows G in landscape (90° CCW) via the restoration, not by regenerating data.

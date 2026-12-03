@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-03T05:21:38.554038+00:00",
+  "url": "http://127.0.0.1:6211",
+  "exitCode": 0,
+  "checks": [
+    "Layout JSON counts, semantic overview, direct Unit WC, Seat and parent/child Bag detail/modal",
+    "300ms accent-insensitive search, keyboard, MO prefix, no-result canvas preservation and Escape reset",
+    "zoom/pan/minimap/fit, status dim, five resource lists/outside Line, isolated read-only Builder",
+    "disconnected/reconnect and empty demo, persistent page state, responsive, fullscreen, no JS errors"
+  ],
+  "stdout": "PASS Layout JSON counts, semantic overview, direct Unit WC, Seat and parent/child Bag detail/modal\nPASS 300ms accent-insensitive search, keyboard, MO prefix, no-result canvas preservation and Escape reset\nPASS zoom/pan/minimap/fit, status dim, five resource lists/outside Line, isolated read-only Builder\nPASS disconnected/reconnect and empty demo, persistent page state, responsive, fullscreen, no JS errors\n",
+  "stderr": ""
+}

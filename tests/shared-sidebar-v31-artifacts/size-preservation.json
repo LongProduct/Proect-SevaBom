@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-03T07:53:15.153305+00:00",
+  "checkpoint": "/tmp/sevago-sidebar-size-20261203-144743",
+  "runtimeSourceChanged": [
+    "src/shared-sidebar.js"
+  ],
+  "protectedSourceFiles": 145,
+  "interactionAndPermissionJsUnchanged": true,
+  "generatedOnlySidebarChanged": {
+    "index.html": true,
+    "SEVAGO_Advanced_Data_Table.html": true
+  }
+}

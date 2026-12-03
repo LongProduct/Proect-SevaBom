@@ -1,17 +1,17 @@
 {
-  "at": "2026-12-02T09:13:21.503Z",
-  "url": "http://127.0.0.1:6197",
+  "at": "2026-12-03T05:21:46.676Z",
+  "url": "http://127.0.0.1:6211",
   "results": [
     {
       "name": "Actual G/L1/L2: one Machine owner per Seat, no stacked Seat Card, preserved saved geometry and entity custody",
       "status": "PASS"
     },
     {
-      "name": "24 standalone assets: ON actually advances animation time/styles, OFF pauses, generic status lamp uses approved heat motion",
+      "name": "Machine Library V2 (reference layout): 7 categories, 4-column white cards, 25 assets (V2.1 incl. HTJ Machine); ON actually advances motion, OFF pauses, generic lamp uses heat",
       "status": "PASS"
     },
     {
-      "name": "All 24 operator avatars remain 20px/upright/outside drawing at all sides and rotations; zero Bags does not hide avatar",
+      "name": "Reference runtime overlay on all 25 machines: dot top-right, avatar bottom-right, Bag bottom-left of the body; upright, readable at every zoom; Bag 0 hidden; Edit hides runtime",
       "status": "PASS"
     },
     {

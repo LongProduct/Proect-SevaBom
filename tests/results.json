@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-25T03:22:35.270Z",
+  "at": "2026-12-03T10:14:12.566Z",
   "browser": "Chrome via Playwright",
   "results": [
     {
@@ -16,7 +16,8 @@
     },
     {
       "name": "Drag/drop reorder preserves field values",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected \"actual\" not to be strictly deep-equal to:\n\n[\n  'maOrder',\n  'orderType',\n  'maKH',\n  'tenKH',\n  'khuVuc',\n  'tuoiVang',\n  'maItem',\n  'tenItem',\n  'tongSL',\n  'ngayGH',\n  'ghiChu',\n  'ttOrder',\n  'ttKeHoach',\n  'ttSanXuat',\n  'nguoiTao'\n]\n"
     },
     {
       "name": "Pin middle column, scroll and resize: sticky offsets aligned",
@@ -28,7 +29,8 @@
     },
     {
       "name": "Hide/show columns and reset width",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Đặt lại cấu hình View', exact: true })\n"
     },
     {
       "name": "Cell range selection has no native text selection; copy TSV",
@@ -40,11 +42,13 @@
     },
     {
       "name": "Row selection / Shift range / page select-all / clear",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n50 !== 20\n"
     },
     {
       "name": "Search across pages highlights and navigates without filtering data",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n24 !== 60\n"
     },
     {
       "name": "Search by column and Enter / Shift+Enter",
@@ -52,7 +56,8 @@
     },
     {
       "name": "Multi-condition filter AND/OR with typed operators; clear",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.fill: Error: Element is not an <input>, <textarea> or [contenteditable] element\nCall log:\n  - waiting for locator('.f-value').nth(1)\n    - locator resolved to <select aria-label=\"Giá trị\" title=\"Chọn giá trị\" class=\"control f-value\">…</select>\n    - fill(\"Mới\")\n  - attempting fill action\n    - waiting for element to be visible, enabled and editable\n"
     },
     {
       "name": "Multi-column sort priorities and reset",
@@ -60,35 +65,43 @@
     },
     {
       "name": "Two-level grouping / collapse / virtual Show All together",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#page-size')\n    - locator resolved to <select id=\"page-size\" aria-label=\"Số dòng mỗi trang\">…</select>\n  - attempting select option action\n    2 × waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n    - waiting 20ms\n    2 × waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n      - waiting 100ms\n    59 × waiting for element to be visible and enabled\n       - did not find some options\n     - retrying select option action\n       - waiting 500ms\n"
     },
     {
       "name": "Gallery preserves selection, renders 34 distinct types and states",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-menu')\n"
     },
     {
       "name": "Multi-tag: 0/1/2/10+ tags, tooltip, overlay, Escape; no height change",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-row=order-4][data-key=g_multiselect]')\n"
     },
     {
       "name": "Image and file previews work; checkbox does not mutate",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-row=order-1][data-key=g_image] [data-preview=image]')\n"
     },
     {
       "name": "Views: save complete config, rename, reload, reopen, delete",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-menu')\n"
     },
     {
       "name": "Viewer blocks Detail save and Planned Order, permits display config",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-open-record=order-1]').first()\n"
     },
     {
       "name": "Planned Order: reject invalid set; confirm valid rows; persistence",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-menu')\n"
     },
     {
       "name": "Detail validation and receipt creation preserve original primary action",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#create')\n    - locator resolved to <button disabled id=\"create\" class=\"primary\" title=\"Viewer chỉ xem dữ liệu\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying click action\n       - waiting 500ms\n"
     },
     {
       "name": "Empty / Error / Loading recover without data loss",
@@ -96,7 +109,8 @@
     },
     {
       "name": "Desktop/tablet: one-line toolbar, no viewport overflow, 36px rows",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "{\"width\":390,\"bar\":{\"client\":282,\"scroll\":319,\"ys\":[226,226,226,226,226,226,226]}}"
     },
     {
       "name": "No JavaScript errors through all interactions",

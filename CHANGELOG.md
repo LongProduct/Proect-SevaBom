@@ -1,5 +1,11 @@
 # Changelog
 
+## Shared Summary Row — 2026-12-03
+
+- Optional Summary Row in the shared Advanced Data Table: `showSummary` default false, `<tfoot>` of the same table (36px, `#E4EEEC`, 600), per-column SUM / COUNT / AVG / MIN / MAX / Custom, explicit Page / Filtered / All scope, source aggregate for partial data, sticky bottom, optional group subtotals.
+- Demo: Component → Master Table Demo → Table Features → Summary Row with live Demo Controls; no business page enables it.
+- Contract: [Shared Components · Summary Row](docs/components/SHARED_COMPONENTS.md#summary-row--global_shared--table_only-2026-12-03).
+
 ## App Launcher / Component module — 2026-12-01
 
 - Figma launcher layout and shared original application icon assets.

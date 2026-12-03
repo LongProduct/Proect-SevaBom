@@ -30,7 +30,7 @@ export {
 } from './FactoryFloorObjects';
 export {
   MachineV2Object, MACHINE_LIBRARY_VARIANT,
-  HtjCncObject, HtjWireChainObject, WireDrawingObject, RollingMillObject, WireWelderObject, FormingMachineObject,
+  HtjCncObject, HtjWireChainObject, HtjMachineObject, WireDrawingObject, RollingMillObject, WireWelderObject, FormingMachineObject,
   LaserMachineObject, PUKMachineObject, PolishingMachineObject, CuttingMachineObject,
   CastingMachineObject, WaxInjectorObject, ResinPrinterObject,
   UltrasonicUnitObject, SprayStationObject, MixingUnitObject, FurnaceObject, DryingUnitObject,
@@ -297,7 +297,7 @@ for (const item of OBJECT_CATALOG) {
 }
 
 /**
- * Machine Library V2: exactly 24 machine components. Existing catalog ids keep
+ * Machine Library V2.1: the 24 V2 machine components + HTJ Machine. Existing catalog ids keep
  * their id (Layouts and Builder objects reference them); missing ones are added.
  */
 for (const m of MACHINE_V2_CATALOG) {
@@ -322,11 +322,11 @@ for (const w of WORKSTATION_V2_CATALOG) {
   if (item) Object.assign(item, { name: w.name, group: 'FURNITURE' as const, capability: w.capability, summary: `${w.note}` });
   if(item){const entry=WORKSTATION_COMPONENT_REGISTRY[w.id],d=entry.production?compositeGeometry(WORKSTATION_REGISTRY[w.id].defaults):specialGeometry(entry.defaults as SpecialParameters,w.kind as SpecialWorkstationKind);Object.assign(item,{defaultWidth:d.w,defaultHeight:d.h,summary:entry.production?'Composite V3.2 · Seat & dụng cụ theo từng vị trí':'Composite V3.2 · Vị trí quản lý / Storage Slots · không tạo Seat sản xuất'});}
 }
-/** Flexible Machine Grid V3.1 (Machine Cluster): an Equipment structure reusing the 24 machine assets. */
+/** Flexible Machine Grid V3.1 (Machine Cluster): an Equipment structure reusing the approved machine assets. */
 OBJECT_CATALOG.splice(OBJECT_CATALOG.findIndex((c) => c.layer === 'RUNTIME'), 0, {
   id: 'machine-grid', layer: 'PRODUCTION', name: 'Cụm máy (Grid)', group: 'EQUIPMENT', capability: 'MACHINE_EQUIPMENT',
   defaultWidth: 336, defaultHeight: 84,
-  summary: 'Flexible Machine Grid V3.1 · tạo ô trước, đặt từng loại máy (24 Machine Assets) vào ô; mỗi máy độc lập.',
+  summary: 'Flexible Machine Grid V3.1 · tạo ô trước, đặt từng loại máy (Machine Assets đã duyệt) vào ô; mỗi máy độc lập.',
 });
 /** Factory Navigation Layer V2: eight parametric navigation components. */
 for (const n of NAV_LIBRARY) OBJECT_CATALOG.push({ id: n.id, layer: 'PHYSICAL', name: n.name, group: 'NAVIGATION', defaultWidth: n.w, defaultHeight: n.h, summary: n.summary });

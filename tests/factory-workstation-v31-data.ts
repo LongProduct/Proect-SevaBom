@@ -5,13 +5,16 @@ import {compositeGeometry,compositeParameters,isComposite,worldFromAnchor,WORKST
 import {migrateCompositeLayout,updateCompositeGeometry,compositeBounds} from '../src/modules/factory-monitor-2/src/utils/compositeWorkstations';
 import {createComposite,configureComposite,duplicateComposites} from '../src/modules/factory-monitor-2/src/data/compositeWorkstationData';
 import {workstationSeatIds} from '../src/modules/factory-monitor-2/src/utils/functionalWorkstations';
+import {rollbackRestoration} from '../src/modules/factory-monitor-2/src/utils/layoutRestoration';
 const store=new Map<string,string>();Object.defineProperty(globalThis,'localStorage',{value:{getItem:(k:string)=>store.get(k)??null,setItem:(k:string,v:string)=>store.set(k,v),removeItem:(k:string)=>store.delete(k)}});
 const results:any[]=[];function test(name:string,fn:()=>void){fn();results.push({name,status:'PASS'});console.log('PASS',name);}
 const original=JSON.stringify(SEATS),plans=JSON.stringify(FLOOR_LAYOUTS);ensureExistingLayouts();const docs=['fl-hcm-a-g','fl-hcm-a-1','fl-hcm-a-l2'].map(currentLayout),snap=JSON.parse(store.get('sevago_factory2_composite_backups_v31')!);
+// Factory Layout Restoration v1 turns G to landscape on purpose: geometry is compared with the pre-restoration state (compact rollback delta).
+const preRestoration=(d:any,s:{get(k:string):string|null|undefined})=>{const b=JSON.parse(s.get('sevago_factory2_restoration_backups_v1')??'{}')[d.id];return b?rollbackRestoration(d,b):d;};
 const close=(a:number,b:number)=>assert(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 test('Backup before V3 migration; preserve all original geometry, Seat identities/mappings and runtime on G/L1/L2',()=>{
  const prior=JSON.parse(original);for(const s of prior)assert.deepEqual(JSON.parse(JSON.stringify(SEATS.find(x=>x.id===s.id))),s);assert.equal(JSON.stringify(FLOOR_LAYOUTS),plans);
- for(const d of docs){assert.equal(validateLayout(d),null);const old=snap[d.id].layout;for(const o of old.objects){const n=d.objects.find(x=>x.id===o.id)!;assert(n);for(const k of ['x','y','w','h','rotation','businessRef'] as const)assert.deepEqual(n[k],o[k]);}
+ for(const d of docs){assert.equal(validateLayout(d),null);const old=snap[d.id].layout,g=preRestoration(d,store);for(const o of old.objects){const n=g.objects.find(x=>x.id===o.id)!;assert(n);for(const k of ['x','y','w','h','rotation','businessRef'] as const)assert.deepEqual(n[k],o[k]);}
   const seen=new Set<string>();for(const p of d.objects.filter(isComposite)){for(const id of workstationSeatIds(p)){assert(!seen.has(id));seen.add(id);const c=d.objects.find(c=>c.businessRef?.type==='SEAT'&&c.businessRef.id===id)!;assert.equal(c.parentId,p.id);assert(c.seatAnchor);const world=worldFromAnchor(p,c.seatAnchor!);close(c.x,world.x);close(c.y,world.y);}}
  }
  const ids=SEATS.map(s=>s.id),before=store.get('sevago_layout_builder_v1');ensureExistingLayouts();assert.deepEqual(SEATS.map(s=>s.id),ids);assert.equal(store.get('sevago_layout_builder_v1'),before);

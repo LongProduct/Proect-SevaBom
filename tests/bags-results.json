@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T09:08:20.994Z",
+  "at": "2026-12-03T10:42:20.775Z",
   "results": [
     {
       "name": "Default 60 authorized Bags, 56 verified fields, 36px read-only rows and original footer",
@@ -14,7 +14,7 @@
     {
       "name": "Four-level cascading choices and stopping at Site / Workshop / Line / Workcenter",
       "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-scope-field=\"workshop\"]')\n    - locator resolved to <button disabled type=\"button\" aria-haspopup=\"dialog\" class=\"bag-scope-select\" data-scope-field=\"workshop\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying click action\n       - waiting 500ms\n"
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-scope-field=\"workshop\"]')\n    - locator resolved to <button disabled type=\"button\" aria-haspopup=\"dialog\" class=\"bag-scope-select\" data-scope-field=\"workshop\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying click action\n       - waiting 500ms\n"
     },
     {
       "name": "Reset edits only draft; X, outside and Escape cancel; dropdown search and permissions",
@@ -48,7 +48,7 @@
     {
       "name": "Resize, Auto-fit, hide/show, pin/sticky alignment and full-height drop feedback",
       "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#columns')\n    - locator resolved to <button class=\"btn\" id=\"columns\" title=\"Tùy chỉnh cột\" data-popup-trigger=\"\" aria-label=\"Tùy chỉnh cột\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#columns')\n    - locator resolved to <button class=\"btn\" id=\"columns\" title=\"Tùy chỉnh cột\" data-popup-trigger=\"\" aria-label=\"Tùy chỉnh cột\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
     },
     {
       "name": "Expanded truncated preview, readonly record action, loading and empty states",

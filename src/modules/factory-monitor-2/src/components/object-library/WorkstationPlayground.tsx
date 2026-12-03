@@ -69,7 +69,10 @@ export const WorkstationPlayground:React.FC<{onAdd?:(value:WorkstationPreviewCon
         {mode!=='EDIT'&&data?.worker?<><WorkerAvatar worker={worker} className="w-7 h-7"/><span className="absolute top-full whitespace-nowrap">Nhân viên Demo</span></>:child.label?.split('_').pop()}
         {mode!=='EDIT'&&data?.bags>0&&<b data-preview-bag-count className="absolute -right-3 -top-3 bg-white border rounded px-1">{data.bags} · {data.status}</b>}
        </button>;
-      }}/>}
+      }} renderManagementAnchor={a=>{const worker={id:'demo',fullName:'Tổ trưởng Demo',code:'DEMO',avatarInitials:'TT'} as unknown as Worker;
+       return <span data-preview-management-anchor={a.label} className={`relative rounded-full flex items-center justify-center text-[9px] ${mode!=='EDIT'&&a.supervisorId?'border-2 border-sky-500 bg-white':'border-2 border-dashed border-sky-400 bg-sky-50'}`} style={{width:44,height:44}}>
+        {mode!=='EDIT'&&a.supervisorId?<WorkerAvatar worker={worker} className="w-8 h-8"/>:mode==='EDIT'?a.label:'+'}
+       </span>;}}/>}
      </div>
     </div>
    </div>

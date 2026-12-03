@@ -12,6 +12,7 @@ Current launcher/icon contract: [App Launcher and Application Icons](APP_LAUNCHE
 | --- | --- | --- |
 | Header | `SEVAGO_SHARED_HEADER` | name, icon, iconSize, optional slot node |
 | App Launcher / router | `SEVAGO_SHELL` | registerModule metadata, navigate, route/page config |
+| Shared Icon | `SEVAGO_ICON.create` | name, size, color, fill, weight, grade, opticalSize, className; [contract](ICON_SYSTEM.md) |
 | Sidebar | `SEVAGO_SHARED_SIDEBAR.create` | menu, active/expanded/collapsed state, onNavigate |
 | Page / title / tabs | `SEVAGO_UI.createDataPage` | title, tab keys/labels/callbacks, optional tabs |
 | Data-module lifecycle | `SEVAGO_UI.defineDataModule` | pages, independent sources, selectRows callbacks |
@@ -123,7 +124,8 @@ or duplicate grid source in the child document.
 
 Existing options are forwarded: `id`, `title`, `storageKey`, `schema`, `primaryKey`,
 `data`, `config`, `totalCount`, `selectionLabel`, `searchPlaceholder`, `primaryTitle`,
-`primaryLabel`, `actions`, `toolIds`, `renderCell`, `onOpenRecord`, `hostCSS`.
+`primaryLabel`, `actions`, `toolIds`, `renderCell`, `onOpenRecord`, `hostCSS`,
+`summary` (optional Summary Row, off by default — see [Summary Row](#summary-row--global_shared--table_only-2026-12-03)).
 
 Additional composition options:
 
@@ -715,6 +717,56 @@ Validation evidence: independent ZXing decoder reads rasterized SVGs back to exa
 Code 128 and QR payloads, including leading zeroes, supported punctuation and QR
 Unicode. Software checks also inspect quiet padding. This does **not** certify
 factory device/display/scanner compatibility: physical scanning is UNVERIFIED.
+
+## Summary Row — GLOBAL_SHARED / TABLE_ONLY, 2026-12-03
+
+Optional dòng tổng hợp cuối bảng of the single shared engine (`src/grid.js`).
+**`showSummary` defaults to `false`**: the row renders only when the Page Configuration
+explicitly sets `showSummary: true` (option or `summary.showSummary`; legacy alias
+`summary.enabled`) — never because a table has Number columns, and never on existing
+pages. A `summary` object alone does not show it. Off = no `<tfoot>`, no class, no
+reserved space. Runtime: `api.setSummary(config | null)` with the same contract.
+
+```js
+summary: {
+  showSummary: true,             // required to render; default false (also accepted as a top-level option)
+  scope: 'filtered',             // 'page' | 'filtered' (default) | 'all'
+  sticky: true,                  // Sticky Bottom (default true)
+  label: 'Tổng',                 // shown with the scope in the first non-aggregated column
+  groupSubtotals: false,         // optional subtotal row after each expanded group
+  columns: {                     // keyed by Column ID — never by position
+    qty: 'sum', price: 'avg', created: 'max', owner: 'count',
+    status: { type: 'custom', compute: (rows, ctx) => ({ value, display }), format?: v => text },
+    note: 'none'                 // default for every column not listed
+  },
+  aggregate: async request => ({ count, values: { qty: 123 } }) // server / source aggregate
+}
+```
+
+| Rule | Contract |
+| --- | --- |
+| Placement | `<tfoot>` of the same table: under the body, above Pagination; shares colgroup / virtual grid tracks, so widths, order, visibility, pins and horizontal scroll always match the header. No separate summary table |
+| Style | 36px, background `#E4EEEC`, font weight 600; values reuse the shared number / currency (₫) / date formats; AVG / MIN / MAX / COUNT carry a small TB / Min / Max / SL prefix; numeric values right-aligned like body cells |
+| Content | No checkbox, row number or row actions (lead / trail cells empty). Read-only: summary cells are not data cells, so selection, range, copy, preview, double-click detail and keyboard navigation never target them |
+| Aggregation | `sum`, `count` (non-empty values), `avg`, `min`, `max` (numbers; dates for date types), `custom` (`compute(rows, {key, scope, column, value})`), `none`. Nothing is summed unless configured; invalid entries fall back to `none` with a console warning |
+| Scope | `page` = current page rows; `filtered` = all records after tab / quick filters / filters / search-filter; `all` = all loaded records. The label states it (`Tổng · Sau lọc`) and each cell title states type, scope and record count |
+| Server-side | When `totalCount()` exceeds the loaded records, `filtered` / `all` come only from `aggregate(request)` (`request = {scope, columns, config, query, page, pageSize, version}`); without it the cells show `—` (state `unavailable`) — the loaded page is never presented as the total. A provider, when supplied, is used for `filtered` / `all`; `page` is computed from the loaded page |
+| Sync | Recomputed on filter, search, sort, group, pagination, page size, data replacement and Manual Refresh (provider is asked again); follows column resize (live), reorder, pin, hide and column virtualization |
+| Sticky | `position: sticky; bottom: 0`; the last record remains reachable above it and keyboard focus scrolls rows above it |
+| States | Loading → `…`; Empty → COUNT 0, other values `—`; the Empty / Loading / Error message starts below the Summary Row |
+| Group By | The main Summary ignores grouping. `groupSubtotals` adds a 36px subtotal row after each expanded group (page rows for `page` scope, filtered group rows otherwise); inert like the main row |
+
+Controller: `setSummary(config | null)`, `getSummary()` → `{enabled, scope, sticky, state,
+count, columns, values}`; `snapshot().summary`. Business rules (which column, what
+custom value) belong to the page configuration, never to the shared engine.
+Demo: Component → Master Table Demo → **Table Features → Summary Row** — the same
+shared table (no extra page, tab, renderer or table). **Demo Controls**: Show Summary Row
+(default OFF), Sticky Bottom, Summary Label, Summary Columns (Number / Currency fields),
+Aggregation SUM / COUNT / AVG / MIN / MAX / Custom, Summary Scope (Current Page / All
+Filtered Records / All Records) and data state (data / Empty / Loading), each calling
+`api.setSummary()` live; the table's own toolbar and headers exercise scroll, pin, resize,
+reorder, visibility, filter / search, Group By and pagination. Tooltips carry the full
+value when a summary cell truncates.
 
 ## Shared Multi-value Search — SEARCH-MULTI / 2026-12-01
 

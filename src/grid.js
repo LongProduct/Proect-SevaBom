@@ -169,9 +169,10 @@ function compute(){
  function grouped(rows,depth=0,parent='',scope=S.filtered){
   if(depth>=S.config.groups.length){rows.forEach(r=>S.flat.push({kind:'record',r}));return;}
   const k=S.config.groups[depth],buckets=new Map();rows.forEach(r=>{const v=raw(r,k)||'Trống';if(!buckets.has(v))buckets.set(v,[]);buckets.get(v).push(r);});
-  for(const [v,rs]of buckets){const id=parent+JSON.stringify([k,v]);const scopeRows=scope.filter(r=>(raw(r,k)||'Trống')===v);S.flat.push({kind:'group',key:id,label:v,field:k,count:rs.length,total:scopeRows.length,depth,rows:rs});if(!S.collapsed.has(id))grouped(rs,depth+1,id,scopeRows);}
+  for(const [v,rs]of buckets){const id=parent+JSON.stringify([k,v]);const scopeRows=scope.filter(r=>(raw(r,k)||'Trống')===v);S.flat.push({kind:'group',key:id,label:v,field:k,count:rs.length,total:scopeRows.length,depth,rows:rs});if(!S.collapsed.has(id)){grouped(rs,depth+1,id,scopeRows);if(summaryCfg?.groupSubtotals)S.flat.push({kind:'groupSummary',key:id+'#summary',label:v,field:k,depth,rows:summaryCfg.scope==='page'?rs:scopeRows});}}
  }
  grouped(S.pageRows);
+ summaryRevision++;
  syncSearchUI();
 }
 // One shared search pipeline for scalar and clipboard lists. IDs remain strings.
@@ -316,6 +317,7 @@ function renderRows(force=false){
  let html=start?`<tr class="spacer" aria-hidden="true"><td colspan="${cols.length}" style="height:${start*H.row}px"></td></tr>`:'';
  for(let i=start;i<end;i++){
   const x=S.flat[i];if(x.kind==='group'){html+=`<tr class="group-row" data-flat="${i}"><td colspan="${cols.length}"><button class="group-toggle" data-toggle-group="${esc(x.key)}" style="padding-left:${x.depth*20+8}px" aria-expanded="${!S.collapsed.has(x.key)}">${icon(S.collapsed.has(x.key)?'right':'down')}<span>${esc(field(x.field)?.label)}: ${esc(x.label)}</span><small title="${x.count} trên trang / ${x.total} sau lọc">${x.count===x.total?x.count:x.count+' / '+x.total} bản ghi</small></button></td></tr>`;continue;}
+  if(x.kind==='groupSummary'){html+=`<tr class="group-summary-row" role="row" data-flat="${i}" data-group-summary="${esc(x.key)}">${summaryCellsHTML(cols,summaryGroupResult(x),`Tổng nhóm · ${field(x.field)?.label??''}: ${x.label}`,off)}</tr>`;continue;}
   const r=x.r,sel=S.selected.has(r.id),matchedRules=S.config.rules.filter(rule=>ruleMatches(r,rule));html+=`<tr data-id="${esc(r.id)}" data-flat="${i}" aria-rowindex="${i+2}" class="record-row ${sel?'row-selected':''}" aria-selected="${sel}">`;
   for(const c of cols){const rule=matchedRules.find(rule=>rule.scope==='row'||rule.field===c.key),pin=c.pinned?'pinned':c.right?'right-pinned':'',style=(c.pinned?`left:${off.get(c.key)}px;`:c.right?'right:0;':'')+formattingStyle(rule),conditional=rule?' conditional-cell':'';
    if(c.key==='_select'){html+=`<td class="row-check pinned${conditional}"${formattingAttribute(rule)} style="${style}"><label class="row-select-control"><span class="row-number" aria-hidden="true">${S.recordNumbers.get(r.id)}</span><input type="checkbox" data-select-row="${esc(r.id)}" aria-label="Chọn ${esc(r[instanceOptions.primaryKey||'maOrder'])}" ${sel?'checked':''}></label></td>`;continue;}
@@ -326,11 +328,117 @@ function renderRows(force=false){
  }
  if(end<S.flat.length)html+=`<tr class="spacer" aria-hidden="true"><td colspan="${cols.length}" style="height:${(S.flat.length-end)*H.row}px"></td></tr>`;
  $('#body-rows').innerHTML=html;
- $('#data-table').setAttribute('aria-rowcount',S.filtered.length+1);$('#data-table').setAttribute('aria-colcount',allColumns().length);
+ $('#data-table').setAttribute('aria-rowcount',S.filtered.length+1+(summaryCfg?1:0));$('#data-table').setAttribute('aria-colcount',allColumns().length);
  const mode=S.state==='normal'&&!S.filtered.length?'empty':S.state;$('#grid-state').hidden=mode==='normal';
  if(mode!=='normal'){$('#grid-state').innerHTML=`${icon(mode==='error'?'alert':mode==='loading'?'refresh':'grid',mode==='loading'?'spin':'')}<strong>${{empty:'Không có bản ghi',error:'Không thể tải dữ liệu',loading:'Đang tải dữ liệu…'}[mode]}</strong><p>${mode==='empty'?'Thử thay đổi bộ lọc hoặc tạo bản ghi mới.':mode==='error'?'Lỗi kết nối mô phỏng. Dữ liệu local vẫn được giữ.':'Đang mô phỏng tải dữ liệu local.'}</p>${mode==='loading'?'':`<button class="btn" data-recover-state>${mode==='empty'?'Xóa bộ lọc':'Thử lại'}</button>`}`;}
  if(['error','loading'].includes(mode))$('#body-rows').innerHTML='';
+ renderSummaryRow(cols);
  gridTracks();placeVirtualCells();fitMultiTags();paintSelection();syncCheckAll();positionExpandedCell();
+}
+
+/* ── Shared Summary Row (optional, off by default) ──────────────────────────────
+ * Page Configuration: showSummary (default false) + summary:{showSummary,scope:'page'|'filtered'|'all',sticky,label,
+ * columns:{[columnId]:'sum'|'count'|'avg'|'min'|'max'|'none'|{type:'custom',compute,format}},
+ * groupSubtotals,aggregate(request)}. Rendered as the <tfoot> of the same table, so every
+ * cell shares the column tracks (colgroup / virtual grid), pins, widths, order and
+ * visibility. Read-only: no checkbox, row number, actions, selection or copy target.
+ * No column is aggregated unless the page configures it. When the loaded records are
+ * only part of the source (totalCount > loaded) the filtered / all scopes come only from
+ * the page's aggregate(request) provider, never from the loaded subset. */
+const SUMMARY_TYPES=new Set(['sum','count','avg','min','max','custom','none']);
+const SUMMARY_SCOPES={page:'Trang hiện tại',filtered:'Sau lọc',all:'Tất cả bản ghi'};
+const SUMMARY_TYPE_LABEL={sum:'Tổng',count:'Đếm',avg:'Trung bình',min:'Nhỏ nhất',max:'Lớn nhất',custom:'Tùy chỉnh'};
+function normalizeSummary(o,pageShow){
+ // showSummary defaults to false: only an explicit true (summary.showSummary / legacy enabled / page option) renders it.
+ if(!o||typeof o!=='object'||(o.showSummary??o.enabled??pageShow)!==true)return null;
+ const columns={};
+ for(const [key,raw] of Object.entries(o.columns||{})){const spec=typeof raw==='string'?{type:raw}:raw&&typeof raw==='object'?{...raw}:null;if(!spec)continue;spec.type=String(spec.type||'none').toLowerCase();if(!SUMMARY_TYPES.has(spec.type)||(spec.type==='custom'&&typeof spec.compute!=='function')){console.warn('SEVAGO Summary: cấu hình không hợp lệ cho cột',key);spec.type='none';}columns[key]=spec;}
+ return {enabled:true,showSummary:true,sticky:o.sticky!==false,scope:SUMMARY_SCOPES[o.scope]?o.scope:'filtered',label:String(o.label||'Tổng'),columns,groupSubtotals:Boolean(o.groupSubtotals),aggregate:typeof o.aggregate==='function'?o.aggregate:null};
+}
+let summaryCfg=normalizeSummary(instanceOptions.summary,instanceOptions.showSummary),summaryRevision=0,summaryCache=null,summaryProvider={key:'',state:'idle',values:null,count:null,error:null},lastSummaryHTML='';
+const summaryEmpty=v=>v==null||v===''||(Array.isArray(v)&&!v.length);
+const summaryNumber=v=>{if(typeof v==='number')return Number.isFinite(v)?v:null;if(typeof v==='string'&&v.trim()!==''&&Number.isFinite(Number(v)))return Number(v);return null;};
+function aggregateColumn(rows,key,spec,scope){
+ const col=field(key);if(!col||spec.type==='none')return null;
+ if(spec.type==='custom'){const out=spec.compute(rows,{key,scope,column:clone(col),value:r=>value(r,key)});return out&&typeof out==='object'&&'value' in out?out:{value:out};}
+ const values=rows.map(r=>value(r,key));
+ if(spec.type==='count')return {value:values.filter(v=>!summaryEmpty(v)).length};
+ if((spec.type==='min'||spec.type==='max')&&dateTypes.has(col.type)){const dated=values.filter(v=>!summaryEmpty(v)&&!Number.isNaN(Date.parse(v)));if(!dated.length)return {value:null};return {value:dated.reduce((a,b)=>(Date.parse(b)<Date.parse(a))===(spec.type==='min')?b:a)};}
+ const nums=values.map(summaryNumber).filter(v=>v!==null);
+ if(!nums.length)return {value:null};
+ if(spec.type==='sum')return {value:nums.reduce((a,b)=>a+b,0)};
+ if(spec.type==='avg')return {value:nums.reduce((a,b)=>a+b,0)/nums.length};
+ return {value:spec.type==='min'?Math.min(...nums):Math.max(...nums)};
+}
+function summaryScopeRows(scope){return scope==='page'?S.pageRows:scope==='all'?(S.state==='empty'?[]:baseRows()):S.filtered;}
+function summaryPartial(){const total=Number(instanceOptions.totalCount?.());return Number.isFinite(total)&&total>baseRows().length;}
+function summaryResult(){
+ if(!summaryCfg)return null;
+ const scope=summaryCfg.scope,keys=Object.keys(summaryCfg.columns).filter(k=>summaryCfg.columns[k].type!=='none'&&field(k));
+ if(S.state==='loading'||S.state==='error')return {scope,state:S.state,count:null,values:new Map()};
+ const useProvider=scope!=='page'&&(summaryCfg.aggregate||summaryPartial());
+ const signature=JSON.stringify([summaryRevision,S.version,S.state,scope,S.page,S.size,keys]);
+ if(summaryCache?.signature===signature&&!useProvider)return summaryCache.result;
+ if(useProvider){
+  if(!summaryCfg.aggregate)return {scope,state:'unavailable',count:null,values:new Map()};
+  // Build the source request only when the table state changed (not on every scroll frame).
+  if(summaryCache?.signature!==signature||!summaryCache.request){const request={scope,columns:keys.map(k=>({key:k,type:summaryCfg.columns[k].type,fieldType:field(k).type})),config:clone(S.config),query:S.query,page:S.page,pageSize:S.size,version:S.version};summaryCache={signature,request,key:JSON.stringify(request)};}
+  const {request,key}=summaryCache;
+  if(summaryProvider.key!==key){
+   summaryProvider={key,state:'pending',values:null,count:null,error:null};
+   let pending;try{pending=summaryCfg.aggregate(clone(request));}catch(error){pending=Promise.reject(error);}
+   Promise.resolve(pending).then(out=>{if(summaryProvider.key!==key)return;const values=out?.values&&typeof out.values==='object'?out.values:out||{};summaryProvider={key,state:'ready',values,count:Number.isFinite(Number(out?.count))?Number(out.count):null,error:null};renderSummaryRow();},error=>{if(summaryProvider.key!==key)return;summaryProvider={key,state:'error',values:null,count:null,error:String(error?.message||error)};renderSummaryRow();});
+  }
+  const values=new Map();if(summaryProvider.state==='ready')for(const k of keys){const v=summaryProvider.values[k];values.set(k,v&&typeof v==='object'&&'value' in v?v:{value:v??null});}
+  return {scope,state:summaryProvider.state==='ready'?'ready':summaryProvider.state==='error'?'error':'pending',count:summaryProvider.count,values,error:summaryProvider.error};
+ }
+ const rows=summaryScopeRows(scope),values=new Map();
+ for(const k of keys){try{values.set(k,aggregateColumn(rows,k,summaryCfg.columns[k],scope));}catch(error){console.warn('SEVAGO Summary: lỗi tính cột',k,error);values.set(k,{value:null,error:true});}}
+ const result={scope,state:'ready',count:rows.length,values};summaryCache={signature,result};return result;
+}
+function summaryGroupResult(entry){
+ if(entry.result)return entry.result;const scope=summaryCfg.scope,values=new Map();
+ const unavailable=scope!=='page'&&summaryPartial();
+ for(const k of Object.keys(summaryCfg.columns)){const spec=summaryCfg.columns[k];if(spec.type==='none'||!field(k))continue;values.set(k,unavailable?null:aggregateColumn(entry.rows,k,spec,scope));}
+ return entry.result={scope,state:unavailable?'unavailable':'ready',count:entry.rows.length,values};
+}
+function summaryValueHTML(col,spec,out){
+ if(!out||out.value==null||out.error)return '<span class="empty-cell" aria-label="Không có giá trị">—</span>';
+ const v=out.value,prefix=['avg','min','max','count'].includes(spec.type)?`<small class="summary-type">${esc({avg:'TB',min:'Min',max:'Max',count:'SL'}[spec.type])}</small>`:'';
+ if(typeof spec.format==='function')return `${prefix}<span class="clip">${esc(spec.format(v,{key:col.key,column:clone(col)}))}</span>`;
+ if(out.display!=null)return `${prefix}<span class="clip">${esc(out.display)}</span>`;
+ if(spec.type!=='count'&&dateTypes.has(col.type)){const str=text(v),d=str.slice(0,10).split('-').reverse().join('-');return `${prefix}<span class="clip">${esc(d+(col.type==='date'?'':' '+str.slice(11,16)))}</span>`;}
+ if(typeof v==='number'){const n=spec.precision!=null?Number(v).toLocaleString('vi-VN',{maximumFractionDigits:spec.precision,minimumFractionDigits:spec.precision}):fmt(v);return spec.type!=='count'&&col.type==='currency'?`${prefix}<span class="numeric currency">${esc(n)}<small> ₫</small></span>`:`${prefix}<span class="numeric">${esc(n)}</span>`;}
+ return `${prefix}<span class="clip">${esc(text(v))}</span>`;
+}
+function summaryCellsHTML(cols,result,label,off){
+ const labelKey=cols.find(c=>!c.key.startsWith('_')&&(summaryCfg.columns[c.key]?.type??'none')==='none')?.key;let html='';
+ for(const c of cols){const pin=c.pinned?' pinned':c.right?' right-pinned':'',style=c.pinned?`left:${off.get(c.key)}px;`:c.right?'right:0;':'';
+  if(c.key==='_select'){html+=`<td class="row-check pinned summary-cell summary-lead" style="${style}" aria-hidden="true"></td>`;continue;}
+  if(c.key==='_actions'){html+=`<td class="right-pinned summary-cell summary-trail" style="${style}" aria-hidden="true"></td>`;continue;}
+  const spec=summaryCfg.columns[c.key],type=spec?.type??'none';let content='',title='';
+  if(type!=='none'){
+   if(result.state==='loading'||result.state==='pending')content='<span class="summary-pending" aria-label="Đang tính">…</span>';
+   else if(result.state==='unavailable'||result.state==='error')content='<span class="empty-cell" aria-label="Chưa có tổng">—</span>';
+   else content=summaryValueHTML(c,spec,result.values.get(c.key));
+   // Full value in the tooltip (cells may truncate with an ellipsis like body cells).
+   const full=result.state==='ready'?content.replace(/<small class="summary-type">[^<]*<\/small>/,'').replace(/<[^>]+>/g,'').replace(/&(amp|lt|gt|quot|#39);/g,m=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[m])).trim():'';
+   title=`${full&&full!=='—'?full+' · ':''}${SUMMARY_TYPE_LABEL[type]} ${c.label} · ${SUMMARY_SCOPES[result.scope]}${result.count!=null?` · ${fmt(result.count)} bản ghi`:''}${result.state==='unavailable'?' · Cần aggregate từ nguồn dữ liệu (dữ liệu đang tải một phần)':result.state==='error'?' · Không tải được tổng':''}`;
+  }else if(c.key===labelKey){content=`<span class="summary-label clip">${esc(label)}</span>`;title=label+(result.count!=null?` · ${fmt(result.count)} bản ghi`:'');}
+  html+=`<td role="gridcell" aria-readonly="true" class="summary-cell${pin}" data-key="${c.key}" data-summary-key="${c.key}" data-summary-type="${type}" style="${style}"${title?` title="${esc(title)}"`:''}><div class="cell-inner">${content}</div></td>`;
+ }
+ return html;
+}
+function summaryStickyHeight(){return summaryCfg?.sticky?H.row:0;}
+function renderSummaryRow(cols=visibleColumnWindow()){
+ const table=$('#data-table');let foot=$('#summary-rows');
+ const region=table.closest('.grid-region');
+ if(!summaryCfg){if(foot)foot.remove();table.classList.remove('has-summary','sticky-summary');region?.classList.remove('has-summary');lastSummaryHTML='';return;}
+ if(!foot){foot=document.createElement('tfoot');foot.id='summary-rows';foot.setAttribute('role','rowgroup');table.append(foot);lastSummaryHTML='';}
+ table.classList.add('has-summary');table.classList.toggle('sticky-summary',summaryCfg.sticky);region?.classList.add('has-summary');
+ const result=summaryResult(),scopeLabel=SUMMARY_SCOPES[result.scope];
+ const html=`<tr class="summary-row" role="row" data-summary-scope="${result.scope}" data-summary-state="${result.state}" aria-label="${esc(summaryCfg.label+' · '+scopeLabel)}">${summaryCellsHTML(cols,result,summaryCfg.label+' · '+scopeLabel,offsets())}</tr>`;
+ if(html!==lastSummaryHTML){foot.innerHTML=html;lastSummaryHTML=html;placeVirtualCells();}
 }
 function renderRecordSummary(bounds=rangeBounds()){
  const count=S.query?new Set(S.hits.map(h=>h.id)).size:S.filtered.length;
@@ -385,7 +493,7 @@ async function copySelectedRange(){if(S.selectedColumns.size){if(S.pageRows.leng
 
 function selectedText(){if(S.selectedColumns.size){const keys=selectedColumnKeys();return keys.length?S.pageRows.map(r=>keys.map(key=>raw(r,key).replace(/[\t\n]/g,' ')).join('\t')).join('\n'):'';}const b=rangeBounds();if(!b)return '';return b.rows.slice(b.r1,b.r2+1).map(id=>b.cols.slice(b.c1,b.c2+1).map(k=>raw(recordById(id),k).replace(/[\t\n]/g,' ')).join('\t')).join('\n');}
 async function copyText(t,{allowEmpty=false}={}){if(!t&&!allowEmpty)return;try{await navigator.clipboard.writeText(t);toast('Đã sao chép.');return true;}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-10000px';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(ok){toast('Đã sao chép.');return true;}else showDialog('Sao chép nội dung',`<textarea class="copy-fallback" readonly rows="8">${esc(t)}</textarea><p>Chọn nội dung và nhấn Ctrl/Cmd+C.</p>`);}}
-function ensureVisible(id,key){let index=S.flat.findIndex(x=>x.kind==='record'&&x.r.id===id);if(index<0&&S.config.groups.length){S.collapsed.clear();compute();index=S.flat.findIndex(x=>x.kind==='record'&&x.r.id===id);}const el=$('#table-scroll');if(index>=0){const top=index*H.row;if(top<el.scrollTop)el.scrollTop=top;else if(top+H.row>el.scrollTop+el.clientHeight-H.head)el.scrollTop=top+H.row-el.clientHeight+H.head;}
+function ensureVisible(id,key){let index=S.flat.findIndex(x=>x.kind==='record'&&x.r.id===id);if(index<0&&S.config.groups.length){S.collapsed.clear();compute();index=S.flat.findIndex(x=>x.kind==='record'&&x.r.id===id);}const el=$('#table-scroll');if(index>=0){const top=index*H.row;if(top<el.scrollTop)el.scrollTop=top;else if(top+H.row>el.scrollTop+el.clientHeight-H.head-summaryStickyHeight())el.scrollTop=top+H.row-el.clientHeight+H.head+summaryStickyHeight();}
  const cols=allColumns(),c=cols.find(c=>c.key===key);if(c&&!c.pinned){let x=0;cols.some(col=>{if(col.key===key)return true;x+=col.width;return false;});const frozen=cols.filter(c=>c.pinned).reduce((a,c)=>a+c.width,0);if(x<el.scrollLeft+frozen)el.scrollLeft=Math.max(0,x-frozen);else if(x+c.width>el.scrollLeft+el.clientWidth-46)el.scrollLeft=x+c.width-el.clientWidth+46;}renderRows(true);}
 function goSearch(step=1){if(!S.hits.length)return;S.hit=(S.hit+step+S.hits.length)%S.hits.length;const h=S.hits[S.hit],index=S.filtered.findIndex(r=>r.id===h.id);S.page=S.size==='all'?1:Math.floor(index/S.size)+1;S.collapsed.clear();compute();renderRows(true);renderFooter();focusCell(h.id,h.key);ensureVisible(h.id,h.key);searchHits();paintSelection();}
 function clearSearch(){S.query='';S.searchValues=[];S.hit=-1;$('#search').value='';refresh();$('#search').blur();}
@@ -752,10 +860,12 @@ const api=Object.freeze({
  setDisplayState(state){if(!['normal','empty','loading','error'].includes(state))return;S.state=state;S.version++;refresh();},
  refresh:refreshData,
  getViews:()=>clone({...viewState,activeViewId,identity:viewIdentity}),saveView:savePersonalView,applyView:applySavedView,resetLayout:resetTableLayout,
- clearSelection,showDialog
+ clearSelection,showDialog,
+ setSummary(config){summaryCfg=normalizeSummary(config,config?.showSummary);summaryCache=null;summaryProvider={key:'',state:'idle',values:null,count:null,error:null};compute();renderRows(true);},
+ getSummary(){const result=summaryCfg?summaryResult():null;return clone(summaryCfg?{enabled:true,showSummary:true,scope:summaryCfg.scope,sticky:summaryCfg.sticky,label:summaryCfg.label,groupSubtotals:summaryCfg.groupSubtotals,state:result.state,count:result.count,columns:Object.fromEntries(Object.entries(summaryCfg.columns).map(([k,v])=>[k,v.type])),values:Object.fromEntries(Object.keys(summaryCfg.columns).filter(k=>summaryCfg.columns[k].type!=='none').map(k=>[k,result.values.get(k)?.value??null]))}:{enabled:false,showSummary:false});}
 });
 // Expose a read-only inspection snapshot for local QA, never mutation APIs.
-window.SEVAGO={snapshot:()=>({mode:S.mode,records:S.records.length,filtered:S.filtered.length,selected:[...S.selected],config:clone(S.config),selectedColumns:[...S.selectedColumns],columnAnchor:S.columnAnchor,viewId:activeViewId,viewName:currentViewName(),virtualization:{rows:true,columns:virtualColumnMode,renderedColumns:$('#head-row').querySelectorAll('th[data-key]').length},refresh:{state:refreshStatus,lastUpdated:S.lastRefresh,error:refreshError},page:S.page,size:S.size,hits:S.hits.length,search:searchSnapshot(),role:S.role,rendered:$$('.record-row').length,focus:clone(S.focus)})};
+window.SEVAGO={snapshot:()=>({mode:S.mode,records:S.records.length,filtered:S.filtered.length,selected:[...S.selected],config:clone(S.config),selectedColumns:[...S.selectedColumns],columnAnchor:S.columnAnchor,viewId:activeViewId,viewName:currentViewName(),virtualization:{rows:true,columns:virtualColumnMode,renderedColumns:$('#head-row').querySelectorAll('th[data-key]').length},summary:summaryCfg?{enabled:true,showSummary:true,scope:summaryCfg.scope,sticky:summaryCfg.sticky}:{enabled:false,showSummary:false},refresh:{state:refreshStatus,lastUpdated:S.lastRefresh,error:refreshError},page:S.page,size:S.size,hits:S.hits.length,search:searchSnapshot(),role:S.role,rendered:$$('.record-row').length,focus:clone(S.focus)})};
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 let observedGridWidth=$('#table-scroll').clientWidth;
 new ResizeObserver(()=>{if(moduleSuspended)return;cancelExpandedPreview();const width=$('#table-scroll').clientWidth;if(width!==observedGridWidth){observedGridWidth=width;finishColumnDrag();renderHeader();}renderRows(true);positionRuleManager();positionFilterPanel();}).observe($('#table-scroll'));

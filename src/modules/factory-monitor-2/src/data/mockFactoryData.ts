@@ -2247,15 +2247,34 @@ if (typeof window !== 'undefined') {
   (window as unknown as { SEVAGO_FM2_ACTUAL_SUMMARY?: unknown }).SEVAGO_FM2_ACTUAL_SUMMARY = ACTUAL_FLOOR_SUMMARY;
 }
 
+/**
+ * Building A shows only the three digitised floors (G, L1, L2). The demo floors T2–T4
+ * are archived, not deleted: the generator still builds them (so every other id and the
+ * seeded runtime stay identical) and `ARCHIVED_DEMO_FLOORS` keeps their data, but they
+ * are not projected into this page (navigation, scope, search, KPI, dispatch).
+ */
+export const ARCHIVED_DEMO_FLOOR_IDS = new Set<string | undefined>(['fl-hcm-a-2', 'fl-hcm-a-3', 'fl-hcm-a-4']);
+const archivedSeatIds = new Set(GENERATED.seats.filter((s) => ARCHIVED_DEMO_FLOOR_IDS.has(s.floorId)).map((s) => s.id));
+export const ARCHIVED_DEMO_FLOORS = {
+  floors: GENERATED.floors.filter((f) => ARCHIVED_DEMO_FLOOR_IDS.has(f.id)),
+  lines: GENERATED.lines.filter((l) => ARCHIVED_DEMO_FLOOR_IDS.has(l.floorId)),
+  workcenters: GENERATED.workcenters.filter((w) => ARCHIVED_DEMO_FLOOR_IDS.has(w.floorId)),
+  seats: GENERATED.seats.filter((s) => archivedSeatIds.has(s.id)),
+  workers: GENERATED.workers.filter((w) => w.assignedSeatId && archivedSeatIds.has(w.assignedSeatId)),
+  machines: GENERATED.machines.filter((m) => m.assignedSeatId && archivedSeatIds.has(m.assignedSeatId)),
+};
+const visible = <T,>(items: T[], floorOf: (x: T) => string | null | undefined) => items.filter((x) => !ARCHIVED_DEMO_FLOOR_IDS.has(floorOf(x) ?? ''));
+
 export const PRODUCTION_UNITS: ProductionUnit[] = GENERATED.units;
-export const PRODUCTION_LINES: ProductionLine[] = GENERATED.lines;
-export const WORKCENTERS: Workcenter[] = GENERATED.workcenters;
-export const SEATS: Seat[] = GENERATED.seats;
-export const WORKERS: Worker[] = GENERATED.workers;
-export const MACHINES: Machine[] = GENERATED.machines;
+export const PRODUCTION_LINES: ProductionLine[] = visible(GENERATED.lines, (l) => l.floorId);
+export const WORKCENTERS: Workcenter[] = visible(GENERATED.workcenters, (w) => w.floorId);
+export const SEATS: Seat[] = visible(GENERATED.seats, (s) => s.floorId);
+export const WORKERS: Worker[] = GENERATED.workers.filter((w) => !(w.assignedSeatId && archivedSeatIds.has(w.assignedSeatId)));
+export const MACHINES: Machine[] = GENERATED.machines.filter((m) => !(m.assignedSeatId && archivedSeatIds.has(m.assignedSeatId)));
 export const MANUFACTURING_ORDERS: ManufacturingOrder[] = GENERATED.manufacturingOrders;
 export const PHYSICAL_LAYOUTS: Record<string, UnitPhysicalLayout> = GENERATED.physicalLayouts;
-export const BUILDINGS: Building[] = GENERATED.buildings;
-export const FLOORS: Floor[] = GENERATED.floors;
-export const PHYSICAL_ZONES: PhysicalZone[] = GENERATED.physicalZones;
-export const FLOOR_LAYOUTS: Record<string, FloorLayout> = GENERATED.floorLayouts;
+export const BUILDINGS: Building[] = GENERATED.buildings.map((b) => ({ ...b, floorIds: b.floorIds.filter((id) => !ARCHIVED_DEMO_FLOOR_IDS.has(id)),
+  description: b.id === 'bld-hcm-a' ? 'Tầng trệt, Lầu 1, Lầu 2 số hóa từ bản vẽ PDF.' : b.description }));
+export const FLOORS: Floor[] = visible(GENERATED.floors, (f) => f.id);
+export const PHYSICAL_ZONES: PhysicalZone[] = visible(GENERATED.physicalZones, (z) => z.floorId);
+export const FLOOR_LAYOUTS: Record<string, FloorLayout> = Object.fromEntries(Object.entries(GENERATED.floorLayouts).filter(([id]) => !ARCHIVED_DEMO_FLOOR_IDS.has(id)));

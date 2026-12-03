@@ -1,15 +1,19 @@
 import React from 'react';
 import type { CanvasObject } from '../builder/builderTypes';
 import { WorkstationV2Object } from './WorkstationV2';
-import { compositeParameters, compositeVisualKind, worldFromAnchor,equipmentZones,specialWorkstationKind,specialParameters,specialLayoutSlots } from '../../utils/workstationRegistry';
+import { compositeParameters, compositeVisualKind, worldFromAnchor,equipmentZones,specialWorkstationKind,specialParameters,specialLayoutSlots,managementAnchors } from '../../utils/workstationRegistry';
+
+export type ManagementAnchor = ReturnType<typeof managementAnchors>[number];
 
 /** Shared composite view: unchanged table asset, local Seat groups/anchors and caller-owned runtime slots. */
 export const WorkstationBase:React.FC<{
   object:CanvasObject; seats?:CanvasObject[]; renderSeat?:(seat:CanvasObject)=>React.ReactNode;
   equipmentSeats?:CanvasObject[];
+  /** Supervisor desk: the caller draws each management User Anchor (same 44px anchor slot as Worker Seats). */
+  renderManagementAnchor?:(anchor:ManagementAnchor)=>React.ReactNode;
   mode?:'EDIT'|'MONITOR'|'DISPATCH';
   showTable?:boolean;
-}> = ({object,seats=[],equipmentSeats,renderSeat,mode='EDIT',showTable=true}) => {
+}> = ({object,seats=[],equipmentSeats,renderSeat,renderManagementAnchor,mode='EDIT',showTable=true}) => {
   const special=specialWorkstationKind(object),cfg=special?specialParameters(object):compositeParameters(object),kind=special??compositeVisualKind(object);
   const production=compositeParameters(object),a=production.flipped?production.seatsB:production.seatsA,b=production.flipped?production.seatsA:production.seatsB;
   const units=['assembly','cutting','sorting','qc','packing'].includes(kind)?equipmentZones(object,equipmentSeats??seats):undefined;
@@ -33,5 +37,10 @@ export const WorkstationBase:React.FC<{
           style={{position:'absolute',left:pos.x-object.x,top:pos.y-object.y,width:seat.w,height:seat.h,pointerEvents:'auto'}}>{renderSeat?.(seat)}</div>;
       })}
     </div>)}
+    {renderManagementAnchor&&<div data-management-group={object.id}>{managementAnchors(object).map(a=>{
+      const pos=worldFromAnchor(object,a);
+      return <div key={a.id} data-management-anchor={a.id} data-management-label={a.label} data-management-side={a.side}
+        style={{position:'absolute',left:pos.x-object.x,top:pos.y-object.y,width:44,height:44,pointerEvents:'auto'}}>{renderManagementAnchor(a)}</div>;
+    })}</div>}
   </div>;
 };

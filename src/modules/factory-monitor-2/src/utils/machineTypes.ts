@@ -2,9 +2,9 @@ import { PhysicalElementType, Workcenter, Machine } from '../types/mes';
 import type { MachineVariant } from '../components/object-library/machineV2Assets';
 import { MACHINE_LIBRARY_VARIANT } from '../components/object-library/MachineV2';
 
-/** The 24 Machine Library V2 element types (catalogue order). */
+/** Machine Library V2.1 element types (24 V2 + HTJ Machine, catalogue order). */
 export const MACHINE_ELEMENT_TYPES: PhysicalElementType[] = [
-  'HTJ_CNC', 'HTJ_WIRE_CHAIN', 'WIRE_DRAWING', 'ROLLING_MILL', 'WIRE_WELDER', 'FORMING_MACHINE',
+  'HTJ_CNC', 'HTJ_WIRE_CHAIN', 'HTJ_MACHINE', 'WIRE_DRAWING', 'ROLLING_MILL', 'WIRE_WELDER', 'FORMING_MACHINE',
   'LASER_UNIT', 'PUK_MACHINE', 'POLISHING_MACHINE', 'CUTTING_MACHINE',
   'CASTING_MACHINE', 'WAX_INJECTOR', 'RESIN_PRINTER',
   'ULTRASONIC_UNIT', 'SPRAY_STATION', 'MIXING_UNIT',
@@ -15,7 +15,7 @@ export const MACHINE_ELEMENT_TYPES: PhysicalElementType[] = [
 
 /** Short Vietnamese display names (canvas label under the machine). */
 export const MACHINE_SHORT_NAME: Partial<Record<PhysicalElementType, string>> = {
-  HTJ_CNC: 'HTJ CNC', HTJ_WIRE_CHAIN: 'HTJ Dây', WIRE_DRAWING: 'Kéo dây', ROLLING_MILL: 'Cán vàng', WIRE_WELDER: 'Hàn dây',
+  HTJ_CNC: 'HTJ CNC', HTJ_WIRE_CHAIN: 'HTJ Dây', HTJ_MACHINE: 'Máy HTJ', WIRE_DRAWING: 'Kéo dây', ROLLING_MILL: 'Cán vàng', WIRE_WELDER: 'Hàn dây',
   FORMING_MACHINE: 'Tạo hình', LASER_UNIT: 'Laser', PUK_MACHINE: 'PUK', POLISHING_MACHINE: 'Đánh bóng',
   CUTTING_MACHINE: 'Cắt ru', CASTING_MACHINE: 'Máy đúc', WAX_INJECTOR: 'Bơm sáp', RESIN_PRINTER: 'Resin',
   ULTRASONIC_UNIT: 'Siêu âm', SPRAY_STATION: 'Xịt', MIXING_UNIT: 'Khuấy', FURNACE: 'Lò nung', DRYING_UNIT: 'Máy sấy',
@@ -25,7 +25,7 @@ export const MACHINE_SHORT_NAME: Partial<Record<PhysicalElementType, string>> = 
 
 /** Element type → Object Library id of the V2 machine component. */
 export const MACHINE_ELEMENT_LIBRARY: Partial<Record<PhysicalElementType, string>> = {
-  HTJ_CNC: 'htj-cnc', HTJ_WIRE_CHAIN: 'htj-wire-chain', WIRE_DRAWING: 'wire-drawing', ROLLING_MILL: 'rolling-mill',
+  HTJ_CNC: 'htj-cnc', HTJ_WIRE_CHAIN: 'htj-wire-chain', HTJ_MACHINE: 'htj-machine', WIRE_DRAWING: 'wire-drawing', ROLLING_MILL: 'rolling-mill',
   WIRE_WELDER: 'wire-welder', FORMING_MACHINE: 'forming-machine', LASER_UNIT: 'laser-machine', PUK_MACHINE: 'puk-machine',
   POLISHING_MACHINE: 'polishing-machine', CUTTING_MACHINE: 'cutting-machine', CASTING_MACHINE: 'casting-machine',
   WAX_INJECTOR: 'wax-injector', RESIN_PRINTER: 'resin-printer', ULTRASONIC_UNIT: 'ultrasonic-unit',

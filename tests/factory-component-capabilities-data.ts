@@ -24,7 +24,7 @@ test('Registry: production tables allow Users/Bags/execution only; machines allo
   assert.deepEqual(c.allowedChildTypes.filter(t=>t!=='EQUIPMENT_ZONE'),['WORKER_SEAT']);
  }
  for(const id of Object.values(MACHINE_ELEMENT_LIBRARY)){const c=CAPABILITY_REGISTRY[componentClassOfType(id!)];assert.equal(componentClassOfType(id!),'MACHINE');assert(c.allowMachineAssignment&&c.allowWorkerAssignment&&c.allowMachineMotion);}
- assert.equal(Object.values(MACHINE_ELEMENT_LIBRARY).length,24);
+ assert.equal(Object.values(MACHINE_ELEMENT_LIBRARY).length,25,'Machine Library V2.1: 24 V2 assets + HTJ Machine');
  const g=CAPABILITY_REGISTRY[componentClassOfType('machine-grid')];assert.deepEqual([g.allowWorkerAssignment,g.allowMachineAssignment,g.allowBagAssignment],[false,false,false]);assert.deepEqual(g.allowedChildTypes,['MACHINE']);
  const sup=CAPABILITY_REGISTRY[componentClassOfType('supervisor-desk')];assert.deepEqual([sup.allowSupervisorAssignment,sup.allowWorkerAssignment,sup.allowMachineAssignment,sup.allowWorkerExecution],[true,false,false,false]);
  for(const id of ['bag-storage-rack','transfer-table']){const c=CAPABILITY_REGISTRY[componentClassOfType(id)];assert(c.allowBagAssignment&&c.allowStorage&&!c.allowWorkerAssignment&&!c.allowMachineAssignment);}

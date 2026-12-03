@@ -364,6 +364,59 @@ Grid preview uses exactly the same component in Edit and Monitor. Preview data i
 mock; actual dispatch guards and callbacks are unchanged. Detailed root cause and
 evidence: [Machine Component fix report](../../../reports/FACTORY_MACHINE_COMPONENT_FIX_REPORT.md).
 
+### Machine visual restored to the approved Library V2 (2026-12-03)
+
+Source of truth: `SEVAGO_Machine_Library_V2.html` (24 SVG assets and keyframes are
+byte-identical, verified by `factory-machine-component-data.ts`). The runtime overlay is
+now part of the Machine Base Component (`MachineV2Object` `runtime` prop) and drawn in the
+machine's own SVG, anchored to its visual bounds with the reference offsets: status dot
+r5.6 at the top-right (ON `#16a34a` / OFF `#ea580c`, white ring), operator avatar r12
+(`#e0f1e9` / `#318d78`, initials 8.5 bold `#07554b`) at the bottom-right, Bag count
+25×17 rx7 (`#334155`, 10 bold white) at the bottom-left, hidden at 0 and independent of
+the avatar. For the standard body (13 of 24 assets) these are exactly the reference
+coordinates (115,13) · (111,111) · (8,108); other bodies keep the overlays on their own
+corners (the reference draws them at fixed coordinates, leaving them detached from
+narrow / wide bodies). On the canvas the overlays counter-rotate (always upright) and
+never shrink below readable size (dot 9px, avatar 18px, Bag 14px); semantic zoom: site
+overview = dot only, unit/line = + avatar + Bag, seat zoom = + machine name centred
+below (no worker name, no card / seat frame on the map). Motion: ON runs, OFF / Edit /
+Motion off pause, reduced-motion disables.
+
+Object Library → **Machine Library V2** reproduces the reference layout: toolbar
+(ON / OFF, Motion, Giám sát / Chỉnh sửa / Chỉ hình máy, search), category chips
+(Tất cả + 7), category sections with "N loại", 4-column grid (3 / 2 on smaller
+viewports), white cards with `#dce3e9` border, 8px radius, 12px padding, the machine in
+the reference 130×136 frame (160px), name and "● ON/OFF", detail block for the selected
+machine. Operator initials and Bag counts there are local preview data. A collapsible
+*Kiểm tra trên Canvas* section renders the same component with rotation, size, zoom
+and semantic zoom. Builder, Grid, Monitor and Dispatch use the same component; the card
+wrapper exists only in the library.
+
+### Supervisor Desk User Anchors (2026-12-03)
+
+Capability MANAGEMENT (`allowSupervisorAssignment` only). Each management position of
+a supervisor desk (`config.specialSlots`, stable ids, default 1) is drawn as a User
+Anchor beside the desk: `managementAnchors()` in `workstationRegistry.ts`, rendered by
+the shared `WorkstationBase` (Builder, Playground) and the special layer (Monitor /
+Dispatch). Anchors are children of the desk record, use the 44px Worker Anchor slot,
+short labels M01, M02…, and follow move / resize / rotate (selection bounds include
+them). Properties: *Vị trí quản lý* (count, 1–12) and *Hướng ngồi quản lý*
+(Bottom / Top / Left / Right); Auto Size grows the desk edge that carries the anchors,
+Fixed Size is clamped. Reducing an occupied position is refused; Duplicate creates new
+anchor ids without managers. No production Seat is created.
+
+Monitor shows the assigned manager's avatar or an empty anchor (no execution status,
+no Bag count, no machine). Clicking opens the position: manager, desk and scope
+(line / area of the desk, floor). Dispatch adds the User Picker per position
+(assign / replace / *Gỡ người quản lý*); there is no Machine picker and production
+Seat assignments are untouched. Data is saved with the layout.
+
+Existing desks (L1 2, L2 7; G none) received a seating side once: the first of
+Bottom → Top → Left → Right whose anchors touch no other object (L1: Bottom, Right;
+L2: Left ×7). Only `specialComposite.seating` is written (rollback list in
+`sevago_factory2_management_anchor_backups_v1`); geometry, ids and assignments are
+unchanged and the step is idempotent.
+
 ### UI update — Global Header Production Scope, no KPI bar (2026-12-02)
 
 Site / Tòa nhà / Tầng moved from the page header to the Global Header Production
@@ -524,6 +577,64 @@ the outgoing page's save handler to prevent writing the old assignments back.
 Browser storage is local to the origin and subject to its storage capacity; this is
 not a backend or multi-user persistence system.
 
+## Factory Layout Restoration v1–v2 (2026-12-03)
+
+Re-aligns the three floors with the source PDFs using only registered components
+(`utils/layoutRestoration.ts`, run last in `ensureExistingLayouts`):
+
+- **Scope:** building A shows only **G, L1, L2**. Demo floors T2–T4 are archived, not
+  deleted: the generator still builds them (all other ids and seeded runtime stay
+  identical) and `ARCHIVED_DEMO_FLOORS` keeps their data, but they are not projected
+  (Floor Navigation, Global Header scope, search, KPI, dispatch).
+- **Tầng trệt landscape:** the G drawing sits sideways on its portrait PDF page; the
+  floor turns 90° counter-clockwise (canvas 2592×5278 → 5278×2592) so room names read
+  upright like L1/L2. Rigid transform: rooms/walls/frames/machines/Seats keep their
+  ids and relative positions; Composite tables rotate with their Seat anchors; Machine
+  Grids transpose rows ↔ columns (operator side turns with them); walkways rotate with
+  their arrows; the Builder "Bản vẽ gốc" overlay turns with the floor
+  (`reference.rotation = 270`).
+- **Equipment from the PDF:** 247 Generic Machines (G 199, L1 11, L2 37) were read from
+  thin-stroke re-renders of the PDF symbols (`data/actualEquipmentLabels.ts`). Named
+  machines use the matching approved asset (e.g. Máy nấu kim loại SF8-H5 → Lò nung,
+  Bồn dụng cụ → Bồn chứa, Máy đan dây chuyền → HTJ Dây, Máy quay kim → Đánh bóng);
+  the rest keep the Generic asset with the PDF name and a review flag
+  (`NOT_MACHINE` / `UNCLEAR`) shown in the machine tooltip. Seat / WC / Machine
+  entities are unchanged.
+- **Operator positions:** a machine operator Seat lying on another machine/table/wall
+  moves to the first free side of its machine; demo Seats generated for tables the PDF
+  draws without a chair (`seat-builder-workstation-*`) that lie on a neighbour move to a
+  free edge of their own table. Seats at chairs drawn on the PDF never move.
+- **Backup / rollback:** `sevago_factory2_restoration_backups_v1` keeps one compact
+  before-delta per document and version (`rollbackRestoration`), written before save.
+
+Before/After per floor, component inventory and open deviations:
+[Restoration report](../../../reports/FACTORY_LAYOUT_RESTORATION_REPORT.md).
+
+## HTJ Machine — Machine Library V2.1 (2026-12-03)
+
+Source of truth: `SEVAGO_HTJ_Machine.html`. Added as the 25th approved machine asset
+(variant `htj`, element type `HTJ_MACHINE`, library id `htj-machine`, group
+"HTJ – Sản xuất vàng", name "Máy HTJ"):
+
+- **SVG:** the file's drawing body is kept verbatim (`HTJ_MACHINE_SVG`); its demo runtime
+  group and caption are left out (the shared V2.1 overlay draws status dot / avatar / Bag).
+  Only the motion class names are prefixed (`mv2-htj-*`) and the screen's element id became a
+  class, so the id never repeats on the canvas. The drawing sits in the V2 frame at uniform
+  scale 0.5 (`translate(5 3) scale(0.5)`, bounds `14 6.5 102 115.5`), so overlays keep the
+  V2.1 proportions.
+- **Motion:** keyframes `htjWheel / htjHead / htjWire / htjGlow` and their 1× durations
+  (.65s / .7s / .8s / 2s) copied exactly; OFF pauses motion like every V2 machine and dims the
+  screen to `#64748b` as in the file. Reduced-motion is respected.
+- **Everywhere:** Object Library, Machine Library playground, Builder (Single Machine),
+  Flexible Machine Grid palette/cells, Monitor and Dispatch use the same renderer.
+- **Replacement in Xưởng HTJ:** only still-Generic machines in Xưởng HTJ whose PDF label is
+  "Máy …" without a more specific approved asset become HTJ Machines — 073 Máy bào GB56,
+  075 Máy … GB73, 096 Máy mài dao, 143 Máy … PFM-LORENZATO, 186 Máy … AVA. Re-reading the
+  mirrored PDF labels also identified 059/060 "Máy làm dây Omega Lorenzato ER1" (→ HTJ Dây)
+  and 056 "Bàn phó xưởng / nhân viên" (flagged NOT_MACHINE). Coordinates, size, ids,
+  mapping, Worker and Bag are untouched; a machine already typed is never re-typed.
+  Applied by Layout Restoration v3 (backup record `<layout id>#v3`). No mock data is copied.
+
 ## Build and verification
 
 Run from repository root:
@@ -532,6 +643,8 @@ Run from repository root:
 npm --prefix src/modules/factory-monitor-2 run lint
 python3 scripts/build_factory_monitor_2.py
 python3 build.py
+src/modules/factory-monitor-2/node_modules/.bin/tsx tests/factory-layout-restoration-data.ts
+SEVAGO_TEST_URL=http://127.0.0.1:6197 node tests/factory-layout-restoration.cjs
 src/modules/factory-monitor-2/node_modules/.bin/tsx tests/factory-workstation-v32-data.ts
 SEVAGO_TEST_URL=http://127.0.0.1:6226 node tests/factory-workstation-v32.cjs
 src/modules/factory-monitor-2/node_modules/.bin/tsx tests/factory-workstation-v31-data.ts
@@ -547,6 +660,28 @@ runtime and disposable browser profiles. Result JSONs carry their actual run tim
 older unrelated reports are not fresh evidence. Build warnings about the existing
 Vite configuration and bundle size are non-fatal.
 
+## Fresh validation — HTJ Machine V2.1 (2026-12-03)
+
+PASS: TypeScript, bundle and root build (host files byte-identical). Data: restoration 7,
+Machine Component 10 (incl. verbatim SVG/keyframe check against `SEVAGO_HTJ_Machine.html`),
+capabilities 4, Factory Monitor 2 12, Supervisor 5, V3.1 9, V3.2 7. Browser: Machine
+Component 6, Builder 14, Monitor 8, restoration 5, V3.1 6, V3.2 8, original Layout 4; no
+JavaScript errors. Library/grid counts now 25 machines. `factory-workstation-functional-data`
+unchanged (pre-existing legacy group 3). No commit, push or deployment.
+
+## Fresh validation — Factory Layout Restoration (2026-12-03)
+
+PASS: TypeScript, React bundle and root `python3 build.py` (`index.html` and the ADT
+are byte-identical to before the build). Data: restoration 6, Factory Monitor 2 12,
+capabilities 4, Supervisor anchors 5, Machine Component 9, V3.1 9, V3.2 7 groups.
+Browser (disposable Chrome, port 6197): restoration 5, Monitor 8, Builder 14, Machine
+Component 6, V3.1 6, V3.2 8, original Layout 4 groups; no JavaScript errors.
+At that run, `factory-workstation-functional-data` stopped at its legacy V2 transform
+group (group 3), the same pre-existing failure as before that change. This test-path
+issue is resolved in the continuation validation entry below. Geometry-preservation
+tests now compare with the pre-restoration state (rollback delta) because turning G
+is intended. No commit, push or deployment.
+
 ## Fresh validation — Composite Workstation V3.2 (2026-12-02)
 
 PASS: TypeScript and both builds; V3.2 data 7 groups, V3.2 browser 8 groups;
@@ -559,6 +694,23 @@ Disposable Chrome profiles on port 6226; no browser JavaScript errors. Protected
 source/assets match the checkpoint. Full evidence and demo limits are in the
 [V3.2 report](../../../reports/FACTORY_WORKSTATION_V32_REPORT.md). No commit, push
 or deployment.
+
+## Fresh validation — Machine visual restored (2026-12-03)
+
+PASS: lint, bundle build, `python3 build.py`. Machine component data 9 (assets + keyframes
+identical to the reference), browser 6 (library layout and motion; overlay corners for all
+24 assets, CNC at the exact reference coordinates, upright at 0/45/90/180/270°, readable at
+0.25–1.5×, Bag 0 hidden, Edit hides runtime; avatar opens the resource; Grid). Builder 14,
+Monitor 8, Workstation V3.1 6 / V3.2 8, original factory regression 4, other data suites pass.
+
+## Fresh validation — Supervisor Desk User Anchors (2026-12-03)
+
+PASS: lint, bundle build, `python3 build.py`. Data: new `factory-supervisor-anchor-data.ts`
+5, capabilities 4, `factory-monitor-2-data.ts` 12, machine component 9, Workstation
+V3.1 9, V3.2 7. Browser: Builder 14 (adds supervisor anchors: default M01, count,
+seating, drag, Save/Reload, Dispatch assign / persist / remove, no Machine picker),
+Monitor 8, Workstation V3.2 8 (upright check now also accepts the anchor's `none`
+transform), V3.1 6, machine component 6, original factory regression 4.
 
 ## Fresh validation — Component capabilities (2026-12-02)
 
@@ -660,3 +812,22 @@ Shared shell, launcher, Master Table, original factory page sources and all
 pre-existing dirty files outside this page were preserved against the starting
 checkpoint. No dependency was added; no commit, push or deployment was performed.
 Checkpoint: `/tmp/sevago-session-continue-20261201-171828`.
+
+## Fresh validation - continuation closure (2026-12-03)
+
+The old Functional Workstation data failure was reproduced, then corrected by
+testing the actual Composite Builder transform path and a separate true legacy V2
+fixture. No application logic, layout coordinates or runtime entities changed.
+Functional data now passes 8 groups, covering both paths, identity/custody, guarded
+reductions and individual Bag execution.
+
+Fresh PASS: lint, module build and root build. Data suites: Functional 8, Machine
+Component 10, original Factory Monitor 2 12, V3.1 9, V3.2 7, capabilities 4,
+Restoration 7, Supervisor anchors 5. Browser (disposable Chrome, port 6211): Machine
+Component 6, Builder 14, Restoration 5, Monitor 8, V3.1 6, V3.2 8, original Layout 4.
+Total 113 groups; no browser JavaScript errors. All 27 pre-existing modified source
+files retain their checkpoint hashes. No commit, push or deployment. Existing
+unresolved mappings remain flagged and are not fabricated.
+
+[Continuation report](../../../reports/FACTORY_LAYOUT_CONTINUATION_20261203_1218.md)
+and [timestamped result matrix](../../../../tests/factory-continuation-results.json).

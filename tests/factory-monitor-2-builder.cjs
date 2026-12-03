@@ -49,12 +49,12 @@ await test('Save As preserves original; Cancel discards edits; mapping validates
  const registry=await docs();const copy=registry.find(d=>d.name==='QA saved layout copy');assert(copy);assert.equal(registry.find(d=>d.id==='builtin:fl-hcm-a-g').objects.find(o=>o.id===id).rotation,30);
  await f.locator(`[data-builder-object="${id}"]`).dispatchEvent('click');await advanced();await input('X').fill('999');await input('X').blur();p.once('dialog',d=>d.accept());await f.getByRole('button',{name:'Hủy',exact:true}).click();assert.equal((await docs()).find(d=>d.id===copy.id).objects.find(o=>o.id===id).x,modified.x);
 });
-await test('Machine Library V2: 24 machine components in the Object Library, static (no runtime) in Edit',async()=>{
+await test('Machine Library V2.1: 25 machine components in the Object Library, static (no runtime) in Edit',async()=>{
  await f.getByRole('tab',{name:'Chỉnh sửa',exact:true}).click();
  const eq=f.getByRole('button',{name:/^Equipment/});await eq.click();
  const variants=await f.locator('[data-library-item] svg[data-machine-variant]').evaluateAll(es=>[...new Set(es.map(e=>e.getAttribute('data-machine-variant')))]);
- assert.equal(variants.length,24);assert.equal(await f.locator('[data-machine-category]').count(),7);
- assert.match(await eq.innerText(),/25/,'Equipment group: the 24 machines + Flexible Machine Grid');
+ assert.equal(variants.length,25);assert.equal(await f.locator('[data-machine-category]').count(),7);
+ assert.match(await eq.innerText(),/26/,'Equipment group: the 25 machines (V2.1) + Flexible Machine Grid');
  assert.equal(await f.locator('[data-library-item="machine-grid"] [data-machine-grid-preview]').count(),1,'Machine Grid registered in Equipment, no duplicated machine SVG');
  assert.equal(await f.locator('[data-builder-object] svg.mv2-running').count(),0,'Edit mode never runs machine motion');
  assert.equal(await f.locator('[data-builder-object] svg[data-machine-variant] text').filter({hasText:/^\d+$/}).count(),0,'no Bag count overlays in Edit');
@@ -176,7 +176,7 @@ await test('Machine Grid in Monitor & Dispatch: each migrated machine stays indi
 await test('Machine Grid Playground: rows/cols, spacing, rotation, operator, walkway, Cell placement (click / row / drag), ON/OFF, motion, Worker & Bag preview',async()=>{
  await f.getByRole('button',{name:/Object Library/}).first().click();await f.getByRole('tab',{name:'Machine Grid V3.1',exact:true}).click();
  const pg=f.getByTestId('machine-grid-playground');assert.equal(await pg.locator('[data-grid-cell]').count(),8);
- assert.equal(await pg.locator('[data-grid-palette]').count(),24,'reuses the 24 approved machine assets');
+ assert.equal(await pg.locator('[data-grid-palette]').count(),25,'reuses the 25 approved machine assets (incl. HTJ Machine)');
  await pg.getByRole('button',{name:'Chọn hàng 1',exact:true}).click();await pg.locator('[data-grid-palette="HTJ_CNC"]').click();
  await pg.locator('[data-grid-cell-rc="1:0"]').click();await pg.locator('[data-grid-palette="LASER_UNIT"]').click();
  await pg.locator('[data-grid-palette="FURNACE"]').dragTo(pg.locator('[data-grid-cell-rc="1:2"]'));
@@ -272,6 +272,48 @@ await test('Component capabilities: production tables show Worker Seats only, ac
  assert.equal(await f.locator('[data-builder-object]').count(),before,'machine is not placed into a production table');
  assert(await f.getByText(/Không thể đặt máy vào bàn sản xuất/).count()>0,'clear message');
  await f.getByRole('button',{name:'Giám sát',exact:true}).last().click();
+});
+await test('Supervisor Desk User Anchors: M01 by default, count + seating from Properties, follow move, Save/Reload, Dispatch assigns a manager (no Machine picker)',async()=>{
+ await goFloor('fl-hcm-a-g');await f.getByRole('tab',{name:'Chỉnh sửa',exact:true}).click();
+ const canvas=f.locator('.cursor-crosshair');const pt=await canvas.evaluate(e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2-60,y:r.y+r.height/2-60};});
+ const before=await f.locator('[data-builder-management-anchor]').count();
+ const t=await f.evaluateHandle(()=>{const d=new DataTransfer();d.setData('application/x-factory-object',JSON.stringify({typeId:'supervisor-desk',defaultW:104,defaultH:58}));return d;});
+ await canvas.dispatchEvent('drop',{dataTransfer:t,clientX:pt.x,clientY:pt.y});
+ const props=f.getByTestId('special-properties');await props.waitFor();
+ const deskId=await f.locator('[data-workstation-parent]').evaluateAll((es,n)=>es.map(e=>e.getAttribute('data-workstation-parent')).filter(id=>id.startsWith('obj-')||id.includes('-'))[es.length-1],0);
+ assert.equal(await f.locator('[data-builder-management-anchor]').count(),before+1,'one User Anchor by default');
+ const group=f.locator('[data-management-group]').last();assert.deepEqual(await group.locator('[data-management-anchor]').evaluateAll(es=>es.map(e=>e.dataset.managementLabel)),['M01']);
+ await input('Vị trí quản lý').fill('3');await input('Vị trí quản lý').blur();
+ assert.deepEqual(await group.locator('[data-management-anchor]').evaluateAll(es=>es.map(e=>e.dataset.managementLabel)),['M01','M02','M03']);
+ await input('Hướng ngồi quản lý').selectOption('left');assert.deepEqual([...new Set(await group.locator('[data-management-anchor]').evaluateAll(es=>es.map(e=>e.dataset.managementSide)))],['left']);
+ const rel=async()=>{const d=await group.evaluate(e=>e.parentElement.getBoundingClientRect());return group.locator('[data-management-anchor]').evaluateAll((es,d)=>es.map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.x-d.x),Math.round(r.y-d.y)];}),d);};
+ const r0=await rel(),a0=await group.locator('[data-management-anchor]').first().boundingBox();
+ await p.mouse.move(a0.x+22,a0.y+22);await p.mouse.down();await p.mouse.move(a0.x+80,a0.y+50,{steps:6});await p.mouse.up();
+ const a1=await group.locator('[data-management-anchor]').first().boundingBox();assert(Math.abs(a1.x-a0.x)>10,'dragging an anchor moves the whole desk');assert.deepEqual(await rel(),r0,'anchors stay attached to the desk');
+ await f.getByRole('button',{name:'Lưu',exact:true}).click();
+ const gid=await activeG();let doc=(await docs()).find(d=>d.id===gid);const desk=doc.objects.filter(o=>o.typeId==='supervisor-desk').pop();
+ assert.equal(desk.config.specialSlots.length,3);assert.equal(desk.config.specialComposite.seating,'left');
+ assert(!doc.objects.some(o=>o.parentId===desk.id),'no production Seat child');
+ await f.getByRole('button',{name:'Giám sát',exact:true}).last().click();await p.reload();await frame();
+ doc=(await docs()).find(d=>d.id===gid);assert.equal(doc.objects.find(o=>o.id===desk.id).config.specialSlots.length,3,'Save + Reload');
+ // Dispatch on L2: empty anchor → manager picker only
+ await goFloor('fl-hcm-a-l2');const anchors=f.locator('[data-management-anchor-runtime]');
+ const l2id=JSON.parse(await f.evaluate(()=>localStorage.getItem('sevago_factory2_active_layouts_v1'))||'{}')['fl-hcm-a-l2']??'builtin:fl-hcm-a-l2';
+ const l2=(await docs()).find(d=>d.id===l2id);const expected=l2.objects.filter(o=>o.typeId==='supervisor-desk'||o.config?.source?.type==='SUPERVISOR_DESK').filter(o=>!o.hidden).reduce((n,o)=>n+(o.config?.specialSlots?.length??0),0);
+ assert(expected>=7);assert.equal(await anchors.count(),expected,'every L2 desk position shows its User Anchor');
+ await f.getByRole('tab',{name:'Điều phối',exact:true}).click();const a=anchors.first();const deskL2=await a.getAttribute('data-special-workstation');
+ await a.evaluate(e=>e.click());const dialog=f.getByRole('dialog',{name:'Workstation phụ trợ',exact:true});await dialog.waitFor();
+ await dialog.getByTestId('management-anchor-detail').waitFor();assert.match(await dialog.getByTestId('management-scope').innerText(),/LINE|Lầu|Khu/);
+ assert.equal(await dialog.getByRole('button',{name:/Gán máy/}).count(),0);assert.equal(await dialog.locator('select[aria-label*="máy" i]').count(),0,'no Machine picker');
+ const w=(await snap()).workers.find(x=>!x.isAbsentToday&&x.siteId==='site-svg-hcm');await dialog.getByLabel('Người phụ trách',{exact:true}).selectOption(w.id);
+ await f.waitForFunction(([d,id])=>document.querySelector(`[data-management-anchor-runtime][data-special-workstation="${d}"]`)?.getAttribute('data-manager-id')===id,[deskL2,w.id]);
+ assert.equal((await snap()).workers.find(x=>x.id===w.id).assignedSeatId,w.assignedSeatId,'production Seat assignment untouched');
+ await dialog.getByLabel('Đóng Workstation phụ trợ',{exact:true}).click();await p.reload();await frame();await goFloor('fl-hcm-a-l2');
+ assert.equal(await f.locator(`[data-management-anchor-runtime][data-special-workstation="${deskL2}"]`).first().getAttribute('data-manager-id'),w.id,'manager persists after Reload');
+ await f.getByRole('tab',{name:'Điều phối',exact:true}).click();await f.locator(`[data-management-anchor-runtime][data-special-workstation="${deskL2}"]`).first().evaluate(e=>e.click());
+ await f.getByRole('button',{name:'Gỡ người quản lý M01',exact:true}).click();
+ await f.waitForFunction(d=>document.querySelector(`[data-management-anchor-runtime][data-special-workstation="${d}"]`)?.getAttribute('data-manager-id')==='',deskL2);
+ await f.getByLabel('Đóng Workstation phụ trợ',{exact:true}).click();await f.getByRole('tab',{name:'Giám sát',exact:true}).click();
 });
 assert.deepEqual(errors,[]);await p.screenshot({path:'/tmp/sevago-fm2-builder-tested.png'});
 }finally{fs.writeFileSync('tests/factory-monitor-2-builder-results.json',JSON.stringify({at:new Date().toISOString(),url:URL,results,errors},null,2));await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

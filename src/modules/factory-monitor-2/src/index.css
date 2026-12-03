@@ -258,6 +258,16 @@
 .mv2-bubble2{animation:mv2-bubble 1.4s .5s linear infinite}
 /* OFF / Edit / motion disabled: motion paused; viewport culling controls visibility */
 .mv2-stopped *{animation-play-state:paused!important}
+/* HTJ Machine motion (verbatim from SEVAGO_HTJ_Machine.html, mv2-htj- prefixed); OFF = paused like V2, screen dimmed */
+.mv2-htj-wheel{animation:mv2-htj-wheel .65s linear infinite}
+.mv2-htj-head{animation:mv2-htj-head .7s ease-in-out infinite}
+.mv2-htj-wire{animation:mv2-htj-wire .8s linear infinite}
+.mv2-htj-glow{animation:mv2-htj-glow 2s ease-in-out infinite}
+.mv2-stopped .mv2-htj-screen{fill:#64748b}
+@keyframes mv2-htj-wheel{to{stroke-dashoffset:-24}}
+@keyframes mv2-htj-head{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@keyframes mv2-htj-wire{to{stroke-dashoffset:-18}}
+@keyframes mv2-htj-glow{50%{opacity:.4}}
 @keyframes mv2-spin{to{transform:rotate(360deg)}}
 @keyframes mv2-flow{to{stroke-dashoffset:-18}}
 @keyframes mv2-scan{to{transform:translateX(28px)}}

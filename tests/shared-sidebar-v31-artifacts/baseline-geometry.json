@@ -1,0 +1,86 @@
+{
+  "bags": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 56
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 56,
+      "width": 240,
+      "height": 844
+    },
+    "content": {
+      "x": 240,
+      "y": 56,
+      "width": 1200,
+      "height": 844
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "labels": [
+      "Master Table Demo",
+      "Danh sách bag",
+      "Danh sách Cân Bag",
+      "Quản lý từ chối In",
+      "Quản lý đổi trả",
+      "Quản lý yêu cầu cấp Solder",
+      "Quản lý trạng thái máy móc",
+      "Đá sổ",
+      "Điều chuyển tạm",
+      "Layout Nhà máy",
+      "Layout Nhà máy 2",
+      "Cấu hình",
+      "Cân MC",
+      "Báo cáo"
+    ]
+  },
+  "factory-layout-2": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 56
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 56,
+      "width": 240,
+      "height": 844
+    },
+    "content": {
+      "x": 240,
+      "y": 56,
+      "width": 1200,
+      "height": 844
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "labels": [
+      "Master Table Demo",
+      "Danh sách bag",
+      "Danh sách Cân Bag",
+      "Quản lý từ chối In",
+      "Quản lý đổi trả",
+      "Quản lý yêu cầu cấp Solder",
+      "Quản lý trạng thái máy móc",
+      "Đá sổ",
+      "Điều chuyển tạm",
+      "Layout Nhà máy",
+      "Layout Nhà máy 2",
+      "Cấu hình",
+      "Cân MC",
+      "Báo cáo"
+    ]
+  }
+}

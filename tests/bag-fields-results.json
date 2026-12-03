@@ -1,9 +1,10 @@
 {
-  "at": "2026-11-30T04:55:09.768Z",
+  "at": "2026-12-03T10:44:22.618Z",
   "results": [
     {
       "name": "All 56 Figma fields plus STT/actions; exact labels/order/width; none hidden",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n52 !== 58\n"
     },
     {
       "name": "60 original records retain IDs and scope; every new field has correctly typed demo values",
@@ -11,19 +12,23 @@
     },
     {
       "name": "Nine actual grouped headers; header/body/colgroup widths aligned; 36px read-only rows",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "frame.waitForFunction: Timeout 30000ms exceeded."
     },
     {
       "name": "Horizontal scroll exposes final Pending fields; group bands follow columns and retain pinned utility masks",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.boundingBox: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=pendingExternalDuration]')\n"
     },
     {
       "name": "New numeric fields participate in sorting/filtering; search reaches offscreen design field",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#search')\n    - locator resolved to <input id=\"search\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Tìm trong bảng\" placeholder=\"Tìm kiếm dữ liệu Demo...\"/>\n    - fill(\"GY11RG00000001\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
     },
     {
       "name": "XLSX supports all 56 columns including AA through BD",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#filter')\n    - locator resolved to <button id=\"filter\" class=\"filter\" data-popup-trigger=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
     },
     {
       "name": "No JavaScript errors",

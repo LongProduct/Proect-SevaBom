@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-02T09:12:18.627Z",
-  "url": "http://127.0.0.1:6197",
+  "at": "2026-12-03T05:21:08.584Z",
+  "url": "http://127.0.0.1:6211",
   "results": [
     {
       "name": "Edit existing floor opens full objects; move/resize/rotate, undo/redo and save/reload project to Monitor",
@@ -15,7 +15,7 @@
       "status": "PASS"
     },
     {
-      "name": "Machine Library V2: 24 machine components in the Object Library, static (no runtime) in Edit",
+      "name": "Machine Library V2.1: 25 machine components in the Object Library, static (no runtime) in Edit",
       "status": "PASS"
     },
     {
@@ -52,6 +52,10 @@
     },
     {
       "name": "Component capabilities: production tables show Worker Seats only, accept Users not Machines, refuse dropped machines; Guidelines come from the registry",
+      "status": "PASS"
+    },
+    {
+      "name": "Supervisor Desk User Anchors: M01 by default, count + seating from Properties, follow move, Save/Reload, Dispatch assigns a manager (no Machine picker)",
       "status": "PASS"
     }
   ],

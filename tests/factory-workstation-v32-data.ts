@@ -1,19 +1,22 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';
 import {SEATS,FLOOR_LAYOUTS} from '../src/modules/factory-monitor-2/src/data/mockFactoryData';
 import {ensureExistingLayouts,currentLayout,validateLayout} from '../src/modules/factory-monitor-2/src/components/builder/existingLayouts';
+import {rollbackRestoration} from '../src/modules/factory-monitor-2/src/utils/layoutRestoration';
 import {WORKSTATION_COMPONENT_REGISTRY,WORKSTATION_REGISTRY,compositeParameters,equipmentZones,specialParameters,specialSlots,specialLayoutSlots,isComposite,isSpecialComposite} from '../src/modules/factory-monitor-2/src/utils/workstationRegistry';
 import {createComposite,configureComposite,duplicateComposites} from '../src/modules/factory-monitor-2/src/data/compositeWorkstationData';
 import {configureSpecialObject,upgradeWorkstationsV32,validateSpecialObject} from '../src/modules/factory-monitor-2/src/utils/specialWorkstations';
 import {updateCompositeGeometry} from '../src/modules/factory-monitor-2/src/utils/compositeWorkstations';
 import {detachedWorkstationConfig,workstationSeatIds,workstationKind,specialKinds} from '../src/modules/factory-monitor-2/src/utils/functionalWorkstations';
 const store=new Map<string,string>();Object.defineProperty(globalThis,'localStorage',{value:{getItem:(k:string)=>store.get(k)??null,setItem:(k:string,v:string)=>store.set(k,v),removeItem:(k:string)=>store.delete(k)}});
+// Factory Layout Restoration v1 turns G to landscape on purpose: geometry is compared with the pre-restoration state (compact rollback delta).
+const preRestoration=(d:any,s:{get(k:string):string|null|undefined})=>{const b=JSON.parse(s.get('sevago_factory2_restoration_backups_v1')??'{}')[d.id];return b?rollbackRestoration(d,b):d;};
 const results:any[]=[];const test=(name:string,fn:()=>void)=>{fn();results.push({name,status:'PASS'});console.log('PASS',name);};const original=JSON.stringify(SEATS),plans=JSON.stringify(FLOOR_LAYOUTS);ensureExistingLayouts();const docs=['fl-hcm-a-g','fl-hcm-a-1','fl-hcm-a-l2'].map(currentLayout),production=['assembly-bench','cutting-station','sorting-table','qc-workbench','packing-table'];
 const object=(id:string,typeId:string)=>({id,typeId,x:120,y:150,w:72,h:124,rotation:0,locked:false,hidden:false,zIndex:2,layer:'PHYSICAL'} as any);
 test('V3.2 backs up all floors and preserves V3.1 geometry, entity IDs, mappings, runtime and source plans',()=>{
  assert.equal(JSON.stringify(FLOOR_LAYOUTS),plans);
  const prior=JSON.parse(original);for(const s of prior)assert.deepEqual(JSON.parse(JSON.stringify(SEATS.find(x=>x.id===s.id))),s);
  const backup=JSON.parse(store.get('sevago_factory2_workstation_backups_v32')!);assert(backup.__state);
- for(const d of docs){assert.equal(validateLayout(d),null);assert.equal(d.workstationEnhancementVersion,3.2);for(const o of backup[d.id].layout.objects){const n=d.objects.find(x=>x.id===o.id)!;for(const key of ['x','y','w','h','rotation','businessRef','parentId','seatAnchor'] as const)assert.deepEqual(n[key],o[key]);}assert.equal(d.objects.filter(isSpecialComposite).length,d.objects.filter(o=>specialKinds.has(workstationKind(o)!)).length);}
+ for(const d of docs){assert.equal(validateLayout(d),null);assert.equal(d.workstationEnhancementVersion,3.2);const g=preRestoration(d,store);for(const o of backup[d.id].layout.objects){const n=g.objects.find(x=>x.id===o.id)!;for(const key of ['x','y','w','h','rotation','businessRef','parentId','seatAnchor'] as const)assert.deepEqual(n[key],o[key]);}assert.equal(d.objects.filter(isSpecialComposite).length,d.objects.filter(o=>specialKinds.has(workstationKind(o)!)).length);}
  const before=store.get('sevago_layout_builder_v1'),ids=SEATS.map(s=>s.id);ensureExistingLayouts();assert.equal(store.get('sevago_layout_builder_v1'),before);assert.deepEqual(SEATS.map(s=>s.id),ids);
 });
 test('All five production types reuse V3.1 auto layout with one equipment zone per independent Seat and stable identities',()=>{

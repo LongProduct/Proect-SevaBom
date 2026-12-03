@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-03T07:49:56.328842+00:00",
+  "url": "http://127.0.0.1:6223",
+  "bootstrap": "Existing ?legacy=1 via shared-sidebar-v31-artifacts/legacy-bootstrap.cjs; original tests unchanged",
+  "suites": [
+    {
+      "suite": "master-layout-api",
+      "exitCode": 0,
+      "pass": 9,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/master-layout-api.log"
+    },
+    {
+      "suite": "grid-ui-refinements",
+      "exitCode": 0,
+      "pass": 16,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/grid-ui-refinements.log"
+    },
+    {
+      "suite": "module-business-regression",
+      "exitCode": 0,
+      "pass": 6,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/module-business-regression.log"
+    },
+    {
+      "suite": "grid-adapter",
+      "exitCode": 0,
+      "pass": 5,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/grid-adapter.log"
+    },
+    {
+      "suite": "module-shell",
+      "exitCode": 1,
+      "pass": 14,
+      "fail": 1,
+      "log": "tests/shared-sidebar-v31-artifacts/module-shell.log"
+    },
+    {
+      "suite": "manufacturing-execution",
+      "exitCode": 1,
+      "pass": 3,
+      "fail": 5,
+      "log": "tests/shared-sidebar-v31-artifacts/manufacturing-execution.log"
+    },
+    {
+      "suite": "launcher-drawer",
+      "exitCode": 0,
+      "pass": 6,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/launcher-drawer.log"
+    },
+    {
+      "suite": "bags-page",
+      "exitCode": 0,
+      "pass": 16,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/bags-page.log"
+    },
+    {
+      "suite": "bag-nested-tabs",
+      "exitCode": 0,
+      "pass": 10,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/bag-nested-tabs.log"
+    },
+    {
+      "suite": "bag-toolbar",
+      "exitCode": 0,
+      "pass": 8,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/bag-toolbar.log"
+    },
+    {
+      "suite": "bag-fields",
+      "exitCode": 0,
+      "pass": 7,
+      "fail": 0,
+      "log": "tests/shared-sidebar-v31-artifacts/bag-fields.log"
+    }
+  ],
+  "sizeCorrection": {
+    "sizeGroups": 7,
+    "interactionGroups": 20,
+    "factoryGroups": 8,
+    "checkpoint": "/tmp/sevago-sidebar-size-20261203-144743",
+    "proof": "tests/shared-sidebar-v31-artifacts/size-preservation.json"
+  },
+  "legacyFailuresMatchBeforeCorrection": true,
+  "beforeCorrectionMatrix": {
+    "pass": 128,
+    "fail": 6,
+    "baselineFailures": 6
+  },
+  "legacyFailureComparison": {
+    "module-shell": {
+      "before": [
+        "FAIL Standalone HTML works offline from file:// with embedded launcher assets Expected values to be strictly equal:"
+      ],
+      "after": [
+        "FAIL Standalone HTML works offline from file:// with embedded launcher assets Expected values to be strictly equal:"
+      ]
+    },
+    "manufacturing-execution": {
+      "before": [
+        "FAIL Launcher manufacturing group, embedded Figma logo, default bags route Expected values to be strictly equal:",
+        "FAIL 12 exact ordered top-level menus and 6 configuration children Expected values to be strictly deep-equal:",
+        "FAIL Configuration/reports expand and collapse; collapse sidebar and restore independently Expected values to be strictly equal:",
+        "FAIL Shared-table preparation uses separate contexts, existing engine unchanged Expected values to be strictly deep-equal:",
+        "FAIL Tablet/sidebar scroll/footer, Figma header geometry and zero JS errors Expected values to be strictly equal:"
+      ],
+      "after": [
+        "FAIL Launcher manufacturing group, embedded Figma logo, default bags route Expected values to be strictly equal:",
+        "FAIL 12 exact ordered top-level menus and 6 configuration children Expected values to be strictly deep-equal:",
+        "FAIL Configuration/reports expand and collapse; collapse sidebar and restore independently Expected values to be strictly equal:",
+        "FAIL Shared-table preparation uses separate contexts, existing engine unchanged Expected values to be strictly deep-equal:",
+        "FAIL Tablet/sidebar scroll/footer, Figma header geometry and zero JS errors Expected values to be strictly equal:"
+      ]
+    }
+  }
+}

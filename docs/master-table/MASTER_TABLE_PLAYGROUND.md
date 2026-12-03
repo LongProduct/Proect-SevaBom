@@ -223,3 +223,30 @@ source. Test optional Search Menu filtering, clear preserving ordinary filters a
 Ctrl/Cmd+C / V from column selection. No page-specific search engine or fixture
 changes were needed. Full fresh evidence is in
 [Multi-value Search report](../reports/MULTI_VALUE_SEARCH_REPORT.md).
+
+## Table Features → Summary Row — 2026-12-03
+
+Location: **Table Features → Summary Row** (no new primary tab, sidebar item or page).
+Same shared table instance; the Summary Row is the engine's optional Page Configuration
+([contract](../components/SHARED_COMPONENTS.md#summary-row--global_shared--table_only-2026-12-03)).
+Every other scenario calls `api.setSummary(null)` and renders exactly as before.
+
+Fixture: 300 demo records, 50 / page, columns Mã Demo, Ghi chú dài, Số lượng (Number),
+Giá trị (Currency), Người phụ trách, Ngày, Thập phân, Số âm, Số lớn (Currency), Trạng thái —
+wide enough for horizontal scroll.
+
+**Demo Controls** (panel above the table, this case only; reset when the case opens):
+
+| Control | Effect |
+| --- | --- |
+| Show Summary Row | ON / OFF, default **OFF** (OFF = no row, no space) |
+| Sticky Bottom | ON / OFF |
+| Summary Label | label shown with the scope, e.g. `Tổng · Sau lọc` |
+| Summary Columns | Số lượng, Giá trị, Thập phân, Số âm, Số lớn (default Số lượng, Giá trị, Số lớn) |
+| Aggregation | SUM / COUNT / AVG / MIN / MAX / Custom (Custom = page rule "sum of positive values") |
+| Summary Scope | Current Page / All Filtered Records / All Records |
+| Dữ liệu | data / Empty / Loading |
+
+Scroll, Column Pinning / Resize / Reorder / Visibility, Filter, Search, Group By and
+Pagination are tested with the table's own header and toolbar on this case. The panel has
+its own small demo-page style (`.pg-summary-props`); the table keeps only shared styles.

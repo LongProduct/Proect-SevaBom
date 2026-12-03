@@ -1,0 +1,236 @@
+{
+  "at": "2026-12-03T05:25:21.986329+00:00",
+  "checkpoint": "/tmp/sevago-continue-20261203-121848",
+  "head": "5f39f2b",
+  "testUrl": "http://127.0.0.1:6211",
+  "appUrl": "http://127.0.0.1:5173/#/apps/manufacturing-execution/factory-layout-2",
+  "totalGroups": 113,
+  "suites": [
+    {
+      "name": "factory-workstation-functional-data",
+      "groups": 8,
+      "status": "PASS",
+      "at": "2026-12-03T05:19:37.410Z",
+      "result": "tests/factory-workstation-functional-data-results.json"
+    },
+    {
+      "name": "factory-machine-component-data",
+      "groups": 10,
+      "status": "PASS",
+      "at": "2026-12-03T05:20:00.661Z",
+      "result": "tests/factory-machine-component-data-results.json"
+    },
+    {
+      "name": "factory-monitor-2-data",
+      "groups": 12,
+      "status": "PASS",
+      "at": "2026-12-03T05:20:00.575Z",
+      "result": "tests/factory-monitor-2-data-results.json"
+    },
+    {
+      "name": "factory-workstation-v31-data",
+      "groups": 9,
+      "status": "PASS",
+      "at": "2026-12-03T05:20:00.724Z",
+      "result": "tests/factory-workstation-v31-data-results.json"
+    },
+    {
+      "name": "factory-workstation-v32-data",
+      "groups": 7,
+      "status": "PASS",
+      "at": "2026-12-03T05:20:00.790Z",
+      "result": "tests/factory-workstation-v32-data-results.json"
+    },
+    {
+      "name": "factory-component-capabilities-data",
+      "groups": 4,
+      "status": "PASS",
+      "at": "2026-12-03T05:20:00.439Z",
+      "result": "tests/factory-component-capabilities-data-results.json"
+    },
+    {
+      "name": "factory-layout-restoration-data",
+      "groups": 7,
+      "status": "PASS",
+      "at": "2026-12-03T05:20:00.577Z",
+      "result": "tests/factory-layout-restoration-data-results.json"
+    },
+    {
+      "name": "factory-supervisor-anchor-data",
+      "groups": 5,
+      "status": "PASS",
+      "at": "2026-12-03T05:20:00.451Z",
+      "result": "tests/factory-supervisor-anchor-data-results.json"
+    },
+    {
+      "name": "factory-machine-component",
+      "groups": 6,
+      "status": "PASS",
+      "at": "2026-12-03T05:21:46.676Z",
+      "result": "tests/factory-machine-component-results.json"
+    },
+    {
+      "name": "factory-monitor-2-builder",
+      "groups": 14,
+      "status": "PASS",
+      "at": "2026-12-03T05:21:08.584Z",
+      "result": "tests/factory-monitor-2-builder-results.json"
+    },
+    {
+      "name": "factory-layout-restoration",
+      "groups": 5,
+      "status": "PASS",
+      "at": "2026-12-03T05:20:23.170Z",
+      "result": "tests/factory-layout-restoration-results.json"
+    },
+    {
+      "name": "factory-monitor-2",
+      "groups": 8,
+      "status": "PASS",
+      "at": "2026-12-03T05:22:45.020Z",
+      "result": "tests/factory-monitor-2-results.json"
+    },
+    {
+      "name": "factory-workstation-v31",
+      "groups": 6,
+      "status": "PASS",
+      "at": "2026-12-03T05:22:55.839Z",
+      "result": "tests/factory-workstation-v31-results.json"
+    },
+    {
+      "name": "factory-workstation-v32",
+      "groups": 8,
+      "status": "PASS",
+      "at": "2026-12-03T05:23:29.540Z",
+      "result": "tests/factory-workstation-v32-results.json"
+    },
+    {
+      "name": "factory-monitor-original",
+      "groups": 4,
+      "status": "PASS",
+      "at": "2026-12-03T05:21:38.554038+00:00",
+      "result": "tests/factory-continuation-legacy-results.json"
+    }
+  ],
+  "preservedPreexistingSource": [
+    {
+      "path": "src/modules/factory-monitor-2-bundle.html",
+      "sha256": "38339f889627e0c02e784ee84e54ea0977e3d473f7c77e25c65bd8d25707544e"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/FactoryCanvas2D.tsx",
+      "sha256": "4a4bdd1bb6f87b2756936f61b0219ed84c65d683c1b0ca4d22267095e4e6746d"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/MachineComponent.tsx",
+      "sha256": "489fee414820ca1e95feb9694a6d0abc2c05b2869f1967c2fcfbd54088edc3ca"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/WorkstationSpecialLayer.tsx",
+      "sha256": "25f759192a732d38229d14d96db58de808f751449ce093a1d008782a7e0c6cb2"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/builder/CanvasEditor.tsx",
+      "sha256": "095b256f6ec5b135034f0ad0197646c981e129994d18b3bc0db28f38233e90f4"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/builder/SpecialWorkstationProperties.tsx",
+      "sha256": "a748737d6c8d2ba49c83178ca6176c5bde2dc6a2a4f9338ae0a971e8e7f90685"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/builder/builderTypes.ts",
+      "sha256": "93800b286e96c21ac2dc7e141583db1fb86f75e7d6327e9065b48339c7e9b58f"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/builder/existingLayouts.ts",
+      "sha256": "c37aa304ec2084772724235b821f0618b8cf9c627f3f558e91d0bc7c3aaa45a3"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/object-library/MachineGridPlayground.tsx",
+      "sha256": "9f29c2461e3ac3f6a1a113fe157f9c0bd72cfb5045f120baa3ae5a00f1ee147d"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/object-library/MachinePlayground.tsx",
+      "sha256": "0c31bf3c67e05cac9ba76388ea1ff2f01178f445fb4e5acdd4de9a935f143b68"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/object-library/MachineV2.tsx",
+      "sha256": "99ec8ef65d9056dd53a9e01154d206a917741fe2b15bf6849efa72d80b6ca58d"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/object-library/ObjectLibraryPlayground.tsx",
+      "sha256": "5b71dc8573811910b62d38461035f995c21593cc784c5e461047b8e1c26c292b"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/object-library/WorkstationBase.tsx",
+      "sha256": "ec5b1c3ed1dfe72d4ee450baa314004bc9e1c768161c437c78ad2d4b1102babe"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/object-library/WorkstationPlayground.tsx",
+      "sha256": "784d84d001f7218064fbda24b38c93ddb4683c864661d955d87c80cd0aecd1e1"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/object-library/index.ts",
+      "sha256": "fcfe731ceaeacf56079b383dbb27384a368c4ed2b27cf8a1baa219a643909cfa"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/object-library/machineV2Assets.ts",
+      "sha256": "e81a3b46998c3953bed123f10dbfd194b63c4d0f463ff7654641f75ff96b8777"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/data/actualEquipmentLabels.ts",
+      "sha256": "4a467d55ccc97c7cfa34f68dfdbd3a682a13291bc10c42a84f4303925019fa1e"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/data/mockFactoryData.ts",
+      "sha256": "bedec7fa1daca12e41583d7728cbf847a566abd67e085cbeb06701c482becaa4"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/index.css",
+      "sha256": "1f074df6b2597f12eec5e95c82630d4c3963e33243d565c222e2c9ba63b57a1d"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/types/mes.ts",
+      "sha256": "a2c306ed6286d932d091b028cab16b9b904c39f3806ca609eef044d006fc8a21"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/utils/componentCapabilities.ts",
+      "sha256": "a59f1d0537d1919c0f86c7931799596375d8ecf967863601c2a64795ee899ad8"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/utils/compositeWorkstations.ts",
+      "sha256": "28b14205c4c32fecac93e4176f1893ea4773f57c921a3ab951d462cc136cbc79"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/utils/layoutRestoration.ts",
+      "sha256": "900161734f35959a2dc6ac3584eed72a57fd50bbab5c8a2dffdd1df2941ef8be"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/utils/machineGrid.ts",
+      "sha256": "43acaaf48384455e39090ec4c452cd11597a883cc289dbf2a8560cef28af646a"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/utils/machineTypes.ts",
+      "sha256": "1e81f3bf901f890f35f636b5ded65e2a2facd1d522151767905abc29e45d955d"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/utils/specialWorkstations.ts",
+      "sha256": "eb5682f0d5778a8c69198aa1830ee11b4755bb04c72d07fec98c4017fcf62fbe"
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/utils/workstationRegistry.ts",
+      "sha256": "ce510fe59aeb737aee8ce47d1c10a569e8f2c40bc71d57a8b4a9f466b520159e"
+    }
+  ],
+  "implementationSourceChanges": [],
+  "validation": [
+    "TypeScript PASS",
+    "module build PASS",
+    "python3 build.py PASS"
+  ],
+  "knownDemoIssues": [
+    "Two unresolved G workstation Seat parents / two unmapped Generic Machine drawings retained",
+    "Existing L2 machine companions linked to table Seats retained and flagged by capability audit",
+    "Production equipment and assignment rules not verified against a live backend"
+  ]
+}

@@ -14,9 +14,12 @@ export const WORKSTATION_REGISTRY = Object.fromEntries(WORKSTATION_V2_CATALOG.fi
 }]));
 const sourceKinds:Record<string,WorkstationKind>={SINGLE_BENCH:'single',DOUBLE_BENCH:'double',ASSEMBLY_BENCH:'assembly',QC_WORKBENCH:'qc',PACKING_TABLE:'packing',SORTING_TABLE:'sorting',CUTTING_STATION:'cutting'};
 export type SpecialWorkstationKind='supervisor'|'transfer'|'rack';
+export type ManagementSeating='left'|'right'|'top'|'bottom';
 export interface SpecialParameters {
   version:3.2; rows:number; columns:number; sizing:'auto'|'fixed';
   orientation:'horizontal'|'vertical'; length:number; depth:number; spacing:number;
+  /** Supervisor desk: side on which the management User Anchors sit (default bottom). */
+  seating?:ManagementSeating;
 }
 export interface WorkstationSlot {id:string;index:number;row:number;column:number;supervisorId?:string}
 const specialDefaults:Record<SpecialWorkstationKind,SpecialParameters>={
@@ -47,10 +50,23 @@ export function specialGeometry(input:SpecialParameters,kind:SpecialWorkstationK
  const rows=kind==='rack'?Math.max(1,Math.min(10,Math.floor(input.rows)||1)):1,columns=Math.max(1,Math.min(kind==='supervisor'?12:60,Math.floor(input.columns)||1));
  const spacing=Math.max(kind==='supervisor'?104:64,Number(input.spacing)||64),cell=kind==='supervisor'?88:44;
  const along=parametricAxis(columns,spacing,cell),across=parametricAxis(rows,48,kind==='supervisor'?42:40);
- const length=input.sizing==='auto'?along.minimum:Math.max(along.minimum,Number(input.length)||0),depth=input.sizing==='auto'?across.minimum:Math.max(across.minimum,Number(input.depth)||0);
+ // Supervisor: the edge carrying the User Anchors must hold them (Auto Size grows the desk, Fixed is clamped).
+ const seating=input.seating??'bottom',anchorEdge=kind==='supervisor'&&((input.orientation==='vertical')===(seating==='top'||seating==='bottom'))?columns*MANAGER_PITCH+2*EDGE:0;
+ const length=input.sizing==='auto'?along.minimum:Math.max(along.minimum,Number(input.length)||0),depth=Math.max(anchorEdge,input.sizing==='auto'?across.minimum:Math.max(across.minimum,Number(input.depth)||0));
  const parameters={...input,version:3.2 as const,rows,columns,spacing,length,depth};
  return {parameters,w:input.orientation==='vertical'?depth:length,h:input.orientation==='vertical'?length:depth,
   slots:across.centres(depth).flatMap((y,row)=>along.centres(length).map((x,column)=>({x,y,row,column,index:row*columns+column+1}))),minimum:along.minimum};
+}
+/** Supervisor desk User Anchors (management positions): one per specialSlot, beside the desk on the seating side. */
+export const MANAGER_PITCH=56, MANAGER_GAP=6;
+export function managementSeating(o:CanvasObject):ManagementSeating{const s=(o.config?.specialComposite as Partial<SpecialParameters>|undefined)?.seating;return s==='left'||s==='right'||s==='top'?s:'bottom';}
+export function managementAnchors(o:CanvasObject){
+ if(specialWorkstationKind(o)!=='supervisor')return [];
+ const seating=managementSeating(o),slots=specialLayoutSlots(o).sort((a,b)=>a.index-b.index),n=slots.length;
+ const edge=seating==='top'||seating==='bottom'?o.w:o.h,pitch=n>1?Math.max(SEAT_SIZE,Math.min(104,(edge-2*EDGE)/n)):0,off=SEAT_SIZE/2+MANAGER_GAP;
+ return slots.map((s,i)=>{const t=edge/2+(i-(n-1)/2)*pitch;
+  const local=seating==='bottom'?{x:t,y:o.h+off}:seating==='top'?{x:t,y:-off}:seating==='left'?{x:-off,y:t}:{x:o.w+off,y:t};
+  return {id:s.id,index:s.index,supervisorId:(s as WorkstationSlot).supervisorId,label:`M${String(s.index).padStart(2,'0')}`,side:seating,...local};});
 }
 export function specialSlots(o:CanvasObject):WorkstationSlot[]{return (o.config?.specialSlots as WorkstationSlot[])??[];}
 /** Local projections shared by the drawing and upright management overlays. */

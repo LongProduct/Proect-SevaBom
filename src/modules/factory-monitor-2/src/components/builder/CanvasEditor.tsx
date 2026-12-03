@@ -54,7 +54,7 @@ interface Props {
   onDelete: () => void;
   onDropObject: (typeId: string, x: number, y: number, w: number, h: number) => void;
   /** Optional source drawing (PDF render) shown under the objects for checking. */
-  reference?: { src: string; x: number; y: number; w: number; h: number; source: string };
+  reference?: { src: string; x: number; y: number; w: number; h: number; source: string; rotation?: number };
   showReference?: boolean;
   referenceOpacity?: number;
   /** Flexible Machine Grid V3.1: Cell selection of the selected grid. */
@@ -376,11 +376,16 @@ export const CanvasEditor: React.FC<Props> = ({
             alt={`Bản vẽ gốc: ${reference.source}`}
             data-builder-reference=""
             draggable={false}
-            style={{
-              position: 'absolute', left: reference.x * zoom, top: reference.y * zoom,
-              width: reference.w * zoom, height: reference.h * zoom,
-              opacity: referenceOpacity, pointerEvents: 'none', zIndex: 0, mixBlendMode: 'multiply',
-            }}
+            data-reference-rotation={reference.rotation ?? 0}
+            style={(() => {
+              // A drawing placed sideways on its page (G landscape) is shown turned inside its box.
+              const r = ((reference.rotation ?? 0) % 360 + 360) % 360, turned = r === 90 || r === 270;
+              const base = { position: 'absolute' as const, opacity: referenceOpacity, pointerEvents: 'none' as const, zIndex: 0, mixBlendMode: 'multiply' as const, transformOrigin: '0 0' };
+              if (!turned) return { ...base, left: reference.x * zoom, top: reference.y * zoom, width: reference.w * zoom, height: reference.h * zoom };
+              return { ...base, width: reference.h * zoom, height: reference.w * zoom,
+                left: (r === 90 ? reference.x + reference.w : reference.x) * zoom, top: (r === 270 ? reference.y + reference.h : reference.y) * zoom,
+                transform: `rotate(${r === 270 ? -90 : 90}deg)` };
+            })()}
           />
         )}
         {/* Objects */}
@@ -436,6 +441,9 @@ export const CanvasEditor: React.FC<Props> = ({
                   onClick={e=>{e.stopPropagation();onSelect([selectedSet.has(child.id)?child.id:obj.id]);}}
                   onDoubleClick={e=>{e.stopPropagation();onSelect([child.id]);}}>
                   {seats.find(s=>s.id===child.businessRef?.id)?.executionMode==='HUMAN_MACHINE'?<MachineComponent id={child.id} variant={variantForMachine(undefined,WORKCENTERS.find(w=>w.id===seats.find(s=>s.id===child.businessRef?.id)?.wcId))} x={0} y={0} w={child.w} h={child.h} mode="EDIT" scale={zoom}/>:renderObjectSVG(child.typeId,child.w,child.h,canvasDisplayLabel(child),child.config)}
+                </div>} renderManagementAnchor={a=><div data-builder-management-anchor={a.id} title={`${a.label} · Vị trí quản lý`} style={{width:44,height:44,cursor:'move'}}
+                  onPointerDown={e=>{e.stopPropagation();handlePointerDown(e,obj.id);}} onClick={e=>{e.stopPropagation();onSelect([obj.id]);}}>
+                  {renderObjectSVG('existing-seat',44,44,a.label,{sourceKind:'seat'})}
                 </div>}/>:grid?<MachineGridFrame parent={obj} objects={objects} selectedCellIds={gridCellSelection?.gridId===obj.id?gridCellSelection.cellIds:[]}
                   onCellPointerDown={(cellId,e)=>{e.stopPropagation();startGridGesture(e,obj.id,cellId);}}
                   onCellClick={(cellId,e)=>{e.stopPropagation();endGridClick(e,obj.id,cellId);}}/>

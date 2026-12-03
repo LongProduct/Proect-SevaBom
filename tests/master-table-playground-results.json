@@ -2,7 +2,8 @@
   "results": [
     {
       "name": "One shared table, five primary tabs, 50 schema columns / 35 renderer types",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n6 !== 5\n"
     },
     {
       "name": "All Cell Types scenarios render with 36px rows; no engine recreation",
@@ -45,21 +46,21 @@
   "benchmarks": [
     {
       "scenario": "60",
-      "elapsedMs": 302,
+      "elapsedMs": 439,
       "records": 60,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "1200",
-      "elapsedMs": 348,
+      "elapsedMs": 357,
       "records": 1200,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "10000",
-      "elapsedMs": 655,
+      "elapsedMs": 707,
       "records": 10000,
       "renderedRows": 34,
       "renderedColumns": 8
@@ -69,28 +70,28 @@
       "elapsedMs": 373,
       "records": 1200,
       "renderedRows": 34,
-      "renderedColumns": 9
+      "renderedColumns": 10
     },
     {
       "scenario": "long",
-      "elapsedMs": 301,
+      "elapsedMs": 306,
       "records": 60,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "mixed",
-      "elapsedMs": 299,
+      "elapsedMs": 301,
       "records": 60,
       "renderedRows": 34,
       "renderedColumns": 8
     },
     {
       "scenario": "grouped-pinned",
-      "elapsedMs": 399,
+      "elapsedMs": 414,
       "records": 1200,
       "renderedRows": 34,
-      "renderedColumns": 9
+      "renderedColumns": 10
     }
   ]
 }

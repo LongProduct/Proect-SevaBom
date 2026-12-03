@@ -51,7 +51,7 @@ export const CAPABILITY_REGISTRY: Record<ComponentClass, ComponentCapabilities> 
   MACHINE_GRID: { ...none, label: 'Cụm máy (Grid)', allowedChildTypes: ['MACHINE'],
     guideline: 'Chỉ chứa Machine Components. Không gán Worker, Máy hay Bag trực tiếp vào Grid Container.' },
   SUPERVISOR_DESK: { ...none, label: 'Bàn tổ trưởng', allowSupervisorAssignment: true, allowedChildTypes: ['MANAGEMENT_POSITION'], runtimeVisual: 'MANAGEMENT',
-    guideline: 'Chỉ gán người quản lý. Không Machine Picker, không Seat thực thi mặc định, không trạng thái thực thi.' },
+    guideline: 'Capability MANAGEMENT. User Anchor M01… cạnh bàn (mặc định 1, hướng ngồi Trái / Phải / Trên / Dưới), là vị trí con của bàn. Chỉ gán người quản lý (User Picker). Không Machine Picker, không Seat sản xuất, không IN/ON/OFF/OUT, không Bag Count.' },
   STORAGE: { ...none, label: 'Kệ lưu Bag', allowBagAssignment: true, allowStorage: true, allowedChildTypes: ['STORAGE_SLOT'], runtimeVisual: 'STORAGE',
     guideline: 'Chỉ Bag và Storage Slot (demo, khi nghiệp vụ cho phép). Không gán Worker hay Máy.' },
   TRANSFER_TABLE: { ...none, label: 'Bàn trung chuyển', allowBagAssignment: true, allowStorage: true, allowedChildTypes: ['STORAGE_SLOT'], runtimeVisual: 'STORAGE',

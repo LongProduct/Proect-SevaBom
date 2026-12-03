@@ -167,3 +167,25 @@ body:has(main.detail-open) .floating-selection{display:none!important}
 .expanded-cell-content .person-avatar{flex:0 0 25px}
 .expanded-cell-content .person-label{display:block;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
 .expanded-cell-content :is(.person-code,.person-name,.person-separator){display:inline;max-width:none;white-space:pre-wrap;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+
+/* Shared Summary Row (optional; only when the page configures `summary`). The <tfoot> of the
+   same table: shares column tracks, widths, pins and visibility; read-only, 36px, #E4EEEC, 600. */
+#data-table tfoot#summary-rows td,#data-table tr.group-summary-row td{background:#e4eeec;font-weight:600;color:#1f2a28;cursor:default}
+#data-table tfoot#summary-rows td{border-top:1px solid #c7d6d2}
+#data-table tfoot#summary-rows td.pinned,#data-table tfoot#summary-rows td.right-pinned{z-index:6;background:#e4eeec}
+#data-table.sticky-summary tfoot#summary-rows td{position:sticky;bottom:0;z-index:5}
+#data-table.sticky-summary tfoot#summary-rows td.pinned,#data-table.sticky-summary tfoot#summary-rows td.right-pinned{z-index:7}
+#data-table tr.group-summary-row td{background:#eef4f2}
+#data-table tr.group-summary-row td.pinned,#data-table tr.group-summary-row td.right-pinned{z-index:2;background:#eef4f2}
+#data-table .summary-cell .cell-inner{display:flex;align-items:center;gap:6px;min-width:0;height:100%}
+#data-table .summary-cell .numeric{margin-left:auto}
+#data-table .summary-cell .summary-type{font-size:11px;font-weight:500;color:#5c6b68;flex:0 0 auto}
+#data-table .summary-cell .summary-label{color:#07554b}
+#data-table .summary-cell .summary-pending{color:#5c6b68;margin-left:auto}
+#data-table.virtual-columns tfoot#summary-rows{display:block;height:36px}
+#data-table.virtual-columns.sticky-summary tfoot#summary-rows{position:sticky;bottom:0;z-index:6}
+#data-table.virtual-columns.sticky-summary tfoot#summary-rows td{position:relative;bottom:auto}
+#data-table.virtual-columns.sticky-summary tfoot#summary-rows td.pinned,#data-table.virtual-columns.sticky-summary tfoot#summary-rows td.right-pinned{position:sticky}
+#data-table.virtual-columns .summary-row,#data-table.virtual-columns .group-summary-row{display:grid;grid-template-columns:var(--grid-columns);height:36px;width:100%}
+/* Empty / Loading / Error overlay starts below the Summary Row (which follows the header when there are no rows). */
+.grid-region.has-summary .grid-state{inset:72px 0 10px}

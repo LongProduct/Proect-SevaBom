@@ -48,8 +48,17 @@ import {MachineComponent} from './MachineComponent';
 import {machineBindings,operatorSide,machinePresentation} from '../utils/machineComponent';
 import { machineOperatorSeats } from '../utils/componentCapabilities';
 import {variantForElementType,machineOnOff,MACHINE_SHORT_NAME} from '../utils/machineTypes';
+import type { PhysicalElementType } from '../types/mes';
 import { WorkstationDetailContext } from './object-library/WorkstationV2';
 import { AUX_MACHINE_TYPES, MACHINE_ELEMENT_TYPES, resolveMachineType } from '../utils/machineTypes';
+/** Unidentified equipment shows the name written on the PDF; flagged items carry a review note. */
+const machineDisplayName = (el: { label?: string }, type: PhysicalElementType) =>
+  type === 'GENERIC_MACHINE' && el.label && el.label !== 'Chưa xác định' ? el.label : MACHINE_SHORT_NAME[type] ?? el.label;
+const machineVerifyNote = (el: object) => {
+  const e = el as { pdfLabel?: string; verify?: string };
+  const pdf = e.pdfLabel ? ` · PDF: ${e.pdfLabel}` : '';
+  return e.verify === 'NOT_MACHINE' ? `${pdf} · Cần xác minh: bản vẽ không ghi là máy` : e.verify === 'UNCLEAR' ? `${pdf} · Cần xác minh: chưa xác định loại máy` : pdf;
+};
 import { wcShortName } from '../utils/displayNames';
 import { LiveActivityFeed } from './LiveActivityFeed';
 import { FloorSwitcherOverlay } from './FloorSwitcherOverlay';
@@ -1103,7 +1112,7 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                       return <MachineComponent key={el.id} id={el.id} variant={variant} x={el.x} y={el.y} w={el.w} h={el.h} rotation={el.rotation} side={operatorSide(el as any)}
                         seatId={seat?.id} machineId={machine?.id} status={machineOnOff(machine?.runtimeStatus)} worker={wid?workerMap.get(wid):undefined} bagCount={seat?.bags.length??0}
                         mode={isDispatchMode?'DISPATCH':'MONITOR'} scale={scale} zoomTier={zoomTier} motionEnabled={motionEnabled} showVisual={showPhysicalLayer} showRuntime={showRuntimeLayer}
-                        name={MACHINE_SHORT_NAME[type]??el.label} title={seat?`${el.label??MACHINE_SHORT_NAME[type]} · ${seat.code} · ${wid?workerMap.get(wid)?.fullName:'Chưa có người vận hành'} · ${seat.bags.length} Bag`:'Chưa mapping Seat / thiết bị'}
+                        name={machineDisplayName(el,type)} title={`${seat?`${el.label??MACHINE_SHORT_NAME[type]} · ${seat.code} · ${wid?workerMap.get(wid)?.fullName:'Chưa có người vận hành'} · ${seat.bags.length} Bag`:'Chưa mapping Seat / thiết bị'}${machineVerifyNote(el)}`}
                         selected={Boolean(seat&&selectedSeatId===seat.id)} dimmed={Boolean((hasActiveHighlightOrFilter&&!match)||(isDispatchMode&&dispatchHasActiveSelection&&!eligible))}
                         pulsing={Boolean(seat&&pulsingTargetId===`seat:${seat.id}`)} highlighted={Boolean(eligible)} onSelect={seat?()=>onSelectSeat(seat):undefined}
                         onSelectWorker={seat?()=>onSelectSeatResource?.(seat):undefined} onDrop={seat&&onDropOnSeat?e=>onDropOnSeat(seat,e):undefined}/>;

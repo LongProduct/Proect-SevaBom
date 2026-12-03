@@ -278,7 +278,7 @@ export function updateGridStructure(layout: LayoutDocument, gridId: string, patc
   return projectMachineGrid(out, gridId);
 }
 
-/** Library id → element type (24 approved machines). */
+/** Library id → element type (approved Machine Library V2.1 assets). */
 export function elementTypeForLibrary(library: Record<string, string>, typeId: string): PhysicalElementType | undefined {
   return (Object.keys(library) as PhysicalElementType[]).find((t) => library[t] === typeId);
 }
@@ -288,7 +288,7 @@ export function elementTypeForLibrary(library: Record<string, string>, typeId: s
  * mapping and runtime: only the visual asset changes (Replace Machine).
  */
 export function assignMachineToCells(layout: LayoutDocument, gridId: string, cellIds: string[], type: PhysicalElementType, size: { w: number; h: number }): LayoutDocument {
-  if (!MACHINE_ELEMENT_TYPES.includes(type)) throw new Error('Loại máy không thuộc 24 Machine Assets đã duyệt.');
+  if (!MACHINE_ELEMENT_TYPES.includes(type)) throw new Error('Loại máy không thuộc Machine Assets đã duyệt.');
   const parent = parentOf(layout, gridId), p = gridParams(parent), kids = gridChildren(layout.objects, gridId);
   const maxZ = Math.max(0, ...layout.objects.map((o) => o.zIndex));
   const patches: CanvasObject[] = [];
@@ -452,7 +452,7 @@ export function validateMachineGrids(layout: LayoutDocument): string | null {
     const key = `${o.clusterId}:${o.cellId}`;
     if (used.has(key)) return 'Một Cell chỉ chứa một máy.';
     used.add(key);
-    if (o.config?.sourceKind !== 'element' || !MACHINE_ELEMENT_TYPES.includes(src(o).type as PhysicalElementType)) return 'Máy trong cụm phải dùng 24 Machine Assets đã duyệt.';
+    if (o.config?.sourceKind !== 'element' || !MACHINE_ELEMENT_TYPES.includes(src(o).type as PhysicalElementType)) return 'Máy trong cụm phải dùng Machine Assets đã duyệt.';
   }
   return null;
 }

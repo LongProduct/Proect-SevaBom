@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-03T05:20:00.451Z",
+  "results": [
+    {
+      "name": "Capability MANAGEMENT: supervisor only; no machine, Bag, execution or motion",
+      "status": "PASS"
+    },
+    {
+      "name": "New desk: one User Anchor M01 by default, child of the desk, no production Seat",
+      "status": "PASS"
+    },
+    {
+      "name": "Anchor count follows the configured positions; sides Left / Right / Top / Bottom sit outside the desk; Auto Size holds them",
+      "status": "PASS"
+    },
+    {
+      "name": "Move / Rotate / Resize keep anchors attached; reducing an occupied position is refused; Duplicate clears managers",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing G/L1/L2 desks: anchors match positions, a free seating side is chosen, geometry / ids / assignments unchanged, idempotent",
+      "status": "PASS"
+    }
+  ],
+  "audit": {
+    "fl-hcm-a-g": {
+      "desks": 0,
+      "positions": 0,
+      "seating": []
+    },
+    "fl-hcm-a-1": {
+      "desks": 2,
+      "positions": 2,
+      "seating": [
+        "bottom",
+        "right"
+      ]
+    },
+    "fl-hcm-a-l2": {
+      "desks": 7,
+      "positions": 7,
+      "seating": [
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left"
+      ]
+    }
+  }
+}

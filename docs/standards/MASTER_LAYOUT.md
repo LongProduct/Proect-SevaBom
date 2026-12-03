@@ -30,7 +30,7 @@ production scope, order validation, status transition rules, or API authorizatio
 | Brand | Existing `--brand`, #07554B |
 | Font | Embedded Inter, existing type scale |
 | Global Header | 56px, existing 8px/12px padding and 12px gap |
-| Sidebar | 240px, collapsed 64px; existing 50px menu items and nested states |
+| Sidebar | Shared Sidebar V3.1: 214px, collapsed 56px; level 1 44px, level 2 40px ([size correction](../reports/SHARED_SIDEBAR_V31_SIZE_FIX_20261203.md)). Legacy Sidebar unchanged. |
 | Main content | Shared padding `0 16px 16px` (top/right/bottom/left: 0/16/16/16), all viewport sizes |
 | Page Title | Existing 56px title area, 20px/24px desktop, weight 600 |
 | Primary Tabs | White, hug width, max-width 100%, 48px, top radii 8px, active underline |

@@ -1,14 +1,16 @@
 {
-  "at": "2026-11-25T03:21:16.786Z",
+  "at": "2026-12-03T10:18:17.907Z",
   "browser": "Chrome via Playwright",
   "results": [
     {
       "name": "Aggregation: all / filtered / selected correct numeric scope",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.innerText: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#aggregate-values')\n"
     },
     {
       "name": "Conditional formatting works and saves with complete View configuration",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#rule-field')\n"
     },
     {
       "name": "Editor changes data at Detail; Table remains read-only",
@@ -16,35 +18,43 @@
     },
     {
       "name": "Gallery record Detail stays read-only even for Admin/Editor",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-menu')\n"
     },
     {
       "name": "Gallery all 34 display components load at horizontal extremes",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n0 !== 20\n"
     },
     {
       "name": "Multi-tags 0/1/2/10/13 and very long label in bounded overlay",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-row=order-1][data-key=g_multiselect]')\n"
     },
     {
       "name": "Hidden column search scope never targets an invisible cell",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.uncheck: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-show-col=g_email]')\n"
     },
     {
       "name": "Read-only cell context menu contains no mutation actions",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-row=order-1][data-key=g_text]')\n"
     },
     {
       "name": "Pinned columns exceeding viewport width scroll safely; restore when wide",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-menu')\n"
     },
     {
       "name": "Direct file:// opens offline with self-contained assets and interaction",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n60 !== 1200\n"
     },
     {
       "name": "Cell hover / focus / selected / read-only / empty / error / locked / loading",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-menu')\n"
     },
     {
       "name": "Zero JavaScript errors in additional edge cases",

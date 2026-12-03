@@ -1,8 +1,12 @@
 {
-  "at": "2026-12-02T09:06:40.688Z",
+  "at": "2026-12-03T05:20:00.661Z",
   "results": [
     {
-      "name": "All 24 approved SVG assets and every mechanical keyframe match supplied V2 reference exactly",
+      "name": "All 24 approved V2 SVG assets and every mechanical keyframe match supplied V2 reference exactly",
+      "status": "PASS"
+    },
+    {
+      "name": "HTJ Machine (V2.1): SVG body, colours and Motion are verbatim from SEVAGO_HTJ_Machine.html; same overlay frame as V2",
       "status": "PASS"
     },
     {
@@ -46,7 +50,7 @@
       "unmapped": [
         {
           "id": "g-generic-machine-043",
-          "type": "GENERIC_MACHINE"
+          "type": "CUTTING_MACHINE"
         },
         {
           "id": "g-generic-machine-131",

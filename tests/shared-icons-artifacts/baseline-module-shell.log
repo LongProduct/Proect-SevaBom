@@ -1,0 +1,23 @@
+FAIL Original page visual geometry and DOM preserved page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:103)
+    at Array.map (<anonymous>)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:62)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+PASS Launcher: 7 groups, 4 columns, exact local assets, real count and active app
+PASS Launcher close methods and guide do not clear existing grid selection/search
+PASS Independent pending modules: header/sidebar/content, no grid business data
+PASS Search keyword, hit position, pagination and scroll survive module switch
+PASS Filter, multi-sort, group/collapse config survive without mutating records
+PASS Widths, pins, hidden columns, reorder, selection toolbar and both scroll axes persist
+PASS Range selection, full TSV copy and footer count survive roundtrip
+PASS Back / Forward and direct hash routes switch without reloading
+PASS Record Detail legacy routing, module return, Back and action bar preserved
+PASS Show All virtualization and module isolation after viewport changes
+PASS Extend registry without editing current module; catalog count updates
+PASS Tablet launcher fits viewport and uses 4 columns with scroll
+FAIL Standalone HTML works offline from file:// with embedded launcher assets Expected values to be strictly equal:
+
+27 !== 26
+
+PASS No JavaScript errors

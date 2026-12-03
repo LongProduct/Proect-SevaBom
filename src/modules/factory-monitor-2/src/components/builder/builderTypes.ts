@@ -51,6 +51,8 @@ export interface LayoutVersion {
 
 export interface LayoutDocument {
   machineComponentVersion?:number;
+  /** Supervisor desk User Anchors: seating side chosen for existing desks. */
+  managementAnchorVersion?:number;
   workstationEnhancementVersion?:3.2;
   machineGridMigration?: { version: number; grids: number };
   /** Factory Navigation Layer V2 migration marker. */
@@ -76,7 +78,10 @@ export interface LayoutDocument {
   /** Version of the built-in seed this document was created from (built-in layouts only). */
   seedVersion?: number;
   /** Optional source drawing for the Builder reference overlay (not shown in Monitor). */
-  reference?: { src: string; x: number; y: number; w: number; h: number; source: string };
+  /** rotation: the drawing is shown turned (deg, e.g. 270 = G landscape, 90° counter-clockwise). */
+  reference?: { src: string; x: number; y: number; w: number; h: number; source: string; rotation?: number };
+  /** Factory Layout Restoration (PDF alignment, equipment identification, G landscape). */
+  layoutRestorationVersion?: number;
 }
 
 export type ResizeHandle = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w';

@@ -21,7 +21,11 @@ await p.goto(URL+'/#/apps/manufacturing-execution/factory-layout-2');await frame
 await test('Three floors, computed counts, width/sidebar and mounted page isolation',async()=>{
  for(const [id,seats] of [['fl-hcm-a-g',330],['fl-hcm-a-1',409],['fl-hcm-a-l2',409]]){await goFloor(id);assert.equal((await snap()).counts.seats,seats);}
  for(const width of [1366,1440,1600,1920]){await p.setViewportSize({width,height:1000});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.equal(await f.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);}
- await p.locator('[data-sidebar-collapse]:visible').click();assert.equal(await p.locator('.sevago-shared-sidebar:visible').evaluate(x=>x.getBoundingClientRect().width),64);await p.locator('[data-sidebar-collapse]:visible').click();
+ await p.locator('[data-sidebar-collapse]:visible').click();
+ await p.waitForFunction(()=>document.querySelector('.me-workspace .sevago-shared-sidebar')?.getBoundingClientRect().width===56);
+ assert.equal(await p.locator('.sevago-shared-sidebar:visible').evaluate(x=>x.getBoundingClientRect().width),56);
+ await p.locator('[data-sidebar-collapse]:visible').click();
+ await p.waitForFunction(()=>document.querySelector('.me-workspace .sevago-shared-sidebar')?.getBoundingClientRect().width===214);
  await p.setViewportSize({width:1728,height:1100});
  await p.evaluate(()=>window.__factoryFrame=document.querySelector('iframe[src*="factory-monitor-2-bundle"]'));
  await p.evaluate(()=>SEVAGO_SHELL.navigate('manufacturing-execution','bags'));await p.waitForFunction(()=>SEVAGO_BAG_INSPECT()?.ready);
@@ -134,7 +138,7 @@ await test('Machine V2.1: undistorted 24 assets at several scales, semantic-zoom
  await mode('Giám sát');await f.getByRole('button',{name:/Object Library/}).first().click();
  for(const sc of ['0.75×','1×','2×']){await f.getByRole('button',{name:sc,exact:true}).first().click();await p.waitForTimeout(150);
   const r=await f.evaluate(()=>[...document.querySelectorAll('svg[data-machine-variant]')].map(svg=>{const vb=svg.viewBox.baseVal,bb=svg.getBBox();return {v:svg.getAttribute('data-machine-variant'),par:svg.getAttribute('preserveAspectRatio'),fill:Math.max(bb.width/vb.width,bb.height/vb.height),inside:bb.x>=vb.x-1&&bb.y>=vb.y-1&&bb.x+bb.width<=vb.x+vb.width+1&&bb.y+bb.height<=vb.y+vb.height+1};}));
-  assert.equal(new Set(r.map(x=>x.v)).size,24,'24 machine variants rendered');
+  assert.equal(new Set(r.map(x=>x.v)).size,25,'25 machine variants rendered (V2.1 incl. HTJ Machine)');
   for(const x of r){assert.equal(x.par,'xMidYMid meet',x.v);assert(x.fill>=0.97,`${x.v} padding ${x.fill}`);assert(x.inside,`${x.v} clipped`);}}
  await f.getByRole('button',{name:'Quay lại Layout nhà máy',exact:true}).click();
  // 2) semantic zoom on the ground floor: far = drawing + dot, medium = + avatar/Bag count, near = + names; no overlap

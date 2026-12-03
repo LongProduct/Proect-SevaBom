@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-03T10:43:44.420Z",
+  "url": "http://127.0.0.1:6223",
+  "results": [
+    {
+      "name": "One application font and registry: canonical names/aliases validated, defaults Rounded 0/400/0/20",
+      "pass": true
+    },
+    {
+      "name": "All bundled glyphs paint valid shapes; no missing-glyph squares or ASCII ligature text",
+      "pass": true
+    },
+    {
+      "name": "Supported sizes, optical size, className and every axis/color property preserve fixed geometry",
+      "pass": true
+    },
+    {
+      "name": "Invalid names and unsupported properties fail before rendering broken icons",
+      "pass": true
+    },
+    {
+      "name": "Default/Hover/Active/Disabled/Focus/Selected inherit parent color; fill remains explicit",
+      "pass": true
+    },
+    {
+      "name": "Sidebar uses registry, 20px icons and unchanged 214/56px, 44/40px rows and full labels",
+      "pass": true
+    },
+    {
+      "name": "Repeated creates and module switches retain exactly one application FontFace/style",
+      "pass": true
+    },
+    {
+      "name": "Cross-document consumers reuse the same implementation and fixed metrics",
+      "pass": true
+    },
+    {
+      "name": "Slow font: hidden glyphs and zero geometry/layout shift on readiness",
+      "pass": true
+    },
+    {
+      "name": "Font failure: no ligature/tofu flash, space and accessible button labels retained",
+      "pass": true
+    },
+    {
+      "name": "Google blocked and standalone file fully offline still render the self-hosted symbols",
+      "pass": true
+    },
+    {
+      "name": "No JavaScript errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "googleRequests": []
+}

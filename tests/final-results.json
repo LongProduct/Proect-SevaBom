@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-25T03:21:15.196Z",
+  "at": "2026-12-03T10:20:20.975Z",
   "browser": "Chrome via Playwright",
   "results": [
     {
@@ -8,23 +8,28 @@
     },
     {
       "name": "Direct file Detail navigation and Return to grid",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-open-record=order-2]').first()\n"
     },
     {
       "name": "Selection toolbar never obscures Record Detail actions",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.check: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-select-row=order-2]')\n"
     },
     {
       "name": "Tabs/status controls retain their own active states across Views",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n60 !== 400\n"
     },
     {
       "name": "Search finds visible formatted dates",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#search')\n"
     },
     {
       "name": "Resize clamps minimum width; pin offsets survive sidebar collapse",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.boundingBox: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-resize=maOrder]')\n"
     },
     {
       "name": "No JavaScript errors in routing and final edge cases",

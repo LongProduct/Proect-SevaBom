@@ -1,5 +1,5 @@
 import type {CanvasObject,LayoutDocument} from '../components/builder/builderTypes';
-import {isComposite,isSpecialComposite,specialGeometry,specialParameters,specialSlots,specialWorkstationKind,type SpecialParameters,type WorkstationSlot} from './workstationRegistry';
+import {isComposite,isSpecialComposite,specialGeometry,specialParameters,specialSlots,specialWorkstationKind,managementAnchors,worldFromAnchor,type SpecialParameters,type WorkstationSlot,type ManagementSeating} from './workstationRegistry';
 
 export interface StoredDemoBag {id:string;code:string;slot:number;slotId?:string}
 export function specialOccupied(o:CanvasObject){return Boolean(o.config?.supervisorId||specialSlots(o).some(s=>s.supervisorId)||((o.config?.storageBags as StoredDemoBag[])??[]).length);}
@@ -29,6 +29,29 @@ export function upgradeWorkstationsV32(doc:LayoutDocument):LayoutDocument {
   const rows=kind==='rack'&&capacity%2===0?2:1,columns=kind==='supervisor'?1:capacity/rows;
   return configureSpecialObject(o,{...specialParameters(o),rows,columns,sizing:'fixed',orientation:vertical?'vertical':'horizontal',length:vertical?o.h:o.w,depth:vertical?o.w:o.h},true);
  })};
+}
+
+/**
+ * Existing supervisor desks get a seating side for their User Anchors: the first of
+ * bottom → top → left → right whose anchors touch no other placed object (bottom if none is free).
+ * Only `specialComposite.seating` is written — geometry, ids, slots and assignments are unchanged.
+ */
+export const MANAGEMENT_ANCHOR_VERSION=1;
+export function assignManagementSeating(doc:LayoutDocument):{layout:LayoutDocument;changed:string[]}{
+ if(doc.managementAnchorVersion===MANAGEMENT_ANCHOR_VERSION)return {layout:doc,changed:[]};
+ const skip=(o:CanvasObject)=>o.hidden||['zone','line','wc'].includes(String(o.config?.sourceKind))||o.typeId.startsWith('nav-')||o.typeId==='machine-grid'||['AREA','ROOM','DIRECTIONAL_AISLE'].includes(String((o.config?.source as {type?:string})?.type));
+ const boxes=doc.objects.filter(o=>!skip(o)).map(o=>({id:o.id,parentId:o.parentId,x:o.x,y:o.y,w:o.w,h:o.h}));
+ const changed:string[]=[];
+ const objects=doc.objects.map(o=>{
+  if(specialWorkstationKind(o)!=='supervisor'||!isSpecialComposite(o)||(o.config?.specialComposite as Partial<SpecialParameters>)?.seating)return o;
+  const pick=(['bottom','top','left','right'] as ManagementSeating[]).find(side=>{
+   const probe={...o,config:{...o.config,specialComposite:{...specialParameters(o),seating:side}}};
+   return managementAnchors(probe).every(a=>{const p=worldFromAnchor(probe,a);return !boxes.some(b=>b.id!==o.id&&b.parentId!==o.id&&p.x<b.x+b.w&&p.x+44>b.x&&p.y<b.y+b.h&&p.y+44>b.y);});
+  })??'bottom';
+  changed.push(o.id);
+  return {...o,config:{...o.config,specialComposite:{...specialParameters(o),seating:pick}}};
+ });
+ return {layout:{...doc,objects,managementAnchorVersion:MANAGEMENT_ANCHOR_VERSION},changed};
 }
 
 export function validateSpecialObject(o:CanvasObject):string|null {

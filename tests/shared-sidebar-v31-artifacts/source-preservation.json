@@ -1,0 +1,586 @@
+{
+  "src/application-icons.js": {
+    "before": "a381d8cd0d5d65251f4c11cec62a3010d8a9fe53d8dc995cf63ab0090792bf44",
+    "after": "a381d8cd0d5d65251f4c11cec62a3010d8a9fe53d8dc995cf63ab0090792bf44"
+  },
+  "src/grid-host.js": {
+    "before": "56e3408a7984d8c613fb4d43db0cf6a01e34b02ca9411ed8a6d22e746d7c0dea",
+    "after": "56e3408a7984d8c613fb4d43db0cf6a01e34b02ca9411ed8a6d22e746d7c0dea"
+  },
+  "src/grid.css": {
+    "before": "422a8b7f47617f1be33890d02a11398a1dc6665461065e7d1be53a9d767eaaeb",
+    "after": "422a8b7f47617f1be33890d02a11398a1dc6665461065e7d1be53a9d767eaaeb"
+  },
+  "src/grid.js": {
+    "before": "c3c6731115d4491d9c24987f61badcb9eb2dae6659f5e86f37081f3bc73ec4c5",
+    "after": "c3c6731115d4491d9c24987f61badcb9eb2dae6659f5e86f37081f3bc73ec4c5"
+  },
+  "src/modules/bag-weighing-page.js": {
+    "before": "7dee65321cb22b6cd55452fa4aeceec21131cba739e1695b506f82603e120948",
+    "after": "7dee65321cb22b6cd55452fa4aeceec21131cba739e1695b506f82603e120948"
+  },
+  "src/modules/bags-data.js": {
+    "before": "196c035b1704631dc386402a2a3a7996bf6b793d2ff6445f6098be468787f6e9",
+    "after": "196c035b1704631dc386402a2a3a7996bf6b793d2ff6445f6098be468787f6e9"
+  },
+  "src/modules/bags-export.js": {
+    "before": "400bac56a1b1a53e6058a75218df94c51dc8d0717c960aa3c41069cc770feae3",
+    "after": "400bac56a1b1a53e6058a75218df94c51dc8d0717c960aa3c41069cc770feae3"
+  },
+  "src/modules/bags-page.js": {
+    "before": "5b6e74dd3887d582382e29044d03ed0bbd8de02f55985a72b433dd181f67c129",
+    "after": "5b6e74dd3887d582382e29044d03ed0bbd8de02f55985a72b433dd181f67c129"
+  },
+  "src/modules/bags-scope.js": {
+    "before": "193da99a830fbad4d23d34b3d6f9100efaea6cd32e362ff134703ba6d343de19",
+    "after": "193da99a830fbad4d23d34b3d6f9100efaea6cd32e362ff134703ba6d343de19"
+  },
+  "src/modules/bags.css": {
+    "before": "b4c96e624eed29a222b36c85fb72b35bae9f33dceafe4d1b721f9129fc4c2415",
+    "after": "b4c96e624eed29a222b36c85fb72b35bae9f33dceafe4d1b721f9129fc4c2415"
+  },
+  "src/modules/factory-monitor-2-bundle.html": {
+    "before": "38339f889627e0c02e784ee84e54ea0977e3d473f7c77e25c65bd8d25707544e",
+    "after": "38339f889627e0c02e784ee84e54ea0977e3d473f7c77e25c65bd8d25707544e"
+  },
+  "src/modules/factory-monitor-2-data.js": {
+    "before": "bc9b9d4b2660a1288659a3b561a3bf362c70fee104a2230de8306b4d16c76aff",
+    "after": "bc9b9d4b2660a1288659a3b561a3bf362c70fee104a2230de8306b4d16c76aff"
+  },
+  "src/modules/factory-monitor-2-page.js": {
+    "before": "46f25ab06d9abfac0a36584d355036047bd1ee062f30f70fbf3b1475c6a664c4",
+    "after": "46f25ab06d9abfac0a36584d355036047bd1ee062f30f70fbf3b1475c6a664c4"
+  },
+  "src/modules/factory-monitor-2-reference/g.png": {
+    "before": "991f485ddf47cad66121534cfaa0fc555da13d5c8575b1a878da9ae3daa0ce16",
+    "after": "991f485ddf47cad66121534cfaa0fc555da13d5c8575b1a878da9ae3daa0ce16"
+  },
+  "src/modules/factory-monitor-2-reference/l1.png": {
+    "before": "0a9f06283dbe7714dc88a770080961ae9f19dd18fc50ed21d8c5b76cef4d4bf7",
+    "after": "0a9f06283dbe7714dc88a770080961ae9f19dd18fc50ed21d8c5b76cef4d4bf7"
+  },
+  "src/modules/factory-monitor-2-reference/l2.png": {
+    "before": "1058f8787ef1e22f2568fd6bcc5a626281267ecaefd70d1d51ca16536d7a5de3",
+    "after": "1058f8787ef1e22f2568fd6bcc5a626281267ecaefd70d1d51ca16536d7a5de3"
+  },
+  "src/modules/factory-monitor-2.css": {
+    "before": "789dee43d1e0656b72adf0eee6458702bdd042ca794a4148c0365ea6c9a1901c",
+    "after": "789dee43d1e0656b72adf0eee6458702bdd042ca794a4148c0365ea6c9a1901c"
+  },
+  "src/modules/factory-monitor-2/dist/assets/index-CaIX5Ski.css": {
+    "before": "d5423b63df3a7f7ae64e5d065d46f67d808e38f4106824b4b31ec7fa2a324f8a",
+    "after": "d5423b63df3a7f7ae64e5d065d46f67d808e38f4106824b4b31ec7fa2a324f8a"
+  },
+  "src/modules/factory-monitor-2/dist/assets/index-DO2NrPYn.js": {
+    "before": "a8aa226dbaf64d6a469b06fed51dd07d38de7c79d83acff2bd607d2e14387106",
+    "after": "a8aa226dbaf64d6a469b06fed51dd07d38de7c79d83acff2bd607d2e14387106"
+  },
+  "src/modules/factory-monitor-2/dist/assets/worker_avatar_craftsman_1796056576924-e8B3khz5.jpg": {
+    "before": "7ea73ddf6a1203fe84229e0d66b5018efab39c5b2a876d40a14b54060a51b3b4",
+    "after": "7ea73ddf6a1203fe84229e0d66b5018efab39c5b2a876d40a14b54060a51b3b4"
+  },
+  "src/modules/factory-monitor-2/dist/assets/worker_avatar_technician_1796056577518-BW1k2l_E.jpg": {
+    "before": "04e66be4ee1565255b823623cff43dd02bb009e3f9d82b0a31788cd04f3232c6",
+    "after": "04e66be4ee1565255b823623cff43dd02bb009e3f9d82b0a31788cd04f3232c6"
+  },
+  "src/modules/factory-monitor-2/dist/index.html": {
+    "before": "23ef85bd6e26c6e04c22f2a261e4500cdbff47d8c5df3aa86ee1e3e19658936e",
+    "after": "23ef85bd6e26c6e04c22f2a261e4500cdbff47d8c5df3aa86ee1e3e19658936e"
+  },
+  "src/modules/factory-monitor-2/dist/src/assets/images/worker_avatar_craftsman_1796056576924.jpg": {
+    "before": "7ea73ddf6a1203fe84229e0d66b5018efab39c5b2a876d40a14b54060a51b3b4",
+    "after": "7ea73ddf6a1203fe84229e0d66b5018efab39c5b2a876d40a14b54060a51b3b4"
+  },
+  "src/modules/factory-monitor-2/dist/src/assets/images/worker_avatar_technician_1796056577518.jpg": {
+    "before": "04e66be4ee1565255b823623cff43dd02bb009e3f9d82b0a31788cd04f3232c6",
+    "after": "04e66be4ee1565255b823623cff43dd02bb009e3f9d82b0a31788cd04f3232c6"
+  },
+  "src/modules/factory-monitor-2/index.html": {
+    "before": "90c78736e69313fe7f55523d5a3d75884051624d8c399f45e49afa9bfb21307b",
+    "after": "90c78736e69313fe7f55523d5a3d75884051624d8c399f45e49afa9bfb21307b"
+  },
+  "src/modules/factory-monitor-2/package-lock.json": {
+    "before": "4403583b4aabbd157697a150ce965a5771711897ba8a648d17992e93417ee698",
+    "after": "4403583b4aabbd157697a150ce965a5771711897ba8a648d17992e93417ee698"
+  },
+  "src/modules/factory-monitor-2/package.json": {
+    "before": "1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e",
+    "after": "1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e"
+  },
+  "src/modules/factory-monitor-2/src/App.tsx": {
+    "before": "af0c4579ff1c1bbd094e3a117ebf256496fc2d2ccefb5e954985db0f9034defb",
+    "after": "af0c4579ff1c1bbd094e3a117ebf256496fc2d2ccefb5e954985db0f9034defb"
+  },
+  "src/modules/factory-monitor-2/src/assets/images/worker_avatar_craftsman_1796056576924.jpg": {
+    "before": "7ea73ddf6a1203fe84229e0d66b5018efab39c5b2a876d40a14b54060a51b3b4",
+    "after": "7ea73ddf6a1203fe84229e0d66b5018efab39c5b2a876d40a14b54060a51b3b4"
+  },
+  "src/modules/factory-monitor-2/src/assets/images/worker_avatar_technician_1796056577518.jpg": {
+    "before": "04e66be4ee1565255b823623cff43dd02bb009e3f9d82b0a31788cd04f3232c6",
+    "after": "04e66be4ee1565255b823623cff43dd02bb009e3f9d82b0a31788cd04f3232c6"
+  },
+  "src/modules/factory-monitor-2/src/components/BuilderPreviewMode.tsx": {
+    "before": "d8140256225e009a588d2cd7bbfb65209fd5008ff3bef1085b4fbbad02528af5",
+    "after": "d8140256225e009a588d2cd7bbfb65209fd5008ff3bef1085b4fbbad02528af5"
+  },
+  "src/modules/factory-monitor-2/src/components/DetailPanel.tsx": {
+    "before": "5d362280a0d8a2ad5d7599f8a6c73554d23c684d099e4a133076786228b83762",
+    "after": "5d362280a0d8a2ad5d7599f8a6c73554d23c684d099e4a133076786228b83762"
+  },
+  "src/modules/factory-monitor-2/src/components/DispatchBagQueuePanel.tsx": {
+    "before": "90a61928fff9cb06e46a4f9c28f7b28a6b2ae3bbe765db80597e4c8fb93a95c6",
+    "after": "90a61928fff9cb06e46a4f9c28f7b28a6b2ae3bbe765db80597e4c8fb93a95c6"
+  },
+  "src/modules/factory-monitor-2/src/components/DispatchTargetPanel.tsx": {
+    "before": "ab99d331676382d30223429314b8b2801aa1454f634546714ad42b5aa3f3b485",
+    "after": "ab99d331676382d30223429314b8b2801aa1454f634546714ad42b5aa3f3b485"
+  },
+  "src/modules/factory-monitor-2/src/components/FactoryCanvas2D.tsx": {
+    "before": "4a4bdd1bb6f87b2756936f61b0219ed84c65d683c1b0ca4d22267095e4e6746d",
+    "after": "4a4bdd1bb6f87b2756936f61b0219ed84c65d683c1b0ca4d22267095e4e6746d"
+  },
+  "src/modules/factory-monitor-2/src/components/FactoryHeader.tsx": {
+    "before": "2b8f5606b6b59c8fcb9b2b17b695cff360f4b33e11c3ccdf847b1f9634761bbe",
+    "after": "2b8f5606b6b59c8fcb9b2b17b695cff360f4b33e11c3ccdf847b1f9634761bbe"
+  },
+  "src/modules/factory-monitor-2/src/components/FloorSwitcherOverlay.tsx": {
+    "before": "91ea59dded5287aad995806ec5293844732dcf3822382ca27169a14ef856933d",
+    "after": "91ea59dded5287aad995806ec5293844732dcf3822382ca27169a14ef856933d"
+  },
+  "src/modules/factory-monitor-2/src/components/KpiOverviewBar.tsx": {
+    "before": "56883ac10b6e4f509d2437361c981ca878e5d95c2d265cf9aa0ed6204c2d1dec",
+    "after": "56883ac10b6e4f509d2437361c981ca878e5d95c2d265cf9aa0ed6204c2d1dec"
+  },
+  "src/modules/factory-monitor-2/src/components/LayoutExplorer.tsx": {
+    "before": "9188c3e892b31287a6147afed46632b4dde053ec4b59d9a85485e7c689169971",
+    "after": "9188c3e892b31287a6147afed46632b4dde053ec4b59d9a85485e7c689169971"
+  },
+  "src/modules/factory-monitor-2/src/components/LiveActivityFeed.tsx": {
+    "before": "786163f615aca0687129a1481f5ebe6722ffa05448a415c67e59c4b9fe8dbfd0",
+    "after": "786163f615aca0687129a1481f5ebe6722ffa05448a415c67e59c4b9fe8dbfd0"
+  },
+  "src/modules/factory-monitor-2/src/components/MachineComponent.tsx": {
+    "before": "489fee414820ca1e95feb9694a6d0abc2c05b2869f1967c2fcfbd54088edc3ca",
+    "after": "489fee414820ca1e95feb9694a6d0abc2c05b2869f1967c2fcfbd54088edc3ca"
+  },
+  "src/modules/factory-monitor-2/src/components/MachineSeatNode.tsx": {
+    "before": "feb61493ee174ff1201cacc4f3963c61cce818e15d2a50b53e354e586bf04160",
+    "after": "feb61493ee174ff1201cacc4f3963c61cce818e15d2a50b53e354e586bf04160"
+  },
+  "src/modules/factory-monitor-2/src/components/MasterLayout.tsx": {
+    "before": "d3cb445a15b4589c403dd52bc974f01fff868cfa49029d985b2838ce81e4a366",
+    "after": "d3cb445a15b4589c403dd52bc974f01fff868cfa49029d985b2838ce81e4a366"
+  },
+  "src/modules/factory-monitor-2/src/components/OverviewCanvasViews.tsx": {
+    "before": "bcfd08640c99d2f68f16d699fd6167e599c31aff79e2b279096dfabf33df6833",
+    "after": "bcfd08640c99d2f68f16d699fd6167e599c31aff79e2b279096dfabf33df6833"
+  },
+  "src/modules/factory-monitor-2/src/components/PhysicalLayoutObjects.tsx": {
+    "before": "def0a720c4f0934195a5be624446e11badd52ae0707e4fb27c93a2b8aa4dc52e",
+    "after": "def0a720c4f0934195a5be624446e11badd52ae0707e4fb27c93a2b8aa4dc52e"
+  },
+  "src/modules/factory-monitor-2/src/components/ResourcePanel.tsx": {
+    "before": "dc532e42e5dcfc497dd6fbd60213032acc20e62504e3e798e20c88ed71137337",
+    "after": "dc532e42e5dcfc497dd6fbd60213032acc20e62504e3e798e20c88ed71137337"
+  },
+  "src/modules/factory-monitor-2/src/components/ResourceVisuals.tsx": {
+    "before": "50e19add304bf38e4e8542f7f00684b1db81d9905c1ed9c1cf89d3a0942b199e",
+    "after": "50e19add304bf38e4e8542f7f00684b1db81d9905c1ed9c1cf89d3a0942b199e"
+  },
+  "src/modules/factory-monitor-2/src/components/SearchToolbar.tsx": {
+    "before": "b75a02c6111488ead892bbe3892bdad6db0162632722bd4b82fbc82082b02121",
+    "after": "b75a02c6111488ead892bbe3892bdad6db0162632722bd4b82fbc82082b02121"
+  },
+  "src/modules/factory-monitor-2/src/components/SeatCard.tsx": {
+    "before": "82cac6b5ae663f4fc11bf26cbde9be22bfa465b5198c66c61cc5f3aedcf8b2f6",
+    "after": "82cac6b5ae663f4fc11bf26cbde9be22bfa465b5198c66c61cc5f3aedcf8b2f6"
+  },
+  "src/modules/factory-monitor-2/src/components/WorkstationSpecialLayer.tsx": {
+    "before": "25f759192a732d38229d14d96db58de808f751449ce093a1d008782a7e0c6cb2",
+    "after": "25f759192a732d38229d14d96db58de808f751449ce093a1d008782a7e0c6cb2"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/BusinessPanel.tsx": {
+    "before": "1c7361da57b12749222dc57ee77c162cb51ff643e3ff6d8629555c849c155596",
+    "after": "1c7361da57b12749222dc57ee77c162cb51ff643e3ff6d8629555c849c155596"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/CanvasEditor.tsx": {
+    "before": "095b256f6ec5b135034f0ad0197646c981e129994d18b3bc0db28f38233e90f4",
+    "after": "095b256f6ec5b135034f0ad0197646c981e129994d18b3bc0db28f38233e90f4"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/CompositeWorkstationProperties.tsx": {
+    "before": "4f2e86cb30d4c604b01854eb5b086136eba15691ae78b98ed069ba72ff9f26eb",
+    "after": "4f2e86cb30d4c604b01854eb5b086136eba15691ae78b98ed069ba72ff9f26eb"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/LayoutEditorPage.tsx": {
+    "before": "aefe0e789825b305b26dac502fde1f57ee16024126b11130840b8bc1bc8b8225",
+    "after": "aefe0e789825b305b26dac502fde1f57ee16024126b11130840b8bc1bc8b8225"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/LayoutManager.tsx": {
+    "before": "2113eff2c32e7473b6591978fbf1ba9c8fc052573ecb6be31288b2aaf367c710",
+    "after": "2113eff2c32e7473b6591978fbf1ba9c8fc052573ecb6be31288b2aaf367c710"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/MachineGridProperties.tsx": {
+    "before": "858ff7902654e0617d3c613284e46ac7db031840ab3d78a910b7a35ea663e001",
+    "after": "858ff7902654e0617d3c613284e46ac7db031840ab3d78a910b7a35ea663e001"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/MachineOperatorProperties.tsx": {
+    "before": "ee1b3a6a20ebf147ecb9e0a5867fa7b777a7d327870fa290aa7f14408c0b12e2",
+    "after": "ee1b3a6a20ebf147ecb9e0a5867fa7b777a7d327870fa290aa7f14408c0b12e2"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/NavigationProperties.tsx": {
+    "before": "4e28937f7004271789279350210f7ab5e39066bfafc565bb57f90f682e474043",
+    "after": "4e28937f7004271789279350210f7ab5e39066bfafc565bb57f90f682e474043"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/ObjectLibraryPanel.tsx": {
+    "before": "2b03eba619c9f6c81ba69785f2557f1e52f84386679e58e70fa3fe20adef2db1",
+    "after": "2b03eba619c9f6c81ba69785f2557f1e52f84386679e58e70fa3fe20adef2db1"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/PropertiesPanel.tsx": {
+    "before": "579ec6eeda567f1c3b440dd2e8c7a47e9ac652fe8ec63c7d18dad3d96d7462e7",
+    "after": "579ec6eeda567f1c3b440dd2e8c7a47e9ac652fe8ec63c7d18dad3d96d7462e7"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/SpecialWorkstationProperties.tsx": {
+    "before": "a748737d6c8d2ba49c83178ca6176c5bde2dc6a2a4f9338ae0a971e8e7f90685",
+    "after": "a748737d6c8d2ba49c83178ca6176c5bde2dc6a2a4f9338ae0a971e8e7f90685"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/WorkstationConfigPanel.tsx": {
+    "before": "f20f7a47de8d44a5a2bde729df5424f7a76fce2c7c0f3cced77ed382b9d5fcea",
+    "after": "f20f7a47de8d44a5a2bde729df5424f7a76fce2c7c0f3cced77ed382b9d5fcea"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/builderTypes.ts": {
+    "before": "93800b286e96c21ac2dc7e141583db1fb86f75e7d6327e9065b48339c7e9b58f",
+    "after": "93800b286e96c21ac2dc7e141583db1fb86f75e7d6327e9065b48339c7e9b58f"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/existingLayouts.ts": {
+    "before": "c37aa304ec2084772724235b821f0618b8cf9c627f3f558e91d0bc7c3aaa45a3",
+    "after": "c37aa304ec2084772724235b821f0618b8cf9c627f3f558e91d0bc7c3aaa45a3"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/layoutStorage.ts": {
+    "before": "87599063f693c9c0e0522f16e35a8268c32f6b59b1414f8a40a9f91d322ae3d7",
+    "after": "87599063f693c9c0e0522f16e35a8268c32f6b59b1414f8a40a9f91d322ae3d7"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/objectRenderer.tsx": {
+    "before": "0a932b3096b014e9ad808f080b0fc4cd4107d65440be096fecbe5195de40d09f",
+    "after": "0a932b3096b014e9ad808f080b0fc4cd4107d65440be096fecbe5195de40d09f"
+  },
+  "src/modules/factory-monitor-2/src/components/builder/useEditorState.ts": {
+    "before": "c591dd324ad57b0fed9150ad630184fa5f34afa7d6f7f458ebdde9d1acdaa683",
+    "after": "c591dd324ad57b0fed9150ad630184fa5f34afa7d6f7f458ebdde9d1acdaa683"
+  },
+  "src/modules/factory-monitor-2/src/components/layout-v2/DispatchConfirmDialog.tsx": {
+    "before": "f3bee196281d6e785c2eddfeb324177af10d087d7f11a138f31aed19d3f1d4bb",
+    "after": "f3bee196281d6e785c2eddfeb324177af10d087d7f11a138f31aed19d3f1d4bb"
+  },
+  "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2DetailPanel.tsx": {
+    "before": "fbbb475ffb91a1db4660643a7e00ddb921f35b899f82042f4c7359a35fe3b13f",
+    "after": "fbbb475ffb91a1db4660643a7e00ddb921f35b899f82042f4c7359a35fe3b13f"
+  },
+  "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Header.tsx": {
+    "before": "586ba4aa2ff9822df8db8f6ab801ef76414aabb26c9e1b459d5280a76171dc16",
+    "after": "586ba4aa2ff9822df8db8f6ab801ef76414aabb26c9e1b459d5280a76171dc16"
+  },
+  "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Page.tsx": {
+    "before": "f02fe7372729a3f0fb0adeca1691bb0c48bdcf06a2e9351eaacb927cb3b261dd",
+    "after": "f02fe7372729a3f0fb0adeca1691bb0c48bdcf06a2e9351eaacb927cb3b261dd"
+  },
+  "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Toolbar.tsx": {
+    "before": "63b889f39598d1a074864b45862b50a1cf94db9992922095f192df657fcc0b21",
+    "after": "63b889f39598d1a074864b45862b50a1cf94db9992922095f192df657fcc0b21"
+  },
+  "src/modules/factory-monitor-2/src/components/layout-v2/SeatActions.tsx": {
+    "before": "1a7b145604254af67732c697e11cb052ac9f9c2f2eee95332a26ba59d0e08f5d",
+    "after": "1a7b145604254af67732c697e11cb052ac9f9c2f2eee95332a26ba59d0e08f5d"
+  },
+  "src/modules/factory-monitor-2/src/components/layout-v2/hostScopeBridge.ts": {
+    "before": "13e7963b851f864ed98f8accb8a2a9d86ad9be720ca6f032bc1e5a5cc533e62d",
+    "after": "13e7963b851f864ed98f8accb8a2a9d86ad9be720ca6f032bc1e5a5cc533e62d"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/ComponentGuidelines.tsx": {
+    "before": "0c659a19fe0a1bfe3d16e1a53a5ae4d5b3a244216bfc51dd7d9fe84172c796d6",
+    "after": "0c659a19fe0a1bfe3d16e1a53a5ae4d5b3a244216bfc51dd7d9fe84172c796d6"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/FactoryFloorObjects.tsx": {
+    "before": "eea7af6502530849eaedd6b8cc574636b7710b03155b53e916a8724f1fdaeb14",
+    "after": "eea7af6502530849eaedd6b8cc574636b7710b03155b53e916a8724f1fdaeb14"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/MachineGridFrame.tsx": {
+    "before": "7d47f9a83e245333db0677fc6734ff832e8bc2e1683ccc0661eaeb9b0a3f44d1",
+    "after": "7d47f9a83e245333db0677fc6734ff832e8bc2e1683ccc0661eaeb9b0a3f44d1"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/MachineGridPlayground.tsx": {
+    "before": "9f29c2461e3ac3f6a1a113fe157f9c0bd72cfb5045f120baa3ae5a00f1ee147d",
+    "after": "9f29c2461e3ac3f6a1a113fe157f9c0bd72cfb5045f120baa3ae5a00f1ee147d"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/MachinePlayground.tsx": {
+    "before": "0c31bf3c67e05cac9ba76388ea1ff2f01178f445fb4e5acdd4de9a935f143b68",
+    "after": "0c31bf3c67e05cac9ba76388ea1ff2f01178f445fb4e5acdd4de9a935f143b68"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/MachineV2.tsx": {
+    "before": "99ec8ef65d9056dd53a9e01154d206a917741fe2b15bf6849efa72d80b6ca58d",
+    "after": "99ec8ef65d9056dd53a9e01154d206a917741fe2b15bf6849efa72d80b6ca58d"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/NavigationObjects.tsx": {
+    "before": "5575f75beb0feeaef257ee6192faccb34c04b836e0ef14536c6dd828229e8ebb",
+    "after": "5575f75beb0feeaef257ee6192faccb34c04b836e0ef14536c6dd828229e8ebb"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/ObjectFrame.tsx": {
+    "before": "993bab958dc94ec9e0730ef7e316c24d320de1607a7976f5d3cfce4692a81c9d",
+    "after": "993bab958dc94ec9e0730ef7e316c24d320de1607a7976f5d3cfce4692a81c9d"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/ObjectLibraryPlayground.tsx": {
+    "before": "5b71dc8573811910b62d38461035f995c21593cc784c5e461047b8e1c26c292b",
+    "after": "5b71dc8573811910b62d38461035f995c21593cc784c5e461047b8e1c26c292b"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/PhysicalObjects.tsx": {
+    "before": "91634b4ef2c47bf84456437afb74b77981471320c5266ac2b1b0b2379b364af6",
+    "after": "91634b4ef2c47bf84456437afb74b77981471320c5266ac2b1b0b2379b364af6"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/ProductionObjects.tsx": {
+    "before": "de0ab1186f83b74d2df510edbe1bed732a4cb4f54dd610f8d5012c920f23153c",
+    "after": "de0ab1186f83b74d2df510edbe1bed732a4cb4f54dd610f8d5012c920f23153c"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/RuntimeObjects.tsx": {
+    "before": "4e203a58cca46fffa4b72d3accc1eccb6ade455f17ecb4b95c30e713d21f8ef3",
+    "after": "4e203a58cca46fffa4b72d3accc1eccb6ade455f17ecb4b95c30e713d21f8ef3"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/WorkstationBase.tsx": {
+    "before": "ec5b1c3ed1dfe72d4ee450baa314004bc9e1c768161c437c78ad2d4b1102babe",
+    "after": "ec5b1c3ed1dfe72d4ee450baa314004bc9e1c768161c437c78ad2d4b1102babe"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/WorkstationPlayground.tsx": {
+    "before": "784d84d001f7218064fbda24b38c93ddb4683c864661d955d87c80cd0aecd1e1",
+    "after": "784d84d001f7218064fbda24b38c93ddb4683c864661d955d87c80cd0aecd1e1"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/WorkstationV2.tsx": {
+    "before": "124a6791e26b968c9c2cf18893d9f784de6986d48342cb030b55c50235cc53ab",
+    "after": "124a6791e26b968c9c2cf18893d9f784de6986d48342cb030b55c50235cc53ab"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/index.ts": {
+    "before": "fcfe731ceaeacf56079b383dbb27384a368c4ed2b27cf8a1baa219a643909cfa",
+    "after": "fcfe731ceaeacf56079b383dbb27384a368c4ed2b27cf8a1baa219a643909cfa"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/machineV2Assets.ts": {
+    "before": "e81a3b46998c3953bed123f10dbfd194b63c4d0f463ff7654641f75ff96b8777",
+    "after": "e81a3b46998c3953bed123f10dbfd194b63c4d0f463ff7654641f75ff96b8777"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/playgroundSamples.ts": {
+    "before": "8896e234c9660fcd3b334c49d2a9a5eaeeee58ac07b95e23f224d15e2f6f4e0a",
+    "after": "8896e234c9660fcd3b334c49d2a9a5eaeeee58ac07b95e23f224d15e2f6f4e0a"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/renderLibraryObject.tsx": {
+    "before": "bb79bf752e704248c0ce5871f77c826e945378b57e021ce7733b651000d6b657",
+    "after": "bb79bf752e704248c0ce5871f77c826e945378b57e021ce7733b651000d6b657"
+  },
+  "src/modules/factory-monitor-2/src/components/object-library/types.ts": {
+    "before": "e8ae05cb3a40672358c5200a238f9ffcf7fa2565682b472c999d42d453251950",
+    "after": "e8ae05cb3a40672358c5200a238f9ffcf7fa2565682b472c999d42d453251950"
+  },
+  "src/modules/factory-monitor-2/src/data/actualEquipmentLabels.ts": {
+    "before": "4a467d55ccc97c7cfa34f68dfdbd3a682a13291bc10c42a84f4303925019fa1e",
+    "after": "4a467d55ccc97c7cfa34f68dfdbd3a682a13291bc10c42a84f4303925019fa1e"
+  },
+  "src/modules/factory-monitor-2/src/data/actualFloorPlans.generated.ts": {
+    "before": "3ddcdb04ca2f736ebf7ddd8547e40500867fc2263507405ac9b0650a69b7ebb3",
+    "after": "3ddcdb04ca2f736ebf7ddd8547e40500867fc2263507405ac9b0650a69b7ebb3"
+  },
+  "src/modules/factory-monitor-2/src/data/actualFloorPlans.ts": {
+    "before": "be75b158a39ad8df495acea63d68f5e134d25ee64b1643c10c2a30af647d2dd3",
+    "after": "be75b158a39ad8df495acea63d68f5e134d25ee64b1643c10c2a30af647d2dd3"
+  },
+  "src/modules/factory-monitor-2/src/data/actualMasterData.ts": {
+    "before": "b1671c8726b5f5c0d88fabedbdf2cbb11330f8a3bbcda6d37f0aeed91225c668",
+    "after": "b1671c8726b5f5c0d88fabedbdf2cbb11330f8a3bbcda6d37f0aeed91225c668"
+  },
+  "src/modules/factory-monitor-2/src/data/builderMasterData.ts": {
+    "before": "7a3d4de0808b4ab69b09107a08f3ce2a4deccdec7357f25050815d8bdef84d8f",
+    "after": "7a3d4de0808b4ab69b09107a08f3ce2a4deccdec7357f25050815d8bdef84d8f"
+  },
+  "src/modules/factory-monitor-2/src/data/compositeWorkstationData.ts": {
+    "before": "c5af7f94feec6126750eab430c20317fd5cad10be2181f0bfea05b25c4e57484",
+    "after": "c5af7f94feec6126750eab430c20317fd5cad10be2181f0bfea05b25c4e57484"
+  },
+  "src/modules/factory-monitor-2/src/data/mockFactoryData.ts": {
+    "before": "bedec7fa1daca12e41583d7728cbf847a566abd67e085cbeb06701c482becaa4",
+    "after": "bedec7fa1daca12e41583d7728cbf847a566abd67e085cbeb06701c482becaa4"
+  },
+  "src/modules/factory-monitor-2/src/data/runtimeStore.ts": {
+    "before": "bb3aa352202e17eeaf5fccbbb41130b2d636c62f3fdf43fc8877e5a249f4efc8",
+    "after": "bb3aa352202e17eeaf5fccbbb41130b2d636c62f3fdf43fc8877e5a249f4efc8"
+  },
+  "src/modules/factory-monitor-2/src/index.css": {
+    "before": "1f074df6b2597f12eec5e95c82630d4c3963e33243d565c222e2c9ba63b57a1d",
+    "after": "1f074df6b2597f12eec5e95c82630d4c3963e33243d565c222e2c9ba63b57a1d"
+  },
+  "src/modules/factory-monitor-2/src/main.tsx": {
+    "before": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3",
+    "after": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3"
+  },
+  "src/modules/factory-monitor-2/src/types/mes.ts": {
+    "before": "a2c306ed6286d932d091b028cab16b9b904c39f3806ca609eef044d006fc8a21",
+    "after": "a2c306ed6286d932d091b028cab16b9b904c39f3806ca609eef044d006fc8a21"
+  },
+  "src/modules/factory-monitor-2/src/utils/componentCapabilities.ts": {
+    "before": "a59f1d0537d1919c0f86c7931799596375d8ecf967863601c2a64795ee899ad8",
+    "after": "a59f1d0537d1919c0f86c7931799596375d8ecf967863601c2a64795ee899ad8"
+  },
+  "src/modules/factory-monitor-2/src/utils/compositeWorkstations.ts": {
+    "before": "28b14205c4c32fecac93e4176f1893ea4773f57c921a3ab951d462cc136cbc79",
+    "after": "28b14205c4c32fecac93e4176f1893ea4773f57c921a3ab951d462cc136cbc79"
+  },
+  "src/modules/factory-monitor-2/src/utils/dispatchRules.ts": {
+    "before": "258e3bc5fc5f8599c967293a0989598e96ba0a211deb7856d7e54ad3094c5d97",
+    "after": "258e3bc5fc5f8599c967293a0989598e96ba0a211deb7856d7e54ad3094c5d97"
+  },
+  "src/modules/factory-monitor-2/src/utils/displayNames.ts": {
+    "before": "781cc334ccef97eb5b7a7ee9b6a6b8591deb8979c9deeb75ad78998144c1c2e7",
+    "after": "781cc334ccef97eb5b7a7ee9b6a6b8591deb8979c9deeb75ad78998144c1c2e7"
+  },
+  "src/modules/factory-monitor-2/src/utils/functionalWorkstations.ts": {
+    "before": "6202a74929f125c30088dd43979c64b980fcb80d46a19f7695f0ffb70c950b62",
+    "after": "6202a74929f125c30088dd43979c64b980fcb80d46a19f7695f0ffb70c950b62"
+  },
+  "src/modules/factory-monitor-2/src/utils/layoutRestoration.ts": {
+    "before": "900161734f35959a2dc6ac3584eed72a57fd50bbab5c8a2dffdd1df2941ef8be",
+    "after": "900161734f35959a2dc6ac3584eed72a57fd50bbab5c8a2dffdd1df2941ef8be"
+  },
+  "src/modules/factory-monitor-2/src/utils/machineComponent.ts": {
+    "before": "623ac351b9e57dc96e55c188a1880712cbd9187b8043465279d314d46446ff04",
+    "after": "623ac351b9e57dc96e55c188a1880712cbd9187b8043465279d314d46446ff04"
+  },
+  "src/modules/factory-monitor-2/src/utils/machineGrid.ts": {
+    "before": "43acaaf48384455e39090ec4c452cd11597a883cc289dbf2a8560cef28af646a",
+    "after": "43acaaf48384455e39090ec4c452cd11597a883cc289dbf2a8560cef28af646a"
+  },
+  "src/modules/factory-monitor-2/src/utils/machineTypes.ts": {
+    "before": "1e81f3bf901f890f35f636b5ded65e2a2facd1d522151767905abc29e45d955d",
+    "after": "1e81f3bf901f890f35f636b5ded65e2a2facd1d522151767905abc29e45d955d"
+  },
+  "src/modules/factory-monitor-2/src/utils/navigation.ts": {
+    "before": "809d995229886fe79af34c603a9f9de1c10dc96f30f79457961eb1b32da15aab",
+    "after": "809d995229886fe79af34c603a9f9de1c10dc96f30f79457961eb1b32da15aab"
+  },
+  "src/modules/factory-monitor-2/src/utils/specialWorkstations.ts": {
+    "before": "eb5682f0d5778a8c69198aa1830ee11b4755bb04c72d07fec98c4017fcf62fbe",
+    "after": "eb5682f0d5778a8c69198aa1830ee11b4755bb04c72d07fec98c4017fcf62fbe"
+  },
+  "src/modules/factory-monitor-2/src/utils/vietnameseSearch.ts": {
+    "before": "1328f6740fe575bbf3a64a9af2d7b4e897045e816a712b1f3c6f0bc1bba8e2f0",
+    "after": "1328f6740fe575bbf3a64a9af2d7b4e897045e816a712b1f3c6f0bc1bba8e2f0"
+  },
+  "src/modules/factory-monitor-2/src/utils/workstationExecution.ts": {
+    "before": "38600b2f8ccfbeccee19ef8a4412ac1a7d85da3851948dddeaf0c1cb08afed5b",
+    "after": "38600b2f8ccfbeccee19ef8a4412ac1a7d85da3851948dddeaf0c1cb08afed5b"
+  },
+  "src/modules/factory-monitor-2/src/utils/workstationRegistry.ts": {
+    "before": "ce510fe59aeb737aee8ce47d1c10a569e8f2c40bc71d57a8b4a9f466b520159e",
+    "after": "ce510fe59aeb737aee8ce47d1c10a569e8f2c40bc71d57a8b4a9f466b520159e"
+  },
+  "src/modules/factory-monitor-2/src/utils/workstationSeats.ts": {
+    "before": "36dce194341483a0015234e256082fa0b5ace0f34b4d49e3290a6f04959351ee",
+    "after": "36dce194341483a0015234e256082fa0b5ace0f34b4d49e3290a6f04959351ee"
+  },
+  "src/modules/factory-monitor-2/tsconfig.json": {
+    "before": "cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a",
+    "after": "cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a"
+  },
+  "src/modules/factory-monitor-2/vite.config.ts": {
+    "before": "5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d",
+    "after": "5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d"
+  },
+  "src/modules/factory-monitor-data.js": {
+    "before": "7f3c8f15a738f96be56bf8a81582ffb4c4b7cf65db6a9b0576c8d3def2d07135",
+    "after": "7f3c8f15a738f96be56bf8a81582ffb4c4b7cf65db6a9b0576c8d3def2d07135"
+  },
+  "src/modules/factory-monitor-page.js": {
+    "before": "029d9b1a164093208b767f2bd0239a5ddbde4e52471fc24bad18fa1534d347f7",
+    "after": "029d9b1a164093208b767f2bd0239a5ddbde4e52471fc24bad18fa1534d347f7"
+  },
+  "src/modules/factory-monitor.css": {
+    "before": "cedd8624b63d0dd53c9d5ecf8798aea629137147b9094a8764bf71c0f84d480c",
+    "after": "cedd8624b63d0dd53c9d5ecf8798aea629137147b9094a8764bf71c0f84d480c"
+  },
+  "src/modules/manufacturing-execution.js": {
+    "before": "d09d95aefb5c39feab77ce4d4ca5fb37f4bf7a336ac35cd8c8fcc573affdef4f",
+    "after": "d09d95aefb5c39feab77ce4d4ca5fb37f4bf7a336ac35cd8c8fcc573affdef4f"
+  },
+  "src/modules/playground-data.js": {
+    "before": "95004f8df0bdc794205472319df9018433cb21b4d1e8f0be696e968527a65faa",
+    "after": "95004f8df0bdc794205472319df9018433cb21b4d1e8f0be696e968527a65faa"
+  },
+  "src/modules/playground-page.js": {
+    "before": "fb194148039d0d7bcf95989d3df804e227030ba5d600c96119e52594763d8a7a",
+    "after": "fb194148039d0d7bcf95989d3df804e227030ba5d600c96119e52594763d8a7a"
+  },
+  "src/modules/print-rejections-page.js": {
+    "before": "36b198ad181e3f209a03474b8f6f6d5d7a768045200fa90b687cef857ca70f87",
+    "after": "36b198ad181e3f209a03474b8f6f6d5d7a768045200fa90b687cef857ca70f87"
+  },
+  "src/modules/returns-page.js": {
+    "before": "2cf3c0c1f06f79efeeab6afdf00378344a8730be45036088b0c1b9d97efba295",
+    "after": "2cf3c0c1f06f79efeeab6afdf00378344a8730be45036088b0c1b9d97efba295"
+  },
+  "src/shared-barcode-preview.css": {
+    "before": "fa6974f5614b1c5243996978ca7f388389ffb74e0639083f980c299e503625fd",
+    "after": "fa6974f5614b1c5243996978ca7f388389ffb74e0639083f980c299e503625fd"
+  },
+  "src/shared-barcode-preview.js": {
+    "before": "42f4b25c3dbfca5b4672bd0b8c5ab50f2e13e41a2039317dc3f8af19b1c7b242",
+    "after": "42f4b25c3dbfca5b4672bd0b8c5ab50f2e13e41a2039317dc3f8af19b1c7b242"
+  },
+  "src/shared-data-page.css": {
+    "before": "de82986f01c98f147d51bbcd0861fe73fb378e24db191ca4b6d8ca8c2183051a",
+    "after": "de82986f01c98f147d51bbcd0861fe73fb378e24db191ca4b6d8ca8c2183051a"
+  },
+  "src/shared-data-page.js": {
+    "before": "ce3b782a297608e5fb80dff4321d1c25b0572e738e20a97e15efd1b0284e0863",
+    "after": "ce3b782a297608e5fb80dff4321d1c25b0572e738e20a97e15efd1b0284e0863"
+  },
+  "src/shared-header.js": {
+    "before": "b4cb2f8657ac274e29c6b08b79ea00d15b1aed1e604e1db4adda32074950dd61",
+    "after": "b4cb2f8657ac274e29c6b08b79ea00d15b1aed1e604e1db4adda32074950dd61"
+  },
+  "src/shared-image-preview.css": {
+    "before": "37d2b0d92995cdc2f5f164a0e9d4377bae5c5ec12b11fc04ec93f30a475446c4",
+    "after": "37d2b0d92995cdc2f5f164a0e9d4377bae5c5ec12b11fc04ec93f30a475446c4"
+  },
+  "src/shared-image-preview.js": {
+    "before": "1c541ebd86223c7fb8281543501f97e6292b7fa30e87b9a7389d2338ae848385",
+    "after": "1c541ebd86223c7fb8281543501f97e6292b7fa30e87b9a7389d2338ae848385"
+  },
+  "src/shared-modal-portal.css": {
+    "before": "176575025df916b22a3b729691c6f0e5bcb3b6f427018bfcb911885cce06fc2b",
+    "after": "176575025df916b22a3b729691c6f0e5bcb3b6f427018bfcb911885cce06fc2b"
+  },
+  "src/shared-modal-portal.js": {
+    "before": "4f8c84648afb26993280c0368f437909010e7916f87bd9781c58ddcb12f5e908",
+    "after": "4f8c84648afb26993280c0368f437909010e7916f87bd9781c58ddcb12f5e908"
+  },
+  "src/shared-person.js": {
+    "before": "fbfc26fe1d93ff3db15d5957d92f966752b3adb3f1e95d70ac48a0ab15b640e8",
+    "after": "fbfc26fe1d93ff3db15d5957d92f966752b3adb3f1e95d70ac48a0ab15b640e8"
+  },
+  "src/shared-sidebar.js": {
+    "before": "0dcccbf1fdc1f13243b7b889ff9de1c870929d7d4bad624ad4ce8101db633704",
+    "after": "544d0ad693f82cae8bb206cd5b4b1f494c396949b5f354c55f2196f48da7084f"
+  },
+  "src/shell.css": {
+    "before": "e67e12a5ddd306fb66e2bedd3ea82bfc8c2456964fab4154aa0b0d81aa320fa0",
+    "after": "e67e12a5ddd306fb66e2bedd3ea82bfc8c2456964fab4154aa0b0d81aa320fa0"
+  },
+  "src/shell.js": {
+    "before": "d7a17e2a4626d4ac921124872e7ca364e411b54b50891fc66f057704bc80990d",
+    "after": "d7a17e2a4626d4ac921124872e7ca364e411b54b50891fc66f057704bc80990d"
+  },
+  "src/vendor/BWIP-LICENSE": {
+    "before": "f89c29e6307926fe3048b15d54504a4edb9011bd3bbb9f463c401556baec4cc6",
+    "after": "f89c29e6307926fe3048b15d54504a4edb9011bd3bbb9f463c401556baec4cc6"
+  },
+  "src/vendor/README.md": {
+    "before": "4259a64e2d99cbe8edd2a1dd8daf7fba9cbfe40ba2b6afe123946295509438c0",
+    "after": "4259a64e2d99cbe8edd2a1dd8daf7fba9cbfe40ba2b6afe123946295509438c0"
+  },
+  "src/vendor/bwip-js-min.js": {
+    "before": "fcebb451031fddc0d72aedaaf1476012f591b4dbcb79812122dc177bbf94311b",
+    "after": "fcebb451031fddc0d72aedaaf1476012f591b4dbcb79812122dc177bbf94311b"
+  }
+}

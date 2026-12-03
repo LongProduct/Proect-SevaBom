@@ -1,0 +1,6 @@
+PASS Full viewport drawer, square corners, unchanged 604px width and 4 columns
+PASS Only body scrolls; header and footer remain fixed
+PASS Backdrop blocks background scroll and close animates before hiding
+PASS Slide-in uses transform and synchronized backdrop fade; no search autofocus
+PASS Backdrop click and module selection use slide-out; state survives roundtrip
+PASS Tablet viewport, reduced motion, and no JavaScript errors

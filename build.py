@@ -1,5 +1,5 @@
 from pathlib import Path
-import re,base64,mimetypes,json
+import re,base64,mimetypes,json,hashlib
 root=Path(__file__).resolve().parent
 original=(root/'backups/figma-v1/index.html').read_text()
 header=re.search(r'<header.*?</header>',original,re.S).group()
@@ -39,6 +39,16 @@ assert grid_source.count(bootstrap)==1, 'Grid bootstrap changed; review page ini
 grid_source=grid_source.replace(bootstrap, '})();')
 js="const PRODUCT="+repr(assets['assets/29978-21861-1bd11.png'])+";\nconst AVATAR="+repr(assets['assets/29978-21861-11360.png'])+";\n"+(root/'src/shared-person.js').read_text()+'\n'+grid_source
 js+='\nconst SEVAGO_GRID_TEMPLATE='+json.dumps(grid_template)+';\n'+(root/'src/grid-host.js').read_text()+'\n'+(root/'src/vendor/bwip-js-min.js').read_text()+'\n'+(root/'src/shared-modal-portal.js').read_text()+'\n'+(root/'src/shared-image-preview.js').read_text()+'\n'+(root/'src/shared-barcode-preview.js').read_text()+'\n';
+# Shared generic icons: one official self-hosted Rounded subset, offline in both artifacts.
+icon_registry=json.loads((root/'src/shared-icon-registry.json').read_text())
+icon_manifest=json.loads((root/'assets/fonts/material-symbols-rounded/manifest.json').read_text())
+icon_font=root/'assets/fonts/material-symbols-rounded/material-symbols-rounded.woff2'
+assert hashlib.sha256(icon_font.read_bytes()).hexdigest()==icon_manifest['sha256'], 'Icon font hash changed; run the explicit update workflow.'
+assert set(icon_registry['aliases'].values())==set(icon_manifest['glyphs']), 'Icon registry/font subset mismatch; run scripts/update-material-symbols.py.'
+assert set(icon_registry['sidebar'].values())<=set(icon_registry['aliases']), 'Unknown Sidebar icon alias.'
+assert all(key not in icon_manifest['glyphs'] or key==name for key,name in icon_registry['aliases'].items()), 'An icon alias shadows a canonical Material Symbols name.'
+js+='\n/* Material Symbols Rounded — Google, Apache-2.0. Full redistribution license:\n'+(root/'assets/fonts/material-symbols-rounded/LICENSE').read_text().replace('*/','* /')+'\n*/\n'
+js+='\nconst SEVAGO_ICON_DATA='+json.dumps({**icon_registry,'glyphs':icon_manifest['glyphs']})+';\nconst SEVAGO_ICON_FONT_URL='+json.dumps(assets[str(icon_font.relative_to(root))])+';\n'+(root/'src/shared-icon.js').read_text()+'\n'
 js+='\nconst SHELL_ASSETS='+json.dumps({('v2-'+p.stem if p.parent.name=='v2' else p.stem):assets[str(p.relative_to(root))] for p in (root/'assets/launcher').rglob('*.svg')})+';\n'+(root/'src/application-icons.js').read_text()+'\n'+(root/'src/shared-header.js').read_text()+'\n'+(root/'src/shared-data-page.js').read_text()+'\n'+(root/'src/shared-sidebar.js').read_text()+'\n'
 # Factory Monitor 2 bundle is served as a static file (src/modules/factory-monitor-2-bundle.html).
 # Not embedded in the standalone HTML; the page requires HTTP server mode.

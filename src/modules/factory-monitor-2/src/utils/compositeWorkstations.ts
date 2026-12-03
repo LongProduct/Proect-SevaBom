@@ -1,6 +1,6 @@
 import type { CanvasObject, LayoutDocument } from '../components/builder/builderTypes';
 import type { Seat } from '../types/mes';
-import { anchorFromWorld, compositeGeometry, compositeKind, compositeParameters, isComposite, worldFromAnchor, type CompositeParameters,isSpecialComposite,specialParameters } from './workstationRegistry';
+import { anchorFromWorld, compositeGeometry, compositeKind, compositeParameters, isComposite, worldFromAnchor, type CompositeParameters,isSpecialComposite,specialParameters,managementAnchors } from './workstationRegistry';
 import {configureSpecialObject} from './specialWorkstations';
 import { workstationSeatIds } from './functionalWorkstations';
 
@@ -92,6 +92,7 @@ export function updateCompositeGeometry(previous:LayoutDocument,updates:(Partial
 export function compositeBounds(parent:CanvasObject,objects:CanvasObject[]) {
   const r=parent.rotation*Math.PI/180,cx=parent.x+parent.w/2,cy=parent.y+parent.h/2;
   const points=[[-parent.w/2,-parent.h/2],[parent.w/2,-parent.h/2],[parent.w/2,parent.h/2],[-parent.w/2,parent.h/2]].map(([x,y])=>({x:cx+x*Math.cos(r)-y*Math.sin(r),y:cy+x*Math.sin(r)+y*Math.cos(r)}));
-  const boxes=[...points.map(p=>({...p,w:0,h:0})),...objects.filter(o=>o.parentId===parent.id&&!o.hidden)];
+  // Supervisor desk User Anchors belong to the desk: selection bounds include them.
+  const boxes=[...points.map(p=>({...p,w:0,h:0})),...objects.filter(o=>o.parentId===parent.id&&!o.hidden),...managementAnchors(parent).map(a=>({...worldFromAnchor(parent,a),w:44,h:44}))];
   const x=Math.min(...boxes.map(o=>o.x)),y=Math.min(...boxes.map(o=>o.y));return {x,y,w:Math.max(...boxes.map(o=>o.x+o.w))-x,h:Math.max(...boxes.map(o=>o.y+o.h))-y};
 }

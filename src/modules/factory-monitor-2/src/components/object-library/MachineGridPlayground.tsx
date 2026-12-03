@@ -111,7 +111,7 @@ export const MachineGridPlayground: React.FC = () => {
     <section className="space-y-3" data-testid="machine-grid-playground">
       <div>
         <h2 className="text-sm font-display font-semibold text-slate-900">Flexible Machine Grid V3.1</h2>
-        <p className="text-[11px] text-slate-500">Tạo cấu trúc ô trước, sau đó đặt từng loại máy (24 Machine Assets đã duyệt) vào ô. Mỗi máy là đối tượng độc lập: ON/OFF, motion, người vận hành và Bag riêng. Dữ liệu runtime ở đây là mock, không ảnh hưởng dữ liệu thật.</p>
+        <p className="text-[11px] text-slate-500">Tạo cấu trúc ô trước, sau đó đặt từng loại máy ({MACHINE_ELEMENT_TYPES.length} Machine Assets đã duyệt) vào ô. Mỗi máy là đối tượng độc lập: ON/OFF, motion, người vận hành và Bag riêng. Dữ liệu runtime ở đây là mock, không ảnh hưởng dữ liệu thật.</p>
       </div>
       <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-3">
         <div className="space-y-2 p-3 rounded-md border border-slate-200 bg-white text-[11px]">
@@ -230,7 +230,7 @@ export const MachineGridPlayground: React.FC = () => {
           })()}
 
           <div className="space-y-1">
-            <div className="text-[11px] font-semibold text-slate-700">24 Machine Assets · kéo vào ô hoặc click để gán vào ô đang chọn</div>
+            <div className="text-[11px] font-semibold text-slate-700">{MACHINE_ELEMENT_TYPES.length} Machine Assets · kéo vào ô hoặc click để gán vào ô đang chọn</div>
             <div className="grid grid-cols-4 sm:grid-cols-6 xl:grid-cols-8 gap-1">
               {MACHINE_ELEMENT_TYPES.map((t) => (
                 <button key={t} type="button" draggable data-grid-palette={t} title={MACHINE_SHORT_NAME[t]}

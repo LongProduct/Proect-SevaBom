@@ -274,3 +274,26 @@ Runner and fresh results: `tests/person-cell.cjs`, `tests/person-cell-results.js
 Developer handoff: `docs/handoff/SEVAGO_Master_Table_Handoff.html` has matching Person
 rules/checklist entries and embeds the newly built current app. Existing Dev tick
 state remains identity-keyed; newly added checklist entries start unchecked.
+
+## SUMMARY-ROW — Shared Summary Row / 2026-12-03
+
+Audit: no Summary / total row existed in the shared engine; only unused legacy config keys
+`aggregate` / `scope` (never rendered) and group-row counts. Implemented once in
+`src/grid.js` + `src/grid.css`; no second table, no page-specific logic.
+
+| Check | Status |
+| --- | --- |
+| `showSummary` default false; `summary` alone / Number columns never show it; existing pages unchanged (no tfoot / class / space) | PASS |
+| `<tfoot>` under body, above Pagination; 36px; `#E4EEEC`; 600 | PASS |
+| Cells keyed by Column ID; aligned with header after resize / reorder / hide / pin / virtual columns | PASS |
+| No checkbox, row number, actions; not selectable / copyable; keyboard stays on records | PASS |
+| SUM / COUNT / AVG / MIN / MAX / Custom / None; no implicit numeric sum | PASS |
+| Scope Page / Filtered / All stated in label and titles | PASS |
+| Partial (server-side) data: provider aggregate only, else `—` | PASS |
+| Filter, Search, Group By, Pagination, Manual Refresh recompute | PASS |
+| Sticky Bottom; last record not hidden; focused row scrolled above | PASS |
+| Empty / Loading readable above the state message | PASS |
+| Master Table Demo → Table Features → Summary Row with Demo Controls (Show default OFF / Sticky / Label / Summary Columns / Aggregation / Scope / Empty-Loading); 5 primary tabs unchanged | PASS |
+| OFF removes the row with no leftover space (−36px exactly) | PASS |
+
+Evidence: `tests/summary-row.cjs` → `tests/summary-row-results.json`.
