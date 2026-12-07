@@ -26,6 +26,24 @@ SHARED_COMPONENTS.md. Regression entry point: `tests/adaptive-width.cjs`, follow
 the existing matrix in MASTER_LAYOUT.md. Verify actual rendered heights and alignment,
 not only CSS declarations. These rules are mandatory for future modules/pages.
 
+## Compact Table Popover Header (Update 25)
+
+Advanced Filter, Sort, Group, Column Management, Conditional Formatting and Export
+use a 38px header with `16px 16px 0` padding. The 12px title uses weight 500 and
+#667085. The header has no divider or close button. Body horizontal padding is
+16px, footer padding is 8px and standard form controls remain 32px.
+
+Click outside or press Escape to dismiss. Existing Apply, Cancel and draft behavior
+continues to govern each popover. This layout is scoped to those six table popovers.
+
+## Shared Application Menu (Update 23)
+
+- Each tile displays the existing application icon and name in the existing four-column grid.
+- App names wrap with the existing typography. Icons and the first line of names align
+  across each row. Row height follows the tallest tile in that row.
+- The application registry retains Vietnamese descriptions for accent-insensitive search
+  by name or description. Grouping, ordering, navigation and permissions are unchanged.
+
 ## Header and whole-column selection
 
 | Interaction | Result |
@@ -195,48 +213,22 @@ Browser acceptance is recorded in `tests/adaptive-multi-tags-results.json`: empt
 fill, typed preview/internal scroll, full copy, pins, selection, formatting, Views
 and virtualization. No page-specific CSS or renderer is introduced.
 
-## Image Modal / Backdrop — 2026-11-30
+## Shared Image Viewer (Update 24)
 
-Shared image preview is in the outer Document's native modal top layer, never in a
-table iframe or clipping wrapper. Backdrop: fixed inset 0, entire browser viewport,
-rgba(0,0,0,.45) fallback, no blur. It covers header/sidebar/title/tabs/footer and
-blocks background input. Gallery is viewport-centered at 800×640px with 48px viewport margins, a fixed
-Header/Stage/Footer structure, and object-fit contain; no distorted images.
+- One centered native dialog at 900 × 740px, capped to the viewport minus 32px.
+  Header and toolbar are 48px. Controls are 32px with 16px icons, tooltips and
+  accessible labels. Gaps and corner radius are 8px. The stage is #F1F3F5.
+- Fit to View preserves aspect ratio and never upscales by default. Actual Size
+  is 100%. Manual zoom ranges from 10% to 800%. Pan and 90° rotation are display-only.
+  The stage supports wheel zoom, double-click fit/zoom, pointer drag and touch pinch.
+- The header shows original pixel dimensions and the footer shows the file name. Multi-image sessions add
+  endpoint-aware arrows, the current count and a horizontally scrolling 48px thumbnail
+  strip with a 2px Primary active border. Navigation resets the transform.
+- Left/Right navigates, +/− zooms, and 0 fits. Escape exits fullscreen before closing.
+  Close and backdrop also dismiss the viewer. The portal restores cell focus and scroll.
+- Loading uses the Update 19 circular spinner. Failed images use a placeholder and
+  Retry. Empty cells do not open. Download is visible only when the caller grants it.
 
-Single image: no arrows or 1/1 count. Multiple images: previous/next, live current
-count and keyboard arrows. X/backdrop/Escape close. Loading/error states are
-read-only. Closing restores focus to the source cell and preserves table state and
-scroll. Fade backdrop and fade + .98→1 modal scale use 180ms; reduced motion disables
-animation. Generic modal/Popover styles, grid density and column widths are unchanged.
-
-Playground fixtures cover square 480×480, landscape 640×360, portrait 320×480,
-single/multiple/empty and invalid image data. Photos are local embedded assets, not
-Production records or live external requests.
-
-## Fixed Modal Layout – Fixed Image Stage – Adaptive Image Content
-
-This standard supersedes natural-image-driven modal sizing:
-
-- Shared modal: width 800px, height 640px; max width `calc(100vw - 48px)`, max
-  height `calc(100dvh - 48px)`, fixed viewport centering, overflow hidden.
-- Header and Footer: 64px each, reserved regardless of image state/count.
-- Stage: fills remaining grid space, neutral background, centered image, no scroll.
-- Image: width/height 100% of the stage content box, object-fit contain,
-  object-position center. Intrinsic image dimensions never determine modal geometry.
-- Single image: navigation hidden, footer and stage dimensions unchanged.
-- Gallery: fixed navigation tracks and counter width; no wrapping at first/last.
-  Disable Previous/Next at the corresponding endpoint, retain keyboard focus inside.
-- Loading/Error: fixed stage overlay, no shrinking/reflow, remaining images reachable.
-- Navigation never animates modal width/height or reopens it. Existing 180ms modal
-  open/close animation is unchanged; no image fade is required.
-
-Acceptance: `tests/fixed-image-modal.cjs` measures exact modal/header/stage/footer/
-close/navigation rectangles across 1:1, 16:9, 4:3, 2:3, 9:16, panorama, low/high
-resolution fixtures; checks rapid navigation and endpoints; holds Loading and
-Error; checks widths 1440/1100/650/375px and viewport bounds without scrollbars.
-`tests/global-image-preview.cjs` retains real-photo and full-backdrop interaction
-regression. Fixture SVGs in the new tests are temporary geometry probes, not changes
-to Playground photography or business records.
 
 ## Barcode / QR — Compact Cell, Stable Scannable Preview
 

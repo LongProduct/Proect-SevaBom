@@ -22,9 +22,6 @@ body[data-active-module]:not([data-active-module="recruitment"])>#selection-tool
 .sevago-launcher .sl-app[aria-current="page"]{background:#eef6f4;border-color:#c6ded8}
 .sevago-launcher .sl-app:focus-visible{outline:2px solid #316BFF;outline-offset:-2px}
 .sevago-launcher .sl-app strong{white-space:normal;font-size:14px;line-height:21px;font-weight:600;overflow-wrap:anywhere}
-.sevago-launcher .sl-app span{font-size:10px;line-height:15px;font-weight:500;overflow-wrap:anywhere}
-.sevago-launcher .sl-app .sl-caption{white-space:normal;display:flex;flex-direction:column;gap:2px}
-.sevago-launcher .sl-app small{font-size:9px;line-height:14px;color:#737676;font-weight:400}
 .sevago-launcher .sl-footer{background:#fff;padding:16px 24px;border-top:1px solid #e2e2e2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;font-size:12px;line-height:20px;color:#262727}
 .sevago-launcher .sl-help{color:#175cd3;font-size:12px;padding:0;background:none}
 .sevago-launcher .sl-empty{padding:40px 8px;color:#737676;font-size:14px;text-align:center}

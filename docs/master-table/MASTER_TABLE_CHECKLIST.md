@@ -150,6 +150,21 @@ tag and Playground suites run against the default Playground page. Backup:
 `/tmp/sevago-before-adaptive-tags.tgz`. Generated standalone outputs rebuilt and
 byte-identical. No module data/schema/page-specific renderer or CSS was changed.
 
+## IMAGE-VIEWER — Update 24
+
+- [x] 900 × 740px desktop modal with responsive bounds and 48px header/toolbar.
+- [x] Single square, landscape and portrait fit without clipping or geometry changes.
+- [x] Multi-image thumbnails, overflow scroll, counter, keyboard and disabled endpoints.
+- [x] Fit, Actual Size, Reset, zoom limits, cursor zoom, double click, rotate, pan and pinch.
+- [x] Fullscreen exit, backdrop, close, scroll lock and source-cell state restoration.
+- [x] Loading, Retry, broken and empty images, original download and Viewer permission.
+- [x] 36px grid rows, +N and module suspend regression.
+
+Verify in Component → Master Table Demo → Cell Types → Image Viewer, then
+Image Viewer · Viewer. Fresh Chrome coverage: `tests/image-viewer-update24.cjs` 7/7 scenario groups,
+Fixed Image Modal 5/5, Global Image Preview 7/7, Barcode Preview 7/7 and Smart Cell
+Preview 11/11. Touch tests use Chrome touch emulation.
+
 ## IMAGE-GLOBAL-PREVIEW — 2026-11-30
 
 Global shared image/gallery portal replaces iframe-local image dialogs. Verify:

@@ -1,5 +1,25 @@
 # Changelog
 
+## Compact Table Popover Header — Update 25, 2026-12-08
+
+- Advanced Filter, Sort, Group, Column Management, Conditional Formatting and Export
+  share a 38px header with a muted 12px title. Click outside or press Escape to close.
+- Standardized horizontal body padding at 16px and footer padding at 8px.
+
+## Shared Image Viewer — Update 24, 2026-12-08
+
+- The shared 900 × 740px image viewer adds zoom, actual size, fit, pan, rotation,
+  reset, fullscreen, original download and image metadata.
+- Galleries add scrollable thumbnails and reset their display transform on navigation.
+  Loading uses the shared spinner. Broken images offer Retry, and Viewer hides Download.
+- Added Image Viewer and Image Viewer · Viewer scenarios to Master Table Demo.
+
+## Shared Application Menu — Update 23, 2026-12-08
+
+- App tiles display the existing icon and name. Rows size to their tallest tile,
+  with icons and names aligned when names wrap.
+- Accent-insensitive search still matches Vietnamese descriptions from the registry.
+
 ## Shared Table Search — Update 21, 2026-12-07
 
 - Search shows only matching records, on all pages, together (AND) with Column and Advanced Filters. It no longer only highlights; the "Lọc kết quả" option and the Previous / Next buttons are removed.

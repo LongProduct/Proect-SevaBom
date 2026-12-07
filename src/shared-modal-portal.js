@@ -23,7 +23,7 @@ window.SEVAGO_MODAL_PORTAL=(()=>{
  let backdropDown=false;const outside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
  dialog.addEventListener('pointerdown',e=>backdropDown=e.target===dialog&&outside(e));
  dialog.addEventListener('click',e=>{if(e.target.closest('[data-modal-close]'))close();else if(backdropDown&&e.target===dialog&&outside(e))close();backdropDown=false;});
- dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();close();}else onKeyDown?.(e);});
+ dialog.addEventListener('keydown',e=>{e.stopPropagation();onKeyDown?.(e);if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();close();}});
  const controller=Object.freeze({element:dialog,close,closeForDocument(owner){if(session?.owner===owner)close(true);},open({sourceCell}){
   active?.close(true);const owner=sourceCell?.ownerDocument,scroll=owner?.querySelector('#table-scroll'),blockScroll=e=>e.preventDefault();
   session={sourceCell,sourceId:sourceCell?.id,owner,scroll,scrollTop:scroll?.scrollTop,scrollLeft:scroll?.scrollLeft,htmlOverflow:document.documentElement.style.overflow,bodyOverflow:document.body.style.overflow,blockScroll};

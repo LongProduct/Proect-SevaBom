@@ -24,7 +24,7 @@ def batch(group,prefix,items,source='src/grid.js'):
 batch('Layout & Shell','SHELL',[
 ('Global Header','Giữ header, logo, tên ứng dụng và các controls hiện tại.','Header 56px; nội dung không thay khi chuyển tab bàn giao.'),
 ('Application Icon & Title','Component dùng gear tím; tên Component trên header.','Cùng asset registry với App Launcher; icon slot 32px, title actual 16px/600.'),
-('App Launcher','Mở menu ứng dụng hiện có, search tên/mô tả.','Drawer 604px max viewport; 4 columns; ESC/outside đóng; giữ registry.'),
+('App Launcher','Mở menu ứng dụng hiện có, search tên/mô tả.','Drawer 604px max viewport; 4 cột; ô chỉ hiển thị icon và tên; ESC/outside đóng; giữ registry.'),
 ('Application search','Tìm Component và tên ứng dụng có/không dấu.','Accent-insensitive; name + description; count tự tính; empty state rõ.'),
 ('Notification / Profile','Controls hiện tại mở thông báo môi trường demo.','Không phải notification service hoặc authorization backend.'),
 ('Sidebar / active page','Sidebar Component chỉ có Master Table Demo.','Giữ active menu và label; không di chuyển page nghiệp vụ khác.'),
@@ -91,7 +91,7 @@ batch('Advanced Filter','FILTER',[
 ('Searchable field picker','Tìm field bằng tên trong selector.','Keyboard arrows/Enter/ESC; không đổi Search state của table.'),
 ('Typed input / validation','Number/date/bounds/single/multi-select/boolean đúng kiểu.','Không dùng text cho mọi type; invalid value/range disable Apply và giải thích.'),
 ('Filter count / indicators','Count mọi leaf conditions và quick status/date.','Applied count, header dot, source rows/record count và pagination đồng bộ.'),
-('Popover geometry','Neo Filter, adapt640/680/700/720, clamp/flip viewport.','Only body scroll; header/footer stable; controls32; field184/operator112 desktop.')])
+('Popover geometry','Neo Filter, adapt640/680/700/720, clamp/flip viewport.','Six shared table popovers: header38 / 16px 16px 0 / 12px 500 #667085; body horizontal16, footer8, controls32. Outside click / Escape; no header divider or X.')])
 batch('Sort & Group','QUERY',[
 ('Sort priority reorder','Drag item trong sort popover.','No duplicate fields; first item highest priority; không thêm header handle.'),
 ('Typed / stable / null sort','Number/date/customOrder/customComparator thực tế.','Null/empty cuối; ties giữ stable source order; không mutation original source.'),
@@ -121,7 +121,7 @@ batch('Preview / Media','MEDIA',[
 ('Preview wrap/internal scroll','Giữ newline, break long string, typed full tags/refs.','Vertical overflow auto, horizontal hidden, overscroll contain; row vẫn36.'),
 ('Preview reposition / dismiss','Resize/sidebar/scroll/pin/hide/source removed.','Source visible: recompute; occluded: close; outside/ESC/range/column drag close.'),
 ('Multi-tag count','Đo actual chip widths/gaps/+N, preserve order.','Không limit1/2/3; reserve badge; N=total−visible; omit+0; long first ellipsis.'),
-('Image fixed stage','Ảnh vuông/ngang/dọc/loading/error cùng frame.','800×640 cap viewport−48; header/footer64; contain; no layout shift.'),
+('Image fixed stage','Ảnh vuông/ngang/dọc/loading/error cùng frame.','900×740 cap viewport−32; header/toolbar48; fit by default; zoom 10–800%, pan, rotate, reset, fullscreen, original download by permission.'),
 ('Image single vs gallery','Một ảnh ẩn nav/count; nhiều ảnh Prev/Next/arrows.','Clamp endpoints; giữ modal/stage/header/footer; current counter đúng.'),
 ('Modal lifecycle','Full viewport backdrop, ESC/X/outside, scroll lock.','Focus/scroll/active state khôi phục; reduced-motion; one active portal.'),
 ('Barcode / QR actual SVG','Encoder bwip-js offline theo raw value/schema.','Black/white, quiet zone, no arbitrary stretch; invalid/unfittable rõ.'),

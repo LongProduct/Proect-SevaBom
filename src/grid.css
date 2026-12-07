@@ -263,3 +263,15 @@ body:has(main.detail-open) .floating-selection{display:none!important}
 .sevago-loading-slot{box-sizing:border-box;position:absolute;inset:0;z-index:5;padding:84px 8px 48px}.sevago-loading-slot[tabindex]{cursor:pointer}
 @keyframes sevago-loading-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.sevago-spinner{animation:none}}
+
+/* Compact header for the shared table configuration popovers. */
+.popover-compact > .popover-head {
+ box-sizing:border-box;height:38px;padding:16px 16px 0;border-bottom:0;
+}
+.popover-compact > .popover-head > strong {font-size:12px;font-weight:500;color:#667085}
+.popover-compact > .popover-content {padding-inline:16px}
+.popover-compact > .popover-content > .panel-actions {
+ margin-inline:-16px;margin-bottom:-12px;padding:8px;
+}
+.popover-compact > :is(.filter-footer,.rule-manager-footer) {padding:8px}
+.popover-compact.rule-manager > .popover-head > .rule-smart {align-self:flex-end}

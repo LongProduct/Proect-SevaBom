@@ -621,54 +621,34 @@ copy remain owned by the existing shared engine. Copy reads complete source valu
 Regression: `node tests/adaptive-multi-tags.cjs` (Chrome, Playground instance;
 independent temporary test data, no production or module fixture modification).
 
-## Global Image Preview / Gallery — 2026-11-30
+## Compact Table Popover Header — Update 25
 
-`SEVAGO_IMAGE_PREVIEW` is one shared top-document native `<dialog>` portal, using
-the same top-layer pattern as existing shell dialogs. Image/Multiple Images cells
-only delegate to `open({images, sourceCell, title})`. No table/query/selection
-algorithm or other renderer/Popover changes. It works for isolated iframe tables
-and the legacy root table. `closeForDocument(document)` handles suspend/destroy.
+The shared table popover uses the compact header for Advanced Filter, Sort, Group,
+Column Management, Conditional Formatting and Export. The title is 12px / 500 in
+#667085. The 38px header has `16px 16px 0` padding, with no divider or close button.
+The content keeps 16px horizontal padding, the footer uses 8px padding and standard
+form controls are 32px. Header help and existing supplementary actions remain.
+The existing outside-click and Escape handlers dismiss the popover. Apply, Cancel,
+draft ownership and per-popover widths follow their current contracts.
 
-Native `showModal()` makes the shell and all background iframe content inert.
-The fixed full-viewport backdrop uses `--modal-backdrop` when available, otherwise
-rgba(0,0,0,.45); no blur. Image-only styles are scoped to `.sevago-image-modal`.
-Images keep intrinsic aspect ratio inside a fixed modal stage with contain; the modal no longer sizes itself to image content.
-Single-image previews hide navigation and count; galleries support buttons and
-Left/Right arrows. Empty values do not open; broken images show an error and the
-remaining gallery remains navigable.
+## Shared Image Viewer — Update 24
 
-Backdrop click, X and Escape close with a 180ms fade/scale (reduced-motion honored).
-Scroll is locked through close animation. Restore logical source-cell focus without
-scrolling and retain active cell/row, selection and table scroll. Focus-only tabindex
-is removed on blur; detached cells are resolved by stable element ID if rerendered.
-Compatibility IDs `preview-image`, `image-prev`, `image-next`, `image-count` remain.
+Image and Multiple Images cells call
+`SEVAGO_IMAGE_PREVIEW.open({images, sourceCell, title, canDownload})`. Images may
+be source strings or objects with `src` and `name`. The native modal portal owns
+background inertness, scroll lock and restoration of source-cell focus. The hosted
+viewer owns zoom, rotation, pan, fullscreen, gallery selection and loading state.
+`closeForDocument(document)` handles table suspend and destruction.
 
-Playground sample JPEGs are embedded once and use shared-lifetime Blob URLs so
-10,000-row fixtures stay compact and offline. Asset source URLs are documented in
-`assets/playground/README.md`. Only demo image values are changed.
+Default Fit to View, Actual Size, Reset, zoom and rotation act on the display.
+Downloads use the original source and require explicit permission; grid Viewer has
+no Download action, while Editor and Admin can download. Remote downloads require
+the source server to permit fetching the original. Loading reuses the Update 19
+spinner. Errors offer Retry and remain navigable in a gallery.
 
-### Fixed Image Modal standard — 2026-11-30 (supersedes intrinsic modal sizing)
-
-One shared image/gallery layout: 800×640px, capped at `100vw - 48px` and
-`100dvh - 48px`, centered in the viewport. Only viewport changes resize the modal.
-Grid rows are Header 64px / Image Stage minmax(0,1fr) / Footer 64px. The neutral
-stage has 16px inset and no intrinsic sizing or overflow. The image fills the stage
-content box with width/height 100%, object-fit contain and centered object position.
-Only the painted image content changes with aspect ratio; no crop or distortion.
-
-The footer wrapper always occupies its grid row, including single-image mode;
-only its navigation child is hidden. Navigation uses fixed 40px / 80px / 40px
-tracks and tabular counter numerals, keeping both button positions stable as the
-counter changes. Previous is disabled at index zero, Next at the last index;
-keyboard movement clamps instead of wrapping. When a focused button becomes
-disabled, focus transfers to the other enabled navigation button so keyboard
-navigation continues inside the modal.
-
-Loading/error status is an overlay inside the same fixed stage. Gallery changes
-update only image source, status, counter and endpoint disabled state; they never
-close/reopen or animate modal dimensions. Existing backdrop, open/close fade/scale,
-focus return, scroll restoration, reduced motion and source lifecycle cleanup remain.
-No Table Engine, thumbnail, schema, data or non-image component changes in this fix.
+Cell Types → Image Viewer and Image Viewer · Viewer exercise the same component
+for single, multi, overflow, missing and broken sources. Existing 36px row geometry
+and +N rendering remain in the table.
 
 ## Barcode / QR Cell and Preview — GLOBAL_SHARED, 2026-11-30
 

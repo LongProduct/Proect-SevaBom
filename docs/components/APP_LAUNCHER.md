@@ -20,10 +20,12 @@ Native full-height modal drawer, 604px capped at viewport width. Existing top-la
 backdrop, focus/inertness, slide animations and Escape/outside close behavior remain.
 Header/footer stay fixed; only the body scrolls. Header padding 16px, body padding
 12px 16px 16px, group gap 16px, title-to-grid gap 12px. Four equal grid columns with
-12px gap; tiles use 16px 10px padding and an 8px icon-to-caption gap. Header/footer
-are white; body uses the Figma canvas background. Long existing app names wrap.
-Search remains accent-insensitive and matches name/description; empty results use
-the existing status message. Footer count derives from registry size.
+12px gap; tiles use 16px 10px padding and an 8px icon-to-name gap. Header/footer
+are white; body uses the Figma canvas background. Each tile displays its icon and
+name. Long names wrap, tiles align at the top within each row, and row height follows
+the tallest name. The registry retains descriptions for accent-insensitive search by
+name or description. Empty results use the existing status message. Footer count
+derives from registry size.
 
 Existing 26 production-prototype application entries, names, descriptions, groups
 and routes are preserved. One Component entry is added under Setting ERP: 27 total

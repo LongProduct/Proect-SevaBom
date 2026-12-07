@@ -1,0 +1,206 @@
+const {chromium} = require(process.env.SEVAGO_PLAYWRIGHT || 'playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+
+(async () => {
+ const browser = await chromium.launch({channel:'chrome',headless:true});
+ try {
+  const page = await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce',hasTouch:true});
+  const errors = [];
+  page.on('pageerror',error => errors.push(error.message));
+  await page.goto(process.env.SEVAGO_TEST_URL || 'http://127.0.0.1:5173');
+  await page.evaluate(() => SEVAGO_PLAYGROUND.ready.then(() => true));
+  const choose = name => page.evaluate(name => SEVAGO_PLAYGROUND.selectScenario('cells',name),name);
+  await choose('image-viewer');
+
+  const frame = page.frameLocator('.workspace iframe');
+  const modal = page.locator('.sevago-image-modal');
+  const viewerImage = modal.locator('#preview-image');
+  const stage = modal.locator('.global-image-media');
+  const nav = modal.locator('.image-preview-nav');
+  const strip = modal.locator('.image-thumbnails');
+  const action = key => modal.locator(`[data-image-action="${key}"]`);
+  const cell = (index,key='image') => frame.locator(`tr.record-row td[data-key="c_${key}"]`).nth(index);
+  const open = async (index,key) => {
+   await cell(index,key).locator('button').click();
+   await modal.waitFor({state:'visible'});
+  };
+  const close = async () => {await action('close').click();await modal.waitFor({state:'hidden'});};
+  const loaded = () => viewerImage.waitFor({state:'visible'});
+  const scale = () => modal.locator('.image-zoom').innerText();
+  const transform = () => viewerImage.evaluate(image => image.style.transform);
+  const count = () => modal.locator('#image-count').innerText();
+  const size = async locator => {
+   const box = await locator.boundingBox();
+   return [box.width,box.height];
+  };
+
+  for (const [row,dimensions] of [[0,'480 × 480 px'],[1,'640 × 360 px'],[2,'320 × 480 px']]) {
+   await open(row);
+   await loaded();
+   assert.deepEqual(await size(modal),[900,740]);
+   assert.equal(await modal.locator('.image-header').evaluate(el => el.offsetHeight),48);
+   assert.equal(await modal.locator('.image-toolbar').evaluate(el => el.offsetHeight),48);
+   assert.equal(await stage.evaluate(el => getComputedStyle(el).backgroundColor),'rgb(241, 243, 245)');
+   assert.equal(await modal.locator('.image-dimensions').innerText(),dimensions);
+   assert(await nav.isHidden() && await strip.isHidden());
+   const photo = await viewerImage.boundingBox(),area = await stage.boundingBox();
+   assert(photo.x>=area.x && photo.y>=area.y && photo.x+photo.width<=area.x+area.width && photo.y+photo.height<=area.y+area.height);
+   const original = await viewerImage.evaluate(img => img.naturalWidth/img.naturalHeight);
+   assert(Math.abs(photo.width/photo.height-original)<.001);
+   assert(await modal.locator('.image-control').evaluateAll(buttons=>buttons.filter(b=>!b.hidden).every(b=>b.title&&(b.dataset.imageAction==='actual'||b.querySelector('.sevago-icon').style.width==='16px'))));
+   await close();
+  }
+  console.log('PASS single-image geometry, fit, metadata and tooltips');
+
+  await open(3,'images');
+  await loaded();
+  assert.equal(await count(),'1 / 3');
+  assert(await action('previous').isDisabled());
+  assert.deepEqual(await size(strip.locator('button').first()),[48,48]);
+  assert.equal(await strip.locator('[aria-current=true]').evaluate(el => getComputedStyle(el).borderWidth),'2px');
+  const galleryBounds = await size(modal);
+  await action('rotate-right').click();
+  await action('zoom-in').click();
+  await page.keyboard.press('ArrowRight');
+  await loaded();
+  assert.equal(await count(),'2 / 3');
+  assert.match(await transform(),/translate\(0px, 0px\) rotate\(0deg\)/);
+  await strip.locator('button').last().click();
+  await loaded();
+  assert.equal(await count(),'3 / 3');
+  assert(await action('next').isDisabled());
+  assert.deepEqual(await size(modal),galleryBounds);
+  await close();
+  await open(4,'images');
+  await loaded();
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await count(),'1 / 24');
+  await strip.locator('button').last().click();
+  await loaded();
+  assert(await strip.evaluate(el => el.scrollLeft>0));
+  assert.equal(await count(),'24 / 24');
+  assert.match(await cell(4,'images').innerText(),/\+22/);
+  await close();
+  console.log('PASS gallery navigation, thumbnail overflow, transform reset and +N');
+
+  await open(1);
+  await loaded();
+  await action('actual').click();
+  assert.equal(await scale(),'100%');
+  for(let i=0;i<20;i++)await page.keyboard.press('+');
+  assert.equal(await scale(),'800%');
+  const rect = await stage.boundingBox();
+  const x = rect.x+rect.width/2,y = rect.y+rect.height/2;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x+70,y+40,{steps:4});
+  await page.mouse.up();
+  assert.match(await transform(),/translate\(70px, 40px\)/);
+  await action('rotate-left').click();
+  assert.match(await transform(),/rotate\(-90deg\)/);
+  await action('reset').click();
+  assert.match(await transform(),/translate\(0px, 0px\) rotate\(0deg\)/);
+  await page.mouse.move(x,y);
+  await page.mouse.wheel(0,-100);
+  await page.waitForFunction(() => document.querySelector('.image-zoom').textContent==='125%');
+  await stage.dblclick();
+  assert.equal(await scale(),'100%');
+  await stage.dblclick();
+  assert.equal(await scale(),'200%');
+  for(let i=0;i<25;i++)await page.keyboard.press('-');
+  assert.equal(await scale(),'10%');
+  await page.keyboard.press('0');
+  assert.equal(await scale(),'100%');
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type,touchPoints) => cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+  await touch('touchStart',[{id:1,x:x-45,y},{id:2,x:x+45,y}]);
+  await touch('touchMove',[{id:1,x:x-100,y},{id:2,x:x+100,y}]);
+  await touch('touchEnd',[]);
+  assert(parseInt(await scale(),10)>100);
+  const beforeTouch = await transform();
+  await touch('touchStart',[{id:1,x,y}]);
+  await touch('touchMove',[{id:1,x:x+70,y:y+30}]);
+  await touch('touchEnd',[]);
+  assert.notEqual(await transform(),beforeTouch);
+  console.log('PASS zoom limits, wheel, double click, rotation, mouse drag, touch pinch and drag');
+
+  await action('fullscreen').click();
+  await page.waitForFunction(() => document.querySelector('[data-image-action="fullscreen"]').getAttribute('aria-pressed')==='true');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.querySelector('[data-image-action="fullscreen"]').getAttribute('aria-pressed')==='false');
+  assert(await modal.isVisible());
+  await page.keyboard.press('Escape');
+  await modal.waitFor({state:'hidden'});
+  console.log('PASS fullscreen then Escape closes viewer');
+
+  await open(6,'images');
+  await loaded();
+  await action('next').click();
+  await modal.locator('.image-error').waitFor({state:'visible'});
+  assert(await viewerImage.isHidden());
+  await action('retry').click();
+  await modal.locator('.image-error').waitFor({state:'visible'});
+  await action('next').click();
+  await loaded();
+  await close();
+  assert.equal(await cell(7).locator('button').count(),0);
+  assert.equal(await cell(7,'images').locator('button').count(),0);
+
+  let requests = 0;
+  let release;
+  const pause = new Promise(resolve => {release=resolve;});
+  await page.route('**/viewer-fixture.svg',async route => {
+   if(++requests===1){await pause;return route.abort();}
+   return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="20"><rect width="32" height="20"/></svg>'});
+  });
+  await page.evaluate(() => SEVAGO_IMAGE_PREVIEW.open({images:{src:'/viewer-fixture.svg',name:'Fixture.svg'}}));
+  assert(await modal.locator('.image-loading .sevago-spinner').isVisible());
+  release();
+  await modal.locator('.image-error').waitFor({state:'visible'});
+  await action('retry').click();
+  await loaded();
+  await close();
+  console.log('PASS spinner, retry recovery, broken gallery and empty cells');
+
+  await open(0);
+  await loaded();
+  const original = await viewerImage.evaluate(async img => [...new Uint8Array(await (await fetch(img.src)).arrayBuffer())]);
+  await action('rotate-right').click();
+  const pendingDownload = page.waitForEvent('download');
+  await action('download').click();
+  const download = await pendingDownload;
+  assert.match(download.suggestedFilename(),/\.jpeg$/i);
+  assert.deepEqual(await fs.readFile(await download.path()),Buffer.from(original));
+  const before = await page.evaluate(() => SEVAGO_PLAYGROUND.snapshot().table);
+  await page.locator('#apps').evaluate(button=>button.focus());
+  assert(await modal.evaluate(dialog=>dialog.contains(document.activeElement)));
+  await page.mouse.move(10,10);
+  await page.mouse.wheel(0,500);
+  await page.mouse.click(10,10);
+  await modal.waitFor({state:'hidden'});
+  assert(await cell(0).evaluate(td=>td.ownerDocument.activeElement===td));
+  const after = await page.evaluate(() => SEVAGO_PLAYGROUND.snapshot().table);
+  for(const key of ['focus','scroll','selected','range'])assert.deepEqual(after[key],before[key]);
+  assert(await frame.locator('.record-row').evaluateAll(rows=>rows.every(r=>r.getBoundingClientRect().height===36)));
+  await choose('image-viewer-readonly');
+  await open(0);
+  await loaded();
+  assert(await action('download').isHidden());
+  await page.evaluate(() => SEVAGO_SHELL.navigate('manufacturing-execution','bags'));
+  await modal.waitFor({state:'hidden'});
+  assert.equal(await modal.count(),1);
+  console.log('PASS original bytes, permissions, backdrop, focus/selection/scroll, 36px and module suspend');
+
+  await page.evaluate(() => SEVAGO_SHELL.navigate('component'));
+  await choose('image-viewer');
+  await page.setViewportSize({width:390,height:520});
+  await page.evaluate(() => SEVAGO_IMAGE_PREVIEW.open({images:SEVAGO_PLAYGROUND_IMAGES}));
+  await loaded();
+  assert.deepEqual(await size(modal),[358,488]);
+  assert(await modal.locator('.image-toolbar').evaluate(el=>el.scrollWidth>el.clientWidth));
+  await close();
+  assert.deepEqual(errors,[]);
+  console.log('PASS responsive bounds, scrollable toolbar and no JavaScript errors');
+ } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

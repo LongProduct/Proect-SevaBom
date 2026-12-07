@@ -414,7 +414,7 @@
     "group": "Master Table / Media",
     "name": "Image Preview / Fixed Gallery Modal",
     "description": "Click thumbnail / Next/Previous/keyboard qua tỷ lệ khác / ESC.",
-    "rule": "800×640 max viewport−48; header/footer64; image contain; full backdrop, focus restore.",
+    "rule": "900×740 max viewport−32; header/toolbar48; fit by default; full backdrop, focus restore.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -834,7 +834,7 @@
     "group": "Layout & Shell",
     "name": "App Launcher",
     "description": "Mở menu ứng dụng hiện có, search tên/mô tả.",
-    "rule": "Drawer 604px max viewport; 4 columns; ESC/outside đóng; giữ registry.",
+    "rule": "Drawer 604px max viewport; 4 cột; ô chỉ hiển thị icon và tên; ESC/outside đóng; giữ registry.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -1684,7 +1684,7 @@
     "group": "Advanced Filter",
     "name": "Popover geometry",
     "description": "Neo Filter, adapt640/680/700/720, clamp/flip viewport.",
-    "rule": "Only body scroll; header/footer stable; controls32; field184/operator112 desktop.",
+    "rule": "Six shared table popovers: header38 / 16px 16px 0 / 12px 500 #667085; body horizontal16, footer8, controls32. Outside click / Escape; no header divider or X.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -2024,7 +2024,7 @@
     "group": "Preview / Media",
     "name": "Image fixed stage",
     "description": "Ảnh vuông/ngang/dọc/loading/error cùng frame.",
-    "rule": "800×640 cap viewport−48; header/footer64; contain; no layout shift.",
+    "rule": "900×740 cap viewport−32; header/toolbar48; fit by default; zoom 10–800%, pan, rotate, reset, fullscreen, original download by permission.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -2203,6 +2203,26 @@
     "id": "SC-cells-overflow",
     "group": "Playground / cells",
     "name": "Overflow",
+    "description": "Scenario hiện có trong cells.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-cells-image-viewer",
+    "group": "Playground / cells",
+    "name": "Image Viewer",
+    "description": "Scenario hiện có trong cells.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-cells-image-viewer-readonly",
+    "group": "Playground / cells",
+    "name": "Image Viewer · Viewer",
     "description": "Scenario hiện có trong cells.",
     "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
     "implementation": "EXISTING",
@@ -2730,7 +2750,7 @@
     "source": "src/modules/playground-page.js"
   },
   {
-    "id": "GAP-274",
+    "id": "GAP-276",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Percentage Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2740,7 +2760,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-275",
+    "id": "GAP-277",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Time Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2750,7 +2770,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-276",
+    "id": "GAP-278",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Duration Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2760,7 +2780,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-277",
+    "id": "GAP-279",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Multiple Users Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2770,7 +2790,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-278",
+    "id": "GAP-280",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Icon Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2780,7 +2800,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-279",
+    "id": "GAP-281",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Hierarchy Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2790,7 +2810,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-280",
+    "id": "GAP-282",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Server global Search / Pagination",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2800,7 +2820,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-281",
+    "id": "GAP-283",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Physical barcode scan",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
