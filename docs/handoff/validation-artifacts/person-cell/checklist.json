@@ -203,8 +203,8 @@
     "id": "FN-SEARCH",
     "group": "Master Table / Search",
     "name": "Single Search",
-    "description": "Nhập PG-00002 / Next/Previous / clear.",
-    "rule": "Default find/highlight; không ẩn các records; giữ searchable column config.",
+    "description": "Nhập PG-00002 / Enter / Shift+Enter / Clear.",
+    "rule": "Chỉ hiển thị bản ghi khớp trên mọi trang; AND với các bộ lọc; Clear giữ filter/sort/group/columns.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -213,8 +213,8 @@
     "id": "FN-MULTISEARCH",
     "group": "Master Table / Search",
     "name": "Multi-value Search",
-    "description": "Copy Table A / Paste vào Search Table B / click chip / bật Lọc kết quả.",
-    "rule": "Newline/tab/comma/semicolon; trim/dedupe; OR; identifier exact ưu tiên, giữ 0 đầu.",
+    "description": "Copy Table A / Paste vào Search Table B / click chip / xóa, hoàn tác, dán tiếp.",
+    "rule": "Newline/tab/comma/semicolon; trim/dedupe; dán tiếp là Append; exact + OR; giữ 0 đầu.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -223,7 +223,7 @@
     "id": "FN-SEARCHNAV",
     "group": "Master Table / Search",
     "name": "Search Match Navigation",
-    "description": "Tìm mã có nhiều cell / Next/Previous / xem counts riêng.",
+    "description": "Tìm mã có nhiều cell / Enter / Shift+Enter / xem counts riêng.",
     "rule": "Values matched, cells matched và records matched là ba số khác nhau; incomplete source không báo not-found.",
     "implementation": "EXISTING",
     "notes": "",
@@ -253,8 +253,8 @@
     "id": "FN-QUICKFILTER",
     "group": "Master Table / Filter",
     "name": "Column Quick Filter",
-    "description": "Dropdown header → Lọc theo trường / chọn typed operator/value.",
-    "rule": "Mở cùng Advanced Filter, focus đúng field; header dot không dịch title.",
+    "description": "Dropdown header → Lọc theo [Tên cột] / tick giá trị / Áp dụng.",
+    "rule": "Column Filter dạng checkbox, ghi chung điều kiện với Advanced Filter; icon active không dịch title.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -293,7 +293,7 @@
     "id": "FN-VIEWS",
     "group": "Master Table / Saved Views",
     "name": "Saved Views Lifecycle",
-    "description": "More → chế độ xem / tạo/lưu / đổi tên/nhân bản/default/xóa personal.",
+    "description": "Toolbar → Chế độ xem / tạo/lưu / Quản lý → đổi tên/nhân bản/default/xóa personal.",
     "rule": "User/module/page/table/view/schema identity; không lưu row/cell/column selection hoặc business data.",
     "implementation": "EXISTING",
     "notes": "",
@@ -313,7 +313,7 @@
     "id": "FN-REFRESH",
     "group": "Master Table / Refresh",
     "name": "Manual Refresh / Error / Retry",
-    "description": "More → Làm mới / thử mô phỏng lỗi / retry.",
+    "description": "Toolbar → Làm mới / thử mô phỏng lỗi / retry.",
     "rule": "Dedupe requests; preserve valid page/scroll/IDs/config; lastUpdated chỉ khi success; không polling.",
     "implementation": "EXISTING",
     "notes": "",
@@ -432,9 +432,9 @@
   {
     "id": "FN-EXPORT",
     "group": "Master Table / Core",
-    "name": "Export / Business Actions",
-    "description": "Xem page-owned callback source và phạm vi demo.",
-    "rule": "More → Xuất CSV · Dữ liệu đã lọc. Xuất các data columns đang hiển thị theo thứ tự, raw values của S.filtered; UTF-8 BOM, quote/escape và CRLF; prefix giá trị bắt đầu = + - @ để tránh formula injection.",
+    "name": "Table Export / Business Export",
+    "description": "Toolbar → Xuất dữ liệu / chọn định dạng, phạm vi, cột.",
+    "rule": "Toolbar → Xuất dữ liệu: Excel (cell dạng text) hoặc CSV; đã lọc / đã chọn / toàn bộ được phép; cột hiển thị hoặc tất cả. Raw values; CSV: UTF-8 BOM, quote/escape và CRLF; prefix giá trị bắt đầu = + - @ để tránh formula injection.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -884,7 +884,7 @@
     "group": "Layout & Shell",
     "name": "Main Content / H1",
     "description": "Container và title dùng shared layout hiện tại.",
-    "rule": "padding 0 16px 16px; H1 height56, margin0, font20/24, weight600.",
+    "rule": "padding 0 8px 8px; Page Header 48px, padding 8px 0; semantic H1 font16/24, margin0, weight600; optional scope/actions32.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -894,7 +894,7 @@
     "group": "Layout & Shell",
     "name": "Primary Tabs",
     "description": "Cell Types / Table Features / UI States / Layout Test / Stress Test.",
-    "rule": "Shared tabs 48px; active indicator; scenario config trên cùng mounted table.",
+    "rule": "Shared Primary tabs 44px; active indicator; scenario config trên cùng mounted table.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -904,7 +904,7 @@
     "group": "Layout & Shell",
     "name": "Secondary Tabs",
     "description": "Scenario phụ theo từng primary.",
-    "rule": "Container56; item32; padding12; gap10; không thêm toolbar.",
+    "rule": "Container48; item32; padding8; gap10; không thêm toolbar.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -913,8 +913,8 @@
     "id": "SHELL-11",
     "group": "Layout & Shell",
     "name": "Toolbar order / compact",
-    "description": "Giữ controls, labels, search, More và Demo Controls.",
-    "rule": "32px controls; gap12; search320px; không ép search fill toàn toolbar.",
+    "description": "Giữ controls, labels, search, More; Demo Controls nằm ở Page Header Action Slot.",
+    "rule": "32px controls; icons16; gap8; trái: Filter/Sort/Group/divider/Search; phải, sát mép Table: Columns/Views/divider/Refresh/Export/More; search320px; không ép search fill toàn toolbar.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -924,7 +924,7 @@
     "group": "Layout & Shell",
     "name": "Record Count / Footer",
     "description": "Count theo filtered source; range count chỉ khi có range.",
-    "rule": "Footer48px; pagination bên phải; không thêm metric.",
+    "rule": "Footer 40px, padding 8px 0 0, control 24px; count bên trái, pagination bên phải; không thêm metric.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -1202,8 +1202,8 @@
   {
     "id": "SEARCH-03",
     "group": "Search / Multi-value",
-    "name": "Exact ID / leading zero",
-    "description": "Ưu tiên exact match identifier, giữ raw string.",
+    "name": "Exact match / leading zero",
+    "description": "Danh sách khớp chính xác trên mọi cột tìm kiếm, giữ raw string.",
     "rule": "000001 khác 0000010; không Number() mã tìm kiếm.",
     "implementation": "EXISTING",
     "notes": "",
@@ -1213,7 +1213,7 @@
     "id": "SEARCH-04",
     "group": "Search / Multi-value",
     "name": "OR multiple values",
-    "description": "Một trong các giá trị khớp đủ để đánh dấu cell.",
+    "description": "Một trong các giá trị khớp đủ để hiển thị bản ghi.",
     "rule": "Một cell có thể khớp nhiều terms nhưng cell count không double-count.",
     "implementation": "EXISTING",
     "notes": "",
@@ -1223,8 +1223,8 @@
     "id": "SEARCH-05",
     "group": "Search / Multi-value",
     "name": "Chip N giá trị",
-    "description": "Multi mode thay input bằng chip cùng control.",
-    "rule": "Không đưa cả list dài vào input; height32 không tăng.",
+    "description": "Chip nằm trong Search Container, cạnh input “Dán thêm...”.",
+    "rule": "Dán tiếp hoặc Enter là Append; 320 × 32px không đổi.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -1233,8 +1233,8 @@
     "id": "SEARCH-06",
     "group": "Search / Multi-value",
     "name": "Values popover management",
-    "description": "Xem/tìm/thêm/xóa từng giá trị, xóa tất cả.",
-    "rule": "UI list window ban đầu100, xem thêm; mọi giá trị vẫn tham gia search.",
+    "description": "Thêm, thay thế, chọn nhiều, xóa từng / đã chọn / không khớp / tất cả, hoàn tác.",
+    "rule": "Popover 340px; list cuộn trong 180px, 200 giá trị đầu + Xem thêm; không hỏi xác nhận.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -1244,7 +1244,7 @@
     "group": "Search / Multi-value",
     "name": "Distinct counts",
     "description": "Đếm matched/unmatched values, cells, records riêng.",
-    "rule": "Không gộp ba đại lượng; miss chỉ kết luận trong phạm vi filtered source hoàn chỉnh.",
+    "rule": "Không gộp ba đại lượng; không khớp = không có trong dữ liệu bảng; giá trị bị bộ lọc ẩn được đếm riêng.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -1252,8 +1252,8 @@
   {
     "id": "SEARCH-08",
     "group": "Search / Multi-value",
-    "name": "Previous / Next cross pages",
-    "description": "Điều hướng hit qua các trang đã tải.",
+    "name": "Enter / Shift+Enter cross pages",
+    "description": "Điều hướng ô khớp qua các trang.",
     "rule": "Enter/ShiftEnter; tự page/scroll/focus đúng cell; không chỉ page hiện tại.",
     "implementation": "EXISTING",
     "notes": "",
@@ -1262,9 +1262,9 @@
   {
     "id": "SEARCH-09",
     "group": "Search / Multi-value",
-    "name": "Optional Lọc kết quả",
-    "description": "Search settings bật/tắt filter results.",
-    "rule": "Default off: chỉ find/highlight; clear không xóa Advanced Filters.",
+    "name": "Filtered results / Update 21",
+    "description": "Chỉ hiển thị bản ghi khớp; AND với Column và Advanced Filter.",
+    "rule": "Về trang 1; count, pagination, Export đồng bộ; Clear giữ filter/sort/group/columns/view; có No Search Results State.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -1272,9 +1272,9 @@
   {
     "id": "SEARCH-10",
     "group": "Search / Multi-value",
-    "name": "searchable:false / field scope",
-    "description": "Tôn trọng schema searchable và field chọn trong Search Menu.",
-    "rule": "Không tìm field bị exclude; current engine default dùng visible searchable columns.",
+    "name": "Search mode / field scope",
+    "description": "Chứa từ khóa, Khớp chính xác, nhiều giá trị; phạm vi theo search.fields của Page.",
+    "rule": "searchable:false bị loại; Page chưa cấu hình dùng các cột hiển thị.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -1914,7 +1914,7 @@
     "group": "Refresh & Data State",
     "name": "Manual / deduplicated request",
     "description": "Nhấn refresh gọi reloadData/dataSource callback hiện tại.",
-    "rule": "Không polling; không request trùng; loading/refreshing state.",
+    "rule": "Không polling; không request trùng; Refreshing giữ dữ liệu và xoay Refresh icon; Initial Loading dùng Shared Spinner 40px giữa Table Body.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -2300,6 +2300,56 @@
     "source": "src/modules/playground-page.js"
   },
   {
+    "id": "SC-features-summary",
+    "group": "Playground / features",
+    "name": "Summary Row",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-row-actions",
+    "group": "Playground / features",
+    "name": "Row Actions",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-export",
+    "group": "Playground / features",
+    "name": "Export",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-tags",
+    "group": "Playground / features",
+    "name": "Tag / Badge",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-features-search",
+    "group": "Playground / features",
+    "name": "Search nhiều giá trị",
+    "description": "Scenario hiện có trong features.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
     "id": "SC-states-default",
     "group": "Playground / states",
     "name": "Default",
@@ -2312,7 +2362,7 @@
   {
     "id": "SC-states-loading",
     "group": "Playground / states",
-    "name": "Loading",
+    "name": "Initial Loading",
     "description": "Scenario hiện có trong states.",
     "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
     "implementation": "EXISTING",
@@ -2570,6 +2620,46 @@
     "source": "src/modules/playground-page.js"
   },
   {
+    "id": "SC-layout-header-title",
+    "group": "Playground / layout",
+    "name": "Header · Title Only",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-header-actions",
+    "group": "Playground / layout",
+    "name": "Header · Title + Actions",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-header-scope",
+    "group": "Playground / layout",
+    "name": "Header · Title + Scope",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-header-all",
+    "group": "Playground / layout",
+    "name": "Header · Title + Scope + Actions",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
     "id": "SC-stress-60",
     "group": "Playground / stress",
     "name": "60 bản ghi",
@@ -2640,7 +2730,7 @@
     "source": "src/modules/playground-page.js"
   },
   {
-    "id": "GAP-265",
+    "id": "GAP-274",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Percentage Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2650,7 +2740,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-266",
+    "id": "GAP-275",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Time Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2660,7 +2750,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-267",
+    "id": "GAP-276",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Duration Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2670,7 +2760,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-268",
+    "id": "GAP-277",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Multiple Users Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2680,7 +2770,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-269",
+    "id": "GAP-278",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Icon Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2690,7 +2780,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-270",
+    "id": "GAP-279",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Hierarchy Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2700,17 +2790,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-271",
-    "group": "Chưa triển khai / Chưa xác minh",
-    "name": "Disabled Row Action",
-    "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
-    "rule": "Thiếu per-record disabled Button renderer API.",
-    "implementation": "MISSING",
-    "notes": "Thiếu per-record disabled Button renderer API.",
-    "source": "src/grid.js"
-  },
-  {
-    "id": "GAP-272",
+    "id": "GAP-280",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Server global Search / Pagination",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2720,13 +2800,123 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-273",
+    "id": "GAP-281",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Physical barcode scan",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
     "rule": "Chưa quét thực tế với thiết bị nhà máy; software SVG không thay thế test này.",
     "implementation": "UNVERIFIED",
     "notes": "Chưa quét thực tế với thiết bị nhà máy; software SVG không thay thế test này.",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "ROWACT-01",
+    "group": "Row Actions / Update 15",
+    "name": "Display rules",
+    "description": "0 trống; 1–2 icon trực tiếp; từ 3: 1 Primary + More.",
+    "rule": "maxPrimary 1 hoặc 2 theo Page; More chỉ hiện khi có overflow.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "ROWACT-02",
+    "group": "Row Actions / Update 15",
+    "name": "Geometry",
+    "description": "Row 36px; button 28px; icon 16px; gap 4px; inset 8px.",
+    "rule": "Cột 46 / 76 / 108px theo cấu hình, đồng nhất mọi bản ghi; sticky right; không resize/reorder.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "ROWACT-03",
+    "group": "Row Actions / Update 15",
+    "name": "Record rules",
+    "description": "Permission / Visible / Disabled / Priority theo từng record.",
+    "rule": "Đọc lại rule khi chạy; role chỉ là frontend, backend vẫn phải kiểm tra quyền.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "ROWACT-04",
+    "group": "Row Actions / Update 15",
+    "name": "More Menu",
+    "description": "Shared Dropdown Menu, icon + label.",
+    "rule": "Destructive cuối menu sau divider; mở theo viewport; đóng khi cuộn, ESC, click ngoài.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "ROWACT-05",
+    "group": "Row Actions / Update 15",
+    "name": "Selection isolation",
+    "description": "Click action không đổi cell / range / column / row selection.",
+    "rule": "Page không cấu hình rowActions giữ nguyên Mở chi tiết và callback cũ.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COLFILTER-01",
+    "group": "Column Filter / Update 17",
+    "name": "Access & active icon",
+    "description": "Mở từ Column Menu → Lọc theo [Tên cột]; icon Primary chỉ hiện khi bộ lọc đã áp dụng.",
+    "rule": "Không hiện ở default / hover / selected / đang mở; không layout shift; không ảnh hưởng select / resize / reorder / menu.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COLFILTER-02",
+    "group": "Column Filter / Update 17",
+    "name": "Value list",
+    "description": "Xóa, chọn / bỏ chọn tất cả, tìm giá trị, checkbox, record count.",
+    "rule": "Count theo tab, scope và bộ lọc cột khác; search giá trị không bỏ các lựa chọn đã tick.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COLFILTER-03",
+    "group": "Column Filter / Update 17",
+    "name": "Two-way sync",
+    "description": "Dùng chung filters / filterGroups / logic với Advanced Filter.",
+    "rule": "Một điều kiện mỗi cột, không trùng; sửa hoặc xóa ở một nơi cập nhật nơi kia.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COLFILTER-04",
+    "group": "Column Filter / Update 17",
+    "name": "AND / OR safety",
+    "description": "OR hiện có được đưa nguyên vẹn vào một nhóm OR.",
+    "rule": "Điều kiện trong nhóm không bị sửa hoặc xóa từ cột.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "TAG-01",
+    "group": "Tag / Badge / Update 18",
+    "name": "Hug and shrink",
+    "description": "Tag hug content, tối đa bằng vùng khả dụng của cell.",
+    "rule": "Không đủ chỗ: tag co lại, text có …, giữ đủ padding hai bên; cập nhật khi resize.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "TAG-02",
+    "group": "Tag / Badge / Update 18",
+    "name": "Full value",
+    "description": "Click tag bị rút gọn mở Smart Preview.",
+    "rule": "Copy / Search / Filter / Export dùng giá trị đầy đủ; +N của Multi-select giữ nguyên.",
+    "implementation": "EXISTING",
+    "notes": "",
     "source": "src/grid.js"
   },
   {
@@ -2823,8 +3013,8 @@
     "id": "PERSON-10",
     "group": "Person Cell / PERSON-DISPLAY",
     "name": "Search by ID and name",
-    "description": "Single substring / multi exact ID, name matching.",
-    "rule": "Giữ schema search policy; không match005210 khi multi term00521; không [object Object].",
+    "description": "Single substring / multi exact ID, tên hoặc nhãn đầy đủ.",
+    "rule": "không match005210 khi multi term00521; không [object Object].",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/shared-person.js / src/grid.js"

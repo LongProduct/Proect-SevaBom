@@ -1,0 +1,11 @@
+{
+  "checkpoint": "/tmp/sevago-primary-tabs04-20261207-085249/files",
+  "changedRuntimeSource": [
+    "src/shared-data-page.css"
+  ],
+  "changedTestSource": [
+    "tests/bag-toolbar.cjs"
+  ],
+  "secondaryRulesUnchanged": true,
+  "generatedHtmlIdentical": true
+}

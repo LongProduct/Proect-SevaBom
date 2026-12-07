@@ -50,9 +50,9 @@ await test('Horizontal scroll, Column Pinning, Resize, Reorder and Visibility ke
 });
 await test('Filter and Search: the Summary follows the filtered and search-filtered record set',async()=>{
  await demo();await call("api.configure({filters:[{field:'decimal',op:'gt',value:'100'}]})");let rs=await rows();assert(rs.length<300&&rs.every(r=>r.decimal>100));close((await summary()).values.large,agg(rs,'large','sum'),'filter');
- await frame.locator('#search-settings').click();await frame.locator('#search-filter-results').check();await call('api.dismissTransient()');
+ 
  await frame.locator('#search').fill('PG-001');await page.waitForTimeout(400);rs=await rows();assert(rs.length>0&&rs.every(r=>r.demoCode.includes('PG-001')));const s=await summary();assert.equal(s.count,rs.length);close(s.values.large,agg(rs,'large','sum'),'search filter');
- await frame.locator('#search').fill('');await frame.locator('#search-settings').click();await frame.locator('#search-filter-results').uncheck();await call('api.dismissTransient()');
+ await frame.locator('#search').fill('');
 });
 await test('Pagination and Summary Scope: All Filtered is not the page total; Current Page follows the page; All Records ignores filters',async()=>{
  await demo();const all=await rows();assert.equal(all.length,300);close((await summary()).values.large,agg(all,'large','sum'),'filtered');

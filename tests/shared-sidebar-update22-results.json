@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-07T09:51:39.191Z",
+  "results": [
+    {
+      "name": "Default/Hover/Active/Selected/active-parent: 40px fill/padding0x8 and preserved colors/type/icon/radius",
+      "status": "PASS"
+    },
+    {
+      "name": "Both levels and footer fill their respective parent; collapsed items retain 8px padding and centered 20px icons",
+      "status": "PASS"
+    },
+    {
+      "name": "Global button styles cannot inflate any navigation item, including the footer",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 320/375/768/1024/1440: fixed Sidebar widths, 40px controls and no additional overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Component module uses the same sizing; Global Header and MES content geometry match the before checkpoint",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

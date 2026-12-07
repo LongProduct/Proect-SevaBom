@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "title": {
+    "height": 40,
+    "fontSize": "16px",
+    "fontWeight": "600",
+    "color": "rgb(48, 52, 52)",
+    "padding": "0px",
+    "margin": "0px",
+    "gap": 0
+  },
+  "errors": [],
+  "requests": []
+}

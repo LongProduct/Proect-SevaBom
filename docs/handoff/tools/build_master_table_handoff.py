@@ -11,7 +11,7 @@ def add(id,group,name,desc,rule,impl='EXISTING',notes='',source='src/grid.js'):
 for s in catalog['sections']:
  if s['kind']=='feature':
   rule=s['rule'];notes='';impl='PARTIAL' if s['id']=='FN-IMAGES' else 'EXISTING'
-  if s['id']=='FN-EXPORT':rule='More → Xuất CSV · Dữ liệu đã lọc. Xuất các data columns đang hiển thị theo thứ tự, raw values của S.filtered; UTF-8 BOM, quote/escape và CRLF; prefix giá trị bắt đầu = + - @ để tránh formula injection.'
+  if s['id']=='FN-EXPORT':rule='Toolbar → Xuất dữ liệu: Excel (cell dạng text) hoặc CSV; đã lọc / đã chọn / toàn bộ được phép; cột hiển thị hoặc tất cả. Raw values; CSV: UTF-8 BOM, quote/escape và CRLF; prefix giá trị bắt đầu = + - @ để tránh formula injection.'
   if s['id']=='FN-BARCODE':notes='Software SVG support có trong source; quét bằng thiết bị nhà máy vẫn UNVERIFIED.'
   add(s['id'],'Master Table / '+({'width':'Column','resize':'Column','reorder':'Column','pin':'Column','columns':'Column','column':'Selection','rows':'Selection','cell':'Selection','range':'Selection','keyboard':'Keyboard','clipboard':'Clipboard','search':'Search','filter':'Filter','quickfilter':'Filter','sort':'Sort','quicksort':'Sort','group':'Group','views':'Saved Views','formatting':'Conditional Formatting','refresh':'Refresh','preview':'Preview','image':'Media','images':'Media','tags':'Overflow','barcode':'Media','virtual':'Performance'}.get(s.get('demo'),'Core')),s['name'],' / '.join(s.get('steps',[])),rule,impl,notes)
 for s in catalog['sections']:
@@ -29,11 +29,11 @@ batch('Layout & Shell','SHELL',[
 ('Notification / Profile','Controls hiện tại mở thông báo môi trường demo.','Không phải notification service hoặc authorization backend.'),
 ('Sidebar / active page','Sidebar Component chỉ có Master Table Demo.','Giữ active menu và label; không di chuyển page nghiệp vụ khác.'),
 ('Collapse / Expand Sidebar','Ẩn/mở điều hướng bằng control có sẵn.','240px / 64px; main/table ResizeObserver cập nhật chiều rộng.'),
-('Main Content / H1','Container và title dùng shared layout hiện tại.','padding 0 16px 16px; H1 height56, margin0, font20/24, weight600.'),
-('Primary Tabs','Cell Types / Table Features / UI States / Layout Test / Stress Test.','Shared tabs 48px; active indicator; scenario config trên cùng mounted table.'),
-('Secondary Tabs','Scenario phụ theo từng primary.','Container56; item32; padding12; gap10; không thêm toolbar.'),
-('Toolbar order / compact','Giữ controls, labels, search, More và Demo Controls.','32px controls; gap12; search320px; không ép search fill toàn toolbar.'),
-('Record Count / Footer','Count theo filtered source; range count chỉ khi có range.','Footer48px; pagination bên phải; không thêm metric.'),
+('Main Content / H1','Container và title dùng shared layout hiện tại.','padding 0 8px 8px; Page Header 48px, padding 8px 0; semantic H1 font16/24, margin0, weight600; optional scope/actions32.'),
+('Primary Tabs','Cell Types / Table Features / UI States / Layout Test / Stress Test.','Shared Primary tabs 44px; active indicator; scenario config trên cùng mounted table.'),
+('Secondary Tabs','Scenario phụ theo từng primary.','Container48; item32; padding8; gap10; không thêm toolbar.'),
+('Toolbar order / compact','Giữ controls, labels, search, More; Demo Controls nằm ở Page Header Action Slot.','32px controls; icons16; gap8; trái: Filter/Sort/Group/divider/Search; phải, sát mép Table: Columns/Views/divider/Refresh/Export/More; search320px; không ép search fill toàn toolbar.'),
+('Record Count / Footer','Count theo filtered source; range count chỉ khi có range.','Footer 40px, padding 8px 0 0, control 24px; count bên trái, pagination bên phải; không thêm metric.'),
 ('Mounted instance / two handoff tabs','Chuyển Layout Demo ↔ Feature Checklist rồi quay lại.','Không recreate table; giữ filter/sort/selection/scroll trong cùng phiên.')], 'src/modules/playground-page.js')
 batch('Column / schema protection','COL',[
 ('Fixed / widthLocked','Cột fixed hoặc user locked không nhận auto growth.','Fixed constraints và maxWidth thắng adaptive fill; không ghi computed width vào config.'),
@@ -64,14 +64,14 @@ batch('Selection / Clipboard / Keyboard','SEL',[
 batch('Search / Multi-value','SEARCH',[
 ('Clipboard before input sanitation','Đọc text/plain từ paste event trước input single-line.','Newline/tab/comma/semicolon, quoted Excel; trim/empty/dedupe.'),
 ('Identifier whitespace parsing','Chỉ tách khoảng trắng nếu nhận diện danh sách IDs.','Cụm từ thông thường có khoảng trắng vẫn Single Search.'),
-('Exact ID / leading zero','Ưu tiên exact match identifier, giữ raw string.','000001 khác 0000010; không Number() mã tìm kiếm.'),
-('OR multiple values','Một trong các giá trị khớp đủ để đánh dấu cell.','Một cell có thể khớp nhiều terms nhưng cell count không double-count.'),
-('Chip N giá trị','Multi mode thay input bằng chip cùng control.','Không đưa cả list dài vào input; height32 không tăng.'),
-('Values popover management','Xem/tìm/thêm/xóa từng giá trị, xóa tất cả.','UI list window ban đầu100, xem thêm; mọi giá trị vẫn tham gia search.'),
-('Distinct counts','Đếm matched/unmatched values, cells, records riêng.','Không gộp ba đại lượng; miss chỉ kết luận trong phạm vi filtered source hoàn chỉnh.'),
-('Previous / Next cross pages','Điều hướng hit qua các trang đã tải.','Enter/ShiftEnter; tự page/scroll/focus đúng cell; không chỉ page hiện tại.'),
-('Optional Lọc kết quả','Search settings bật/tắt filter results.','Default off: chỉ find/highlight; clear không xóa Advanced Filters.'),
-('searchable:false / field scope','Tôn trọng schema searchable và field chọn trong Search Menu.','Không tìm field bị exclude; current engine default dùng visible searchable columns.'),
+('Exact match / leading zero','Danh sách khớp chính xác trên mọi cột tìm kiếm, giữ raw string.','000001 khác 0000010; không Number() mã tìm kiếm.'),
+('OR multiple values','Một trong các giá trị khớp đủ để hiển thị bản ghi.','Một cell có thể khớp nhiều terms nhưng cell count không double-count.'),
+('Chip N giá trị','Chip nằm trong Search Container, cạnh input “Dán thêm...”.','Dán tiếp hoặc Enter là Append; 320 × 32px không đổi.'),
+('Values popover management','Thêm, thay thế, chọn nhiều, xóa từng / đã chọn / không khớp / tất cả, hoàn tác.','Popover 340px; list cuộn trong 180px, 200 giá trị đầu + Xem thêm; không hỏi xác nhận.'),
+('Distinct counts','Đếm matched/unmatched values, cells, records riêng.','Không gộp ba đại lượng; không khớp = không có trong dữ liệu bảng; giá trị bị bộ lọc ẩn được đếm riêng.'),
+('Enter / Shift+Enter cross pages','Điều hướng ô khớp qua các trang.','Enter/ShiftEnter; tự page/scroll/focus đúng cell; không chỉ page hiện tại.'),
+('Filtered results / Update 21','Chỉ hiển thị bản ghi khớp; AND với Column và Advanced Filter.','Về trang 1; count, pagination, Export đồng bộ; Clear giữ filter/sort/group/columns/view; có No Search Results State.'),
+('Search mode / field scope','Chứa từ khóa, Khớp chính xác, nhiều giá trị; phạm vi theo search.fields của Page.','searchable:false bị loại; Page chưa cấu hình dùng các cột hiển thị.'),
 ('Incomplete source safety','sourceComplete:false không khẳng định mã không tồn tại.','unmatchedValues=null, unverifiedValues có số; global server fetch chưa triển khai.'),
 ('Search cache invalidation','Manual refresh/data version làm mới hits.','Giữ query, cập nhật counts; kết hợp sort/filter/group/page không stale.')])
 # These operator families are directly present in operators()/matches().
@@ -109,7 +109,7 @@ batch('Conditional Formatting','CF',[
 ('View integration / layout reset','Rules thuộc Saved View configuration.','Reset layout chỉ cột không xóa rules; restore view dùng rules tương ứng.'),
 ('Overdue conditional operator','Chỉ hiện khi reference date hợp lệ.','Không tự tạo reference date/business formula nếu chưa cấu hình.')])
 batch('Refresh & Data State','REFRESH',[
-('Manual / deduplicated request','Nhấn refresh gọi reloadData/dataSource callback hiện tại.','Không polling; không request trùng; loading/refreshing state.'),
+('Manual / deduplicated request','Nhấn refresh gọi reloadData/dataSource callback hiện tại.','Không polling; không request trùng; Refreshing giữ dữ liệu và xoay Refresh icon; Initial Loading dùng Shared Spinner 40px giữa Table Body.'),
 ('Success preservation','Success set rows và lastUpdated.','Giữ config, valid page/scroll và valid selected stable IDs; prune deleted IDs.'),
 ('Error preservation / retry','Lỗi giữ old valid data và last success time.','Toast phù hợp, thử lại được; timestamp không đổi thành thời điểm failure.'),
 ('Page-size50/100/all','Chọn số record mỗi trang.','Show All vẫn virtualize; đổi page clears focus/range như hiện tại.'),
@@ -142,7 +142,24 @@ block=re.search(r'const scenarios=\{(.*?)\n\};',pg,re.S)[1]
 for family,body in re.findall(r'(cells|features|states|layout|stress):\[(.*?)\](?=,?\n)',block+'\n',re.S):
  for key,label in re.findall(r"\['([^']+)','([^']+)'\]",'['+body+']'):
   add('SC-'+family+'-'+key,'Playground / '+family,label,'Scenario hiện có trong '+family+'.','Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.',source='src/modules/playground-page.js')
-for name,notes in [('Percentage Cell','Progress có phần trăm + bar; chưa standalone percentage.'),('Time Cell','Chưa renderer giờ độc lập.'),('Duration Cell','Chưa renderer thời lượng độc lập.'),('Multiple Users Cell','Person hiện single; chưa adaptive multi-avatar +N.'),('Icon Cell','Có icons trong renderer khác, chưa standalone generic Icon.'),('Hierarchy Cell','Chưa generic hierarchy renderer.'),('Disabled Row Action','Thiếu per-record disabled Button renderer API.'),('Server global Search / Pagination','Không backend API trong prototype; sourceComplete flag chỉ tránh kết luận sai.'),('Physical barcode scan','Chưa quét thực tế với thiết bị nhà máy; software SVG không thay thế test này.')]:add('GAP-'+str(len(rows)+1),'Chưa triển khai / Chưa xác minh',name,'Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.',notes,'UNVERIFIED' if 'Physical' in name else 'MISSING',notes)
+for name,notes in [('Percentage Cell','Progress có phần trăm + bar; chưa standalone percentage.'),('Time Cell','Chưa renderer giờ độc lập.'),('Duration Cell','Chưa renderer thời lượng độc lập.'),('Multiple Users Cell','Person hiện single; chưa adaptive multi-avatar +N.'),('Icon Cell','Có icons trong renderer khác, chưa standalone generic Icon.'),('Hierarchy Cell','Chưa generic hierarchy renderer.'),('Server global Search / Pagination','Không backend API trong prototype; sourceComplete flag chỉ tránh kết luận sai.'),('Physical barcode scan','Chưa quét thực tế với thiết bị nhà máy; software SVG không thay thế test này.')]:add('GAP-'+str(len(rows)+1),'Chưa triển khai / Chưa xác minh',name,'Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.',notes,'UNVERIFIED' if 'Physical' in name else 'MISSING',notes)
+
+batch('Row Actions / Update 15','ROWACT',[
+ ('Display rules','0 trống; 1–2 icon trực tiếp; từ 3: 1 Primary + More.','maxPrimary 1 hoặc 2 theo Page; More chỉ hiện khi có overflow.'),
+ ('Geometry','Row 36px; button 28px; icon 16px; gap 4px; inset 8px.','Cột 46 / 76 / 108px theo cấu hình, đồng nhất mọi bản ghi; sticky right; không resize/reorder.'),
+ ('Record rules','Permission / Visible / Disabled / Priority theo từng record.','Đọc lại rule khi chạy; role chỉ là frontend, backend vẫn phải kiểm tra quyền.'),
+ ('More Menu','Shared Dropdown Menu, icon + label.','Destructive cuối menu sau divider; mở theo viewport; đóng khi cuộn, ESC, click ngoài.'),
+ ('Selection isolation','Click action không đổi cell / range / column / row selection.','Page không cấu hình rowActions giữ nguyên Mở chi tiết và callback cũ.')])
+
+batch('Column Filter / Update 17','COLFILTER',[
+ ('Access & active icon','Mở từ Column Menu → Lọc theo [Tên cột]; icon Primary chỉ hiện khi bộ lọc đã áp dụng.','Không hiện ở default / hover / selected / đang mở; không layout shift; không ảnh hưởng select / resize / reorder / menu.'),
+ ('Value list','Xóa, chọn / bỏ chọn tất cả, tìm giá trị, checkbox, record count.','Count theo tab, scope và bộ lọc cột khác; search giá trị không bỏ các lựa chọn đã tick.'),
+ ('Two-way sync','Dùng chung filters / filterGroups / logic với Advanced Filter.','Một điều kiện mỗi cột, không trùng; sửa hoặc xóa ở một nơi cập nhật nơi kia.'),
+ ('AND / OR safety','OR hiện có được đưa nguyên vẹn vào một nhóm OR.','Điều kiện trong nhóm không bị sửa hoặc xóa từ cột.')])
+
+batch('Tag / Badge / Update 18','TAG',[
+ ('Hug and shrink','Tag hug content, tối đa bằng vùng khả dụng của cell.','Không đủ chỗ: tag co lại, text có …, giữ đủ padding hai bên; cập nhật khi resize.'),
+ ('Full value','Click tag bị rút gọn mở Smart Preview.','Copy / Search / Filter / Export dùng giá trị đầy đủ; +N của Multi-select giữ nguyên.')])
 
 # PERSON-DISPLAY current source contract supersedes historical Person limitations.
 for row in rows:
@@ -162,7 +179,7 @@ batch('Person Cell / PERSON-DISPLAY','PERSON',[
  ('Legacy strings','Chuỗi tên cũ hoặc chuỗi [MSNV] - Name.','Giữ tương thích; không suy diễn mã từ chuỗi thường.'),
  ('Name-first ellipsis','MSNV và họ tên cùng dòng, avatar/code ưu tiên.','72px không đủ avatar+code: code ellipsis sau cùng; full raw không mất.'),
  ('Typed Smart Preview','Click Person bị rút gọn mở đầy đủ avatar/code/name.','Same actual width, up/down/internal scroll; active row, no checkbox selection.'),
- ('Search by ID and name','Single substring / multi exact ID, name matching.','Giữ schema search policy; không match005210 khi multi term00521; không [object Object].'),
+ ('Search by ID and name','Single substring / multi exact ID, tên hoặc nhãn đầy đủ.','không match005210 khi multi term00521; không [object Object].'),
  ('Typed Person filters','eq/neq/in/notin chấp nhận mã/tên/full label; contains/empty.','Choice labels canonical; không đổi Group/Text filtering.'),
  ('Full identity copy','Cell, range, column và CSV lấy [MSNV] - Họ và tên.','Không copy ảnh/URL, initials, ellipsis hoặc object serialization.'),
  ('Sort/group/formatting','Canonical labels cho sort/group; terms cho conditions.','Selection vẫn thắng conditional background; Source records không mutation.'),
@@ -171,12 +188,12 @@ batch('Person Cell / PERSON-DISPLAY','PERSON',[
  ('Component fixtures','Tên và mã giả lập + ảnh demo local, fallback/broken/missing/long names.','Không sử dụng source nhân viên thật; không đổi data/business logic page khác.'),
  ('Group / Text exclusion','Giữ Group Cell và Text Cell thông thường.','Chỉ ba schema types Person được áp dụng theo type, không dựa vào tên cột.')],source='src/shared-person.js / src/grid.js')
 
-sourcefiles=['src/shared-person.js','src/grid.js','src/grid.css','src/grid-host.js','src/shared-data-page.js','src/shared-data-page.css','src/shared-header.js','src/shared-sidebar.js','src/shell.js','src/shell.css','src/application-icons.js','src/shared-image-preview.js','src/shared-image-preview.css','src/shared-modal-portal.js','src/shared-barcode-preview.js','src/shared-barcode-preview.css','src/modules/playground-data.js','src/modules/playground-page.js']
+sourcefiles=['src/shared-person.js','src/shared-loading.js','src/grid.js','src/grid.css','src/grid-host.js','src/shared-data-page.js','src/shared-data-page.css','src/shared-header.js','src/shared-sidebar.js','src/shell.js','src/shell.css','src/application-icons.js','src/shared-image-preview.js','src/shared-image-preview.css','src/shared-modal-portal.js','src/shared-barcode-preview.js','src/shared-barcode-preview.css','src/modules/playground-data.js','src/modules/playground-page.js']
 manifest={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in sourcefiles}
 functions=re.findall(r'^(?:async )?function\s+(\w+)\s*\(',grid,re.M)
 measurements=json.loads(read('docs/handoff/runtime-audit.json'))['components']
 if (R/'tests/person-cell-results.json').exists():measurements.update(json.loads(read('tests/person-cell-results.json')).get('measurements',{}))
-meta={'version':'1.1','updated':'2026-12-02','tableVersion':'1.2','sourceHash':hashlib.sha256(app.encode()).hexdigest(),'sources':manifest,'functions':functions,'rows':rows,'measurements':measurements,'verification':json.loads((W/'verification.json').read_text()) if (W/'verification.json').exists() else {}}
+meta={'version':'1.1','updated':datetime.date.today().isoformat(),'tableVersion':'1.2','sourceHash':hashlib.sha256(app.encode()).hexdigest(),'sources':manifest,'functions':functions,'rows':rows,'measurements':measurements,'verification':json.loads((W/'verification.json').read_text()) if (W/'verification.json').exists() else {}}
 # Entire current app source; no engine rewrite, no isolated mini-table substitute.
 payload=base64.b64encode(app.encode()).decode()
 html=(R/'docs/handoff/tools/master_table_handoff.template.html').read_text().replace('__PAYLOAD__',payload).replace('__META__',json.dumps(meta,ensure_ascii=False).replace('<','\\u003c'))

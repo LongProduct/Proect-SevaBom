@@ -1,0 +1,28 @@
+PASS One application font and registry: canonical names/aliases validated, defaults Rounded 0/400/0/20
+PASS All bundled glyphs paint valid shapes; no missing-glyph squares or ASCII ligature text
+PASS Supported sizes, optical size, className and every axis/color property preserve fixed geometry
+PASS Invalid names and unsupported properties fail before rendering broken icons
+PASS Default/Hover/Active/Disabled/Focus/Selected inherit parent color; fill remains explicit
+PASS Sidebar uses registry, 20px icons and unchanged 214/56px, 40px navigation rows and full labels
+PASS Repeated creates and module switches retain exactly one application FontFace/style
+PASS Cross-document consumers reuse the same implementation and fixed metrics
+PASS Slow font: hidden glyphs and zero geometry/layout shift on readiness
+FAIL Font failure: no ligature/tofu flash, space and accessible button labels retained AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    glyph: 'hidden',
++   height: 40,
+-   height: 44,
+    icon: 20,
+    label: 'Danh sách bag',
+    width: 202
+  }
+
+    at /Users/longho04157/Documents/Project SEVA BOM/tests/shared-icons.cjs:41:792
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9)
+    at async test (/Users/longho04157/Documents/Project SEVA BOM/tests/shared-icons.cjs:9:35)
+    at async /Users/longho04157/Documents/Project SEVA BOM/tests/shared-icons.cjs:41:2
+PASS Google blocked and standalone file fully offline still render the self-hosted symbols
+PASS No JavaScript errors

@@ -1,0 +1,8 @@
+PASS Tabs hug content at wide desktop; page-colored remaining strip, 44px height, 8px top corners
+PASS Toolbar fills inner table width; search is fixed 320px; controls 32px high and aligned with 8px gap and 24px dividers
+PASS Status quick filter uses Bag status, shows real count, combines with tabs and syncs advanced filter clear
+PASS Date control integrated into Advanced Filter with explicit missing-source state; no fabricated date or plus action
+PASS Add Bag remains at the Page Header right edge; fixed search does not grow at larger widths
+PASS Tablet has independently scrollable tabs/tools; all controls accessible, no wrapping or page overflow
+PASS Scope/tab/toolbar filter state persists across module switch; legacy toolbar remains untouched
+PASS No JavaScript errors

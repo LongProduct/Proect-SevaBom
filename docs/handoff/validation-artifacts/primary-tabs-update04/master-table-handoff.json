@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "metrics": {
+    "primary": 44,
+    "item": 44,
+    "padding": "10px 16px",
+    "secondary": 56,
+    "secondaryItem": 32,
+    "titleGap": 0,
+    "followingGap": 0
+  },
+  "errors": [],
+  "requests": []
+}

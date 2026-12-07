@@ -12,13 +12,13 @@ not include new image attachments; the checked-in approved UI is the executable 
 | 1 | Global Header | Existing shell DOM, `src/shared-header.js` configuration/slot facade |
 | 2 | Module Sidebar | `src/shared-sidebar.js`, module menu configuration |
 | 3 | Main Content | Existing shell sizing + `.sevago-data-content` for new modules |
-| 4 | Page Title | `SEVAGO_UI.createDataPage`, title string |
+| 4 | Shared Page Header | `SEVAGO_UI.createPageHeader` via `createDataPage`: semantic H1 + optional page Scope + existing page Actions |
 | 5 | Primary Tabs, optional | Shared data-page composition; module supplies keys/labels |
 | 6 | Secondary Tabs, optional | Shared composition; page supplies list and active key |
 | 7 | Table Toolbar | Shared adapter reuses the engine's actual controls/listeners |
 | 8 | Advanced Data Table | Single `SEVAGO_GRID` factory via isolated DOM host |
 | 9 | Contextual Selection Bar | Existing engine bar, optional configured business actions |
-| 10 | Footer & Pagination | Existing engine components, unchanged |
+| 10 | Footer & Pagination | Existing engine components; shared 40px footer (Update 12) |
 
 Table state/records are not part of global shell state. Shared components do not own
 production scope, order validation, status transition rules, or API authorization.
@@ -30,24 +30,24 @@ production scope, order validation, status transition rules, or API authorizatio
 | Brand | Existing `--brand`, #07554B |
 | Font | Embedded Inter, existing type scale |
 | Global Header | 56px, existing 8px/12px padding and 12px gap |
-| Sidebar | Shared Sidebar V3.1: 214px, collapsed 56px; level 1 44px, level 2 40px ([size correction](../reports/SHARED_SIDEBAR_V31_SIZE_FIX_20261203.md)). Legacy Sidebar unchanged. |
-| Main content | Shared padding `0 16px 16px` (top/right/bottom/left: 0/16/16/16), all viewport sizes |
-| Page Title | Existing 56px title area, 20px/24px desktop, weight 600 |
-| Primary Tabs | White, hug width, max-width 100%, 48px, top radii 8px, active underline |
-| Primary items | Hug, 12px/16px item padding, 14px/20px, weight 500 |
-| Secondary Tabs | White, fill width, padding 12px on all sides, 56px total |
+| Sidebar | Shared Sidebar V3.1: 214px, collapsed 56px; all shared `button.nav-item` 40px, fill parent width, padding `0 8px` (Update 22 supersedes the earlier level 1 44px / footer 56px). Legacy Sidebar unchanged. |
+| Shared Data Layout content | Shared padding `0 8px 8px` (top/right/bottom/left: 0/8/8/8), all viewport sizes; specialized layouts retain their existing insets |
+| Page Header / Title | 48px border-box, padding `8px 0` (Update 13); semantic H1 16px/24px, weight/color unchanged; Scope/Actions 32px; title–scope gap 12px / actions gap 8px (Updates 07/08) |
+| Primary Tabs | White, hug width, max-width 100%, 44px, top radii 8px, active underline (Update 04) |
+| Primary items | Hug, 10px/16px item padding, 44px height, 14px/20px, weight 500 |
+| Secondary Tabs | White, fill width, padding 8px on all sides, 48px total (Update 05) |
 | Secondary items | 32px, hug/left, 6px/12px padding, 10px gap, radius 6px |
 | Secondary divider | Inset 1px divider; does not add height |
-| Toolbar | 32px, one row, 12px gaps; content inset remains 12px |
+| Table content / Toolbar | Content padding 8px; Toolbar 32px, one row, Left Group / flexible space / Right Group, 8px control gaps; margin `0 0 8px` (Updates 03/13) |
 | Search | Fixed 320px in the shared data-page adapter; never the flexible spacer |
-| Quick filters | Existing date 202px / status 151px when configured |
+| Quick filters | Configured date/status shortcuts in Advanced Filter; original values/handlers retained |
 | Grid | 36px rows/leaf headers, 9px horizontal padding, existing grid lines |
 | Grouped column band | Optional 24px above unchanged leaf header; reads actual column geometry |
-| Utility columns | Engine STT and Actions remain 46px |
-| Footer | Existing 48px area, secondary text, counts left/pagination right |
+| Utility columns | Engine STT 46px; Actions 46 / 76 / 108px by page configuration, 46px by default (Update 15) |
+| Footer | 40px border-box, padding `8px 0 0`, full width; secondary text, counts left / pagination right at the table edges, controls 24px (Updates 12/14) |
 | Page sizes | 50 default, 100, Show All; virtualization retained |
 
-The secondary item bottom inset is 12px; toolbar retains its own 12px top inset,
+The secondary item bottom inset is 8px; toolbar uses the shared content's 8px top inset,
 with the divider between the two surfaces. No extra margins are inserted.
 Primary and secondary tab strips scroll horizontally independently when needed.
 No primary/secondary configuration means hidden elements of zero layout height.
@@ -57,7 +57,8 @@ No primary/secondary configuration means hidden elements of zero layout height.
 The original header is never replaced. `SEVAGO_SHARED_HEADER.configure` supplies
 module name/icon. `setSlot(owner, element)` attaches optional module content next to
 the title without adding a wrapper or changing header geometry. Owners hide/close
-slot overlays when their page/module deactivates. Production Scope remains Bag-owned;
+slot overlays when their page/module deactivates. Bag-owned Production Scope now lives
+in the Page Header left slot (Update 08), independently of Advanced Filter;
 Layout nhà máy 2 reuses the same control (`SEVAGO_BAG_SCOPE.create` optional `levels`,
 `options`, `path`, `id`) for its own Site → Tòa nhà → Tầng slot. Defaults are unchanged.
 
@@ -71,15 +72,23 @@ is per module: active item, expanded groups, collapsed width and scroll position
 
 ## Toolbar order and compatibility
 
-New adapters default to Filter → Sort → Group → Search → Quick Filters → Columns → More.
-Right actions remain separate with an auto spacer. Search stays fixed width.
-Narrow screens scroll the tools independently; primary action stays accessible at right.
+Shared tool order (Updates 06/13). Left Group: Filter → Sort → Group → divider → Search.
+Right Group, flush with the right edge of the table: Columns → Saved Views (name +
+chevron) → divider → Refresh → Export (when enabled, Update 16) → More. Controls/icons/gap are
+32px/16px/8px; dividers 24px. Search remains fixed 320px; on a narrow table the Left Group
+scrolls and the Right Group stays in place (table ≤ 850px: shorter view name, ≤ 600px:
+Saved Views icon only, ≤ 420px: the whole row scrolls as one line).
+More is the shared headerless Dropdown Menu (260px, padding 4px, items 32px, radius 6px),
+with conditional formatting, divider and reset table layout.
+Outside/Escape close; no backdrop. Views uses existing per-user/page storage and handlers.
+Configured date/status shortcuts live in Advanced Filter with draft/Apply semantics;
+missing Bag creation date stays explicitly unavailable. Demo roles/display states live
+only in Component Demo Controls. Legacy bootstrap retains its existing control layout.
 
-The existing Bag page explicitly retains its previously approved reference order:
-Filter → Search → Date → Status → Sort → Group → Columns → More. This is a recorded
-compatibility override, not a new default. Its filters and disabled missing-date state
-are unchanged. The legacy ERP page retains its original DOM/toolbar presentation.
-Changing either established appearance would require a separate explicit UI request.
+Updates 07/08 move page business buttons into the Page Header right slot. The original
+button DOM node, callback and guards are retained (adopted from the table Document),
+not cloned. No page action is rendered twice. Selection/row actions remain unchanged;
+Since Update 13 Demo Controls uses the same Page Header Action Slot. Pages without actions render no right slot.
 
 ## Current architecture audit
 
@@ -115,9 +124,8 @@ selection and scroll. The module helper retains mounted page DOM and suspends in
 controllers. No shared record array or singleton active-grid state is introduced.
 
 Bag filter order stays access → applied scope → primary → secondary → advanced filters
-→ search navigation/count → sort/group → pagination/render. Search retains the existing
-engine's navigation semantics: it does not rewrite records or replace the engine's
-filter pipeline. Changing status resets secondary and pagination and prunes row
+→ sort → search → pagination → group/render. Search keeps only matching records (Update 21)
+without rewriting them. Changing status resets secondary and pagination and prunes row
 selection outside the new source; changing module does not reset table configuration.
 
 ## Scope and change control
@@ -156,7 +164,7 @@ Required suites after shared adapter work:
 - `node tests/launcher-drawer.cjs`: drawer geometry, animation, backdrop, scrolling and tablet.
 - `node tests/bags-page.cjs`: source/scope/status/table interactions/export/state preservation.
 - `node tests/bag-nested-tabs.cjs`: independent status config, scope/filter combinations,
-  footer/selection/reset, keyboard and 56px secondary geometry.
+  footer/selection/reset, keyboard and 48px secondary geometry.
 - `node tests/bag-toolbar.cjs`, `node tests/bag-fields.cjs`: toolbar/filters, all verified
   columns, grouped headers, widths, horizontal scrolling and XLSX.
 
@@ -264,20 +272,143 @@ Acceptance, feature-by-feature status and benchmark caveats are recorded in
 ../master-table/MASTER_TABLE_CHECKLIST.md and MASTER_TABLE_V12_REPORT.md. v1.2 adds no backend, realtime,
 shared-user Views, inline editor, paste writer, fill handle or custom row density.
 
-## Main Content Padding — GLOBAL_SHARED, 2026-11-30
+## Main Content Padding — GLOBAL_SHARED, Update 01, 2026-12-07
 
-All Master Layout `.sevago-module-host .sm-content` containers use the shared token
-`--sevago-main-content-padding: 0 16px 16px`. This covers the root Playground,
-configuration-driven data modules and Manufacturing content including Bag/Bag
-Weighing. There is no page-specific spacing override or responsive top inset.
-The old Manufacturing/root alias padding rule and narrow-screen padding override
-were removed so the same source owns spacing everywhere. Do not add compensating
-nested padding/margins. Title remains 56px; tabs/toolbar/cells/footer are unchanged.
-The grid observes the resulting container width through its existing adaptive logic.
+Shared Data Layout content uses `--sevago-main-content-padding: 0 8px 8px`
+(top/right/bottom/left: 0/8/8/8) on desktop and narrow screens. The single rule in
+`src/shell.css` matches `.sevago-module-host .sm-content.sevago-data-content` and
+mixed-content `.sm-content` hosts with a visible direct `.sevago-data-page:not(.fm-page)` child.
+This includes Master Table Demo, configuration-driven data modules, Bag, Bag
+Weighing, Print Rejections and Returns. It does not require page-specific overrides.
 
-Verified in Chrome at 1440px and 800px: Master Table Demo, Bag and Bag Weighing
-all compute `0px 16px 16px`; H1 stays 56px with zero margin, Primary Tabs 48px and
-immediately below H1, rows 36px, aligned header/body widths. Few-column Playground
-fills its viewport exactly (680px/680px in the narrow check). Adaptive-width and
-Playground regression suites rerun successfully. Computed measurements are saved
-at `/tmp/sevago-main-padding-results.json`.
+Mixed-content hosts opt out when switching to a specialized canvas or placeholder;
+hidden mounted data pages do not retain the data inset. Generic shell content keeps
+its existing `0 16px 16px` fallback; Factory Monitor/Builder, fullscreen and other
+specialized layouts keep their existing spacing. Do not add compensating nested
+padding/margins or alter the grid iframe's internal padding.
+
+The existing ResizeObserver/adaptive-width logic fills the additional 16px of
+horizontal space and 8px of vertical space. Base/custom column widths remain state,
+computed flexible growth is not persisted. Header, Sidebar, shared titles, tabs,
+toolbar, 36px rows, cell padding and footer retain their existing metrics.
+
+Fresh verification and before/after measurements:
+[Update 01 implementation report](../reports/MASTER_LAYOUT_PADDING_UPDATE_01_20261207.md).
+
+
+## Page Title / H1 — GLOBAL_SHARED, Update 02, 2026-12-07
+
+Historical Update 02 milestone, superseded by Update 08: the Page Title used a fixed
+40px area and 16px text with 24px line-height. Current Header standard is 48px below.
+`src/shell.css` owns one rule for `.me-workspace .me-page > h1` and
+`.sevago-module-host .sevago-data-page > h1`, covering MES, Master Table Demo and
+configuration-driven modules. `flex: none`, zero margin/padding and `display: flex;
+align-items: center` prevent shrinking, align text vertically and eliminate space
+between the title and the following visible Tabs/Table. No page-specific override.
+
+Font family, weight and color are inherited unchanged (currently Inter, 600,
+`#303434` in the shared shell). Header, Sidebar, tab heights, Table/Toolbar/Cell styles
+and the Update 01 content inset are unchanged. Existing 56px title pages release
+16px for their following content. Configuration-driven modules also lose the generic
+shell's former 24px H1 bottom margin so they match the same shared contract.
+
+This applies to a specialized page when it uses the shared H1 (legacy Factory
+Monitor). Page-owned titles inside independent iframes, such as Factory Monitor 2,
+and the legacy root layout do not use this rule and remain unchanged.
+
+Fresh measurements and regression:
+[Update 02 report](../reports/MASTER_LAYOUT_TITLE_UPDATE_02_20261207.md).
+
+
+## Table Content & Toolbar Spacing — GLOBAL_SHARED, Update 03, 2026-12-07
+
+`src/grid.css` owns the Advanced Data Table's `.content { padding: 8px; }` and
+`.toolbar { margin: 0 0 8px; }`. Every shared iframe and the legacy grid instance
+uses this same engine stylesheet. The iframe host no longer overrides content
+padding with 12px; the old narrow-screen 10px override is removed so 8px applies at
+all viewport sizes. No per-page override or replacement Table Engine.
+
+Toolbar remains 32px, grouped band 24px, leaf Table Header / Data Row 36px, footer
+48px (40px since Update 12). Toolbar control gap/size and Cell padding/typography remain unchanged.
+The existing flex/adaptive-width logic fills the extra space. For shared iframe
+tables previously padded 12px: +8px horizontal viewport, +16px vertical viewport;
+the table begins 12px higher inside the same iframe (4px content + 8px toolbar gap).
+
+Header, Sidebar, Update 01 Main Content inset, Update 02 H1, Tabs and specialized
+Factory canvases remain unchanged. This update intentionally includes legacy table
+instances using the same grid engine, without changing their outer layout.
+
+[Fresh verification](../reports/TABLE_SPACING_UPDATE_03_20261207.md).
+
+
+## Primary Tabs Height — GLOBAL_SHARED, Update 04, 2026-12-07
+
+`nav.tabs.sevago-primary-tabs` uses 44px height, min-height and flex-basis in the
+single shared stylesheet `src/shared-data-page.css`. Direct `.tab` items also use
+44px height/min-height and `10px 16px` padding, retaining 14px/20px Inter, weight 500,
+existing text colors, horizontal hug widths/gaps, active underline/border and
+interaction handlers. No per-page override or duplicate tab implementation.
+
+At the Update 04 milestone H1 was 40px / 16px (now Header56 per Update 08), with no gap before Primary Tabs. The following visible
+Secondary Tabs or grid slot begins immediately below the 44px strip. Secondary Tabs
+follows Update 05: 48px container, 32px items and 8px padding; hidden strips reserve zero
+height. A visible Primary strip releases 4px for the existing flex table viewport.
+Legacy `.tabs` without the shared class and page-owned iframe navigation are unchanged.
+
+[Fresh before/after verification](../reports/PRIMARY_TABS_UPDATE_04_20261207.md).
+
+
+## Secondary Tabs Padding — GLOBAL_SHARED, Update 05, 2026-12-07
+
+The one `.sevago-data-page .sevago-secondary-tabs` rule in
+`src/shared-data-page.css` now uses 8px padding on all sides, 48px height/min-height
+and 48px flex-basis. Item height stays 32px, item padding stays `6px 12px`, gap stays
+10px, typography 14px/18px / weight 500 and radius 6px. Full-width stretch, border /
+inset divider, active/hover/focus styles and all handlers remain unchanged.
+
+No per-page overrides. Primary Tabs remains 44px; H1 and existing shell/Table styles
+are unchanged. A visible Secondary strip releases 8px for the existing flex grid;
+hidden strips still reserve zero height. Grid slot starts at the Secondary bottom;
+Toolbar begins after only the existing 8px Table Content inset, with no extra margin.
+
+[Fresh measurements and regression](../reports/SECONDARY_TABS_UPDATE_05_20261207.md).
+
+## Shared Page Header — Updates 07/08/13, 2026-12-07
+
+Update 13 replaces the 56px / `12px 0` of Update 08: all four variants use
+48px, padding `8px 0`, border-box, fill width. The semantic H1 is a separate 16px/24px
+heading, zero margin/padding, original Inter/600/color. Optional Scope (gap 12px) and
+business controls (gap 8px) are 32px and vertically centered. Optional slots are absent
+when unconfigured. Long titles truncate with their full native title; controls remain
+on one line, with labelled icon actions on narrow screens, without wrapping the header.
+
+`createDataPage({pageHeader:{scopeSelector,actions}})` exposes `layout.header` with
+`setScopeSelector`, `setActions`, `addAction`, `removeAction`. Custom pages own callbacks,
+permissions and Scope lifecycle. Config-driven pages may provide `pageHeader` or a
+function of `{state,data}`. Existing primary/additional table actions automatically use
+the owning page header, including Component's Demo Controls (Update 13). Standalone
+engine/host users and specialized Factory2 layout retain their existing behavior.
+
+Component → Master Table Demo → Layout Test contains Header · Title Only / Title +
+Actions / Title + Scope / Title + Scope + Actions. Demo controls are explicitly demo UI.
+Demo Controls is hidden only in the two variants that have no Action Slot.
+[Update 13 report](../reports/PAGE_HEADER_TOOLBAR_UPDATE_13_20261207.md).
+[Toolbar report](../reports/MASTER_TABLE_TOOLBAR_UPDATE_06_20261207.md) and
+[Header report](../reports/SHARED_PAGE_HEADER_UPDATE_07_08_20261207.md) contain fresh results.
+Historical Update 02/04 sections below/above describe their original milestone; this
+section and the stable measurement table are the current Header standard.
+
+## Shared Sidebar navigation item — Update 22, 2026-12-07
+
+`SEVAGO_SHARED_SIDEBAR` owns the rule in `src/shared-sidebar.js`; no page overrides.
+Every `button.nav-item` uses border-box height/min-height/max-height40px, width100%
+and padding `0 8px`, with flex vertical centering. This covers top-level items,
+expanded child items and the collapse/footer button in both expanded/collapsed modes.
+Default, hover, selected/current-route and active-parent states share these metrics.
+Menu items fill their padded navigation parent (202px expanded /44px collapsed).
+The footer fills the Sidebar parent (214px /56px) and remains pinned to the bottom.
+
+Sidebar width214/56, colors, typography, 20px icons, gaps, existing item/footer radii,
+focus/hover/active styles, tooltips, flyouts, permissions and routing are retained.
+Flyout buttons are a separate surface without `.nav-item` and retain their styling.
+[Fresh measurements and regression](../reports/SIDEBAR_NAVIGATION_UPDATE_22_20261207.md).

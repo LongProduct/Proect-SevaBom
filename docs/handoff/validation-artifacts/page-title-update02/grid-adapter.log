@@ -1,0 +1,5 @@
+PASS One factory, two independent DOM roots, schema, records and selection actions
+PASS Checkbox/range/copy/keyboard and independent filter/data state
+PASS Resize/sticky/header menu operates inside own root, not other instances
+PASS Pointer release outside isolated root ends range gesture without cross-instance selection
+PASS No JavaScript errors and legacy state unchanged

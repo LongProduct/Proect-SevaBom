@@ -1,35 +1,35 @@
 {
-  "at": "2026-12-03T10:28:23.612Z",
+  "at": "2026-12-03T10:50:32.618Z",
   "results": [
     {
       "name": "Playground: 1/12/100/1000 clipboard values, fixed search height, OR and distinct metrics",
       "status": "PASS",
-      "ms": 2303
+      "ms": 2149
     },
     {
       "name": "Popover manages values, per-value/cell/record metrics, paging and optional filtering",
       "status": "PASS",
-      "ms": 1907
+      "ms": 1841
     },
     {
       "name": "Identifier exactness/leading zeroes, duplicate cells/records, delimiters, overlaps and phrases",
       "status": "PASS",
-      "ms": 758
+      "ms": 749
     },
     {
       "name": "Previous/Next crosses pagination; filter/sort/group and clear preserve ordinary filters",
       "status": "PASS",
-      "ms": 801
+      "ms": 787
     },
     {
       "name": "Native Master Table copy/paste and 1000-code performance across all loaded pages",
       "status": "PASS",
-      "ms": 1515
+      "ms": 1462
     },
     {
       "name": "Manual refresh invalidates cached search matches without clearing the query",
       "status": "PASS",
-      "ms": 151
+      "ms": 155
     },
     {
       "name": "Partial-source safety reports unknown instead of nonexistent",
@@ -39,47 +39,47 @@
     {
       "name": "Existing demo export scope consumes multi-search matches only",
       "status": "PASS",
-      "ms": 465
+      "ms": 444
     }
   ],
   "timings": [
     {
       "scenario": "Playground 60 rows / 50 columns",
       "values": 12,
-      "ms": 260,
+      "ms": 238,
       "cells": 212
     },
     {
       "scenario": "Playground 60 rows / 50 columns",
       "values": 100,
-      "ms": 266,
+      "ms": 239,
       "cells": 1061
     },
     {
       "scenario": "Playground 60 rows / 50 columns",
       "values": 1000,
-      "ms": 304,
+      "ms": 279,
       "cells": 1061
     },
     {
       "scenario": "1202 rows / code column",
       "values": 1,
-      "ms": 19
+      "ms": 17
     },
     {
       "scenario": "1202 rows / code column",
       "values": 12,
-      "ms": 19
+      "ms": 17
     },
     {
       "scenario": "1202 rows / code column",
       "values": 100,
-      "ms": 18
+      "ms": 17
     },
     {
       "scenario": "1202 rows / code column",
       "values": 1000,
-      "ms": 19
+      "ms": 18
     }
   ],
   "errors": []

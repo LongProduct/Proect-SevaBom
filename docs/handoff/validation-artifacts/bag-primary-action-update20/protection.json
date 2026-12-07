@@ -1,0 +1,9 @@
+{
+  "protectedSourceFiles": 141,
+  "checks": {
+    "only_bag_page_source_changed": true,
+    "bag_repository_unchanged": true,
+    "xlsx_writer_unchanged": true,
+    "assignment_export_function_unchanged": true
+  }
+}

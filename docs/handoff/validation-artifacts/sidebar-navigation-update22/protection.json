@@ -1,0 +1,9 @@
+{
+  "sourceChanges": [
+    "src/shared-sidebar.js"
+  ],
+  "checks": {
+    "only_shared_sidebar_source_changed": true,
+    "navigation_js_after_styles_unchanged": true
+  }
+}

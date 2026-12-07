@@ -1,0 +1,4026 @@
+{
+ "playground@1728": {
+  "footer": {
+   "x": 8,
+   "y": 748,
+   "w": 1482,
+   "h": 48,
+   "cy": 772
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1498,
+   "h": 804,
+   "cy": 402
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 700,
+   "cy": 398
+  },
+  "tableClient": 700,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 700,
+   "cy": 398
+  },
+  "summary": {
+   "x": 8,
+   "y": 767,
+   "w": 79.296875,
+   "h": 20,
+   "cy": 777
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 1194,
+   "y": 761,
+   "w": 296,
+   "h": 32,
+   "cy": 777
+  },
+  "buttons": [
+   {
+    "x": 1194,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1226,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1258,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1290,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1322,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1354,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 1390,
+   "y": 763,
+   "w": 100,
+   "h": 28,
+   "cy": 777
+  },
+  "select": {
+   "x": 1391,
+   "y": 764,
+   "w": 98,
+   "h": 26,
+   "cy": 777
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "bags@1728": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 1482,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1498,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 72,
+   "w": 1482,
+   "h": 724,
+   "cy": 434
+  },
+  "tableClient": 724,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 79.296875,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 1194,
+   "y": 809,
+   "w": 296,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 1194,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1226,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1258,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1290,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1322,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1354,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 1390,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 1391,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "bag-weighing@1728": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 1482,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1498,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 748,
+   "cy": 422
+  },
+  "tableClient": 748,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 79.875,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "40 / 40 bản ghi",
+  "pag": {
+   "x": 1226,
+   "y": 809,
+   "w": 264,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 1226,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1258,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1290,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1322,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1354,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang sau|true",
+   "Trang cuối|true"
+  ],
+  "size": {
+   "x": 1390,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 1391,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "print-rejections@1728": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 1482,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1498,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 748,
+   "cy": 422
+  },
+  "tableClient": 748,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 79.25,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "30 / 30 bản ghi",
+  "pag": {
+   "x": 1226,
+   "y": 809,
+   "w": 264,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 1226,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1258,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1290,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1322,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1354,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang sau|true",
+   "Trang cuối|true"
+  ],
+  "size": {
+   "x": 1390,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 1391,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "returns@1728": {
+  "footer": {
+   "x": 8,
+   "y": 748,
+   "w": 1482,
+   "h": 48,
+   "cy": 772
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1498,
+   "h": 804,
+   "cy": 402
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 700,
+   "cy": 398
+  },
+  "tableClient": 700,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1482,
+   "h": 700,
+   "cy": 398
+  },
+  "summary": {
+   "x": 8,
+   "y": 767,
+   "w": 79.296875,
+   "h": 20,
+   "cy": 777
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 1194,
+   "y": 761,
+   "w": 296,
+   "h": 32,
+   "cy": 777
+  },
+  "buttons": [
+   {
+    "x": 1194,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1226,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1258,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1290,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1322,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1354,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 1390,
+   "y": 763,
+   "w": 100,
+   "h": 28,
+   "cy": 777
+  },
+  "select": {
+   "x": 1391,
+   "y": 764,
+   "w": 98,
+   "h": 26,
+   "cy": 777
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "legacy@1728": {
+  "footer": {
+   "x": 272,
+   "y": 920,
+   "w": 1424,
+   "h": 48,
+   "cy": 944
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "hidden",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 264,
+   "y": 216,
+   "w": 1440,
+   "h": 760,
+   "cy": 596
+  },
+  "table": {
+   "x": 272,
+   "y": 264,
+   "w": 1424,
+   "h": 656,
+   "cy": 592
+  },
+  "tableClient": 656,
+  "region": {
+   "x": 272,
+   "y": 264,
+   "w": 1424,
+   "h": 656,
+   "cy": 592
+  },
+  "summary": {
+   "x": 272,
+   "y": 939,
+   "w": 108.234375,
+   "h": 20,
+   "cy": 949
+  },
+  "summaryText": "1.200 / 1.200 bản ghi",
+  "pag": {
+   "x": 1354.484375,
+   "y": 933,
+   "w": 341.515625,
+   "h": 32,
+   "cy": 949
+  },
+  "buttons": [
+   {
+    "x": 1354.484375,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1386.484375,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1418.484375,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1450.484375,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1496,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1528,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1560,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang 24|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 1596,
+   "y": 935,
+   "w": 100,
+   "h": 28,
+   "cy": 949
+  },
+  "select": {
+   "x": 1597,
+   "y": 936,
+   "w": 98,
+   "h": 26,
+   "cy": 949
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "playground@1440": {
+  "footer": {
+   "x": 8,
+   "y": 748,
+   "w": 1194,
+   "h": 48,
+   "cy": 772
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1210,
+   "h": 804,
+   "cy": 402
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 700,
+   "cy": 398
+  },
+  "tableClient": 700,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 700,
+   "cy": 398
+  },
+  "summary": {
+   "x": 8,
+   "y": 767,
+   "w": 79.296875,
+   "h": 20,
+   "cy": 777
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 906,
+   "y": 761,
+   "w": 296,
+   "h": 32,
+   "cy": 777
+  },
+  "buttons": [
+   {
+    "x": 906,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 938,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 970,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1002,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1034,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1066,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 1102,
+   "y": 763,
+   "w": 100,
+   "h": 28,
+   "cy": 777
+  },
+  "select": {
+   "x": 1103,
+   "y": 764,
+   "w": 98,
+   "h": 26,
+   "cy": 777
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "bags@1440": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 1194,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1210,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 72,
+   "w": 1194,
+   "h": 724,
+   "cy": 434
+  },
+  "tableClient": 724,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 79.296875,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 906,
+   "y": 809,
+   "w": 296,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 906,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 938,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 970,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1002,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1034,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1066,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 1102,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 1103,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "bag-weighing@1440": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 1194,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1210,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 748,
+   "cy": 422
+  },
+  "tableClient": 748,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 79.875,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "40 / 40 bản ghi",
+  "pag": {
+   "x": 938,
+   "y": 809,
+   "w": 264,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 938,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 970,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1002,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1034,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1066,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang sau|true",
+   "Trang cuối|true"
+  ],
+  "size": {
+   "x": 1102,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 1103,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "print-rejections@1440": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 1194,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1210,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 748,
+   "cy": 422
+  },
+  "tableClient": 748,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 79.25,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "30 / 30 bản ghi",
+  "pag": {
+   "x": 938,
+   "y": 809,
+   "w": 264,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 938,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 970,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1002,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1034,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 1066,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang sau|true",
+   "Trang cuối|true"
+  ],
+  "size": {
+   "x": 1102,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 1103,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "returns@1440": {
+  "footer": {
+   "x": 8,
+   "y": 748,
+   "w": 1194,
+   "h": 48,
+   "cy": 772
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 1210,
+   "h": 804,
+   "cy": 402
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 700,
+   "cy": 398
+  },
+  "tableClient": 700,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 1194,
+   "h": 700,
+   "cy": 398
+  },
+  "summary": {
+   "x": 8,
+   "y": 767,
+   "w": 79.296875,
+   "h": 20,
+   "cy": 777
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 906,
+   "y": 761,
+   "w": 296,
+   "h": 32,
+   "cy": 777
+  },
+  "buttons": [
+   {
+    "x": 906,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 938,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 970,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1002,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1034,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 1066,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 1102,
+   "y": 763,
+   "w": 100,
+   "h": 28,
+   "cy": 777
+  },
+  "select": {
+   "x": 1103,
+   "y": 764,
+   "w": 98,
+   "h": 26,
+   "cy": 777
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "legacy@1440": {
+  "footer": {
+   "x": 272,
+   "y": 920,
+   "w": 1136,
+   "h": 48,
+   "cy": 944
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 264,
+   "y": 216,
+   "w": 1152,
+   "h": 760,
+   "cy": 596
+  },
+  "table": {
+   "x": 272,
+   "y": 264,
+   "w": 1136,
+   "h": 656,
+   "cy": 592
+  },
+  "tableClient": 656,
+  "region": {
+   "x": 272,
+   "y": 264,
+   "w": 1136,
+   "h": 656,
+   "cy": 592
+  },
+  "summary": {
+   "x": 272,
+   "y": 939,
+   "w": 108.234375,
+   "h": 20,
+   "cy": 949
+  },
+  "summaryText": "1.200 / 1.200 bản ghi",
+  "pag": {
+   "x": 1066.484375,
+   "y": 933,
+   "w": 341.515625,
+   "h": 32,
+   "cy": 949
+  },
+  "buttons": [
+   {
+    "x": 1066.484375,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1098.484375,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1130.484375,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1162.484375,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1208,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1240,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   },
+   {
+    "x": 1272,
+    "y": 935,
+    "w": 28,
+    "h": 28,
+    "cy": 949
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang 24|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 1308,
+   "y": 935,
+   "w": 100,
+   "h": 28,
+   "cy": 949
+  },
+  "select": {
+   "x": 1309,
+   "y": 936,
+   "w": 98,
+   "h": 26,
+   "cy": 949
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "11px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "playground@800": {
+  "footer": {
+   "x": 8,
+   "y": 748,
+   "w": 554,
+   "h": 48,
+   "cy": 772
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 570,
+   "h": 804,
+   "cy": 402
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 700,
+   "cy": 398
+  },
+  "tableClient": 700,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 700,
+   "cy": 398
+  },
+  "summary": {
+   "x": 8,
+   "y": 767,
+   "w": 72.09375,
+   "h": 20,
+   "cy": 777
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 266,
+   "y": 761,
+   "w": 296,
+   "h": 32,
+   "cy": 777
+  },
+  "buttons": [
+   {
+    "x": 266,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 298,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 330,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 362,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 394,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 426,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 462,
+   "y": 763,
+   "w": 100,
+   "h": 28,
+   "cy": 777
+  },
+  "select": {
+   "x": 463,
+   "y": 764,
+   "w": 98,
+   "h": 26,
+   "cy": 777
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "bags@800": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 554,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 570,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 72,
+   "w": 554,
+   "h": 724,
+   "cy": 434
+  },
+  "tableClient": 724,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 72.09375,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 266,
+   "y": 809,
+   "w": 296,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 266,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 298,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 330,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 362,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 394,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 426,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 462,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 463,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "bag-weighing@800": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 554,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 570,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 748,
+   "cy": 422
+  },
+  "tableClient": 748,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 72.609375,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "40 / 40 bản ghi",
+  "pag": {
+   "x": 298,
+   "y": 809,
+   "w": 264,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 298,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 330,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 362,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 394,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 426,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang sau|true",
+   "Trang cuối|true"
+  ],
+  "size": {
+   "x": 462,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 463,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "print-rejections@800": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 554,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 570,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 748,
+   "cy": 422
+  },
+  "tableClient": 748,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 72.046875,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "30 / 30 bản ghi",
+  "pag": {
+   "x": 298,
+   "y": 809,
+   "w": 264,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 298,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 330,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 362,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 394,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 426,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang sau|true",
+   "Trang cuối|true"
+  ],
+  "size": {
+   "x": 462,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 463,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "returns@800": {
+  "footer": {
+   "x": 8,
+   "y": 748,
+   "w": 554,
+   "h": 48,
+   "cy": 772
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 570,
+   "h": 804,
+   "cy": 402
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 700,
+   "cy": 398
+  },
+  "tableClient": 700,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 554,
+   "h": 700,
+   "cy": 398
+  },
+  "summary": {
+   "x": 8,
+   "y": 767,
+   "w": 72.09375,
+   "h": 20,
+   "cy": 777
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 266,
+   "y": 761,
+   "w": 296,
+   "h": 32,
+   "cy": 777
+  },
+  "buttons": [
+   {
+    "x": 266,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 298,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 330,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 362,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 394,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 426,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 462,
+   "y": 763,
+   "w": 100,
+   "h": 28,
+   "cy": 777
+  },
+  "select": {
+   "x": 463,
+   "y": 764,
+   "w": 98,
+   "h": 26,
+   "cy": 777
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "legacy@800": {
+  "footer": {
+   "x": 84,
+   "y": 932,
+   "w": 696,
+   "h": 48,
+   "cy": 956
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 0,
+  "content": {
+   "x": 76,
+   "y": 216,
+   "w": 712,
+   "h": 772,
+   "cy": 602
+  },
+  "table": {
+   "x": 84,
+   "y": 264,
+   "w": 696,
+   "h": 668,
+   "cy": 598
+  },
+  "tableClient": 668,
+  "region": {
+   "x": 84,
+   "y": 264,
+   "w": 696,
+   "h": 668,
+   "cy": 598
+  },
+  "summary": {
+   "x": 84,
+   "y": 951,
+   "w": 98.40625,
+   "h": 20,
+   "cy": 961
+  },
+  "summaryText": "1.200 / 1.200 bản ghi",
+  "pag": {
+   "x": 439.34375,
+   "y": 945,
+   "w": 340.65625,
+   "h": 32,
+   "cy": 961
+  },
+  "buttons": [
+   {
+    "x": 439.34375,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 471.34375,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 503.34375,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 535.34375,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 580,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 612,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 644,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang 24|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 680,
+   "y": 947,
+   "w": 100,
+   "h": 28,
+   "cy": 961
+  },
+  "select": {
+   "x": 681,
+   "y": 948,
+   "w": 98,
+   "h": 26,
+   "cy": 961
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "playground@390": {
+  "footer": {
+   "x": 8,
+   "y": 748,
+   "w": 144,
+   "h": 48,
+   "cy": 772
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 160,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 160,
+   "h": 804,
+   "cy": 402
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 700,
+   "cy": 398
+  },
+  "tableClient": 700,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 700,
+   "cy": 398
+  },
+  "summary": {
+   "x": 8,
+   "y": 767,
+   "w": 0,
+   "h": 20,
+   "cy": 777
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 16,
+   "y": 761,
+   "w": 296,
+   "h": 32,
+   "cy": 777
+  },
+  "buttons": [
+   {
+    "x": 16,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 48,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 80,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 112,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 144,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 176,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 212,
+   "y": 763,
+   "w": 100,
+   "h": 28,
+   "cy": 777
+  },
+  "select": {
+   "x": 213,
+   "y": 764,
+   "w": 98,
+   "h": 26,
+   "cy": 777
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "bags@390": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 144,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 160,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 160,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 72,
+   "w": 144,
+   "h": 724,
+   "cy": 434
+  },
+  "tableClient": 724,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 0,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 16,
+   "y": 809,
+   "w": 296,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 16,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 48,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 80,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 112,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 144,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 176,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 212,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 213,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "bag-weighing@390": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 144,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 128,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 160,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 748,
+   "cy": 422
+  },
+  "tableClient": 748,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 0,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "40 / 40 bản ghi",
+  "pag": {
+   "x": 16,
+   "y": 809,
+   "w": 264,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 16,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 48,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 80,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 112,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 144,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang sau|true",
+   "Trang cuối|true"
+  ],
+  "size": {
+   "x": 180,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 181,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "print-rejections@390": {
+  "footer": {
+   "x": 8,
+   "y": 796,
+   "w": 144,
+   "h": 48,
+   "cy": 820
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 128,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 160,
+   "h": 852,
+   "cy": 426
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 748,
+   "cy": 422
+  },
+  "tableClient": 748,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 748,
+   "cy": 422
+  },
+  "summary": {
+   "x": 8,
+   "y": 815,
+   "w": 0,
+   "h": 20,
+   "cy": 825
+  },
+  "summaryText": "30 / 30 bản ghi",
+  "pag": {
+   "x": 16,
+   "y": 809,
+   "w": 264,
+   "h": 32,
+   "cy": 825
+  },
+  "buttons": [
+   {
+    "x": 16,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 48,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 80,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 112,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   },
+   {
+    "x": 144,
+    "y": 811,
+    "w": 28,
+    "h": 28,
+    "cy": 825
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang sau|true",
+   "Trang cuối|true"
+  ],
+  "size": {
+   "x": 180,
+   "y": 811,
+   "w": 100,
+   "h": 28,
+   "cy": 825
+  },
+  "select": {
+   "x": 181,
+   "y": 812,
+   "w": 98,
+   "h": 26,
+   "cy": 825
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "returns@390": {
+  "footer": {
+   "x": 8,
+   "y": 748,
+   "w": 144,
+   "h": 48,
+   "cy": 772
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 160,
+  "content": {
+   "x": 0,
+   "y": 0,
+   "w": 160,
+   "h": 804,
+   "cy": 402
+  },
+  "table": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 700,
+   "cy": 398
+  },
+  "tableClient": 700,
+  "region": {
+   "x": 8,
+   "y": 48,
+   "w": 144,
+   "h": 700,
+   "cy": 398
+  },
+  "summary": {
+   "x": 8,
+   "y": 767,
+   "w": 0,
+   "h": 20,
+   "cy": 777
+  },
+  "summaryText": "60 / 60 bản ghi",
+  "pag": {
+   "x": 16,
+   "y": 761,
+   "w": 296,
+   "h": 32,
+   "cy": 777
+  },
+  "buttons": [
+   {
+    "x": 16,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 48,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 80,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 112,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 144,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   },
+   {
+    "x": 176,
+    "y": 763,
+    "w": 28,
+    "h": 28,
+    "cy": 777
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 212,
+   "y": 763,
+   "w": 100,
+   "h": 28,
+   "cy": 777
+  },
+  "select": {
+   "x": 213,
+   "y": 764,
+   "w": 98,
+   "h": 26,
+   "cy": 777
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ },
+ "legacy@390": {
+  "footer": {
+   "x": 84,
+   "y": 932,
+   "w": 286,
+   "h": 48,
+   "cy": 956
+  },
+  "pad": "10px 0px 0px",
+  "box": "border-box",
+  "oy": "auto",
+  "vOver": 0,
+  "hOver": 63,
+  "content": {
+   "x": 76,
+   "y": 216,
+   "w": 302,
+   "h": 772,
+   "cy": 602
+  },
+  "table": {
+   "x": 84,
+   "y": 264,
+   "w": 286,
+   "h": 668,
+   "cy": 598
+  },
+  "tableClient": 668,
+  "region": {
+   "x": 84,
+   "y": 264,
+   "w": 286,
+   "h": 668,
+   "cy": 598
+  },
+  "summary": {
+   "x": 84,
+   "y": 951,
+   "w": 0,
+   "h": 20,
+   "cy": 961
+  },
+  "summaryText": "1.200 / 1.200 bản ghi",
+  "pag": {
+   "x": 92,
+   "y": 945,
+   "w": 340.65625,
+   "h": 32,
+   "cy": 961
+  },
+  "buttons": [
+   {
+    "x": 92,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 124,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 156,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 188,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 232.65625,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 264.65625,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   },
+   {
+    "x": 296.65625,
+    "y": 947,
+    "w": 28,
+    "h": 28,
+    "cy": 961
+   }
+  ],
+  "labels": [
+   "Trang đầu|true",
+   "Trang trước|true",
+   "Trang 1|false",
+   "Trang 2|false",
+   "Trang 24|false",
+   "Trang sau|false",
+   "Trang cuối|false"
+  ],
+  "size": {
+   "x": 332.65625,
+   "y": 947,
+   "w": 100,
+   "h": 28,
+   "cy": 961
+  },
+  "select": {
+   "x": 333.65625,
+   "y": 948,
+   "w": 98,
+   "h": 26,
+   "cy": 961
+  },
+  "options": [
+   "50 / trang",
+   "100 / trang",
+   "Show All"
+  ],
+  "value": "50",
+  "style": {
+   "footer": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "0px"
+   },
+   "summary": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(115, 118, 118)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(115, 118, 118)",
+    "radius": "0px"
+   },
+   "btn": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(228, 230, 230)",
+    "radius": "6px"
+   },
+   "active": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(7, 85, 75)",
+    "border": "rgb(7, 85, 75)",
+    "radius": "6px"
+   },
+   "select": {
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "radius": "6px"
+   },
+   "wrap": {
+    "font": "10px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(219, 220, 220)",
+    "radius": "6px"
+   }
+  },
+  "err": [],
+  "pageOverflow": false
+ }
+}

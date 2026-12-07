@@ -1,0 +1,6 @@
+PASS Default/Hover/Active/Selected/active-parent: 40px fill/padding0x8 and preserved colors/type/icon/radius
+PASS Both levels and footer fill their respective parent; collapsed items retain 8px padding and centered 20px icons
+PASS Global button styles cannot inflate any navigation item, including the footer
+PASS Responsive 320/375/768/1024/1440: fixed Sidebar widths, 40px controls and no additional overflow
+PASS Component module uses the same sizing; Global Header and MES content geometry match the before checkpoint
+PASS No uncaught JavaScript errors

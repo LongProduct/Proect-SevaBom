@@ -5,7 +5,7 @@ const url=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:6223';
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true}),context=await browser.newContext({viewport:{width:1440,height:900}}),p=await context.newPage(),errors=[],results=[];
  p.on('pageerror',e=>errors.push(e.message));
- const out=path.join(__dirname,'shared-sidebar-v31-artifacts');fs.mkdirSync(out,{recursive:true});
+ const out=process.env.SEVAGO_SIDEBAR_EVIDENCE_DIR||path.join(__dirname,'shared-sidebar-v31-artifacts');fs.mkdirSync(out,{recursive:true});
  const test=async(name,run)=>{try{await run();results.push({name,pass:true});console.log('PASS',name);}catch(e){results.push({name,pass:false,error:e.stack});console.log('FAIL',name,e.stack);}};
  const nav=()=>p.locator('.me-workspace .sevago-shared-sidebar'),config=()=>nav().locator('[data-sidebar-group=configuration]'),toggle=()=>nav().locator('[data-sidebar-collapse]');
  const settle=()=>p.waitForTimeout(230);
@@ -13,9 +13,9 @@ const url=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:6223';
  const go=async id=>{await p.evaluate(id=>SEVAGO_SHELL.navigate('manufacturing-execution',id),id);await settle();};
  await p.goto(url+'/#/apps/manufacturing-execution/workers');await nav().waitFor();await p.evaluate(()=>document.fonts.ready);await settle();
  await test('V3.1 dimensions, brand, typography and fixed footer; unchanged header and natural content flow',async()=>{
-  assert.equal(await nav().evaluate(e=>e.offsetWidth),214);assert.equal(await config().evaluate(e=>e.offsetHeight),44);assert.equal(await nav().locator('[data-sidebar-page=workers]').evaluate(e=>e.offsetHeight),40);
+  assert.equal(await nav().evaluate(e=>e.offsetWidth),214);assert.equal(await config().evaluate(e=>e.offsetHeight),40);assert.equal(await nav().locator('[data-sidebar-page=workers]').evaluate(e=>e.offsetHeight),40);
   assert.equal(await nav().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(7, 85, 75)');
-  assert.equal(await toggle().evaluate(e=>e.offsetHeight),56);assert.equal((await toggle().boundingBox()).y+56,900);
+  assert.equal(await toggle().evaluate(e=>e.offsetHeight),40);assert.equal((await toggle().boundingBox()).y+40,900);
   const baseline=geometryBaseline().bags;
   for(const [selector,key] of [['.app-header','header'],['.me-content','content']]){const rect=await p.locator(selector).boundingBox();assert.deepEqual(rect,baseline[key]);}
   assert.equal(await nav().evaluate(e=>getComputedStyle(e).fontFamily),await p.locator('.workspace').evaluate(e=>getComputedStyle(e).fontFamily));
@@ -51,7 +51,7 @@ const url=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:6223';
   await config().click();await p.setViewportSize({width:1439,height:900});await p.waitForTimeout(60);assert.equal(await p.locator('.ss-flyout').count(),0);await p.setViewportSize({width:1440,height:900});
  });
  await test('Footer stays fixed and independent nav scroll dismisses tooltip/flyout',async()=>{
-  await p.setViewportSize({width:768,height:400});await config().click();await p.locator('.ss-flyout').waitFor();await nav().locator('.ss-list').evaluate(e=>e.scrollTop=70);await p.waitForTimeout(60);assert.equal(await p.locator('.ss-flyout').count(),0);assert.equal((await toggle().boundingBox()).y+56,400);assert(await nav().locator('.ss-list').evaluate(e=>e.scrollHeight>e.clientHeight));await p.setViewportSize({width:1440,height:900});await nav().locator('.ss-list').evaluate(e=>e.scrollTop=0);await settle();
+  await p.setViewportSize({width:768,height:400});await config().click();await p.locator('.ss-flyout').waitFor();await nav().locator('.ss-list').evaluate(e=>e.scrollTop=70);await p.waitForTimeout(60);assert.equal(await p.locator('.ss-flyout').count(),0);assert.equal((await toggle().boundingBox()).y+40,400);assert(await nav().locator('.ss-list').evaluate(e=>e.scrollHeight>e.clientHeight));await p.setViewportSize({width:1440,height:900});await nav().locator('.ss-list').evaluate(e=>e.scrollTop=0);await settle();
  });
  await test('Factory layout 2 content/header geometry and iframe instance survive sidebar interactions',async()=>{
   await toggle().click();await settle();await go('factory-layout-2');await p.waitForFunction(()=>!!SEVAGO_FACTORY_MONITOR_2_INSPECT());await p.evaluate(()=>{window.__sidebarFactoryFrame=document.querySelector('[data-me-page=factory-layout-2] iframe');});
@@ -82,8 +82,8 @@ const url=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:6223';
   const ids=await p.locator('.sevago-shared-sidebar [id]').evaluateAll(es=>es.map(e=>e.id));assert.equal(new Set(ids).size,ids.length);assert.equal(await p.locator('#sevago-shared-sidebar-v31-style').count(),1);
  });
  await test('Responsive 320/375/650/768/1024/1440: fixed footer, no Sidebar overflow, clamped flyout/tooltip',async()=>{
-  for(const width of [320,375,650,768,1024,1440]){await p.setViewportSize({width,height:650});await settle();assert.equal(await qa().evaluate(e=>e.offsetWidth),56);const group=qa().locator('[data-sidebar-group=group]');await p.mouse.move(width-10,50);await group.hover();let r=await p.locator('.ss-tooltip').boundingBox();assert(r.x>=8&&r.x+r.width<=width-7);await group.click();r=await p.locator('.ss-flyout').boundingBox();assert(r.x>=8&&r.x+r.width<=width-7&&r.y>=8&&r.y+r.height<=643);assert.equal((await qa().locator('[data-sidebar-collapse]').boundingBox()).y+56,650);assert.equal(await qa().evaluate(e=>e.scrollWidth),56);if(width===375)await p.screenshot({path:path.join(out,'collapsed-mobile-flyout.png')});await p.keyboard.press('Escape');}
-  await qa().locator('[data-sidebar-collapse]').click();await settle();for(const width of [320,375,768,1440]){await p.setViewportSize({width,height:650});assert.equal(await qa().evaluate(e=>e.offsetWidth),214);assert.equal(await qa().evaluate(e=>e.scrollWidth),214);assert.equal((await qa().locator('[data-sidebar-collapse]').boundingBox()).y+56,650);}
+  for(const width of [320,375,650,768,1024,1440]){await p.setViewportSize({width,height:650});await settle();assert.equal(await qa().evaluate(e=>e.offsetWidth),56);const group=qa().locator('[data-sidebar-group=group]');await p.mouse.move(width-10,50);await group.hover();let r=await p.locator('.ss-tooltip').boundingBox();assert(r.x>=8&&r.x+r.width<=width-7);await group.click();r=await p.locator('.ss-flyout').boundingBox();assert(r.x>=8&&r.x+r.width<=width-7&&r.y>=8&&r.y+r.height<=643);assert.equal((await qa().locator('[data-sidebar-collapse]').boundingBox()).y+40,650);assert.equal(await qa().evaluate(e=>e.scrollWidth),56);if(width===375)await p.screenshot({path:path.join(out,'collapsed-mobile-flyout.png')});await p.keyboard.press('Escape');}
+  await qa().locator('[data-sidebar-collapse]').click();await settle();for(const width of [320,375,768,1440]){await p.setViewportSize({width,height:650});assert.equal(await qa().evaluate(e=>e.offsetWidth),214);assert.equal(await qa().evaluate(e=>e.scrollWidth),214);assert.equal((await qa().locator('[data-sidebar-collapse]').boundingBox()).y+40,650);}
  });
  await test('Reduced motion disables only Sidebar transitions; component disposal removes portals/listeners',async()=>{
   await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await qa().evaluate(e=>getComputedStyle(e).transitionDuration),'0s');assert.equal(await qa().locator('.ss-children').evaluate(e=>getComputedStyle(e).transitionDuration),'0s');await qa().locator('[data-sidebar-group=group]').hover();await p.evaluate(()=>{qaNav.destroy();qaHost.remove();});assert.equal(await p.locator('.ss-sidebar-portal').count(),0);await p.emulateMedia({reducedMotion:'no-preference'});

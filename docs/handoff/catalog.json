@@ -118,8 +118,18 @@
       "kind": "component",
       "measure": "main",
       "source": "src/shell.css",
-      "rule": "padding: 0 16px 16px; không thêm inset riêng cho page",
+      "rule": "Shared Data Layout padding: 0 8px 8px; layout đặc thù giữ nguyên inset; không override riêng từng page",
       "anatomy": "Page Title → Tabs → Grid slot"
+    },
+    {
+      "id": "CMP-pageHeader",
+      "name": "Shared Page Header",
+      "group": "Master Layout",
+      "kind": "component",
+      "measure": "pageHeader",
+      "source": "src/shared-data-page.js",
+      "rule": "48px border-box; padding 8px 0; title/scope gap 12px; actions gap 8px; controls 32px; four variants",
+      "anatomy": "Left: semantic H1 + optional Scope → Right: optional existing Business Actions"
     },
     {
       "id": "CMP-pageTitle",
@@ -127,9 +137,9 @@
       "group": "Master Layout",
       "kind": "component",
       "measure": "pageTitle",
-      "source": "src/shared-data-page.js",
-      "rule": "56px; 20px / 24px; weight 600; margin 0",
-      "anatomy": "Shared H1 → title string"
+      "source": "src/shared-data-page.css",
+      "rule": "16px / 24px; giữ font family, weight 600 và màu hiện tại; margin/padding 0; nằm trong Page Header 48px",
+      "anatomy": "Semantic H1 → title string"
     },
     {
       "id": "CMP-primaryTabs",
@@ -138,7 +148,7 @@
       "kind": "component",
       "measure": "primaryTabs",
       "source": "src/shared-data-page.css",
-      "rule": "48px; Hug Content; active bottom indicator",
+      "rule": "44px strip/items; padding item 10px 16px; typography 14px/20px unchanged; Hug Content; active bottom indicator",
       "anatomy": "Tab strip → title → active indicator"
     },
     {
@@ -148,7 +158,7 @@
       "kind": "component",
       "measure": "secondaryTabs",
       "source": "src/shared-data-page.css",
-      "rule": "56px container; 32px item; 12px padding; gap 10px",
+      "rule": "48px container; 32px item; 8px container padding; gap 10px; full width; item styles unchanged",
       "anatomy": "Secondary strip → selectable items"
     },
     {
@@ -177,9 +187,9 @@
       "group": "Master Layout",
       "kind": "component",
       "measure": "toolbar",
-      "source": "src/shared-data-page.js",
-      "rule": "32px; gap 12px; fixed 320px search; no extra row",
-      "anatomy": "Filter → Sort → Group → Search → Columns → More → business actions"
+      "source": "src/grid.css",
+      "rule": "32px; margin 0 0 8px; Table Content padding 8px; gap 8px; icons 16px; dividers 24px; fixed 320px search; Right Group căn sát mép phải Table",
+      "anatomy": "Left Group: Filter → Sort → Group → Divider → Search · flexible space · Right Group: Columns → Saved Views → Divider → Refresh → Export → More"
     },
     {
       "id": "CMP-footer",
@@ -187,9 +197,49 @@
       "group": "Master Layout",
       "kind": "component",
       "measure": "footer",
-      "source": "src/grid.js",
-      "rule": "48px; record count left, pagination right; range count only when range",
+      "source": "src/grid.css",
+      "rule": "40px border-box; padding 8px 0 0; width 100%; controls 24px, vertically centered; record count left, pagination right; range count only when range",
       "anatomy": "Record summary → range count → pagination → page size"
+    },
+    {
+      "id": "CMP-rowActions",
+      "name": "Shared Row Actions",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "rowActions",
+      "source": "src/grid.js",
+      "rule": "Column 46 / 76 / 108px theo cấu hình Page; row 36px; button 28px; icon 16px; gap 4px; inset 8px; 0–2 actions hiện trực tiếp, từ 3 actions: 1 (tối đa 2) Primary + More",
+      "anatomy": "Primary Actions → More trigger"
+    },
+    {
+      "id": "CMP-rowActionsMenu",
+      "name": "Row Actions More Menu",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "rowActionsMenu",
+      "source": "src/grid.js",
+      "rule": "Shared Dropdown Menu 260px; item 32px; destructive cuối menu sau divider; mở lên/xuống theo viewport; đóng khi cuộn bảng",
+      "anatomy": "Icon + label → divider → destructive actions"
+    },
+    {
+      "id": "CMP-exportPanel",
+      "name": "Table Export Popover",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "exportPanel",
+      "source": "src/grid.js",
+      "rule": "360px; Excel / CSV; đã lọc / đã chọn / toàn bộ được phép; cột hiển thị / tất cả; mặc định Excel + đã lọc; bật tắt theo Page và quyền",
+      "anatomy": "Format → scope → columns → Xuất"
+    },
+    {
+      "id": "CMP-columnFilter",
+      "name": "Column Filter Popover",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "columnFilter",
+      "source": "src/grid.js",
+      "rule": "320px; mở từ Column Menu → Lọc theo [Tên cột]; icon Primary 14px cạnh label chỉ khi cột đang có bộ lọc; ghi chung một điều kiện vào Advanced Filter; giữ AND/OR và nhóm",
+      "anatomy": "Xóa bộ lọc → search → chọn tất cả → values + count → Hủy / Áp dụng"
     },
     {
       "id": "CMP-button",
@@ -248,8 +298,8 @@
       "kind": "component",
       "measure": "search",
       "source": "src/grid.js",
-      "rule": "320px × 32px trong adapter; giá trị chip không tăng chiều cao",
-      "anatomy": "Icon → input/chip → count → prev/next → menu"
+      "rule": "320 × 32px; padding 8px; radius 6px; text 13px; icon 16px; viền focus #07554B trên toàn container; Clear chỉ hiện khi có giá trị",
+      "anatomy": "Icon → chip N giá trị → input → N kết quả → Clear → Options"
     },
     {
       "id": "CMP-filter",
@@ -282,6 +332,26 @@
       "anatomy": "Field → group configuration → apply"
     },
     {
+      "id": "CMP-searchValues",
+      "name": "Search Value List",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "searchValues",
+      "source": "src/grid.js",
+      "rule": "340px; token xanh: khớp, xám: bị bộ lọc ẩn, đỏ: không khớp; list cuộn trong 180px; xóa cập nhật ngay, có Hoàn tác",
+      "anatomy": "Counts → chọn / xóa đã chọn → tokens → xóa không khớp / tất cả / hoàn tác → textarea → Thay thế / Thêm"
+    },
+    {
+      "id": "CMP-searchOptions",
+      "name": "Search Options",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "searchOptions",
+      "source": "src/grid.js",
+      "rule": "340px; phạm vi theo search.fields của Page hoặc các cột hiển thị",
+      "anatomy": "Chứa từ khóa / Khớp chính xác → Tìm kiếm nhiều giá trị → Phạm vi"
+    },
+    {
       "id": "CMP-columns",
       "name": "Column Management Panel",
       "group": "Shared Components",
@@ -292,14 +362,34 @@
       "anatomy": "Header → search → column list → reset"
     },
     {
+      "id": "CMP-views",
+      "name": "Saved Views",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "views",
+      "source": "src/grid.js",
+      "rule": "Independent icon + current name + chevron; create/manage/reset; original per-user/page storage",
+      "anatomy": "Trigger → selected view list → create/manage/reset"
+    },
+    {
+      "id": "CMP-refresh",
+      "name": "Manual Refresh",
+      "group": "Shared Components",
+      "kind": "component",
+      "measure": "refresh",
+      "source": "src/grid.js",
+      "rule": "Independent Toolbar control; original deduplicated loader, busy/error/retry and source retention",
+      "anatomy": "Button → existing refresh Promise → retained configuration"
+    },
+    {
       "id": "CMP-more",
-      "name": "More Actions / View Selector",
+      "name": "More Menu",
       "group": "Shared Components",
       "kind": "component",
       "measure": "more",
       "source": "src/grid.js",
-      "rule": "Saved Views, reset layout, formatting, refresh trên cùng toolbar",
-      "anatomy": "Menu → submenus → actions"
+      "rule": "Only conditional formatting, divider and layout reset; 260px / padding 4px / items 32px / radius 6px; no header/X/backdrop",
+      "anatomy": "More → shared compact Dropdown Menu → existing handlers"
     },
     {
       "id": "CMP-headerCell",
@@ -348,7 +438,7 @@
       "kind": "component",
       "measure": "pagination",
       "source": "src/grid.js",
-      "rule": "50/100/Show All; query thay đổi quay về page 1",
+      "rule": "Control height 24px; 50/100/Show All; query thay đổi quay về page 1",
       "anatomy": "First/Previous → pages → Next/Last → page size"
     },
     {
@@ -423,13 +513,13 @@
     },
     {
       "id": "CMP-loading",
-      "name": "Loading / Skeleton",
+      "name": "Shared Loading Spinner",
       "group": "Shared Components",
       "kind": "component",
       "measure": "loading",
-      "source": "src/grid.js",
-      "rule": "Loading overlay trong grid; giữ geometry",
-      "anatomy": "Status region → loading visual"
+      "source": "src/shared-loading.js",
+      "rule": "40px; stroke 4px round; #07554B / #DCEAE7; 1.2s linear; text 13px; gap 8px; giữa Table Body; Refresh giữ dữ liệu, chỉ xoay Refresh icon",
+      "anatomy": "Spinner → Đang tải dữ liệu..."
     },
     {
       "id": "CMP-emptyState",
@@ -866,10 +956,10 @@
       "kind": "feature",
       "steps": [
         "Nhập PG-00002",
-        "Next/Previous",
-        "clear."
+        "Enter / Shift+Enter",
+        "Clear."
       ],
-      "rule": "Default find/highlight; không ẩn các records; giữ searchable column config.",
+      "rule": "Chỉ hiển thị bản ghi khớp trên mọi trang; AND với các bộ lọc; Clear giữ filter/sort/group/columns.",
       "scenario": "query",
       "demo": "search",
       "source": "src/grid.js",
@@ -884,9 +974,9 @@
         "Copy Table A",
         "Paste vào Search Table B",
         "click chip",
-        "bật Lọc kết quả."
+        "xóa, hoàn tác, dán tiếp."
       ],
-      "rule": "Newline/tab/comma/semicolon; trim/dedupe; OR; identifier exact ưu tiên, giữ 0 đầu.",
+      "rule": "Newline/tab/comma/semicolon; trim/dedupe; dán tiếp là Append; exact + OR; giữ 0 đầu.",
       "scenario": "query",
       "demo": "search",
       "source": "src/grid.js",
@@ -899,7 +989,7 @@
       "kind": "feature",
       "steps": [
         "Tìm mã có nhiều cell",
-        "Next/Previous",
+        "Enter / Shift+Enter",
         "xem counts riêng."
       ],
       "rule": "Values matched, cells matched và records matched là ba số khác nhau; incomplete source không báo not-found.",
@@ -949,10 +1039,11 @@
       "group": "Master Table Features",
       "kind": "feature",
       "steps": [
-        "Dropdown header → Lọc theo trường",
-        "chọn typed operator/value."
+        "Dropdown header → Lọc theo [Tên cột]",
+        "tick giá trị",
+        "Áp dụng."
       ],
-      "rule": "Mở cùng Advanced Filter, focus đúng field; header dot không dịch title.",
+      "rule": "Column Filter dạng checkbox, ghi chung điều kiện với Advanced Filter; icon active không dịch title.",
       "scenario": "query",
       "demo": "quickfilter",
       "source": "src/grid.js",
@@ -1012,9 +1103,9 @@
       "group": "Master Table Features",
       "kind": "feature",
       "steps": [
-        "More → chế độ xem",
+        "Toolbar → Chế độ xem",
         "tạo/lưu",
-        "đổi tên/nhân bản/default/xóa personal."
+        "Quản lý → đổi tên/nhân bản/default/xóa personal."
       ],
       "rule": "User/module/page/table/view/schema identity; không lưu row/cell/column selection hoặc business data.",
       "scenario": "query",
@@ -1045,7 +1136,7 @@
       "group": "Master Table Features",
       "kind": "feature",
       "steps": [
-        "More → Làm mới",
+        "Toolbar → Làm mới",
         "thử mô phỏng lỗi",
         "retry."
       ],
@@ -1232,13 +1323,14 @@
     },
     {
       "id": "FN-EXPORT",
-      "name": "Export / Business Actions",
+      "name": "Table Export / Business Export",
       "group": "Master Table Features",
       "kind": "feature",
       "steps": [
-        "Xem page-owned callback source và phạm vi demo."
+        "Toolbar → Xuất dữ liệu",
+        "chọn định dạng, phạm vi, cột."
       ],
-      "rule": "Export không phải generic permission: Bags/Print Rejections xuất demo XLSX theo page; không Production API.",
+      "rule": "Shared Export theo Page và quyền frontend; Xuất Excel phân công bag là export nghiệp vụ ở Page Header; XLSX cell dạng text; không server export, không Production API.",
       "scenario": "query",
       "demo": "export",
       "source": "src/grid.js",
@@ -1855,35 +1947,35 @@
       "name": "--cell-active-border",
       "value": "#316bff",
       "source": "src/grid.css",
-      "line": 13,
+      "line": 14,
       "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
     },
     {
       "name": "--cell-selection-bg",
       "value": "#ebf1ff",
       "source": "src/grid.css",
-      "line": 13,
+      "line": 14,
       "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
     },
     {
       "name": "--cell-selection-border",
       "value": "#adc5ff",
       "source": "src/grid.css",
-      "line": 13,
+      "line": 14,
       "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
     },
     {
       "name": "--cell-expanded-bg",
       "value": "#fff",
       "source": "src/grid.css",
-      "line": 13,
+      "line": 14,
       "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
     },
     {
       "name": "--cell-expanded-border",
       "value": "#316bff",
       "source": "src/grid.css",
-      "line": 13,
+      "line": 14,
       "selector": "/* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */\n:root"
     },
     {
@@ -1894,17 +1986,24 @@
       "selector": ".sevago-module-host"
     },
     {
+      "name": "--sevago-main-content-padding",
+      "value": "0 8px 8px",
+      "source": "src/shell.css",
+      "line": 35,
+      "selector": "/* Shared Data Layout only. Mixed-content hosts retain their original inset when\n   a canvas or placeholder is active; hidden mounted data pages do not opt them in.\n   The legacy .fm-page reuses the title wrapper, but owns a specialized canvas. */\n.sevago-module-host .sm-content:is(.sevago-data-content,:has(>.sevago-data-page:not([hidden],.fm-page)))"
+    },
+    {
       "name": "--sidebar",
       "value": "240px",
       "source": "src/shell.css",
-      "line": 72,
+      "line": 76,
       "selector": ".me-workspace"
     },
     {
       "name": "--sidebar",
       "value": "64px",
       "source": "src/shell.css",
-      "line": 73,
+      "line": 77,
       "selector": ".me-workspace.collapsed"
     },
     {
@@ -1917,16 +2016,16 @@
   ],
   "sources": {
     "build.py": {
-      "hash": "1fa3ecb4279ad701e2e7e5e433407b9d9c16d65c6648c6eb7895286f49c3459d",
-      "lines": 51
+      "hash": "22ac302155659fe63a2ac60cca2c6c030c4246ae004a3d6ccb07b48503ee18e8",
+      "lines": 61
     },
     "styles.css": {
       "hash": "53e3d456fab68206dbf0ec8adc8029efde8c67a6325f002c0cee37a1c993cfbc",
       "lines": 3
     },
     "CHANGELOG.md": {
-      "hash": "8ab870bab1d809d2b9592bc1d2792652260ba0cf6ba1a1b2b712bce179819494",
-      "lines": 60
+      "hash": "aa3c28579be7870150a58c228961ec6800a9eeb87b6bf817764fd470e05c74c0",
+      "lines": 134
     },
     "asset-manifest.js": {
       "hash": "5a144d76c7a7fd6a0e1ea0a169c75b7e7188702b88d6cb8fd6227b513010ee52",
@@ -1949,15 +2048,19 @@
       "lines": 11
     },
     "tests/grid-adapter.cjs": {
-      "hash": "b99e3f274e54769c2677f4b2b3a216cae46fdcdb5682caa89df7fadb4fd5f8d3",
+      "hash": "1d9e951b2487d681925722b6d5698d0b6f77ae61e36a75a28ead8715d193a914",
       "lines": 8
+    },
+    "tests/shared-sidebar-v31-size.cjs": {
+      "hash": "5953c92cc34599075f79f0c0cef619661fd84e89500c52d638b182e569432a75",
+      "lines": 25
     },
     "tests/grid-smoke.cjs": {
       "hash": "27f69e6d63a4e3b66a00ea3322ed9c9010f73e94b70cfa5f46ec27ca03a93d29",
       "lines": 18
     },
     "tests/master-table-playground.cjs": {
-      "hash": "a45eaff9249bb12a9046714caa19599f8e4d908e468b514914d1210b948edd0b",
+      "hash": "d7fcd103d2d24fa043c297550dabee92da1bc0765dfab39f468fa492e26a951a",
       "lines": 18
     },
     "tests/launcher-drawer.cjs": {
@@ -1965,55 +2068,103 @@
       "lines": 9
     },
     "tests/grid-row-numbers.cjs": {
-      "hash": "f310a493cc5915c58d6e1024a67c069062f9872201995c9d455b2514b274b5bb",
+      "hash": "1bb9b2532eb3cb79aa376e5903d19d629c8aff05c5ab210c787afeb9f28ec016",
       "lines": 9
     },
     "tests/master-table-benchmark.cjs": {
       "hash": "11cd396e3e887f4d496265bee104be312a1401de79d97866b2b44840722de1f4",
       "lines": 2
     },
+    "tests/factory-machine-component.cjs": {
+      "hash": "bc109a2b1dd1b46d92070c470c7971802101ca257f55c5a75d811b1f04cfd965",
+      "lines": 77
+    },
     "tests/adaptive-multi-tags.cjs": {
       "hash": "4990317363c65808315721d1fdfcae481da1fecb8ed1aff04d7f3e297e2ff4f8",
       "lines": 15
     },
+    "tests/shared-header-toolbar-update13.cjs": {
+      "hash": "bf73adf95e35753284ba6a357ffcaddf9e04ca2bc8d3b3701f6e64407b456602",
+      "lines": 59
+    },
     "tests/grid-ui-refinements.cjs": {
-      "hash": "c107b381a52b9b1b5b18c6f5e476cba4c6b2088d11c8b728f2009ecb17ae6d55",
+      "hash": "ee3a6edd8ec11a16c1fe041d7458bee64545a41a14e6832762a52bb656e987af",
       "lines": 25
     },
     "tests/master-table-v12.cjs": {
-      "hash": "e810f0d216b4490573b426eb6e6e6d6445df9c7e6ab73951dd0554bcd0fbc2b0",
+      "hash": "4f435df73648f8fcf407b18f3ee9147170873e7ee5a88b9e27f2e1a0acbdb857",
       "lines": 23
+    },
+    "tests/shared-icons.cjs": {
+      "hash": "94f135359b16f71c955979867d059460892fe07dbb88c20edfeeb729e29f900e",
+      "lines": 47
+    },
+    "tests/shared-tag-ellipsis-update18.cjs": {
+      "hash": "e25f13a8f57753141305d31e94c72f16ab6d62a72e58d1c5b5eb8de60eaf86f3",
+      "lines": 40
     },
     "tests/smart-cell-preview.cjs": {
       "hash": "6a38552a5d1ed101d9c3c96c253b72e36598fdc1b7a83a935c9e1e6e19223de9",
       "lines": 23
     },
+    "tests/factory-workstation-functional-data.ts": {
+      "hash": "32a9546a5dc2cc91e1993850e9d0b91ee6a8de389aae6fc7d191b4d0177ec2fe",
+      "lines": 77
+    },
+    "tests/factory-workstation-v31.cjs": {
+      "hash": "a5b579d55ace6c59ea6e58666d0e6b0fab2f32e1c478207ba9df79bbfc87e56d",
+      "lines": 54
+    },
+    "tests/factory-workstation-functional.cjs": {
+      "hash": "199dcdf8db20be9174450754b65d03817939ff9c9c19a1477b1691a7012510b3",
+      "lines": 77
+    },
     "tests/master-layout-api.cjs": {
-      "hash": "a2a3877c277a248571cf850581980de606fb521195455ad5ad14ecf948038a8f",
+      "hash": "8590f75d1a9e1d5dee43ca280ed2542bc91def70434236f01018808fd408f86c",
       "lines": 11
     },
+    "tests/shared-loading-update19.cjs": {
+      "hash": "73cce43b86a5a4897726df3497f99d90d17f875d4154050921233ae232c85f3e",
+      "lines": 50
+    },
+    "tests/factory-workstation-v32.cjs": {
+      "hash": "e04c6b624ea21f65ce52eaefa8ebad909171f7a84254139406abee1b4bf0aaca",
+      "lines": 62
+    },
+    "tests/bag-primary-action-update20.cjs": {
+      "hash": "4ffd0a2c4f28d8116fb0bf6fbad984552e51e1c752760f4b6339568fa53b4cc2",
+      "lines": 19
+    },
     "tests/bag-weighing.cjs": {
-      "hash": "a7f2e9f8d46e9c790a2c0ff68370c17075373f55cd263e4018bb87ceba5261fb",
+      "hash": "2ec92d4b4e0f5dd97479bc5d399ae81b2b3ef778d61d59b7c2ac376b126bb890",
       "lines": 10
+    },
+    "tests/shared-toolbar-v06.cjs": {
+      "hash": "84ed9198199fa4ef56d0ee0772dd92eeb3f51919542d530f94a133ac3deb51e1",
+      "lines": 38
     },
     "tests/fixed-image-modal.cjs": {
       "hash": "3a9fb78a4f414ac9d3fad8ce326fecfe4f1a82b30287e52a793cc2a7f580e376",
       "lines": 11
     },
     "tests/multi-value-search.cjs": {
-      "hash": "645e8971d3df0add86aab9f65d72019b75ca6f5d27f1f80f1936dfc4de50fac2",
+      "hash": "6fc772a17b3e3be18d9f5e14c3aa01b620bb0033c7e544116fc7e8ccf4ae96be",
       "lines": 16
     },
     "tests/grid-edge-cases.cjs": {
       "hash": "c6f924006e4322d963542719022ecfde122af853970fdd7528f8dbcf16adceb7",
       "lines": 21
     },
+    "tests/person-cell.cjs": {
+      "hash": "63b469dea16d26817804793ca63d15aaf77be61b88d4178fc78c248342f94a30",
+      "lines": 20
+    },
     "tests/grid-acceptance.cjs": {
       "hash": "c8e8c666d85420ee90c977285d2b311638455592d2a905caa1d276c52512a0ca",
       "lines": 36
     },
     "tests/advanced-filter-ui.cjs": {
-      "hash": "76017436c36aa199d2fb4cffadf9709b3843a047877c94a462e3dd79f16d4b60",
+      "hash": "4cf65de8f62e682cc7d44b0eb68f3652d82a8bd8f7a2d018d9f2da01da6c06f2",
       "lines": 20
     },
     "tests/build_report.py": {
@@ -2021,28 +2172,40 @@
       "lines": 15
     },
     "tests/bag-fields.cjs": {
-      "hash": "a2edf165d3693151bf353f871b4e412dec388df69317283757474ff4bda564b8",
+      "hash": "067fba9bc3c184e93f3b86a8e1f952783f654f694658ddfc85fa7ab6e173f439",
       "lines": 10
     },
     "tests/returns-page.cjs": {
-      "hash": "b42d40c4cd53c8c40fc39d2f618ba8cc4bd53b7d6b331849a58b661932b44cb3",
+      "hash": "5a14b6ac8b0cc78f8f4e0c87f37bd7b3b8d77cd06ecb6c188f40d2731ae650bb",
       "lines": 5
     },
     "tests/bag-nested-tabs.cjs": {
-      "hash": "a434974be6689b0f47d8ad4af1630b92eebb1219ab424bbae5dff2e8e84523c5",
+      "hash": "bd75a94e7873a8464e5bc3aa7b2d933fecf9efd9291330caab6b1e0ee3b0e81a",
       "lines": 12
     },
+    "tests/factory-layout-restoration.cjs": {
+      "hash": "78ed4865fab8d21725ab5f4c7ba9864f915d237b3a74fc5ca0bebd7cff93d727",
+      "lines": 57
+    },
     "tests/bag-toolbar.cjs": {
-      "hash": "989b5d4fb85d5e9377364b3420495c69eb0916331888afe187aef375a00a9d22",
+      "hash": "9faa9c2f6153f2fe1bf5f38db2c80297af8461fb8afff0b59bf540aa1f959cab",
       "lines": 11
+    },
+    "tests/shared-search-update21.cjs": {
+      "hash": "52cbc477798f3ddf6180f458a074fcedb59c0141092f13a5428519be5472e71b",
+      "lines": 92
     },
     "tests/build_module_report.py": {
       "hash": "a53e533cb92cb4b59118c98634021ab77098c3ba5ab5a4ed879b955c1e3f4252",
       "lines": 14
     },
     "tests/factory-monitor-2-data.ts": {
-      "hash": "826181ca72b49ffab23f6b13df23ca438a42a981b7205069f5344f46b845910b",
-      "lines": 73
+      "hash": "7fab68ec8b664ff4505cc84fa37030176241793e671d90831d3783ff5fc9a716",
+      "lines": 181
+    },
+    "tests/factory-workstation-v31-data.ts": {
+      "hash": "061593c7443d59ea55d8a23eb7434bf5651fa64db01f6464b5bc343fcfec816e",
+      "lines": 72
     },
     "tests/master-layout-visual.cjs": {
       "hash": "a9329885b53a08c9291bd336f23060eb224b8daa05a1e5857fc89b4bedb48206",
@@ -2053,7 +2216,7 @@
       "lines": 14
     },
     "tests/print-rejections.cjs": {
-      "hash": "c8e547fe317320788421efdf2bac1f8a8e256dc2d08fb388a12ce9f98d24b515",
+      "hash": "ff6a07fc8ac63bcd158413fadead7898dbcbb2f912423e73e573e7fef7d980cb",
       "lines": 6
     },
     "tests/factory-monitor.cjs": {
@@ -2065,12 +2228,28 @@
       "lines": 11
     },
     "tests/column-selection.cjs": {
-      "hash": "5de7fc2e5590a77fa72b48c5215fe7b4d2da1b3e162f1c6ec3504dff64a73851",
+      "hash": "bb1c1364d0e4cdbbc3ed96e604113dade2f657dd1e3638a7b4ade4bfb3855dfc",
       "lines": 21
     },
     "tests/conditional-formatting.cjs": {
       "hash": "5110d4216c51c09a3aab6d2324e400e13a9360dde4e5843a910f11f5d0d287b0",
       "lines": 21
+    },
+    "tests/summary-row.cjs": {
+      "hash": "62e51a00bec960b258a5a2f5ffd0a745f7d4d8fb272cfeb9404cc83f3f8214d7",
+      "lines": 117
+    },
+    "tests/shared-column-filter-update17.cjs": {
+      "hash": "c5253499017c9a58b202b51ec0565597cf4a0b2ca9bb1fda5579e278f90d22e7",
+      "lines": 79
+    },
+    "tests/factory-workstation-v32-data.ts": {
+      "hash": "ae6e3e4b7acee5341b1a4039b0f317c203227193edaf5782d958d2cd47d7d482",
+      "lines": 56
+    },
+    "tests/shared-page-header-v08.cjs": {
+      "hash": "198b1180644e86e9f4b0921a0ac8689df445a0ec77b8e17e4b560c4dc8e98a45",
+      "lines": 23
     },
     "tests/column-selection-visual.cjs": {
       "hash": "66b6d66f4fa21a21b23aea4d82661559e97410cd737c45dd96908f0ff98ce6da",
@@ -2080,53 +2259,97 @@
       "hash": "20eb538b062daf397586024c728643c805804cd49d15418ec1f1b6636d6bee7f",
       "lines": 22
     },
+    "tests/factory-component-capabilities-data.ts": {
+      "hash": "764909a583e38769abc34da977aa8bc579b8970dc86f5666b9ab11394e84d623",
+      "lines": 73
+    },
+    "tests/shared-table-export-update16.cjs": {
+      "hash": "07a0f79ad3c191d95744a861b677f4789df51f4b59a6415b45309c7bd05331d4",
+      "lines": 56
+    },
     "tests/module-shell.cjs": {
-      "hash": "cf5ad02f295745ddc68bc5a2ff9105a2b599c9f1d70ea042c06d31fc6345d5d5",
+      "hash": "42d91ee5188b412f166e42e47bddf07948bfc7cc0bb66b387bb19efc30bf99e3",
       "lines": 61
     },
+    "tests/shared-footer-update12.cjs": {
+      "hash": "591287e878df446a89edacb8382ed05d6b1b0c5c94bda0138f0560437e73c923",
+      "lines": 17
+    },
+    "tests/factory-layout-restoration-data.ts": {
+      "hash": "3c34bd2783dde9943712907aab66f274da6ce2f82af09bd33bf36b56d10f3e96",
+      "lines": 114
+    },
+    "tests/factory-supervisor-anchor-data.ts": {
+      "hash": "ca537e4ed84aaf7cab5bfd24b42b2e54176d0220464a439a498f24fa1dccde5b",
+      "lines": 75
+    },
     "tests/launcher-component.cjs": {
-      "hash": "6938f931da32ea023092613e94bfe52c94d87e3a86c10efab1df74f981e21c65",
+      "hash": "57d1ce11e69271469bb3ead1cfd7e01f9b7af973f56f652a4ee8ccb0406ff8cd",
       "lines": 19
     },
     "tests/barcode-preview.cjs": {
       "hash": "16ef3380f752a0b0ff75f51b7609243a64a6890bcc12615a03553c81a90c3c3d",
       "lines": 15
     },
+    "tests/factory-machine-component-data.ts": {
+      "hash": "916795d5f56f61fe9441d758d562e63628741cd615bf759b5e9b90e09d9891c9",
+      "lines": 64
+    },
     "tests/bags-page.cjs": {
-      "hash": "04e05538320d5aa30588f83b71cd084aaeb6f1e95c8b9575b203fa4e19913945",
+      "hash": "4acef1c0e5b2fb13fa8cd641f00e15443a7a59adbc4243c46b1942e9e398a968",
       "lines": 19
     },
     "tests/factory-monitor-2.cjs": {
-      "hash": "f8621cf986296ecdb574d1336b9b7c909f30c88031284370e94044ee06e3679c",
-      "lines": 101
+      "hash": "a754d84642210c757c34f140d8cbf56db92e672321f6703e4a3b8700332fcf00",
+      "lines": 179
     },
     "tests/factory-monitor-2-builder.cjs": {
-      "hash": "f059a3fa1fa02744530a3a4a8583387feffa2758c9730a97e6d9eaafe55a143b",
-      "lines": 69
+      "hash": "5e3ecfa5169d00f694226c1e9ee9dd28e6f731adb1a9876acc238abac68535cf",
+      "lines": 319
+    },
+    "tests/shared-sidebar-v31.cjs": {
+      "hash": "35c05a9ea429a045e5716abc68e68dae84a50ec40f02f95c1fcf0daec272ef69",
+      "lines": 96
     },
     "tests/module-business-regression.cjs": {
       "hash": "f7767248057c8c8d2e7e151f14efb02aac27f78d8b1573c015531c5de4884ba0",
       "lines": 8
     },
     "tests/adaptive-width.cjs": {
-      "hash": "c9fcde42217528503b82572bb106f75793528f974c0059264b81f1edf3017ca9",
+      "hash": "5820fbf7fd57aa27dae7decd010461e151c575bb7e43da5ecffbde9282490f82",
       "lines": 16
     },
+    "tests/shared-row-actions-update15.cjs": {
+      "hash": "2134faa6eec5e0123d8a5bb359b5a79d494c15e07537cfdf34356ba9194996fe",
+      "lines": 71
+    },
+    "tests/shared-sidebar-v31-artifacts/legacy-bootstrap.cjs": {
+      "hash": "3a0ed046d5881779d3e713310704b7b6a7d24edf545c90cc92da16bbca79e209",
+      "lines": 6
+    },
+    "tests/shared-sidebar-v31-artifacts/run-regression.py": {
+      "hash": "744c6527a7cda6edf51cdd54e6fb80215f495074c01075e7f20282d5a056fdc5",
+      "lines": 10
+    },
     "docs/README.md": {
-      "hash": "88ddb8214a114dc86bb4a6ca3374d6a1d5ec5355532eb551661abe5da05bf238",
-      "lines": 61
+      "hash": "5054be57eb03e3d880c927700ad519b3902b766686c03a8c8210e1bd8e2e8a00",
+      "lines": 67
     },
     "docs/master-table/MASTER_TABLE_PLAYGROUND.md": {
-      "hash": "b6cbffbff89e70bd2e601da79a69162efea70d8feb2ebe2fa1e1e4861c863e46",
-      "lines": 226
+      "hash": "c99116e443dc1939ce5f3a67157fa47793399b842759d16ea206a5122828944e",
+      "lines": 275
     },
     "docs/master-table/MASTER_TABLE_CHECKLIST.md": {
-      "hash": "7c50bd5a2ca4a64d033c3003a4846c597927a7d483ac30b1307851859e0d4c31",
-      "lines": 250
+      "hash": "1afd99d82bfd4fea49f1181d20a96de830faadaf4d621a32f4d461b569541526",
+      "lines": 526
+    },
+    "docs/components/ICON_SYSTEM.md": {
+      "hash": "abcfd7e80c11978d0e533c0265e8a9e50357099a64b139b81b3c4bd55982c223",
+      "lines": 92
     },
     "docs/components/SHARED_COMPONENTS.md": {
-      "hash": "51e69e4c98235ba17243c6d457cc0ff6ad3b3a076215963dc487e456267d29fa",
-      "lines": 799
+      "hash": "1c93c076f4bc4ff7d8e912f280b0cbbae03239b3346772f7d9884ac6101795f8",
+      "lines": 1058
     },
     "docs/components/APP_LAUNCHER.md": {
       "hash": "86d1b803900ff698698864cf02a36dac46521205aee5e8888d3f950ac7c04ee5",
@@ -2141,7 +2364,7 @@
       "lines": 103
     },
     "docs/modules/manufacturing-execution/README.md": {
-      "hash": "71b40ad59ade0f8ef081ac314770d74f0a17ccc2d6935e75ac4176801b02bf61",
+      "hash": "c406c09c68642bf9b4b6414374ea82756357f63feaaa44458f93cd92261d37a8",
       "lines": 12
     },
     "docs/modules/manufacturing-execution/return-management/PAGE_SPECIFICATION.md": {
@@ -2151,6 +2374,10 @@
     "docs/modules/manufacturing-execution/return-management/README.md": {
       "hash": "b9ea6569933f4065350d0c5b04cdf76e40bcaab7fe5fd39798077dcee1b3da99",
       "lines": 6
+    },
+    "docs/modules/manufacturing-execution/bag-list/PRIMARY_ACTION.md": {
+      "hash": "948d3fb87e7966d10bd008b8bb4233309bc17b9e6adb0647df9b1fc36abf1fcb",
+      "lines": 15
     },
     "docs/modules/manufacturing-execution/bag-weighing/README.md": {
       "hash": "2dfab062be827c5ea4c664d5bfbe2d2563d069b31ec93e7a102cd8db27df920c",
@@ -2165,28 +2392,72 @@
       "lines": 105
     },
     "docs/modules/manufacturing-execution/factory-monitor/FACTORY_LAYOUT_2.md": {
-      "hash": "dc4400cf459851cf95716e3d4e45604c5fbaed63bbfd5806c3d69d2bd1fdf558",
-      "lines": 164
+      "hash": "413e50baf9b77d9b87108ebd3a9d45706ea9716c0654fb7c92d63107711f8fee",
+      "lines": 833
     },
     "docs/modules/manufacturing-execution/print-rejections/PRINT_REJECTIONS_PAGE.md": {
-      "hash": "c4779586cf8180eba7b0e74523404b9bcabfcee5c009ebf46a6e236f9036e2fc",
-      "lines": 35
+      "hash": "49dd571169cacfdcab90278d7a24cb365d2e9883e0a6565f4ae8bd065c1af2a0",
+      "lines": 41
     },
     "docs/modules/component/README.md": {
-      "hash": "8bb2faa52d2b47647bdd2a86a89a318431164f4f208e7c0e73d1afdb79106f53",
-      "lines": 28
+      "hash": "0cdda8960099026a549907bd65ccd93c5826f20f33a67b4e55d055651ec58014",
+      "lines": 32
+    },
+    "docs/reports/PAGE_HEADER_TOOLBAR_UPDATE_13_20261207.md": {
+      "hash": "66e78359b5c38d1aebae65f683c0c686ef480dde5958861b5775873f52a7b693",
+      "lines": 38
+    },
+    "docs/reports/ICON_SYSTEM_MIGRATION_AUDIT_20261203.md": {
+      "hash": "6c8c3425ea70a14670f01b47813ab84174383f498d627937cfb0c1ffa07cb776",
+      "lines": 113
+    },
+    "docs/reports/FACTORY_LAYOUT_CONTINUATION_20261203_1218.md": {
+      "hash": "c9635de6b63876dd603a89b5c5f92856bb8cd1f558f8651eaac696a2e9643658",
+      "lines": 50
+    },
+    "docs/reports/FACTORY_WORKSTATION_V32_REPORT.md": {
+      "hash": "52a979b98358e64368cc97f40d2c44067f15ee78be97cee2be1337141f854fec",
+      "lines": 142
     },
     "docs/reports/DOCUMENTATION_CLEANUP_REPORT.md": {
       "hash": "ddf8b3741dd4dac86d1a31e17a556f10de732a027d5e8377c5164bdc3d43ad2c",
       "lines": 74
     },
+    "docs/reports/TABLE_FOOTER_UPDATE_12_20261207.md": {
+      "hash": "5bc217754466343ec852991aaa7d503085b69aaf2701a96504226ffc8701212e",
+      "lines": 70
+    },
+    "docs/reports/SHARED_SUMMARY_ROW_20261203.md": {
+      "hash": "9a979ef7216383454249a7374b11520f762539f766dc064223975b44766d68d2",
+      "lines": 57
+    },
     "docs/reports/APP_LAUNCHER_COMPONENT_REPORT.md": {
       "hash": "57411b15e1a679bb16dffe1e5b01f8fd06a5dcfd5b736b2f596264388bd65ed6",
       "lines": 69
     },
+    "docs/reports/COLUMN_FILTER_UPDATE_17_20261207.md": {
+      "hash": "af365ff465b5b8bb3105cee9688d251d2ee019fb9b345d50dde9822cb4acef82",
+      "lines": 50
+    },
+    "docs/reports/SECONDARY_TABS_UPDATE_05_20261207.md": {
+      "hash": "473b0d8a99a2ee45e88ddb1eb8492a808bb529aa1caaca9283f8b5c2e7dba071",
+      "lines": 81
+    },
     "docs/reports/MULTI_VALUE_SEARCH_REPORT.md": {
       "hash": "fb2c8ac8de7e6ba76d2a5007e758fa151ce6acce02e25f88991b677efc35f717",
       "lines": 73
+    },
+    "docs/reports/PRIMARY_TABS_UPDATE_04_20261207.md": {
+      "hash": "38388aee2633d02d34241f4423f95fe3ddf93905f01a4c5f9659606f2e0fbd95",
+      "lines": 80
+    },
+    "docs/reports/SHARED_SIDEBAR_V31_IMPLEMENTATION_20261203.md": {
+      "hash": "92033cf9c302f6cfe072e52a0a5608cb53ec87635f02b3c271badddf075cb895",
+      "lines": 121
+    },
+    "docs/reports/TABLE_EXPORT_UPDATE_16_20261207.md": {
+      "hash": "ea84bb2b655602a001ef9a2ea759782ddedf464781a6e1f12a5b97d0e24b87ff",
+      "lines": 36
     },
     "docs/reports/SMART_CELL_PREVIEW_REPORT.md": {
       "hash": "35fa76f1947e2d20616d0bd1611e348311cafee0517e34e097e83eea181b57e3",
@@ -2196,29 +2467,101 @@
       "hash": "22b554d24a1443e3a0a30fe540caa6a5a693dc11ce380916fe9996dfb6949885",
       "lines": 90
     },
+    "docs/reports/FACTORY_LAYOUT_RESTORATION_REPORT.md": {
+      "hash": "f4980d06bc0d07d233a6686fb9287a0134b1620b941cbcecaff5f1cdfbb5e89e",
+      "lines": 105
+    },
+    "docs/reports/SHARED_PAGE_HEADER_UPDATE_07_08_20261207.md": {
+      "hash": "d499d91b7a2507357f7ea05957090c1199eabbd76e690ec7a8e72d703260edd9",
+      "lines": 51
+    },
+    "docs/reports/SHARED_SIDEBAR_V31_SIZE_FIX_20261203.md": {
+      "hash": "9b229ba2ca991bd31ae769347ecb4f998a86a1006334c33d8cf46314f77b8a3b",
+      "lines": 63
+    },
+    "docs/reports/MASTER_LAYOUT_PADDING_UPDATE_01_20261207.md": {
+      "hash": "662e7f02a088b98b0eab373c0dc7860367bd830f37a2d863178cafdc3e5bcfa1",
+      "lines": 91
+    },
+    "docs/reports/FACTORY_WORKSTATION_FUNCTIONAL_REPORT.md": {
+      "hash": "5fa5d47e48d2d14eadc532639f04c5f69e857f357ddcd2021f765ecd96f5b7b6",
+      "lines": 91
+    },
+    "docs/reports/TABLE_SPACING_UPDATE_03_20261207.md": {
+      "hash": "3415b84d46be603c53d8bc3922f76d46d332d0849ef2c435882811e57c50263d",
+      "lines": 97
+    },
     "docs/reports/ADVANCED_FILTER_UI_REPORT.md": {
       "hash": "0b8ee37e2035710a4887b341921d4867fe283fdd80746e793e164dd7257ccab4",
       "lines": 104
+    },
+    "docs/reports/TABLE_LOADING_UPDATE_19_20261207.md": {
+      "hash": "073d3f176d4f256a7fac23cb470deb574ae7b63324f01239d0d440bbd6b8dc88",
+      "lines": 34
+    },
+    "docs/reports/FACTORY_MACHINE_COMPONENT_FIX_REPORT.md": {
+      "hash": "1880daf86476b1957e468840fc70b24f9459164c03f6ea4e3138eb8d7baba360",
+      "lines": 64
+    },
+    "docs/reports/TAG_ELLIPSIS_UPDATE_18_20261207.md": {
+      "hash": "bb2f9462525f211bd5d85943d963c4d897bf974854cab35fd682090316d8f957",
+      "lines": 26
+    },
+    "docs/reports/BAG_PRIMARY_ACTION_UPDATE_20_20261207.md": {
+      "hash": "4eb487262ecc7108c1ffe896072f540acc0cc7472b9b355bde377bcb77ec42ae",
+      "lines": 72
+    },
+    "docs/reports/ROW_ACTIONS_UPDATE_15_20261207.md": {
+      "hash": "c856c51166f9168d10ddabccfc12d413ac316808d3a6a49a286d0051a4b3279e",
+      "lines": 34
+    },
+    "docs/reports/ICON_SYSTEM_IMPLEMENTATION_20261203.md": {
+      "hash": "6e9b380b99512aa304e78dfffbb4a6020cd5bbab265128c403a4ac69da335b04",
+      "lines": 108
+    },
+    "docs/reports/MASTER_TABLE_TOOLBAR_UPDATE_06_20261207.md": {
+      "hash": "517b5604a450682e49ed098f62797e933627f65fe4f15bc1332cb04c56e8da86",
+      "lines": 47
+    },
+    "docs/reports/MASTER_LAYOUT_TITLE_UPDATE_02_20261207.md": {
+      "hash": "c78ddfe818487405d72fa9e1bfe5292921064bdd49f1318da048f2a7ca4e3263",
+      "lines": 90
+    },
+    "docs/reports/TABLE_SEARCH_UPDATE_21_20261207.md": {
+      "hash": "3b4c841a474e8bfabca0e199a60ac065b987191d699725a32f6af94170d2f562",
+      "lines": 43
+    },
+    "docs/reports/FACTORY_WORKSTATION_V31_REPORT.md": {
+      "hash": "e6e075d9c817aef7a4451d00a55ef3452071101658967fbe50c7484c82968227",
+      "lines": 119
+    },
+    "docs/reports/PERSON_CELL_REPORT.md": {
+      "hash": "3e96ab7885258001c33a4fef7cb517d6ecf2eec7bc96229f9027ea1c7801eb89",
+      "lines": 73
     },
     "docs/reports/CONDITIONAL_FORMATTING_REPORT.md": {
       "hash": "88e7cc8c8ef7393abe68fc07d3a8a571eafa5537fd5ff1179bd6b3a0b6f527c0",
       "lines": 108
     },
     "docs/standards/UI_SPECIFICATIONS.md": {
-      "hash": "8feac818092e7dd20bc8761e4707cc93bde427f30adb869f964b8091c2e89676",
-      "lines": 290
+      "hash": "4155bc3b8df9316472c4f146ae5b5cc2fa5719649931fcc4889936ec6f96da0d",
+      "lines": 537
     },
     "docs/standards/DEVELOPMENT_CONTRACT.md": {
-      "hash": "9d0d0eeb226dd5e2a0cd4687b1dd2fb5f676f93dd0b1a07122dd90e943440a23",
-      "lines": 133
+      "hash": "a64efc59898201d69bdf5b0c2b9b08e11f9df2e3b40548714530dbc048b7988e",
+      "lines": 134
     },
     "docs/standards/PAGE_REDESIGN_STANDARD.md": {
-      "hash": "262aea5845483b60b2ce69bff90a342cdab6b3eb7967787abf0c4543338776e8",
+      "hash": "29aaeecb52ad3981dabf20d8dffc15c7a54020fc522487db3884c8b88750d671",
       "lines": 124
     },
     "docs/standards/MASTER_LAYOUT.md": {
-      "hash": "749b6da0f9bfaf0a45ae028be6da48d065d70c422846b297c1add32e48c1c513",
-      "lines": 281
+      "hash": "4b69d9be7bc0c8d01f172c48f88300a85278deef4d4cea6047416408b96cacd1",
+      "lines": 414
+    },
+    "scripts/update-material-symbols.py": {
+      "hash": "df9fa594c36b4e96b8b8db3e9e8d303b3da464ad571ed44bbfa89714a7b78cdf",
+      "lines": 33
     },
     "scripts/build_factory_monitor_2.py": {
       "hash": "55f949d063537bfa65723ff795ddf9ba9709bbefc752665b3f2f776600e2ac8e",
@@ -2237,8 +2580,8 @@
       "lines": 80
     },
     "scripts/factory-floor-plans/README.md": {
-      "hash": "9372185f7a7668978dd3fbfc523d9339926e97f914b2c3a0efb143b9be964f03",
-      "lines": 37
+      "hash": "758bf3537d3259ac4997c128373b890f08ecf00c90c100fd765aab5002a60890",
+      "lines": 43
     },
     "scripts/factory-floor-plans/overlay_check.py": {
       "hash": "5ca538886f54fe129ccf7e974d5a0b965cbf21826d5e5f4efdee171673a35a28",
@@ -2257,40 +2600,52 @@
       "lines": 50
     },
     "assets/playground/README.md": {
-      "hash": "9d5619510b9eb9fc609d9edb9e99e37a0ae1397399775155ba5e7e45785284ce",
-      "lines": 13
+      "hash": "3d072e91e9ad960bff0dbfadcada878eb55c2db6b4cd3b2058fcfbf3da6ae600",
+      "lines": 24
+    },
+    "assets/fonts/material-symbols-rounded/README.md": {
+      "hash": "1bae03a512767758af67986bf7d5b8cebfbcba47d8ae3776624802157c3e41d8",
+      "lines": 25
     },
     "src/shell.js": {
       "hash": "d7a17e2a4626d4ac921124872e7ca364e411b54b50891fc66f057704bc80990d",
       "lines": 135
     },
     "src/shared-data-page.js": {
-      "hash": "ce3b782a297608e5fb80dff4321d1c25b0572e738e20a97e15efd1b0284e0863",
-      "lines": 138
+      "hash": "221733de45404fc7d4f9b3c4d7b79486c9d15bcb627ea51699192261920c6e21",
+      "lines": 187
     },
     "src/shared-data-page.css": {
-      "hash": "de82986f01c98f147d51bbcd0861fe73fb378e24db191ca4b6d8ca8c2183051a",
-      "lines": 27
+      "hash": "88bbccadc9b43cc1675fe673d76f319d132861640905ff31ea9efce4fcf83aaa",
+      "lines": 43
     },
     "src/grid.css": {
-      "hash": "fd872db97b8448b8a40a907f325c12cc7ab272a2c5d8ab8036581529b66ff285",
-      "lines": 153
+      "hash": "1d8706c58a0e8b7d4e860eb1de9cfd2d479f54c42039bcb0af82cbc344f7914b",
+      "lines": 265
+    },
+    "src/shared-person.js": {
+      "hash": "fbfc26fe1d93ff3db15d5957d92f966752b3adb3f1e95d70ac48a0ab15b640e8",
+      "lines": 25
     },
     "src/grid.js": {
-      "hash": "2af842c4300070b45de2ce3a14f23c7ff9e6b8911480b05fc935f2a2b1a435ec",
-      "lines": 767
+      "hash": "d04f2d35e9e3ab3f1374f8f9318a029e9ee2e31059d094633215b0bc1f878236",
+      "lines": 1135
     },
     "src/shared-header.js": {
       "hash": "b4cb2f8657ac274e29c6b08b79ea00d15b1aed1e604e1db4adda32074950dd61",
       "lines": 10
     },
     "src/shared-sidebar.js": {
-      "hash": "0dcccbf1fdc1f13243b7b889ff9de1c870929d7d4bad624ad4ce8101db633704",
-      "lines": 28
+      "hash": "7c2fa51cdf02e8cbae8f3a26b591fb4d9c1befb1e471937102e2d44ee894dcae",
+      "lines": 102
+    },
+    "src/shared-loading.js": {
+      "hash": "e975bca416feaaa97c7bdecfbc883b1bda60b432f2880191c2b9b59cbe510860",
+      "lines": 8
     },
     "src/shell.css": {
-      "hash": "e67e12a5ddd306fb66e2bedd3ea82bfc8c2456964fab4154aa0b0d81aa320fa0",
-      "lines": 90
+      "hash": "5c1442fef15b10ffa92c7fb20b4eedce787a51aa86a8a5e9ebf9592174fc6436",
+      "lines": 93
     },
     "src/shared-modal-portal.js": {
       "hash": "4f8c84648afb26993280c0368f437909010e7916f87bd9781c58ddcb12f5e908",
@@ -2301,7 +2656,7 @@
       "lines": 20
     },
     "src/grid-host.js": {
-      "hash": "56e3408a7984d8c613fb4d43db0cf6a01e34b02ca9411ed8a6d22e746d7c0dea",
+      "hash": "766659df3532176d29edf251644bc69a2b4db99dcb66eaf187d0e50851cce3b1",
       "lines": 20
     },
     "src/application-icons.js": {
@@ -2316,6 +2671,10 @@
       "hash": "42f4b25c3dbfca5b4672bd0b8c5ab50f2e13e41a2039317dc3f8af19b1c7b242",
       "lines": 42
     },
+    "src/shared-icon.js": {
+      "hash": "29e170d55e960e67389caa328ef642a0d5ed4e661e59701892211414adf19255",
+      "lines": 53
+    },
     "src/shared-image-preview.js": {
       "hash": "1c541ebd86223c7fb8281543501f97e6292b7fa30e87b9a7389d2338ae848385",
       "lines": 26
@@ -2325,12 +2684,12 @@
       "lines": 22
     },
     "src/modules/bags-scope.js": {
-      "hash": "16c3afe826bfda2a05b8259d1029f303d80ea6122dda07b177cbfeabb7d3a461",
-      "lines": 21
+      "hash": "193da99a830fbad4d23d34b3d6f9100efaea6cd32e362ff134703ba6d343de19",
+      "lines": 23
     },
     "src/modules/playground-page.js": {
-      "hash": "fb194148039d0d7bcf95989d3df804e227030ba5d600c96119e52594763d8a7a",
-      "lines": 37
+      "hash": "e6c8bc3882492f6a7abcb8cfbd1907843d29c8b43b8ed5f831142235c7ccab86",
+      "lines": 111
     },
     "src/modules/factory-monitor-2.css": {
       "hash": "789dee43d1e0656b72adf0eee6458702bdd042ca794a4148c0365ea6c9a1901c",
@@ -2345,28 +2704,28 @@
       "lines": 78
     },
     "src/modules/bags-page.js": {
-      "hash": "5b6e74dd3887d582382e29044d03ed0bbd8de02f55985a72b433dd181f67c129",
-      "lines": 45
+      "hash": "d9b2008d81a316aea2a6a407b04344b86817c30fe427d8816e55982b98bfab87",
+      "lines": 60
     },
     "src/modules/print-rejections-page.js": {
-      "hash": "36b198ad181e3f209a03474b8f6f6d5d7a768045200fa90b687cef857ca70f87",
-      "lines": 31
+      "hash": "f620b63f56dd3ad7ae63cfacdd189dd1a214262ca4ec3a6ef4773fe9de222719",
+      "lines": 28
     },
     "src/modules/factory-monitor.css": {
       "hash": "cedd8624b63d0dd53c9d5ecf8798aea629137147b9094a8764bf71c0f84d480c",
       "lines": 6
     },
     "src/modules/bag-weighing-page.js": {
-      "hash": "7dee65321cb22b6cd55452fa4aeceec21131cba739e1695b506f82603e120948",
+      "hash": "9f1f7cbb4099342a60e6e46f8a72d8260edf1a432cf2ec01d371ac9156c10081",
       "lines": 41
     },
     "src/modules/manufacturing-execution.js": {
-      "hash": "d09d95aefb5c39feab77ce4d4ca5fb37f4bf7a336ac35cd8c8fcc573affdef4f",
+      "hash": "148be6d70f9069c76eaf4df57e4e461b997cd03fcac07c76a0daf2cbcc4e494c",
       "lines": 67
     },
     "src/modules/factory-monitor-2-page.js": {
-      "hash": "753492c830ed770150f5c0704d409f923cf8e4ff2dfd3bbcae39955e53d38fe3",
-      "lines": 48
+      "hash": "46f25ab06d9abfac0a36584d355036047bd1ee062f30f70fbf3b1475c6a664c4",
+      "lines": 73
     },
     "src/modules/factory-monitor-data.js": {
       "hash": "7f3c8f15a738f96be56bf8a81582ffb4c4b7cf65db6a9b0576c8d3def2d07135",
@@ -2377,8 +2736,8 @@
       "lines": 14
     },
     "src/modules/playground-data.js": {
-      "hash": "bcc2764f06d07decc3f729bcb803dc91a52380b6ee2f6f8f023c5f6a06d4b00b",
-      "lines": 13
+      "hash": "95004f8df0bdc794205472319df9018433cb21b4d1e8f0be696e968527a65faa",
+      "lines": 26
     },
     "src/modules/bags-data.js": {
       "hash": "196c035b1704631dc386402a2a3a7996bf6b793d2ff6445f6098be468787f6e9",
@@ -2389,60 +2748,108 @@
       "lines": 20
     },
     "src/modules/returns-page.js": {
-      "hash": "2cf3c0c1f06f79efeeab6afdf00378344a8730be45036088b0c1b9d97efba295",
+      "hash": "fb154ba3d1cf3dcbede356cf1e2d6c693e33f6e2eaa3254a87b86d7abb39c72e",
       "lines": 23
     },
     "src/modules/factory-monitor-2/vite.config.ts": {
       "hash": "5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d",
       "lines": 44
     },
-    "src/modules/factory-monitor-2/dist/assets/index-K_fAEeNH.js": {
-      "hash": "7d89dd4e3bddb164b3d5cec592e187643bcd0979c703b9fd2f8dade633de9990",
-      "lines": 18
+    "src/modules/factory-monitor-2/dist/assets/index-DO2NrPYn.js": {
+      "hash": "a8aa226dbaf64d6a469b06fed51dd07d38de7c79d83acff2bd607d2e14387106",
+      "lines": 17
     },
-    "src/modules/factory-monitor-2/dist/assets/index-ClgaMyU3.css": {
-      "hash": "4e5ad90ef8f24057e13272943f1120d46089cb36f898290ec9f66fe852b78bbf",
+    "src/modules/factory-monitor-2/dist/assets/index-CaIX5Ski.css": {
+      "hash": "d5423b63df3a7f7ae64e5d065d46f67d808e38f4106824b4b31ec7fa2a324f8a",
       "lines": 2
     },
     "src/modules/factory-monitor-2/src/App.tsx": {
-      "hash": "316a9d982aa69e3c04c5256c58b58d80850a11f282a328b8e5c32062b2b978a6",
-      "lines": 1915
+      "hash": "af0c4579ff1c1bbd094e3a117ebf256496fc2d2ccefb5e954985db0f9034defb",
+      "lines": 1941
     },
     "src/modules/factory-monitor-2/src/main.tsx": {
       "hash": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3",
       "lines": 5
     },
     "src/modules/factory-monitor-2/src/index.css": {
-      "hash": "29fe000855442636e521cef14ea6914b16231768f66015bac61b9628708579d5",
-      "lines": 245
+      "hash": "1f074df6b2597f12eec5e95c82630d4c3963e33243d565c222e2c9ba63b57a1d",
+      "lines": 280
     },
     "src/modules/factory-monitor-2/src/types/mes.ts": {
-      "hash": "896a495142258da99cc157cc927360ddd77114b1137ff2950f48b2597a9537d9",
-      "lines": 490
+      "hash": "a2c306ed6286d932d091b028cab16b9b904c39f3806ca609eef044d006fc8a21",
+      "lines": 510
+    },
+    "src/modules/factory-monitor-2/src/utils/compositeWorkstations.ts": {
+      "hash": "28b14205c4c32fecac93e4176f1893ea4773f57c921a3ab951d462cc136cbc79",
+      "lines": 98
+    },
+    "src/modules/factory-monitor-2/src/utils/workstationSeats.ts": {
+      "hash": "36dce194341483a0015234e256082fa0b5ace0f34b4d49e3290a6f04959351ee",
+      "lines": 53
     },
     "src/modules/factory-monitor-2/src/utils/displayNames.ts": {
-      "hash": "a0f2bc4cd0e005a82560f98e565986257ff5c36bb89bf4c81756065f701b08d8",
-      "lines": 15
+      "hash": "781cc334ccef97eb5b7a7ee9b6a6b8591deb8979c9deeb75ad78998144c1c2e7",
+      "lines": 36
+    },
+    "src/modules/factory-monitor-2/src/utils/navigation.ts": {
+      "hash": "809d995229886fe79af34c603a9f9de1c10dc96f30f79457961eb1b32da15aab",
+      "lines": 334
+    },
+    "src/modules/factory-monitor-2/src/utils/specialWorkstations.ts": {
+      "hash": "eb5682f0d5778a8c69198aa1830ee11b4755bb04c72d07fec98c4017fcf62fbe",
+      "lines": 65
     },
     "src/modules/factory-monitor-2/src/utils/dispatchRules.ts": {
-      "hash": "8c3ccfc8fa4570191e54f7745b3c74db1b1a20940f63446a97572f53207d7341",
-      "lines": 461
+      "hash": "258e3bc5fc5f8599c967293a0989598e96ba0a211deb7856d7e54ad3094c5d97",
+      "lines": 471
+    },
+    "src/modules/factory-monitor-2/src/utils/workstationExecution.ts": {
+      "hash": "38600b2f8ccfbeccee19ef8a4412ac1a7d85da3851948dddeaf0c1cb08afed5b",
+      "lines": 19
+    },
+    "src/modules/factory-monitor-2/src/utils/layoutRestoration.ts": {
+      "hash": "900161734f35959a2dc6ac3584eed72a57fd50bbab5c8a2dffdd1df2941ef8be",
+      "lines": 300
+    },
+    "src/modules/factory-monitor-2/src/utils/componentCapabilities.ts": {
+      "hash": "a59f1d0537d1919c0f86c7931799596375d8ecf967863601c2a64795ee899ad8",
+      "lines": 228
     },
     "src/modules/factory-monitor-2/src/utils/vietnameseSearch.ts": {
       "hash": "1328f6740fe575bbf3a64a9af2d7b4e897045e816a712b1f3c6f0bc1bba8e2f0",
       "lines": 543
     },
+    "src/modules/factory-monitor-2/src/utils/machineComponent.ts": {
+      "hash": "623ac351b9e57dc96e55c188a1880712cbd9187b8043465279d314d46446ff04",
+      "lines": 112
+    },
+    "src/modules/factory-monitor-2/src/utils/machineGrid.ts": {
+      "hash": "43acaaf48384455e39090ec4c452cd11597a883cc289dbf2a8560cef28af646a",
+      "lines": 602
+    },
     "src/modules/factory-monitor-2/src/utils/machineTypes.ts": {
-      "hash": "4116c80997277249f6f58aa4e3fc0e10c47fa99163ba8a5f4f598cbbfcb8ef9b",
-      "lines": 40
+      "hash": "1e81f3bf901f890f35f636b5ded65e2a2facd1d522151767905abc29e45d955d",
+      "lines": 83
+    },
+    "src/modules/factory-monitor-2/src/utils/workstationRegistry.ts": {
+      "hash": "ce510fe59aeb737aee8ce47d1c10a569e8f2c40bc71d57a8b4a9f466b520159e",
+      "lines": 134
+    },
+    "src/modules/factory-monitor-2/src/utils/functionalWorkstations.ts": {
+      "hash": "6202a74929f125c30088dd43979c64b980fcb80d46a19f7695f0ffb70c950b62",
+      "lines": 110
+    },
+    "src/modules/factory-monitor-2/src/components/MachineComponent.tsx": {
+      "hash": "489fee414820ca1e95feb9694a6d0abc2c05b2869f1967c2fcfbd54088edc3ca",
+      "lines": 44
     },
     "src/modules/factory-monitor-2/src/components/MachineSeatNode.tsx": {
-      "hash": "5280ad7b792ca619788d06669754efae6b8772858c5794795eed833fc2517679",
-      "lines": 100
+      "hash": "feb61493ee174ff1201cacc4f3963c61cce818e15d2a50b53e354e586bf04160",
+      "lines": 37
     },
     "src/modules/factory-monitor-2/src/components/FactoryCanvas2D.tsx": {
-      "hash": "2d5afddfdfeb518104c346b6e40758e7543821f3a26a50d3c72c9bf376e512c4",
-      "lines": 2021
+      "hash": "4a4bdd1bb6f87b2756936f61b0219ed84c65d683c1b0ca4d22267095e4e6746d",
+      "lines": 2114
     },
     "src/modules/factory-monitor-2/src/components/ResourcePanel.tsx": {
       "hash": "dc532e42e5dcfc497dd6fbd60213032acc20e62504e3e798e20c88ed71137337",
@@ -2451,6 +2858,10 @@
     "src/modules/factory-monitor-2/src/components/LiveActivityFeed.tsx": {
       "hash": "786163f615aca0687129a1481f5ebe6722ffa05448a415c67e59c4b9fe8dbfd0",
       "lines": 138
+    },
+    "src/modules/factory-monitor-2/src/components/WorkstationSpecialLayer.tsx": {
+      "hash": "25f759192a732d38229d14d96db58de808f751449ce093a1d008782a7e0c6cb2",
+      "lines": 92
     },
     "src/modules/factory-monitor-2/src/components/MasterLayout.tsx": {
       "hash": "d3cb445a15b4589c403dd52bc974f01fff868cfa49029d985b2838ce81e4a366",
@@ -2469,24 +2880,24 @@
       "lines": 297
     },
     "src/modules/factory-monitor-2/src/components/PhysicalLayoutObjects.tsx": {
-      "hash": "29223a49db175733477f988c7620255619ee26faef03f0eeb83667f9257195fc",
-      "lines": 248
+      "hash": "def0a720c4f0934195a5be624446e11badd52ae0707e4fb27c93a2b8aa4dc52e",
+      "lines": 262
     },
     "src/modules/factory-monitor-2/src/components/OverviewCanvasViews.tsx": {
       "hash": "bcfd08640c99d2f68f16d699fd6167e599c31aff79e2b279096dfabf33df6833",
       "lines": 358
     },
     "src/modules/factory-monitor-2/src/components/SeatCard.tsx": {
-      "hash": "7a3c2ebab7384bcff824582b7cb119081a0d2c6babef299c492f268e93202e4b",
-      "lines": 582
+      "hash": "82cac6b5ae663f4fc11bf26cbde9be22bfa465b5198c66c61cc5f3aedcf8b2f6",
+      "lines": 591
     },
     "src/modules/factory-monitor-2/src/components/DispatchTargetPanel.tsx": {
-      "hash": "d369bc82e212603059bede1a6ae745d881509f63e876fc1f8c47b6ce3994a8e8",
-      "lines": 582
+      "hash": "ab99d331676382d30223429314b8b2801aa1454f634546714ad42b5aa3f3b485",
+      "lines": 583
     },
     "src/modules/factory-monitor-2/src/components/ResourceVisuals.tsx": {
-      "hash": "35955ad01438338b3aaecdeaeb7f2d07ca8e3961fd2bf80c71b0056be60649b6",
-      "lines": 192
+      "hash": "50e19add304bf38e4e8542f7f00684b1db81d9905c1ed9c1cf89d3a0942b199e",
+      "lines": 104
     },
     "src/modules/factory-monitor-2/src/components/BuilderPreviewMode.tsx": {
       "hash": "d8140256225e009a588d2cd7bbfb65209fd5008ff3bef1085b4fbbad02528af5",
@@ -2509,36 +2920,68 @@
       "lines": 440
     },
     "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Page.tsx": {
-      "hash": "34b6b57e6ee121c6e1edcfd37d98e1d2c792ee254549e6a9585665cb5d5b764e",
-      "lines": 566
+      "hash": "f02fe7372729a3f0fb0adeca1691bb0c48bdcf06a2e9351eaacb927cb3b261dd",
+      "lines": 592
     },
     "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Header.tsx": {
-      "hash": "c025ad8dd5e5f56d6d4ba2044de94885c6c58ea593770b1b8e4de76b8ee08856",
-      "lines": 429
+      "hash": "586ba4aa2ff9822df8db8f6ab801ef76414aabb26c9e1b459d5280a76171dc16",
+      "lines": 434
+    },
+    "src/modules/factory-monitor-2/src/components/layout-v2/hostScopeBridge.ts": {
+      "hash": "13e7963b851f864ed98f8accb8a2a9d86ad9be720ca6f032bc1e5a5cc533e62d",
+      "lines": 59
     },
     "src/modules/factory-monitor-2/src/components/layout-v2/SeatActions.tsx": {
-      "hash": "87486749dc8775f0f1505348b08ad95f202ec514d4489b330b00349e0352836e",
-      "lines": 202
+      "hash": "1a7b145604254af67732c697e11cb052ac9f9c2f2eee95332a26ba59d0e08f5d",
+      "lines": 227
     },
     "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2DetailPanel.tsx": {
-      "hash": "dd9d315232be66bdd4ba65f570ec95da37f35b8e42e93d5b3808eea437deb26c",
-      "lines": 767
+      "hash": "fbbb475ffb91a1db4660643a7e00ddb921f35b899f82042f4c7359a35fe3b13f",
+      "lines": 778
     },
     "src/modules/factory-monitor-2/src/components/layout-v2/DispatchConfirmDialog.tsx": {
-      "hash": "9b82e762447f5ab59fd9b314294e13518d77feb5cd51affe33dffbd37266d710",
+      "hash": "f3bee196281d6e785c2eddfeb324177af10d087d7f11a138f31aed19d3f1d4bb",
       "lines": 67
     },
     "src/modules/factory-monitor-2/src/components/layout-v2/FactoryV2Toolbar.tsx": {
-      "hash": "433399ce57303144e5a94a5645c88ac0ee18a2e1d56bac5d1fff9e235fc2e980",
-      "lines": 546
+      "hash": "63b889f39598d1a074864b45862b50a1cf94db9992922095f192df657fcc0b21",
+      "lines": 459
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/WorkstationBase.tsx": {
+      "hash": "ec5b1c3ed1dfe72d4ee450baa314004bc9e1c768161c437c78ad2d4b1102babe",
+      "lines": 46
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/machineV2Assets.ts": {
+      "hash": "e81a3b46998c3953bed123f10dbfd194b63c4d0f463ff7654641f75ff96b8777",
+      "lines": 163
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/WorkstationV2.tsx": {
+      "hash": "124a6791e26b968c9c2cf18893d9f784de6986d48342cb030b55c50235cc53ab",
+      "lines": 395
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/ComponentGuidelines.tsx": {
+      "hash": "0c659a19fe0a1bfe3d16e1a53a5ae4d5b3a244216bfc51dd7d9fe84172c796d6",
+      "lines": 63
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/MachineGridPlayground.tsx": {
+      "hash": "9f29c2461e3ac3f6a1a113fe157f9c0bd72cfb5045f120baa3ae5a00f1ee147d",
+      "lines": 250
     },
     "src/modules/factory-monitor-2/src/components/object-library/playgroundSamples.ts": {
       "hash": "8896e234c9660fcd3b334c49d2a9a5eaeeee58ac07b95e23f224d15e2f6f4e0a",
       "lines": 46
     },
+    "src/modules/factory-monitor-2/src/components/object-library/WorkstationPlayground.tsx": {
+      "hash": "784d84d001f7218064fbda24b38c93ddb4683c864661d955d87c80cd0aecd1e1",
+      "lines": 81
+    },
     "src/modules/factory-monitor-2/src/components/object-library/RuntimeObjects.tsx": {
       "hash": "4e203a58cca46fffa4b72d3accc1eccb6ade455f17ecb4b95c30e713d21f8ef3",
       "lines": 639
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/MachineGridFrame.tsx": {
+      "hash": "7d47f9a83e245333db0677fc6734ff832e8bc2e1683ccc0661eaeb9b0a3f44d1",
+      "lines": 84
     },
     "src/modules/factory-monitor-2/src/components/object-library/ObjectFrame.tsx": {
       "hash": "993bab958dc94ec9e0730ef7e316c24d320de1607a7976f5d3cfce4692a81c9d",
@@ -2548,93 +2991,137 @@
       "hash": "91634b4ef2c47bf84456437afb74b77981471320c5266ac2b1b0b2379b364af6",
       "lines": 481
     },
+    "src/modules/factory-monitor-2/src/components/object-library/NavigationObjects.tsx": {
+      "hash": "5575f75beb0feeaef257ee6192faccb34c04b836e0ef14536c6dd828229e8ebb",
+      "lines": 112
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/MachineV2.tsx": {
+      "hash": "99ec8ef65d9056dd53a9e01154d206a917741fe2b15bf6849efa72d80b6ca58d",
+      "lines": 131
+    },
     "src/modules/factory-monitor-2/src/components/object-library/types.ts": {
-      "hash": "66ee53bc59124c57fb41179d03d9778833cc0afca8e0c4fe8d8af8443000ece1",
-      "lines": 143
+      "hash": "e8ae05cb3a40672358c5200a238f9ffcf7fa2565682b472c999d42d453251950",
+      "lines": 147
     },
     "src/modules/factory-monitor-2/src/components/object-library/renderLibraryObject.tsx": {
-      "hash": "88a573d3f0d3c799574ee58997ce848c8a535d96b62decd05367171ba60259e1",
-      "lines": 99
+      "hash": "bb79bf752e704248c0ce5871f77c826e945378b57e021ce7733b651000d6b657",
+      "lines": 89
     },
     "src/modules/factory-monitor-2/src/components/object-library/ObjectLibraryPlayground.tsx": {
-      "hash": "5ad783d743a9cca11aa2de89b0dbc8b2693706de1f0a75ade4cb35f1b3488a55",
-      "lines": 1295
+      "hash": "5b71dc8573811910b62d38461035f995c21593cc784c5e461047b8e1c26c292b",
+      "lines": 1310
     },
     "src/modules/factory-monitor-2/src/components/object-library/index.ts": {
-      "hash": "079f2c65a4357f6b05a08161cc7dfa16cc01248e6cf13c019d8fc867f9c159bc",
-      "lines": 300
+      "hash": "fcfe731ceaeacf56079b383dbb27384a368c4ed2b27cf8a1baa219a643909cfa",
+      "lines": 337
+    },
+    "src/modules/factory-monitor-2/src/components/object-library/MachinePlayground.tsx": {
+      "hash": "0c31bf3c67e05cac9ba76388ea1ff2f01178f445fb4e5acdd4de9a935f143b68",
+      "lines": 158
     },
     "src/modules/factory-monitor-2/src/components/object-library/ProductionObjects.tsx": {
-      "hash": "ea11b50c0b3f4c4b12382d665ad84ca850c9fe3512a4d9537473d1abc9f93c6f",
-      "lines": 620
+      "hash": "de0ab1186f83b74d2df510edbe1bed732a4cb4f54dd610f8d5012c920f23153c",
+      "lines": 11
     },
     "src/modules/factory-monitor-2/src/components/object-library/FactoryFloorObjects.tsx": {
-      "hash": "9ba3928943a1024a0178065729c1e98a6024e2dcfbdc248ca54e627fd0acaf15",
-      "lines": 278
+      "hash": "eea7af6502530849eaedd6b8cc574636b7710b03155b53e916a8724f1fdaeb14",
+      "lines": 150
     },
     "src/modules/factory-monitor-2/src/components/builder/PropertiesPanel.tsx": {
-      "hash": "e6e6c8e898f4dc33665385d0e1ab9789d8b0d1bf53403203812d7baf1d70e67e",
-      "lines": 222
+      "hash": "579ec6eeda567f1c3b440dd2e8c7a47e9ac652fe8ec63c7d18dad3d96d7462e7",
+      "lines": 244
     },
     "src/modules/factory-monitor-2/src/components/builder/ObjectLibraryPanel.tsx": {
-      "hash": "e297778047f2fe9fc3f6c9cba3204541702a9139b61f8cae46cc2fd8036a7779",
-      "lines": 123
+      "hash": "2b03eba619c9f6c81ba69785f2557f1e52f84386679e58e70fa3fe20adef2db1",
+      "lines": 139
     },
     "src/modules/factory-monitor-2/src/components/builder/objectRenderer.tsx": {
-      "hash": "6fdf444819967b3cac956f8d26fb28e9a6e2038802c3c643c584a03b6f491a99",
-      "lines": 35
+      "hash": "0a932b3096b014e9ad808f080b0fc4cd4107d65440be096fecbe5195de40d09f",
+      "lines": 53
     },
     "src/modules/factory-monitor-2/src/components/builder/BusinessPanel.tsx": {
-      "hash": "8ab300737ccb595b95ce224c9da792cf5efb1e54485ea8c09ccddb4f370be13a",
-      "lines": 59
+      "hash": "1c7361da57b12749222dc57ee77c162cb51ff643e3ff6d8629555c849c155596",
+      "lines": 72
     },
     "src/modules/factory-monitor-2/src/components/builder/useEditorState.ts": {
-      "hash": "4918dd5876f10cc57a856b84a9ba251c54b55fe28d0a2960a95007a76cbeff84",
-      "lines": 209
+      "hash": "c591dd324ad57b0fed9150ad630184fa5f34afa7d6f7f458ebdde9d1acdaa683",
+      "lines": 278
     },
     "src/modules/factory-monitor-2/src/components/builder/LayoutEditorPage.tsx": {
-      "hash": "935d388af7bb3de0a1e56c42eaafde99225e07b6827287c4e6183a14158a622c",
-      "lines": 430
+      "hash": "aefe0e789825b305b26dac502fde1f57ee16024126b11130840b8bc1bc8b8225",
+      "lines": 544
     },
     "src/modules/factory-monitor-2/src/components/builder/CanvasEditor.tsx": {
-      "hash": "f78b31d630d9e0ccb60f62f4f7d272b93d5a410cb89207d6a45e4c0b5b8f84b3",
-      "lines": 504
+      "hash": "095b256f6ec5b135034f0ad0197646c981e129994d18b3bc0db28f38233e90f4",
+      "lines": 583
+    },
+    "src/modules/factory-monitor-2/src/components/builder/MachineOperatorProperties.tsx": {
+      "hash": "ee1b3a6a20ebf147ecb9e0a5867fa7b777a7d327870fa290aa7f14408c0b12e2",
+      "lines": 10
     },
     "src/modules/factory-monitor-2/src/components/builder/LayoutManager.tsx": {
       "hash": "2113eff2c32e7473b6591978fbf1ba9c8fc052573ecb6be31288b2aaf367c710",
       "lines": 291
+    },
+    "src/modules/factory-monitor-2/src/components/builder/SpecialWorkstationProperties.tsx": {
+      "hash": "a748737d6c8d2ba49c83178ca6176c5bde2dc6a2a4f9338ae0a971e8e7f90685",
+      "lines": 25
     },
     "src/modules/factory-monitor-2/src/components/builder/layoutStorage.ts": {
       "hash": "87599063f693c9c0e0522f16e35a8268c32f6b59b1414f8a40a9f91d322ae3d7",
       "lines": 136
     },
     "src/modules/factory-monitor-2/src/components/builder/existingLayouts.ts": {
-      "hash": "6c4ad5c492b55ac6a6ba8ac837e3ce62a712cb0ebe8ad0e360edf30243a2d89d",
-      "lines": 120
+      "hash": "c37aa304ec2084772724235b821f0618b8cf9c627f3f558e91d0bc7c3aaa45a3",
+      "lines": 254
+    },
+    "src/modules/factory-monitor-2/src/components/builder/MachineGridProperties.tsx": {
+      "hash": "858ff7902654e0617d3c613284e46ac7db031840ab3d78a910b7a35ea663e001",
+      "lines": 237
+    },
+    "src/modules/factory-monitor-2/src/components/builder/NavigationProperties.tsx": {
+      "hash": "4e28937f7004271789279350210f7ab5e39066bfafc565bb57f90f682e474043",
+      "lines": 106
+    },
+    "src/modules/factory-monitor-2/src/components/builder/CompositeWorkstationProperties.tsx": {
+      "hash": "4f2e86cb30d4c604b01854eb5b086136eba15691ae78b98ed069ba72ff9f26eb",
+      "lines": 39
+    },
+    "src/modules/factory-monitor-2/src/components/builder/WorkstationConfigPanel.tsx": {
+      "hash": "f20f7a47de8d44a5a2bde729df5424f7a76fce2c7c0f3cced77ed382b9d5fcea",
+      "lines": 139
     },
     "src/modules/factory-monitor-2/src/components/builder/builderTypes.ts": {
-      "hash": "233b8a3731cb0233ef612b9a1852ca39b0528742504c9d418b46313e15f870d2",
-      "lines": 102
+      "hash": "93800b286e96c21ac2dc7e141583db1fb86f75e7d6327e9065b48339c7e9b58f",
+      "lines": 121
     },
     "src/modules/factory-monitor-2/src/data/actualFloorPlans.ts": {
       "hash": "be75b158a39ad8df495acea63d68f5e134d25ee64b1643c10c2a30af647d2dd3",
       "lines": 142
+    },
+    "src/modules/factory-monitor-2/src/data/actualEquipmentLabels.ts": {
+      "hash": "4a467d55ccc97c7cfa34f68dfdbd3a682a13291bc10c42a84f4303925019fa1e",
+      "lines": 164
     },
     "src/modules/factory-monitor-2/src/data/actualFloorPlans.generated.ts": {
       "hash": "3ddcdb04ca2f736ebf7ddd8547e40500867fc2263507405ac9b0650a69b7ebb3",
       "lines": 16
     },
     "src/modules/factory-monitor-2/src/data/builderMasterData.ts": {
-      "hash": "27a6cfd6ac965e1c1317c1d3a191fe4db069ca3497b0cff0459bc5d5d53f26af",
-      "lines": 47
+      "hash": "7a3d4de0808b4ab69b09107a08f3ce2a4deccdec7357f25050815d8bdef84d8f",
+      "lines": 152
+    },
+    "src/modules/factory-monitor-2/src/data/compositeWorkstationData.ts": {
+      "hash": "c5af7f94feec6126750eab430c20317fd5cad10be2181f0bfea05b25c4e57484",
+      "lines": 72
     },
     "src/modules/factory-monitor-2/src/data/runtimeStore.ts": {
       "hash": "bb3aa352202e17eeaf5fccbbb41130b2d636c62f3fdf43fc8877e5a249f4efc8",
       "lines": 131
     },
     "src/modules/factory-monitor-2/src/data/mockFactoryData.ts": {
-      "hash": "9634936767b859d91fec7c6a4d2da3933a323caa51127db9d015a3262d3becda",
-      "lines": 2261
+      "hash": "bedec7fa1daca12e41583d7728cbf847a566abd67e085cbeb06701c482becaa4",
+      "lines": 2280
     },
     "src/modules/factory-monitor-2/src/data/actualMasterData.ts": {
       "hash": "b1671c8726b5f5c0d88fabedbdf2cbb11330f8a3bbcda6d37f0aeed91225c668",

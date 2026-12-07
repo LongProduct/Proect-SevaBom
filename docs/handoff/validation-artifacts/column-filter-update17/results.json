@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-07T05:28:47.908Z",
+  "results": [
+    {
+      "name": "No icon by default, on hover, on a selected column or while the filter is open; only an applied filter shows one Primary icon; no layout shift",
+      "status": "PASS"
+    },
+    {
+      "name": "Popover: clear, select all / none, value search, checkbox + record count, cancel / apply; cancel changes nothing",
+      "status": "PASS"
+    },
+    {
+      "name": "Applying writes one shared condition: Advanced Filter row, filter count, active icon, record count and page 1",
+      "status": "PASS"
+    },
+    {
+      "name": "Editing, then deleting the condition in Advanced Filter updates the Column Filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Several columns combine with AND; counts follow the other columns; clearing one column leaves the others",
+      "status": "PASS"
+    },
+    {
+      "name": "Other operators stay until the selection changes; OR and groups are preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Typed values: empty, dates by day, numbers, tags, person, checkbox and case variants match the records",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved Views store and restore the condition; Export and pagination use the filtered records; main search is unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Header interactions intact with an active filter: menu, select, Shift select, resize, reorder; Escape and Cancel keep the applied state",
+      "status": "PASS"
+    },
+    {
+      "name": "Redesigned pages sync both ways; Bag status shortcut, tabs and page counts follow",
+      "status": "PASS"
+    },
+    {
+      "name": "10,000 unique values stay responsive; popover inside the viewport at 1440 / 1024 / 768 / 390px and follows its column",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

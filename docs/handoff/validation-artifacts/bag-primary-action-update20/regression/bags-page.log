@@ -1,0 +1,16 @@
+PASS Default 60 authorized Bags, 56 verified fields, 36px read-only rows and original footer
+PASS Scope drafts do not update header/data/pagination before Apply; descendants disabled
+PASS Four-level cascading choices and stopping at Site / Workshop / Line / Workcenter
+PASS Reset edits only draft; X, outside and Escape cancel; dropdown search and permissions
+PASS Every business status has matching data, tabs scroll on one line
+PASS Advanced Order group / Order Type filters combine with scope, sort and group
+PASS Search navigates across pages, highlights and reports empty results without changing source
+PASS Cell and range copy, no native text selection, exact footer count and Escape
+PASS Checkbox/STT, indeterminate, Select All, Bag-only action bar and scope pruning
+PASS Resize, Auto-fit, hide/show, pin/sticky alignment and full-height drop feedback
+PASS Expanded truncated preview, readonly record action and real refresh without demo controls
+PASS Excel export is a real XLSX archive with 60 demo Bag rows
+PASS Applied scope/table configuration/selection/scroll survive other pages and modules
+PASS Legacy table data/query unaffected and shortcuts isolated
+PASS Tablet: scope/dropdowns fit viewport, toolbar and header stay one line
+PASS No JavaScript errors

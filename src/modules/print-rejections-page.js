@@ -10,13 +10,11 @@ window.SEVAGO_PRINT_REJECTIONS_PAGE=Object.freeze({create({section,state,data}){
  };});
  const rows=()=>data.records.filter(r=>r.status===state.status);let host=null,visible=true,ready=false;
  const layout=SEVAGO_UI.createDataPage({section,title:'Quản lý từ chối In',primaryTabs:{items:statuses.map(key=>({key,label:key})),onChange(key){state.status=key;update();}}});
- const loading=document.createElement('p');loading.setAttribute('role','status');loading.textContent='Đang tải dữ liệu demo…';layout.slot.append(loading);
- const exportDescription='Chỉ xuất dữ liệu DEMO thuộc tab hiện tại, sau bộ lọc và tìm kiếm, trên tất cả trang; đủ 18 trường. Không kết nối Production.';
- function exportDemo(api){let records=api.getRows();const query=(api.snapshot().query||'').toLocaleLowerCase('vi');if(api.snapshot().search?.mode==='multi')records=api.getSearchRows();else if(query)records=records.filter(record=>schema.some(column=>String(record[column.key]??'').toLocaleLowerCase('vi').includes(query)));SEVAGO_BAG_EXPORT.download(records,schema,{filename:'SEVAGO_Tu_choi_IN_DEMO.xlsx',sheetName:'Từ chối IN - DEMO'});}
+ const loading=SEVAGO_LOADING.create();layout.slot.append(loading);
  function update(){layout.setTabs({primary:state.status});host?.api.setData(rows());}
  async function initialize(){try{
- host=await SEVAGO_UI.createTable(layout.slot,{id:'manufacturing-execution-print-rejections',moduleId:'manufacturing-execution',pageId:'print-rejections',storageKey:'sevago-me-print-rejections-v1',schema,primaryKey:'bag',data:rows(),totalCount:()=>rows().length,selectionLabel:'bản ghi',searchPlaceholder:'Tìm kiếm mã Bag...',columnGroups:false,defaultPinnedColumns:['worker'],toolIds:['refresh','states','reset'],toolbar:{order:['filter','sort','group','search','columns','more'],features:{date:false,status:false}},reloadData:async()=>rows(),
- primaryLabel:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></svg><span>Xuất Excel từ chối IN</span>' ,primaryTitle:exportDescription,actions:{selection:false,primary:exportDemo},
+ host=await SEVAGO_UI.createTable(layout.slot,{id:'manufacturing-execution-print-rejections',moduleId:'manufacturing-execution',pageId:'print-rejections',storageKey:'sevago-me-print-rejections-v1',schema,primaryKey:'bag',data:rows(),totalCount:()=>rows().length,selectionLabel:'bản ghi',searchPlaceholder:'Tìm kiếm mã Bag...',columnGroups:false,defaultPinnedColumns:['worker'],toolIds:['refresh','states','reset'],toolbar:{features:{date:false,status:false}},export:{filename:'SEVAGO_Tu_choi_IN_DEMO',sheetName:'Từ chối IN - DEMO',defaults:{columns:'all'},note:'Dữ liệu DEMO thuộc tab hiện tại, trên tất cả trang. Không kết nối Production.'},reloadData:async()=>rows(),
+ actions:{selection:false},
  renderCell(record,column,{value,marked,esc}){
   if(value==null)return null;
   if(['weight','length'].includes(column.key))return `<span class="numeric">${marked(String(value))}</span>`;
@@ -24,7 +22,6 @@ window.SEVAGO_PRINT_REJECTIONS_PAGE=Object.freeze({create({section,state,data}){
   if(column.key==='status'){const color=value===statuses[1]?'green':value===statuses[2]?'red':'';return `<span class="cell-chip ${color}"${value===statuses[0]?' style="background:#fffaeb;color:#8f5700;border-color:#ffedb5"':''}>${esc(value)}</span>`;}return null;
  },onOpenRecord(record,{showDialog,esc}){if(record)showDialog('Thông tin từ chối IN · '+record.bag,`<div class="detail-grid">${schema.map(c=>`<div class="field-label">${esc(c.label)}<div class="detail-value">${record[c.key]==null?'—':esc(String(record[c.key]))}</div></div>`).join('')}</div>`);}
  });
- host.iframe.contentDocument.querySelector('#create').setAttribute('aria-description',exportDescription);
  loading.remove();ready=true;if(!visible)host.api.suspend();return host;
  }catch(error){console.error('Print rejection demo initialization failed',error);loading.textContent='Không thể tải dữ liệu demo. Nhấn để thử lại.';loading.tabIndex=0;loading.onclick=initialize;loading.onkeydown=e=>{if(e.key==='Enter')initialize();};return null;}}
  update();const promise=initialize();return {ready:promise,activate(){visible=true;host?.api.resume();},deactivate(){visible=false;host?.api.suspend();},snapshot:()=>({ready,status:state.status,records:data.records.length,statusCounts:Object.fromEntries(statuses.map(s=>[s,data.records.filter(r=>r.status===s).length])),table:host?.api.snapshot()}),getHost:()=>host};

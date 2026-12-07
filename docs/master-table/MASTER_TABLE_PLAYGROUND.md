@@ -75,11 +75,11 @@ are embedded invalid data, requiring no network. See assets/playground/README.md
 | Reference | PARTIAL | Existing linked-value rendering and full-value preview; no new linked-object resolver. |
 | Attachments | PARTIAL | Viewer/download uses existing fixture metadata fields; independent aliases are supplied. Not a real file backend. |
 | Icon / Hierarchy | MISSING | Inline icons exist inside other renderers, no standalone generic/hierarchy renderer. |
-| Disabled row Action | MISSING | Existing button renderer lacks a per-record disabled configuration. Viewer scenario instead exercises real toolbar permission disabling. |
+| Disabled row Action | EXISTING (Update 15) | Shared Row Actions support a per-record disabled rule and reason; see Table Features → Row Actions. The Button cell renderer itself is unchanged. |
 | Custom renderer API | EXISTING | Used by business modules; no new demo renderer or imported Bag-specific renderer. |
 | Invalid data normalization | PARTIAL | Null/missing collapse to empty; malformed numbers/dates do not have a universal fallback. Malformed array shapes are not passed to array renderers. |
 | Cell loading/error/locked gallery variants | PARTIAL | Existing legacy gallery-specific states are not exposed as a reusable cell configuration API. Table-level states are demonstrated. |
-| Search | EXISTING | Find/highlight/navigation, not row filtering; No Search Results shows 0 / 0 hits with rows preserved. |
+| Search | EXISTING | Update 21: filters records on all pages; No Search Results state with Xóa tìm kiếm. |
 | Permission | EXISTING demo | Viewer/Admin simulation only, not backend authorization. |
 | Column virtualization | EXISTING conditional | Uses current engine threshold; 50-column / grouped-pinned stress fixtures use 1,200 rows and Show All to activate it. Small fixtures retain normal rendering. No forced algorithm changes. |
 
@@ -88,8 +88,8 @@ are embedded invalid data, requiring no network. See assets/playground/README.md
 | Primary | Secondary scenarios |
 | --- | --- |
 | Cell Types | Tất cả, Basic, Advanced, Overflow, Empty / Null |
-| Table Features | Quản lý cột, Selection, Clipboard, Search / Filter / Sort / Group, Popover, Saved Views, Tô màu điều kiện, Manual Refresh |
-| UI States | Default, Loading, Refreshing, Empty, No Search Results, No Filter Results, Error, Disabled / Viewer, Permission / Viewer, Cell Range, Selected Cell, Selected Row, Selected Column, Expanded Preview |
+| Table Features | Quản lý cột, Selection, Clipboard, Search / Filter / Sort / Group, Popover, Saved Views, Tô màu điều kiện, Manual Refresh, Summary Row, Row Actions, Export, Tag / Badge, Search nhiều giá trị |
+| UI States | Default, Initial Loading, Refreshing (rows stay, Refresh icon spins), Empty, No Search Results, No Filter Results, Error, Disabled / Viewer, Permission / Viewer, Cell Range, Selected Cell, Selected Row, Selected Column, Expanded Preview |
 | Layout Test | Few/many columns, one/three/zero rows, grouped header, pinned, hidden, fixed/flexible, no tabs, primary only, both tab levels |
 | Stress Test | 60, 1,200, 10,000 records; 50 columns × 1,200 rows; long content; mixed tags/users/references; grouped header + pinned × 1,200 rows |
 
@@ -214,6 +214,12 @@ no 10,000-row eager barcode generation or external encoding request is performed
 The shared Barcode modal supports exact source copy and configured SVG/print
 callbacks. Factory hardware scanning remains UNVERIFIED; see the master checklist.
 
+## Search nhiều giá trị — Update 21, 2026-12-07
+
+Table Features → Search nhiều giá trị (300 records). The buttons send real paste events: 5 codes, 5 more from
+another page, duplicates, unknown code, leading zeros, only unknown codes, 250 codes. The status checkbox
+combines a filter. This replaces the filtering notes of the 2026-12-01 section below.
+
 ## Multi-value Search regression — 2026-12-01
 
 Use Cell Types / Tất cả to paste PG-00001 through PG-00012 or up to 1,000 codes.
@@ -250,3 +256,20 @@ wide enough for horizontal scroll.
 Scroll, Column Pinning / Resize / Reorder / Visibility, Filter, Search, Group By and
 Pagination are tested with the table's own header and toolbar on this case. The panel has
 its own small demo-page style (`.pg-summary-props`); the table keeps only shared styles.
+
+## Table Features → Row Actions — 2026-12-07
+
+Records cycle through 0, 1, 2, 3, 4 and 8 actions, a disabled action and a per-record priority.
+Controls: page configuration (per record / 0 / 1 / 2 / 3 / 4 / many), maximum Primary Actions
+(1 / 2) and the resulting column width. Roles are changed in Demo Controls. Callbacks only open
+a demo dialog.
+
+## Table Features → Export — 2026-12-07
+
+Page configurations (full / CSV only / excluded column / Admin only / off) and demo role for the
+shared Toolbar export. Files contain demo data only.
+
+## Table Features → Tag / Badge — 2026-12-07
+
+Short and long Tags in Multi-select, Group, Priority, Label and Status columns. Thu nhỏ (72px),
+slider and Mở rộng (360px) resize these columns together; manual column resize works as usual.

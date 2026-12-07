@@ -33,6 +33,10 @@ body[data-active-module]:not([data-active-module="recruitment"])>#selection-tool
 .sevago-module-host .sm-sidebar-title{font-size:12px;opacity:.7;padding:0 8px 8px}
 .sevago-module-host .sm-nav{padding:12px;border-radius:4px;text-align:left;font-size:14px;background:#ffffff18;color:#fff}
 .sevago-module-host .sm-content{flex:1;min-width:0;padding:var(--sevago-main-content-padding);overflow:auto}
+/* Shared Data Layout only. Mixed-content hosts retain their original inset when
+   a canvas or placeholder is active; hidden mounted data pages do not opt them in.
+   The legacy .fm-page reuses the title wrapper, but owns a specialized canvas. */
+.sevago-module-host .sm-content:is(.sevago-data-content,:has(>.sevago-data-page:not([hidden],.fm-page))){--sevago-main-content-padding:0 8px 8px}
 .sevago-module-host h1{font-size:20px;line-height:30px;margin:0 0 24px;font-weight:600}
 .sevago-module-host .sm-empty{min-height:360px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:32px;text-align:center}
 .sevago-module-host .sm-empty h2{font-size:18px;margin:0;font-weight:600}
@@ -72,7 +76,6 @@ body.sevago-drawer-open{overflow:hidden;overscroll-behavior:none}
 .sevago-shared-sidebar .collapse{margin-top:0;flex:none}
 .me-workspace{--sidebar:240px}.me-workspace.collapsed{--sidebar:64px}
 .me-workspace.collapsed .ss-child{padding:10px 24px}.me-workspace.collapsed .ss-children{display:none}
-:is(.me-workspace .me-page,.sevago-master-layout .sevago-data-page)>h1{height:56px;margin:0;font-size:20px;line-height:24px}
 .me-workspace .me-placeholder{background:white;border:1px solid #e5e7eb;border-radius:6px;min-height:280px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
 .me-workspace .me-placeholder h2{font-size:16px;font-weight:500;line-height:24px;margin:0}
 .me-workspace .me-placeholder p{color:#737676;font-size:13px;line-height:20px;margin:0;max-width:440px}

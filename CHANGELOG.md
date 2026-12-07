@@ -1,5 +1,73 @@
 # Changelog
 
+## Shared Table Search — Update 21, 2026-12-07
+
+- Search shows only matching records, on all pages, together (AND) with Column and Advanced Filters. It no longer only highlights; the "Lọc kết quả" option and the Previous / Next buttons are removed.
+- Pasted lists append, match exactly (OR) and are managed from the "N giá trị" chip: add, replace, select, delete, delete unmatched, clear, undo.
+- Options: Chứa từ khóa / Khớp chính xác / Tìm kiếm nhiều giá trị / scope. New page setting `search.fields`.
+- Demo: Component → Master Table Demo → Table Features → Search nhiều giá trị.
+- [Report and limits](docs/reports/TABLE_SEARCH_UPDATE_21_20261207.md).
+
+## Shared Table Loading State — Update 19, 2026-12-07
+
+- One 40px circular spinner with "Đang tải dữ liệu...", centered in the table body, on every Master Table page; old icon and simulated-loading text removed.
+- Refreshing keeps the current rows and spins the Refresh icon.
+- [Report](docs/reports/TABLE_LOADING_UPDATE_19_20261207.md).
+
+## Adaptive Tag / Badge ellipsis — Update 18, 2026-12-07
+
+- Shared Tags shrink with the column and show `…` with full padding instead of cut-off text; shortened Tags open the Smart Preview.
+- Demo: Component → Master Table Demo → Table Features → Tag / Badge.
+- [Report](docs/reports/TAG_ELLIPSIS_UPDATE_18_20261207.md).
+
+## Column Filter access & active indicator — Update 17.5, 2026-12-07
+
+- The checkbox Column Filter opens from the column menu → "Lọc theo [Tên cột]"; the always visible filter button of Update 17 is removed.
+- A Primary filter icon appears beside the label only while a filter is applied to the column, without layout shift.
+- [Report](docs/reports/COLUMN_FILTER_UPDATE_17_20261207.md).
+
+## Column Filter & Advanced Filter sync — Update 17, 2026-12-07
+
+- Filter icon beside every filterable column label: clear, select all / none, value search, checkboxes with record counts, cancel / apply.
+- Same state and engine as the Advanced Filter, synchronized both ways; AND / OR and groups preserved. Value lists now also work for text, number and date conditions.
+- [Report](docs/reports/COLUMN_FILTER_UPDATE_17_20261207.md).
+
+## Shared Table Export — Update 16, 2026-12-07
+
+- Toolbar Export button: Excel / CSV; filtered, selected or all permitted records; visible or all permitted columns; configurable per page and role.
+- Export removed from More; Print Rejections list export moved from the Page Header. "Xuất Excel phân công bag" stays a business export.
+- [Report and limits](docs/reports/TABLE_EXPORT_UPDATE_16_20261207.md).
+
+## Adaptive Row Actions — Update 15, 2026-12-07
+
+- Shared Actions column supports several business actions per page (`rowActions`): 0–2 icons, or 1–2 Primary Actions + More; 46 / 76 / 108px column, 28px buttons, 16px icons.
+- Permission, Visible, Disabled and Priority per record; destructive actions last in the menu after a divider.
+- Demo: Component → Master Table Demo → Table Features → Row Actions. Business pages keep their single "Mở chi tiết" action and callback.
+- [Report](docs/reports/ROW_ACTIONS_UPDATE_15_20261207.md).
+
+## Table Footer padding — Update 14, 2026-12-07
+
+- Shared `grid-footer` padding 8px → `8px 0 0`: Record Count and Pagination align with the table edges; height 40px, full width, 24px controls and all functions unchanged.
+
+## Table Footer & Pagination — Update 12, 2026-12-07
+
+- Shared footer 48px → 40px border-box, pagination controls 24px high, table viewport +8px. [Report](docs/reports/TABLE_FOOTER_UPDATE_12_20261207.md).
+
+## Page Header & Toolbar alignment — Update 13, 2026-12-07
+
+- Shared Page Header 48px, padding 8px 0 (was 56px / 12px 0); Title 16px, Scope / Action 32px and the four variants unchanged.
+- Component: Demo Controls moved from the Table Toolbar to the Page Header Action Slot (same button and functions).
+- Shared Table Toolbar split into Left Group (Filter, Sort, Group, Search) and Right Group (Columns, Saved Views, Refresh, More) aligned to the table's right edge; existing handlers, icons, menus and engine retained.
+- [Report](docs/reports/PAGE_HEADER_TOOLBAR_UPDATE_13_20261207.md).
+
+## Shared Toolbar and Page Header — Updates 06–08, 2026-12-07
+
+- Compact shared toolbar: canonical tool order, independent Saved Views and Refresh; headerless More menu; existing exports, storage and table handlers retained.
+- Date/status shortcuts in Advanced Filter; role/display simulation in Component Demo Controls only.
+- Shared Page Header 56px (Update 08 supersedes 40px), semantic 16px H1, optional page Scope and existing business actions. Original business button nodes and guards move once; selection/row actions stay unchanged.
+- Bag Scope beside title; four Header variants in Component → Layout Test. Primary44/Secondary48, content spacing8 and 36px rows retained.
+- Reports: [Toolbar](docs/reports/MASTER_TABLE_TOOLBAR_UPDATE_06_20261207.md), [Header](docs/reports/SHARED_PAGE_HEADER_UPDATE_07_08_20261207.md).
+
 ## Shared Summary Row — 2026-12-03
 
 - Optional Summary Row in the shared Advanced Data Table: `showSummary` default false, `<tfoot>` of the same table (36px, `#E4EEEC`, 600), per-column SUM / COUNT / AVG / MIN / MAX / Custom, explicit Page / Filtered / All scope, source aggregate for partial data, sticky bottom, optional group subtotals.

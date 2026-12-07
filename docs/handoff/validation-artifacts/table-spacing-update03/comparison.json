@@ -1,0 +1,206 @@
+{
+  "states": [
+    {
+      "width": 1440,
+      "page": "playground",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "bags",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "bag-weighing",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "print-rejections",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "returns",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "factory-layout-2",
+      "gain": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "legacy",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "playground",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": [],
+      "note": "Base column widths exceed the viewport; horizontal overflow is retained, not compressed."
+    },
+    {
+      "width": 800,
+      "page": "bags",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "bag-weighing",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "print-rejections",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "returns",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "factory-layout-2",
+      "gain": null,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "legacy",
+      "gain": {
+        "width": 4,
+        "height": 12,
+        "top": -10
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "playground",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": [],
+      "note": "Base column widths exceed the viewport; horizontal overflow is retained, not compressed."
+    },
+    {
+      "width": 390,
+      "page": "bags",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "bag-weighing",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "print-rejections",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "returns",
+      "gain": {
+        "width": 8,
+        "height": 16,
+        "top": -12
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "factory-layout-2",
+      "gain": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "legacy",
+      "gain": {
+        "width": 4,
+        "height": 12,
+        "top": -10
+      },
+      "errors": []
+    }
+  ],
+  "failures": [],
+  "errors": []
+}

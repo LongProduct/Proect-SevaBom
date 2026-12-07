@@ -1,0 +1,12 @@
+PASS Four Component variants use one 56px header, semantic H1, optional slots, 32px controls and 12/8px gaps
+PASS Demo Scope/action controls work; Demo Controls stays in its original Module Component toolbar
+PASS Header keyboard navigation reaches Scope and actions; Enter executes the same Demo handlers
+PASS All four variants stay 56px with no control overlap or document overflow at 1440/1024/768/390px
+PASS Redesigned MES pages move their exact business button once; no toolbar duplicate or optional empty slot
+PASS Weighing keeps its unconfigured workflow guard in Header and Contextual Action Bar after selection/refresh
+PASS Bag Scope moves next to Title; draft/permission filtering and Apply keep existing scoped rows
+PASS Header exports retain actual Bag/Print XLSX names and search/scope behavior; table More export unchanged
+PASS Bag Header at mobile retains accessible action label, 32px Scope and no overlap; scope popover clamped
+PASS Page/module roundtrip preserves exact action DOM, instance configuration, scope, selection and independent legacy state
+PASS Shared API adopts the original button, preserves callback/Viewer guards, configures optional actions and cleans up
+PASS No uncaught JavaScript errors

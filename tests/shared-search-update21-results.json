@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-07T09:49:27.834Z",
+  "results": [
+    {
+      "name": "Search UI: 320 × 32px, 13px text, 16px icons, 8px padding, radius 6px; container focus; no layout shift",
+      "status": "PASS"
+    },
+    {
+      "name": "Danh sách bag: paste 5 → 5, +5 → 10, duplicates → 10, delete one → 9, delete selected, undo, unknown, clear all",
+      "status": "PASS"
+    },
+    {
+      "name": "Popover: select all / none, delete one from the list down to one exact value, replace, paste while open, long list scrolls inside",
+      "status": "PASS"
+    },
+    {
+      "name": "Input in list mode: single paste and Enter append, Backspace opens the list; one pasted value + another becomes a list; phrases and edits stay native",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact OR keeps leading zeros; a prefix or a longer code never matches; Excel trailing newline, tabs, quotes, duplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "More menu: contains, exact, multiple values, scope; options keep the search",
+      "status": "PASS"
+    },
+    {
+      "name": "Configured Search Fields: listed as scope, searched when hidden, other columns ignored",
+      "status": "PASS"
+    },
+    {
+      "name": "AND with Column / Advanced Filter; a filtered value is not \"không khớp\"; clear keeps filters, sort, group, columns and view",
+      "status": "PASS"
+    },
+    {
+      "name": "All pages are searched; first page after every change; record count, pagination and Export follow",
+      "status": "PASS"
+    },
+    {
+      "name": "No Search Results State: only for the search, and its button keeps the filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Paste never changes records; copied table cells can be pasted into Search",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo scenario buttons; scenario change resets the search; narrow widths keep one 32px row",
+      "status": "PASS"
+    },
+    {
+      "name": "Same component on Bag Weighing, Print Rejections and Returns",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

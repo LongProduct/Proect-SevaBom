@@ -37,10 +37,10 @@
     // Each future table receives its own data/config/UI context, using the existing engine.
     data.pages[page.id]={records:[]};state.pages[page.id]={scrollTop:0,table:{engine:'shared-advanced-data-table',readOnly:true,rowHeight:36,columns:[],filters:[],viewTabs:[],businessActions:[],uiState:{}}};
     const section=document.createElement('section');section.className='me-page';section.dataset.mePage=page.id;section.id=`me-page-${page.id}`;section.hidden=true;
-    const heading=document.createElement('h1');heading.textContent=page.name;
+    const header=SEVAGO_UI.createPageHeader({title:page.name});
     const placeholder=document.createElement('div');placeholder.className='me-placeholder';const title=document.createElement('h2');title.textContent='Chưa triển khai';const note=document.createElement('p');note.textContent='Nội dung trang sẽ được bổ sung theo yêu cầu nghiệp vụ ở bước tiếp theo.';placeholder.append(title,note);
     const tableSlot=document.createElement('div');tableSlot.className='me-shared-table-slot';tableSlot.dataset.tablePage=page.id;tableSlot.hidden=true;
-    section.append(heading,placeholder,tableSlot);content.append(section);containers.set(page.id,section);
+    section.append(header.element,placeholder,tableSlot);content.append(section);containers.set(page.id,section);
    }
    host.append(nav.element,content);mounted.set(host,{nav,content,containers,state,data,bags:null,weighing:null,rejections:null,returns:null,factory:null,factory2:null});nav.restore();return host;
   },

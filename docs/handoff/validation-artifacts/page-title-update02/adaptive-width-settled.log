@@ -1,0 +1,9 @@
+PASS Few columns fill container with weighted growth, fixed utilities, 36px density and aligned cells
+PASS Manual resize locks user width; remaining flexible column grows; reset restores eligibility
+PASS Shrink overflows without compressing bases; expand, hidden columns and pins recompute
+PASS Empty and one-record data keep filled headers and 36px rows
+PASS Fallback fills customized columns in display only and preserves base configuration
+PASS Grouped header geometry reflects computed widths
+PASS Schema min/max and hard width locks take priority over fill
+PASS Restored stored configuration retains user bases and flags in a new root
+PASS Implemented weighing page fills after hide/show, sidebar/window resize and module roundtrip

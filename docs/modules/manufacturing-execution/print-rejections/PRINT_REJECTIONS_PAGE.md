@@ -33,3 +33,9 @@ Existing XLSX writer reused via optional filename/sheetName metadata in bags-exp
 Remaining business evidence needed: actual export authorization and data scope, Production units/precision, workflow eligibility, approval/rejection rights, foreign-record destinations and real source/API mapping. Demo details links remain local and read-only. These do not block the authorized demo.
 
 Safety backup for this update: /tmp/sevago-print-export-checkpoint/. No Production API, push or deployment.
+
+## Export update — Update 16, 2026-12-07
+
+The list export moved from the Page Header to the shared Toolbar Export (default: Excel, filtered
+data, all 18 columns). File name, sheet and content are unchanged. An empty result can no longer be
+exported. Export permission is still UNVERIFIED.

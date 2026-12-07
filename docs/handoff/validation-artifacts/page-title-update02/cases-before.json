@@ -1,0 +1,80 @@
+{
+  "samples": [
+    {
+      "id": "few",
+      "title": {
+        "height": 56,
+        "fontSize": "20px",
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontWeight": "600",
+        "color": "rgb(48, 52, 52)",
+        "lineHeight": "24px",
+        "padding": "0px",
+        "margin": "0px",
+        "alignItems": "center"
+      },
+      "gap": 0
+    },
+    {
+      "id": "no-tabs",
+      "title": {
+        "height": 56,
+        "fontSize": "20px",
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontWeight": "600",
+        "color": "rgb(48, 52, 52)",
+        "lineHeight": "24px",
+        "padding": "0px",
+        "margin": "0px",
+        "alignItems": "center"
+      },
+      "gap": 0
+    },
+    {
+      "id": "primary-only",
+      "title": {
+        "height": 56,
+        "fontSize": "20px",
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontWeight": "600",
+        "color": "rgb(48, 52, 52)",
+        "lineHeight": "24px",
+        "padding": "0px",
+        "margin": "0px",
+        "alignItems": "center"
+      },
+      "gap": 0
+    },
+    {
+      "id": "both",
+      "title": {
+        "height": 56,
+        "fontSize": "20px",
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontWeight": "600",
+        "color": "rgb(48, 52, 52)",
+        "lineHeight": "24px",
+        "padding": "0px",
+        "margin": "0px",
+        "alignItems": "center"
+      },
+      "gap": 0
+    },
+    {
+      "id": "configured-module",
+      "title": {
+        "height": 56,
+        "fontSize": "20px",
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontWeight": "600",
+        "color": "rgb(48, 52, 52)",
+        "lineHeight": "30px",
+        "padding": "0px",
+        "margin": "0px 0px 24px",
+        "alignItems": "center"
+      },
+      "gap": 24
+    }
+  ],
+  "errors": []
+}

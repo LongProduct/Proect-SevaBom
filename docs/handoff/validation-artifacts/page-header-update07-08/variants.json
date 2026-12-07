@@ -1,0 +1,67 @@
+[
+  {
+    "key": "header-title",
+    "height": 56,
+    "padding": "12px 0px",
+    "box": "border-box",
+    "titleFont": "16px",
+    "titleWeight": "600",
+    "titleColor": "rgb(48, 52, 52)",
+    "titleHeight": 24,
+    "leftGap": "12px",
+    "actionGap": null,
+    "controls": [],
+    "gapToTabs": 0
+  },
+  {
+    "key": "header-actions",
+    "height": 56,
+    "padding": "12px 0px",
+    "box": "border-box",
+    "titleFont": "16px",
+    "titleWeight": "600",
+    "titleColor": "rgb(48, 52, 52)",
+    "titleHeight": 24,
+    "leftGap": "12px",
+    "actionGap": "8px",
+    "controls": [
+      32,
+      32
+    ],
+    "gapToTabs": 0
+  },
+  {
+    "key": "header-scope",
+    "height": 56,
+    "padding": "12px 0px",
+    "box": "border-box",
+    "titleFont": "16px",
+    "titleWeight": "600",
+    "titleColor": "rgb(48, 52, 52)",
+    "titleHeight": 24,
+    "leftGap": "12px",
+    "actionGap": null,
+    "controls": [
+      32
+    ],
+    "gapToTabs": 0
+  },
+  {
+    "key": "header-all",
+    "height": 56,
+    "padding": "12px 0px",
+    "box": "border-box",
+    "titleFont": "16px",
+    "titleWeight": "600",
+    "titleColor": "rgb(48, 52, 52)",
+    "titleHeight": 24,
+    "leftGap": "12px",
+    "actionGap": "8px",
+    "controls": [
+      32,
+      32,
+      32
+    ],
+    "gapToTabs": 0
+  }
+]

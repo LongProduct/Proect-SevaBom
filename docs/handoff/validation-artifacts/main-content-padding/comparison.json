@@ -1,0 +1,222 @@
+{
+  "at": "2026-12-07T01:35:19.943329+00:00",
+  "states": [
+    {
+      "width": 1440,
+      "page": "playground",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "bags",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "bag-weighing",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "print-rejections",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "returns",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "factory-layout",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "factory-layout-2",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "workers",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "playground",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "bags",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "bag-weighing",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "print-rejections",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "returns",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "factory-layout",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "factory-layout-2",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "workers",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "playground",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "bags",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "bag-weighing",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "print-rejections",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "returns",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 8px 8px",
+      "gridViewportGain": 16,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "factory-layout",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "factory-layout-2",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "workers",
+      "paddingBefore": "0px 16px 16px",
+      "paddingAfter": "0px 16px 16px",
+      "gridViewportGain": null,
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "errors": []
+}

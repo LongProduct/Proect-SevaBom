@@ -1,0 +1,7 @@
+PASS All 56 Figma fields plus STT/actions; exact labels/order/width; none hidden
+PASS 60 original records retain IDs and scope; every new field has correctly typed demo values
+PASS Nine actual grouped headers; header/body/colgroup widths aligned; 36px read-only rows
+PASS Horizontal scroll exposes final Pending fields; group bands follow columns and retain pinned utility masks
+PASS New numeric fields participate in sorting/filtering; search reaches offscreen design field
+PASS XLSX supports all 56 columns including AA through BD
+PASS No JavaScript errors

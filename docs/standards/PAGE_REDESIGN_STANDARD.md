@@ -51,13 +51,13 @@ legacy long instruction line, new summary bar or unnecessary nested wrapper.
 | Header | 56px; preserve launcher/header behavior |
 | Sidebar | 240px expanded / 64px collapsed |
 | Main content | padding 0 16px 16px, no extra nested padding |
-| Page title | 56px, vertically centered; 20px, #303434, shared weight/font; margin 0 |
+| Page Header / title | 48px, padding 8px 0, vertically centered; title 16px, #303434, shared weight/font; margin 0; Scope / actions 32px |
 | Primary tabs | shared 48px, hug content, underline active state |
 | Secondary tabs | only when required; 56px total, 12px padding, 32px buttons |
 | Absent tabs | no reserved space |
-| Toolbar | one shared row; fixed 320px search; existing ordering/geometry |
+| Toolbar | one shared row; left: filter, sort, group, fixed 320px search; right: columns, views, refresh, more |
 | Data rows and leaf headers | fixed 36px |
-| STT/Checkbox and Actions | fixed 46px each |
+| STT/Checkbox and Actions | STT fixed 46px; Actions 46 / 76 / 108px from `rowActions`, 46px by default |
 | Data columns | minimum 72px, adaptive display widths; no shrinking to fit |
 | Cells | existing padding/type sizes, one line, ellipsis, read-only |
 | Footer | shared counts, pagination and Show All; range count only when selected |
@@ -109,7 +109,7 @@ capabilities are reported separately, not simulated by nonfunctional controls.
 2. Run relevant page and adjacent regression suites on a free local port using
    SEVAGO_TEST_URL. Do not stop unrelated services. Test imports currently depend on
    the documented local Playwright runtime.
-3. Inspect actual browser UI and Computed Style: 56px title, 36px rows, header/body
+3. Inspect actual browser UI and Computed Style: 48px Page Header, 36px rows, header/body
    alignment, adaptive fill, overflow, responsive sidebar/window changes.
 4. Verify exact schema/counts/tabs, long/null/decimal data, scope, search/filter/sort,
    checkbox versus range selection, read-only behavior, previews and action outcomes.

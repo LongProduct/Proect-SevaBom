@@ -1,0 +1,26 @@
+[
+  {
+    "suite": "shared-sidebar-v31",
+    "exit": 0,
+    "passed": 20,
+    "failures": []
+  },
+  {
+    "suite": "shared-sidebar-v31-size",
+    "exit": 0,
+    "passed": 7,
+    "failures": []
+  },
+  {
+    "suite": "shared-icons",
+    "exit": 0,
+    "passed": 12,
+    "failures": []
+  },
+  {
+    "suite": "shared-sidebar-update22",
+    "exit": 0,
+    "passed": 6,
+    "failures": []
+  }
+]

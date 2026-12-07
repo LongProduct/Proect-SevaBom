@@ -1,0 +1,12 @@
+{
+  "checkpoint": "/tmp/sevago-table-spacing03-20261207-084530/files",
+  "changedRuntimeSource": [
+    "src/grid.css",
+    "src/grid-host.js"
+  ],
+  "changedExistingTestFiles": [
+    "tests/module-shell.cjs"
+  ],
+  "generatedHtmlIdentical": true,
+  "baselineFailureSignaturesMatch": true
+}

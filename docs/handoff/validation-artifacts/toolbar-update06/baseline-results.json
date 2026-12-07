@@ -1,0 +1,22 @@
+[
+  {
+    "suite": "module-shell",
+    "exit": 1,
+    "passed": 14,
+    "failures": [
+      "FAIL Standalone HTML works offline from file:// with embedded launcher assets Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "suite": "manufacturing-execution",
+    "exit": 1,
+    "passed": 3,
+    "failures": [
+      "FAIL Launcher manufacturing group, embedded Figma logo, default bags route Expected values to be strictly equal:",
+      "FAIL 12 exact ordered top-level menus and 6 configuration children Expected values to be strictly deep-equal:",
+      "FAIL Configuration/reports expand and collapse; collapse sidebar and restore independently Expected values to be strictly equal:",
+      "FAIL Shared-table preparation uses separate contexts, existing engine unchanged Expected values to be strictly deep-equal:",
+      "FAIL Tablet/sidebar scroll/footer, Figma header geometry and zero JS errors Expected values to be strictly equal:"
+    ]
+  }
+]

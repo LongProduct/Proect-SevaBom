@@ -17,7 +17,7 @@ window.SEVAGO_BAG_WEIGHING_PAGE=Object.freeze({create({section,state,data}){
  const rows=()=>data.records.filter(r=>r.status===state.status);
  let host=null,visible=true,ready=false;
  const layout=SEVAGO_UI.createDataPage({section,title:'Danh sách Cân Bag',primaryTabs:{items:statuses.map(key=>({key,label:key})),onChange(key){state.status=key;update();}}});
- const loading=document.createElement('p');loading.setAttribute('role','status');loading.textContent='Đang tải danh sách Cân Bag…';layout.slot.append(loading);
+ const loading=SEVAGO_LOADING.create();layout.slot.append(loading);
  const unavailable='Chưa triển khai luồng cân; chờ yêu cầu nghiệp vụ và xác minh điều kiện cân trên Production.';
  const workflowConfigured=false;
  const canWeigh=api=>api.getSelection().length>0&&workflowConfigured;
@@ -26,12 +26,12 @@ window.SEVAGO_BAG_WEIGHING_PAGE=Object.freeze({create({section,state,data}){
  function update(){layout.setTabs({primary:state.status});host?.api.setData(rows());}
  async function initialize(){try{
  host=await SEVAGO_UI.createTable(layout.slot,{id:'manufacturing-execution-bag-weighing',title:'Danh sách Cân Bag · Dữ liệu demo',storageKey:'sevago-me-bag-weighing-v1',schema,primaryKey:'code',data:rows(),totalCount:()=>rows().length,selectionLabel:'Bag',searchPlaceholder:'Tìm kiếm mã Bag...',defaultPinnedColumns:['code'],columnGroups:false,
- primaryTitle:unavailable,primaryLabel:'<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h14l-2 5H7L5 4Zm2 16h10l2-5H5l2 5Zm5-11v6"/></svg><span>Cân Bag</span>',actions:{selection:false,primary:weigh},toolIds:['refresh','states','reset'],toolbar:{order:['filter','sort','group','search','columns','more'],features:{date:false,status:false}},selection:{actions:[{id:'weigh',label:'Cân Bag',primary:true,enabled:(_,api)=>canWeigh(api),run:(_,api)=>weigh(api)}]},
+ primaryTitle:unavailable,primaryLabel:'<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h14l-2 5H7L5 4Zm2 16h10l2-5H5l2 5Zm5-11v6"/></svg><span>Cân Bag</span>',actions:{selection:false,primary:weigh},toolIds:['refresh','states','reset'],toolbar:{features:{date:false,status:false}},selection:{actions:[{id:'weigh',label:'Cân Bag',primary:true,enabled:(_,api)=>canWeigh(api),run:(_,api)=>weigh(api)}]},
  hostCSS:'#copy-codes{display:none!important}',
  renderCell(record,column,{value,marked,esc}){if(column.key==='weight')return `<span class="numeric" title="Giá trị demo, chưa xác minh đơn vị Production">${marked(String(value))}</span>`;if(column.key==='item')return `<button class="record-link clip" data-open-record="${esc(record.id)}">${marked(value)}</button>`;return null;},
  onOpenRecord(record,{showDialog,esc}){if(!record)return;showDialog('Thông tin Cân Bag · '+record.code,`<p class="muted">Dữ liệu demo độc lập. Đơn vị và độ chính xác trọng lượng chưa được xác minh với Production.</p><div class="detail-grid">${schema.map(c=>`<div class="field-label">${esc(c.label)}<div class="detail-value">${esc(record[c.key])}</div></div>`).join('')}</div>`);}
  });
- const doc=host.iframe.contentDocument,button=doc.querySelector('#create');button.disabled=true;button.setAttribute('aria-label','Cân Bag');button.setAttribute('aria-description',unavailable);doc.querySelector('[data-selection-action="weigh"]').title=unavailable;
+ const doc=host.iframe.contentDocument,button=host.primaryActionElement;button.disabled=true;button.setAttribute('aria-label','Cân Bag');button.setAttribute('aria-description',unavailable);doc.querySelector('[data-selection-action="weigh"]').title=unavailable;
  // Show the selected count without suggesting that the demo can execute weighing.
  const sync=()=>{const disabled=!canWeigh(host.api);if(button.disabled!==disabled)button.disabled=disabled;button.title=host.api.getSelection().length?unavailable:'Chọn Bag bằng checkbox. '+unavailable;};
  const observer=new doc.defaultView.MutationObserver(sync);observer.observe(doc.querySelector('#selection-count'),{childList:true});observer.observe(button,{attributes:true,attributeFilter:['disabled']});sync();

@@ -1,0 +1,254 @@
+{
+  "states": [
+    {
+      "width": 1440,
+      "page": "playground",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "bags",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "bag-weighing",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "print-rejections",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "returns",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "factory-layout",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "factory-layout-2",
+      "titleHeight": null,
+      "fontSize": null,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "page": "workers",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "playground",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "bags",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "bag-weighing",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "print-rejections",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "returns",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "factory-layout",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "factory-layout-2",
+      "titleHeight": null,
+      "fontSize": null,
+      "errors": []
+    },
+    {
+      "width": 800,
+      "page": "workers",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "playground",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "bags",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "bag-weighing",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "print-rejections",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "returns",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "factory-layout",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "factory-layout-2",
+      "titleHeight": null,
+      "fontSize": null,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "page": "workers",
+      "titleHeight": 40,
+      "fontSize": "16px",
+      "errors": []
+    }
+  ],
+  "cases": {
+    "samples": [
+      {
+        "id": "few",
+        "title": {
+          "height": 40,
+          "fontSize": "16px",
+          "fontFamily": "Inter, Arial, sans-serif",
+          "fontWeight": "600",
+          "color": "rgb(48, 52, 52)",
+          "lineHeight": "24px",
+          "padding": "0px",
+          "margin": "0px",
+          "alignItems": "center"
+        },
+        "gap": 0
+      },
+      {
+        "id": "no-tabs",
+        "title": {
+          "height": 40,
+          "fontSize": "16px",
+          "fontFamily": "Inter, Arial, sans-serif",
+          "fontWeight": "600",
+          "color": "rgb(48, 52, 52)",
+          "lineHeight": "24px",
+          "padding": "0px",
+          "margin": "0px",
+          "alignItems": "center"
+        },
+        "gap": 0
+      },
+      {
+        "id": "primary-only",
+        "title": {
+          "height": 40,
+          "fontSize": "16px",
+          "fontFamily": "Inter, Arial, sans-serif",
+          "fontWeight": "600",
+          "color": "rgb(48, 52, 52)",
+          "lineHeight": "24px",
+          "padding": "0px",
+          "margin": "0px",
+          "alignItems": "center"
+        },
+        "gap": 0
+      },
+      {
+        "id": "both",
+        "title": {
+          "height": 40,
+          "fontSize": "16px",
+          "fontFamily": "Inter, Arial, sans-serif",
+          "fontWeight": "600",
+          "color": "rgb(48, 52, 52)",
+          "lineHeight": "24px",
+          "padding": "0px",
+          "margin": "0px",
+          "alignItems": "center"
+        },
+        "gap": 0
+      },
+      {
+        "id": "configured-module",
+        "title": {
+          "height": 40,
+          "fontSize": "16px",
+          "fontFamily": "Inter, Arial, sans-serif",
+          "fontWeight": "600",
+          "color": "rgb(48, 52, 52)",
+          "lineHeight": "24px",
+          "padding": "0px",
+          "margin": "0px",
+          "alignItems": "center"
+        },
+        "gap": 0
+      }
+    ],
+    "errors": []
+  },
+  "failures": [],
+  "errors": []
+}

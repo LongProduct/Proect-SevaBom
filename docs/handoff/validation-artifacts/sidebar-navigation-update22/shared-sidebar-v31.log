@@ -1,0 +1,20 @@
+PASS V3.1 dimensions, brand, typography and fixed footer; unchanged header and natural content flow
+PASS Original menu order/labels/routes and six children; empty group hidden; no third level
+PASS Direct level 2 route highlights child/parent; group toggles without navigation; 160ms submenu
+PASS Level 1 active, hover, rounded indicator and keyboard focus with prescribed timing
+PASS Truncated level 1 tooltip uses full original label, outside clipping area, no native duplicate
+PASS Collapse retains module state, 56px width, icon-only active and full label tooltip
+PASS Collapsed flyout selects child without expanding and active route survives Back/Forward
+PASS Flyout keyboard navigation, Escape focus return, outside click, Tab and resize dismiss
+PASS Footer stays fixed and independent nav scroll dismisses tooltip/flyout
+PASS Factory layout 2 content/header geometry and iframe instance survive sidebar interactions
+PASS Initial permission loading renders no unverified menu; no disabled/locked items
+PASS Resolved access hides denied entries, empty groups and third level; one child preserves hierarchy
+PASS Level 2 and parent full-label tooltips wrap, clamp to viewport and preserve original source
+PASS Collapsed flyout uses filtered children; revocation/loading close popup immediately
+PASS Denied children hide parent; empty/error/throw/unknown access are fail closed
+PASS Independent instances, unique controls, retained scroll/active and full callback IDs
+PASS Responsive 320/375/650/768/1024/1440: fixed footer, no Sidebar overflow, clamped flyout/tooltip
+PASS Reduced motion disables only Sidebar transitions; component disposal removes portals/listeners
+PASS Component Playground consumer shares renderer, collapse works and mounted MES state remains independent
+PASS No browser JavaScript errors

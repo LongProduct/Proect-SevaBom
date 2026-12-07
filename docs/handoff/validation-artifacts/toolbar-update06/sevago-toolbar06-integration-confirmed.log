@@ -1,0 +1,17 @@
+PASS Canonical contiguous tool order; 32px controls, 16px Symbols, gap8/divider24/margin8; no toolbar quick/demo fields
+PASS More is a headerless shared menu: exact allowed actions, separator, 260px/4px/32px/6px; anchored without layout shift
+PASS Saved Views create uses original storage/config envelope and displays independent full view name
+PASS View management retains update, rename, duplicate and personal-default/reload behavior
+PASS Restore default view confirms dirty config and preserves personal views/source; delete retains original safeguards
+PASS Existing Sort/Group/Advanced Filter handlers drive active states and record results
+PASS Column configuration active state and layout-only reset preserve filter/sort/group/search/records
+PASS Generic export retains CSV/BOM/current filtered scope and full values
+PASS Demo role/display controls live in Component Demo Controls and remain reachable for Viewer
+PASS Refresh button reuses deduplicated loader, busy/error/retry logic and retains configuration/identity
+PASS Bag shortcuts move into Advanced Filter; missing date stays explicit; cancel/ESC does not apply
+PASS Bag Apply/Reset uses existing status callback and saved view restores the integrated shortcut
+PASS Bag More export is the same XLSX handler/scope as its protected right-side Business Action
+PASS MES capability menus preserve configured exports and guarded Business Actions; no demo-only controls
+PASS Responsive 1440/1024/768/390 keeps 32px row, tool order, right actions, horizontal access and clamped menus
+PASS Configured state/instance persists across module roundtrip; mounting does not duplicate controls
+PASS No uncaught JavaScript errors

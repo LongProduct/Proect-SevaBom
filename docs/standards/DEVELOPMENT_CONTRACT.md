@@ -38,7 +38,8 @@ impact before doing them. Do not infer that routine page configuration needs app
 - 36px rows and leaf headers; read-only grid; full-value copy; ellipsis/overlay preview.
 - Primary tabs: hug width, 48px. Secondary: width 100%, padding 12px all sides,
   32px buttons, total 56px; no reserved space when absent.
-- Fixed 320px search, one-line toolbar, left tools and right business actions.
+- Fixed 320px search, one-line toolbar: query tools left, column/view/refresh/More right;
+  business actions in the Page Header.
 - Preserve launcher 4-column drawer, animation, geometry, header and sidebar.
 - Preserve both legacy ERP/Planned Order and Bag data, IDs and schemas.
 - Each table owns its root Document, configuration, records, selection and shortcuts.

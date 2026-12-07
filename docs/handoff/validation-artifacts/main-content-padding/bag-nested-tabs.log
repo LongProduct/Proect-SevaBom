@@ -1,0 +1,10 @@
+PASS Default primary All hides secondary without reserved height; 60 Bag IDs remain
+PASS Independent primary configurations: 3 waiting tabs, 11 running tabs, and all 12 valid combinations
+PASS Switching primary resets secondary to All; clicking current primary preserves current substatus
+PASS Every other primary hides secondary, clears its state, and has demo data
+PASS Primary/secondary reset pagination and prune checkbox selection outside new dataset
+PASS Production Scope applies before primary/secondary; draft does not change result
+PASS Advanced filter, search, sorting/grouping combine without clearing tab state
+PASS Nested tab state, table configuration and single DOM instance survive module roundtrip
+PASS Secondary row has symmetric padding and 56px height with 32px controls; keyboard and tablet horizontal scrolling
+PASS No JavaScript errors

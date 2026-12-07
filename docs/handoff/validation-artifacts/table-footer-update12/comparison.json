@@ -1,0 +1,1446 @@
+{
+ "states": 24,
+ "failed": [],
+ "rows": {
+  "playground@1728": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    700,
+    708
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "bags@1728": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    724,
+    732
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "bag-weighing@1728": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    748,
+    756
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "print-rejections@1728": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    748,
+    756
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "returns@1728": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    700,
+    708
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "legacy@1728": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    656,
+    664
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "playground@1440": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    700,
+    708
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "bags@1440": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    724,
+    732
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "bag-weighing@1440": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    748,
+    756
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "print-rejections@1440": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    748,
+    756
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "returns@1440": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    700,
+    708
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "legacy@1440": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    656,
+    664
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "playground@800": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    700,
+    708
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "bags@800": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    724,
+    732
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "bag-weighing@800": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    748,
+    756
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "print-rejections@800": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    748,
+    756
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "returns@800": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    700,
+    708
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "legacy@800": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    668,
+    676
+   ],
+   "hOver": [
+    0,
+    0
+   ]
+  },
+  "playground@390": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    700,
+    708
+   ],
+   "hOver": [
+    160,
+    176
+   ]
+  },
+  "bags@390": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    724,
+    732
+   ],
+   "hOver": [
+    160,
+    176
+   ]
+  },
+  "bag-weighing@390": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    748,
+    756
+   ],
+   "hOver": [
+    128,
+    144
+   ]
+  },
+  "print-rejections@390": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    748,
+    756
+   ],
+   "hOver": [
+    128,
+    144
+   ]
+  },
+  "returns@390": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    700,
+    708
+   ],
+   "hOver": [
+    160,
+    176
+   ]
+  },
+  "legacy@390": {
+   "checks": [
+    [
+     "footer 40 / padding 8 / border-box",
+     true
+    ],
+    [
+     "width fills content",
+     true
+    ],
+    [
+     "controls 24",
+     true
+    ],
+    [
+     "vertically centred",
+     true
+    ],
+    [
+     "count left",
+     true
+    ],
+    [
+     "pagination right or scrollable",
+     true
+    ],
+    [
+     "no vertical overflow",
+     true
+    ],
+    [
+     "no gap table→footer, footer→content bottom",
+     true
+    ],
+    [
+     "table +8px, same width",
+     true
+    ],
+    [
+     "typography/colors/counts/pages unchanged",
+     true
+    ],
+    [
+     "button widths unchanged",
+     true
+    ],
+    [
+     "no JS errors",
+     true
+    ]
+   ],
+   "tableHeight": [
+    668,
+    676
+   ],
+   "hOver": [
+    63,
+    79
+   ]
+  }
+ }
+}

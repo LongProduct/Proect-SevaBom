@@ -1,0 +1,22 @@
+PASS Few columns fill container with weighted growth, fixed utilities, 36px density and aligned cells
+PASS Manual resize locks user width; remaining flexible column grows; reset restores eligibility
+PASS Shrink overflows without compressing bases; expand, hidden columns and pins recompute
+PASS Empty and one-record data keep filled headers and 36px rows
+PASS Fallback fills customized columns in display only and preserves base configuration
+PASS Grouped header geometry reflects computed widths
+PASS Schema min/max and hard width locks take priority over fill
+PASS Restored stored configuration retains user bases and flags in a new root
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert((await measure()).fill)
+
+    at /Users/longho04157/Documents/Project SEVA BOM/tests/adaptive-width.cjs:15:1206
+    at async check (/Users/longho04157/Documents/Project SEVA BOM/tests/adaptive-width.cjs:5:30)
+    at async /Users/longho04157/Documents/Project SEVA BOM/tests/adaptive-width.cjs:15:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

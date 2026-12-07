@@ -1,0 +1,12 @@
+{
+  "height": 32,
+  "padding": "6px 12px",
+  "color": "rgb(7, 85, 75)",
+  "width": 143,
+  "parent": 143,
+  "children": [
+    "add",
+    "Thêm bag mới"
+  ],
+  "callback": true
+}

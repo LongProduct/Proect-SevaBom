@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1440,
+    "header": 48,
+    "toolbar": 32,
+    "overflow": false,
+    "action": 32
+  },
+  {
+    "width": 1024,
+    "header": 48,
+    "toolbar": 32,
+    "overflow": false,
+    "action": 32
+  },
+  {
+    "width": 768,
+    "header": 48,
+    "toolbar": 32,
+    "overflow": false,
+    "action": 32
+  },
+  {
+    "width": 390,
+    "header": 48,
+    "toolbar": 32,
+    "overflow": false,
+    "action": 32
+  }
+]

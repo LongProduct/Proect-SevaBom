@@ -297,3 +297,230 @@ Audit: no Summary / total row existed in the shared engine; only unused legacy c
 | OFF removes the row with no leftover space (−36px exactly) | PASS |
 
 Evidence: `tests/summary-row.cjs` → `tests/summary-row-results.json`.
+
+
+## Update 01 — Shared Master Layout Padding, 2026-12-07
+
+| Acceptance | Result | Fresh evidence |
+| --- | --- | --- |
+| Shared Data Layout uses `0 8px 8px` at every breakpoint | PASS | Five data pages × 1440/800/390px; one shared `src/shell.css` rule |
+| Table fills the additional space without column-state changes | PASS | Few-column table 1170→1186px; scroll viewport height 648→656px; adaptive suite 9/9 |
+| Header, Sidebar, title/tabs, Toolbar and Cell metrics retained | PASS | Before/after computed styles; row height 36px; aligned headers/body |
+| Specialized Factory layouts / placeholder preserve their insets | PASS | Both Factory pages and Workers × three widths, after visiting data pages |
+| Shared layout/grid/business/Bag/Sidebar/Factory regression | PASS | 12 suites, 110 groups; no failed group |
+| Specifications and standalone HTML handoff refreshed | PASS | Master Layout, UI Specifications, shared component contract, generated handoffs and fresh portal validation |
+
+Evidence: [measurements and regression](../handoff/validation-artifacts/main-content-padding/),
+[implementation report](../reports/MASTER_LAYOUT_PADDING_UPDATE_01_20261207.md).
+Chrome headless only; existing legacy suites use their test-only `?legacy=1` bootstrap.
+No API, business-data or page-specific styling changes.
+
+
+## Update 02 — Shared Page Title / H1, 2026-12-07
+
+Historical Update 02: title area40 / text16, superseded by Header56 in Updates 07/08;
+family, weight and color remain unchanged.
+Vertically centered, zero margin/padding, no gap to visible Tabs/Table; hidden tabs
+reserve no space. Master Table Demo, MES and config-driven shared titles use one
+shell rule. Independent iframe/page-owned headings remain unchanged.
+
+Fresh verification: 24 page/viewport states + 5 tab/configuration cases; final
+application regression 130 PASS / 0 FAIL; HTML handoff 24 PASS / 0 FAIL. Original
+adaptive-width timing failures and the test-wait correction are retained explicitly.
+[Report](../reports/MASTER_LAYOUT_TITLE_UPDATE_02_20261207.md),
+[evidence](../handoff/validation-artifacts/page-title-update02/).
+
+
+## Update 03 — Shared Table Content & Toolbar spacing, 2026-12-07
+
+- Content padding: 8px; Toolbar margin: `0 0 8px`; one shared Table Engine stylesheet.
+- Toolbar 32px, grouped band 24px, header/row 36px, footer 48px and Cell padding retained.
+- Shared iframe tables gain 8px of horizontal viewport and 16px of vertical viewport;
+  adaptive widths/flex sizing fill available space without stored-width changes.
+- 21 before/after states pass at 1440/800/390px, including legacy grid and Factory 2.
+- Fresh matrix: 157 PASS; 6 existing legacy failures match the pre-change checkpoint.
+  No new failed assertion after updating the intentional table-spacing geometry check.
+- Both HTML handoffs rebuilt; portal/interactions 24 PASS / 0 FAIL.
+
+[Report](../reports/TABLE_SPACING_UPDATE_03_20261207.md),
+[evidence](../handoff/validation-artifacts/table-spacing-update03/).
+
+
+## Update 04 — Shared Primary Tabs height, 2026-12-07
+
+Primary container and items: 44px, item padding `10px 16px`; unchanged font, horizontal
+sizing, colors, border, active/hover/selected and keyboard behavior. Secondary Tabs
+remains 56px / items 32px. No added H1→Primary→following content gap; hidden tabs
+reserve no height. Table viewport gains 4px when Primary is visible.
+
+Fresh measurements: 24 page/viewport states, 5 interaction states, 3 tab visibility
+cases. Relevant application regression: 107 PASS / 0 FAIL after updating the old
+Bag Toolbar height assertion to the explicitly requested 44px.
+[Report](../reports/PRIMARY_TABS_UPDATE_04_20261207.md),
+[evidence](../handoff/validation-artifacts/primary-tabs-update04/).
+
+
+## Update 05 — Shared Secondary Tabs padding, 2026-12-07
+
+Secondary container: 48px / 8px padding; full width. Item: unchanged 32px,
+`6px 12px` padding, 10px gap, typography/radius/border/interaction states. Primary
+remains 44px. Hidden Secondary reserves 0px; visible Secondary releases 8px for the
+table. Toolbar starts after only the existing 8px Table Content inset.
+
+Fresh relevant regression: 107 PASS / 0 FAIL, including updated 48px/8px Bag nested-tab
+geometry, retained keyboard/full-width checks, 24 page/viewport states, 5 interaction
+states and 3 tab visibility cases.
+[Report](../reports/SECONDARY_TABS_UPDATE_05_20261207.md),
+[evidence](../handoff/validation-artifacts/secondary-tabs-update05/).
+
+
+## Update 12 — Shared Table Footer & Pagination, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| Footer 40px border-box, padding 8px, full width on every Master Table page and the legacy grid | PASS |
+| Pagination area / page buttons / Page Size 24px, all content vertically centered | PASS |
+| Record Count left, Pagination right; typography, colors and control widths unchanged | PASS |
+| Table viewport +8px; no gap above the footer; nothing clipped | PASS |
+| Page navigation, Page Size, Record / Range Count and row selection bar unchanged | PASS |
+| 1728 / 1440 / 800 / 390px; classic scrollbars do not clip controls | PASS |
+
+Evidence: `tests/shared-footer-update12.cjs`; [report](../reports/TABLE_FOOTER_UPDATE_12_20261207.md).
+
+## Updates 06–08 — Shared Toolbar and Page Header, 2026-12-07
+
+- [x] Canonical compact tool order; 32px controls, 16px Symbols, gap8, divider24, margin8.
+- [x] Separate Saved Views with original storage/create/manage/default safeguards.
+- [x] Headerless More: configured formatting/export, divider, table-layout reset only.
+- [x] Existing Refresh with busy/error/retry, no configuration/data loss.
+- [x] Date/status shortcuts use Advanced Filter Apply/Cancel; missing dates explicit.
+- [x] Component-only role/display controls stay in Demo Controls.
+- [x] Page business actions moved once, preserving original DOM/callback/guards.
+- [x] Shared Page Header56, padding12/0 (48 and 8/0 since Update 13), semantic H1 font16/24, Scope/actions32.
+- [x] Four optional-slot variants in Component Layout Test; title/scope gap12, actions gap8.
+- [x] Bag page Scope beside H1; existing permissions/draft/Apply and authorized data preserved.
+- [x] Selection Bar/Row Actions, 36px rows, shared tabs44/48 and spacing8 preserved.
+
+Fresh checks and any baseline failures are recorded in the
+[Toolbar implementation report](../reports/MASTER_TABLE_TOOLBAR_UPDATE_06_20261207.md)
+and [Header implementation report](../reports/SHARED_PAGE_HEADER_UPDATE_07_08_20261207.md).
+Update 08 supersedes the earlier title-area40 requirement; historical milestone results
+above remain labelled with their original dates.
+
+## Update 13 — Page Header & Toolbar alignment, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| Page Header 48px, padding 8px 0, Title 16px, Scope / Action 32px, vertically centered | PASS |
+| Four Header variants keep their slots | PASS |
+| Demo Controls: one original button in the Header Action Slot, every function works (also as Viewer) | PASS |
+| Left Group / Right Group order; Right Group flush with the table edge at 1728 / 1440 / 1024 / 768px | PASS |
+| Toolbar 32px, controls 32px, gap 8px, margin-bottom 8px, Search 320px | PASS |
+| Filter, Sort, Group, Search, Columns, Saved Views, More, Rule Manager popovers inside the viewport, 1728–390px | PASS |
+| Long Saved View name does not push the Right Group out | PASS |
+
+Evidence: `tests/shared-header-toolbar-update13.cjs`; [report](../reports/PAGE_HEADER_TOOLBAR_UPDATE_13_20261207.md).
+
+## Update 14 — Table Footer padding, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| Footer padding `8px 0 0` (supersedes 8px in Update 12), height 40px, full width, every Master Table page and the legacy grid | PASS |
+| Record Count at the left table edge, Pagination / Page Size at the right table edge | PASS |
+| Content centered in the 32px area; controls 24px; nothing clipped; pagination functions unchanged | PASS |
+
+Evidence: `tests/shared-footer-update12.cjs` (updated), 1440 / 800 / 390px;
+[footer report](../reports/TABLE_FOOTER_UPDATE_12_20261207.md#update-14--padding).
+
+## Update 15 — Adaptive Row Actions, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| 0 / 1 / 2 / 3 / 4 / many actions; 1 or 2 Primary Actions; More only with overflow | PASS |
+| Row 36px, button 28px, icon 16px, gap 4px, inset 8px; width 46 / 76 / 108px, uniform | PASS |
+| Sticky right, empty header label, no resize / reorder / column panel entry | PASS |
+| Permission, Visible, Disabled and Priority per record; role change applies immediately | PASS |
+| More Menu: icon + label, destructive last after divider, keyboard, focus return | PASS |
+| Menu inside the viewport at 1440 / 1024 / 768 / 390px, opens upward on the last rows | PASS |
+| Cell / range / column / row selection and copy unaffected | PASS |
+| 50-column virtualization and Summary Row aligned | PASS |
+| Business pages: same single action, width and callback | PASS |
+
+Evidence: `tests/shared-row-actions-update15.cjs`; [report](../reports/ROW_ACTIONS_UPDATE_15_20261207.md).
+
+## Update 16 — Shared Table Export, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| Toolbar button 32px / icon 16px between Refresh and More; no export in More | PASS |
+| Real XLSX and CSV content for filtered, searched, selected and all records; visible / all columns | PASS |
+| Page on / off, role, formats, excluded columns | PASS |
+| Print Rejections list export moved from Header to Toolbar, file byte-identical; Bag business export unchanged | PASS |
+| Typed Excel cells, server-side export | NOT IMPLEMENTED |
+
+Evidence: `tests/shared-table-export-update16.cjs`; [report](../reports/TABLE_EXPORT_UPDATE_16_20261207.md).
+
+## Updates 17 / 17.5 — Column Filter & Advanced Filter sync, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| Opened from the column menu → Lọc theo [Tên cột] (17.5) | PASS |
+| Primary icon beside the label only while a filter is applied; none in default, hover, selected or open state (17.5) | PASS |
+| Icon causes no column width, label, pin, sort or dropdown shift (17.5) | PASS |
+| Cancel, Escape and outside click keep the applied filter | PASS |
+| Clear, select all / none, value search, checkbox, record count, cancel / apply | PASS |
+| One shared condition per column, no duplicate; count and Advanced Filter updated | PASS |
+| Edit / delete in Advanced Filter updates the Column Filter | PASS |
+| Several values and columns; clearing one column keeps the others | PASS |
+| AND / OR and groups preserved | PASS |
+| Empty, date, number, tags, person, checkbox values | PASS |
+| Saved Views, record count, pagination, Export; multi-value search unchanged | PASS |
+| Column selection, resize, reorder, context menu | PASS |
+| Demo, Bags, Bag Weighing, Print Rejections, Returns | PASS |
+
+Evidence: `tests/shared-column-filter-update17.cjs`; [report](../reports/COLUMN_FILTER_UPDATE_17_20261207.md).
+
+## Update 18 — Adaptive Tag / Badge ellipsis, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| Status, Priority, Single Select, Label, Group, Multi-select: hug, shrink, ellipsis, full padding at 72–360px | PASS |
+| Updates during a column drag, both directions | PASS |
+| Shortened Tag opens the Smart Preview; complete Tag does not | PASS |
+| Copy, Search, Column Filter and Export use the full value | PASS |
+| Tag 24px, row 36px, radius, typography and `+N` unchanged | PASS |
+| Bags, Print Rejections, Returns | PASS |
+
+Evidence: `tests/shared-tag-ellipsis-update18.cjs`; [report](../reports/TAG_ELLIPSIS_UPDATE_18_20261207.md).
+
+## Update 19 — Shared Table Loading State, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| Spinner 40px / 4px / round cap, colors, 1.2s linear rotation; text 13px / 400; gap 8px | PASS |
+| Centered in the Table Body, also with group header, Summary Row, 1024 / 768px and a short table | PASS |
+| Page Header, Tabs, Toolbar, Column Header and Footer unchanged while loading | PASS |
+| Old icon and "Đang mô phỏng tải dữ liệu local" removed | PASS |
+| Refreshing keeps rows, selection and scroll; Refresh icon spins | PASS |
+| Table without records: loading, error, retry | PASS |
+| Same component on Bags, Bag Weighing, Print Rejections, Returns and configured pages | PASS |
+
+Evidence: `tests/shared-loading-update19.cjs`; [report](../reports/TABLE_LOADING_UPDATE_19_20261207.md).
+
+## Update 21 — Shared Table Search, 2026-12-07
+
+| Check | Status |
+| --- | --- |
+| 320 × 32px, 13px text, 16px icons, padding 8px, radius 6px; container focus border; no layout shift | PASS |
+| Bags: paste 5 → 5, 5 more → 10, duplicates → 10, delete one → 9, delete selected, undo, unknown code, clear | PASS |
+| Select / deselect all, replace, delete unmatched, long list scrolls inside | PASS |
+| Exact OR, leading zeros, extra spaces, quoted Excel cells | PASS |
+| Contains / exact / multiple / scope; configured Search Fields | PASS |
+| AND with filters; clear keeps filters, sort, group, columns and view | PASS |
+| All pages searched; page 1 after a change; record count, pagination and Export follow | PASS |
+| No Search Results State | PASS |
+| Paste never changes a Cell | PASS |
+| Demo, Bags, Bag Weighing, Print Rejections, Returns; 1440 – 390px | PASS |
+| Production multi-value search API | NOT AVAILABLE |
+
+Evidence: `tests/shared-search-update21.cjs`; [report](../reports/TABLE_SEARCH_UPDATE_21_20261207.md). Supersedes the highlight-only rules of SEARCH-MULTI.

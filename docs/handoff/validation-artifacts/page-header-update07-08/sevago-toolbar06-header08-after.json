@@ -1,0 +1,234 @@
+[
+  {
+    "id": "master-table-demo",
+    "header": {
+      "height": 56,
+      "padding": "8px 12px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "h1": {
+      "height": 24,
+      "padding": "0px",
+      "font": "600 16px / 24px Inter, Arial, sans-serif"
+    },
+    "primary": [
+      {
+        "height": 44,
+        "padding": "0px 24px 0px 12px",
+        "font": "14px / 20px Inter, Arial, sans-serif"
+      }
+    ],
+    "secondary": [
+      {
+        "height": 48,
+        "padding": "8px",
+        "font": "14px / 20px Inter, Arial, sans-serif"
+      }
+    ],
+    "toolbar": {
+      "height": 32,
+      "padding": "0px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "content": {
+      "height": 788,
+      "padding": "8px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "rows": [
+      36
+    ],
+    "business": [
+      {
+        "id": "create",
+        "text": "Demo Controls",
+        "disabled": false
+      },
+      {
+        "id": "quick-create",
+        "text": "",
+        "disabled": false
+      }
+    ],
+    "tools": "\nBộ lọc\n\n\n\n\n\n\nMặc định\n\n\n"
+  },
+  {
+    "id": "bags",
+    "header": {
+      "height": 56,
+      "padding": "8px 12px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "h1": {
+      "height": 24,
+      "padding": "0px",
+      "font": "600 16px / 24px Inter, Arial, sans-serif"
+    },
+    "primary": [
+      {
+        "height": 44,
+        "padding": "0px 24px 0px 12px",
+        "font": "14px / 20px Inter, Arial, sans-serif"
+      }
+    ],
+    "secondary": [],
+    "toolbar": {
+      "height": 32,
+      "padding": "0px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "content": {
+      "height": 836,
+      "padding": "8px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "rows": [
+      36
+    ],
+    "business": [
+      {
+        "id": "quick-create",
+        "text": "",
+        "disabled": false
+      }
+    ],
+    "tools": "\nBộ lọc\n\n\n\n\n\n\nMặc định\n\n\n"
+  },
+  {
+    "id": "bag-weighing",
+    "header": {
+      "height": 56,
+      "padding": "8px 12px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "h1": {
+      "height": 24,
+      "padding": "0px",
+      "font": "600 16px / 24px Inter, Arial, sans-serif"
+    },
+    "primary": [
+      {
+        "height": 44,
+        "padding": "0px 24px 0px 12px",
+        "font": "14px / 20px Inter, Arial, sans-serif"
+      }
+    ],
+    "secondary": [],
+    "toolbar": {
+      "height": 32,
+      "padding": "0px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "content": {
+      "height": 836,
+      "padding": "8px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "rows": [
+      36
+    ],
+    "business": [
+      {
+        "id": "quick-create",
+        "text": "",
+        "disabled": false
+      }
+    ],
+    "tools": "\nBộ lọc\n\n\n\n\n\n\nMặc định\n\n\n"
+  },
+  {
+    "id": "print-rejections",
+    "header": {
+      "height": 56,
+      "padding": "8px 12px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "h1": {
+      "height": 24,
+      "padding": "0px",
+      "font": "600 16px / 24px Inter, Arial, sans-serif"
+    },
+    "primary": [
+      {
+        "height": 44,
+        "padding": "0px 24px 0px 12px",
+        "font": "14px / 20px Inter, Arial, sans-serif"
+      }
+    ],
+    "secondary": [],
+    "toolbar": {
+      "height": 32,
+      "padding": "0px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "content": {
+      "height": 788,
+      "padding": "8px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "rows": [
+      36
+    ],
+    "business": [
+      {
+        "id": "quick-create",
+        "text": "",
+        "disabled": false
+      }
+    ],
+    "tools": "\nBộ lọc\n\n\n\n\n\n\nMặc định\n\n\n"
+  },
+  {
+    "id": "returns",
+    "header": {
+      "height": 56,
+      "padding": "8px 12px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "h1": {
+      "height": 24,
+      "padding": "0px",
+      "font": "600 16px / 24px Inter, Arial, sans-serif"
+    },
+    "primary": [
+      {
+        "height": 44,
+        "padding": "0px 24px 0px 12px",
+        "font": "14px / 20px Inter, Arial, sans-serif"
+      }
+    ],
+    "secondary": [
+      {
+        "height": 48,
+        "padding": "8px",
+        "font": "14px / 20px Inter, Arial, sans-serif"
+      }
+    ],
+    "toolbar": {
+      "height": 32,
+      "padding": "0px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "content": {
+      "height": 788,
+      "padding": "8px",
+      "font": "14px / 20px Inter, Arial, sans-serif"
+    },
+    "rows": [
+      36
+    ],
+    "business": [
+      {
+        "id": "create",
+        "text": "Tạo phiếu nhập",
+        "disabled": false
+      },
+      {
+        "id": "quick-create",
+        "text": "",
+        "disabled": false
+      }
+    ],
+    "tools": "\nBộ lọc\n\n\n\n\n\n\nMặc định\n\n\n"
+  }
+]

@@ -24,6 +24,7 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 - [App Launcher and icons](components/APP_LAUNCHER.md): Figma menu and icon registry.
 - [Master Table Checklist](master-table/MASTER_TABLE_CHECKLIST.md): feature acceptance/status.
 - [Master Table Playground](master-table/MASTER_TABLE_PLAYGROUND.md): test/demo scenarios.
+- [Shared Summary Row report](reports/SHARED_SUMMARY_ROW_20261203.md): optional Summary Row audit, contract and verification.
 
 ## Modules and pages
 
@@ -61,3 +62,6 @@ the owning standard/component. Existing historical summaries remain preserved; k
 contradictions are recorded in the organization report, not resolved by behavior changes.
 
 Shared generic UI icons: [Material Symbols Rounded contract](components/ICON_SYSTEM.md), [phase 2 mapping audit](reports/ICON_SYSTEM_MIGRATION_AUDIT_20261203.md). New Pages/Components use `SEVAGO_ICON`; specialized visuals/brand assets stay outside generic icon migration, and existing generic consumers await phase 2 review.
+
+Shared layout updates 2026-12-07: [Compact Toolbar 06](reports/MASTER_TABLE_TOOLBAR_UPDATE_06_20261207.md),
+[Page Header 07/08](reports/SHARED_PAGE_HEADER_UPDATE_07_08_20261207.md).

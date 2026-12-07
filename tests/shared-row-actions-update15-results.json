@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-07T04:27:30.586Z",
+  "results": [
+    {
+      "name": "One table: 0 / 1 / 2 / 3 / 4 / many, disabled and priority records follow the display rules, one 76px column",
+      "status": "PASS"
+    },
+    {
+      "name": "Page configuration 0 / 1 / 2 / 3 / 4 / many × 1 or 2 Primary Actions gives 46 / 76 / 108px; More only with overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Geometry: rows 36px, buttons 28×28, icons 16px, gap 4, side insets 8px; empty header label; sticky right; no resize / reorder / column panel entry",
+      "status": "PASS"
+    },
+    {
+      "name": "Menu: icon + label in priority order, divider before destructive actions at the end, keyboard, focus return, toggle and outside close",
+      "status": "PASS"
+    },
+    {
+      "name": "Popover is clamped: opens upward on the last visible row, stays inside at 1440 / 1024 / 768 / 390px, closes on table scroll",
+      "status": "PASS"
+    },
+    {
+      "name": "Cell, range, column and row selection (and copy) are untouched by action buttons and menu",
+      "status": "PASS"
+    },
+    {
+      "name": "Permission by role updates immediately; column width stays the same; filtering never changes it",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared API: rules re-read on click, async run guarded and errors shown, failing rule hides its action, width override, invalid config rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Virtualized 50-column table, Summary Row and leaving the scenario keep the column aligned",
+      "status": "PASS"
+    },
+    {
+      "name": "Business pages keep one Mở chi tiết action, 46px column and the original callback",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

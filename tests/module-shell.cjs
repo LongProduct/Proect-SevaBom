@@ -9,9 +9,9 @@ const snap=()=>page.evaluate(()=>SEVAGO.snapshot());
 const switchTo=async id=>{await page.locator('#apps').click();await page.waitForTimeout(340);await page.locator('.sl-search input').fill(id==='recruitment'?'Tuyển dụng':id);await page.locator(`[data-module="${id}"]`).click();await page.waitForFunction(expected=>SEVAGO_SHELL.snapshot().active===expected,id);await page.waitForTimeout(80);};
 const roundtrip=async()=>{await switchTo('workflow');await switchTo('recruitment');};
 await fresh();
-await test('Original page visual geometry and DOM preserved',async()=>{
+await test('Original shell geometry and DOM retained; shared table spacing follows Update 03',async()=>{
  await page.screenshot({path:'/tmp/shell-original-after.png'});const before=await context.newPage();await before.goto((process.env.SEVAGO_TEST_URL||'http://127.0.0.1:5173')+'/backups/pre-multi-module/index.html');await before.evaluate(()=>document.fonts.ready);await before.screenshot({path:'/tmp/shell-original-before.png'});
- const geom=async p=>p.evaluate(()=>['.workspace','.toolbar','#table-scroll','.grid-footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,r.x,r.y,r.width,r.height]}));assert.deepEqual(await geom(page),await geom(before));await before.close();
+ const geom=async p=>p.evaluate(()=>['.workspace','.toolbar','#table-scroll','.grid-footer'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,r.x,r.y,r.width,r.height]}));const delta={'.workspace':[0,0,0,0],'.toolbar':[-4,-4,8,0],'#table-scroll':[-4,-12,8,24],'.grid-footer':[-4,12,8,-8]};const expected=(await geom(before)).map(([selector,...rect])=>[selector,...rect.map((value,i)=>value+delta[selector][i])]);assert.deepEqual(await geom(page),expected);await before.close();
  await page.evaluate(()=>window._originalTable=document.querySelector('#data-table'));await roundtrip();assert(await page.evaluate(()=>_originalTable===document.querySelector('#data-table')));
 });
 await test('Launcher: 7 groups, 4 columns, exact local assets, real count and active app',async()=>{

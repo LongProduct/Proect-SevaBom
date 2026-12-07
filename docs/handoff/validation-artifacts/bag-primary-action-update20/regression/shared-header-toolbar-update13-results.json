@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-07T08:05:49.810Z",
+  "results": [
+    {
+      "name": "Five pages at 1728/1440/1024/768: Header 48px / 8px 0, centered 32px controls, 16px Title",
+      "status": "PASS"
+    },
+    {
+      "name": "Five pages at 1728/1440/1024/768: two ordered groups, Right Group flush with the table edge, 32px / gap 8 / margin 8",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo Controls: one original button in the Header Action Slot, none in the Toolbar; all functions work for Viewer too",
+      "status": "PASS"
+    },
+    {
+      "name": "Four Header variants keep their slots; Demo Controls returns after every switch without duplication",
+      "status": "PASS"
+    },
+    {
+      "name": "Every Toolbar popover stays inside the table viewport next to its trigger; page never scrolls sideways",
+      "status": "PASS"
+    },
+    {
+      "name": "390px: one 32px scrolling line reaches both ends; long Saved View name never pushes the Right Group out",
+      "status": "PASS"
+    },
+    {
+      "name": "Standalone table (no Page Header) keeps its business buttons once, left of the Right Group; destroy restores the DOM",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

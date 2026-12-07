@@ -1,0 +1,3172 @@
+[
+ {
+  "route": "component/master-table-demo",
+  "width": 1728,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/bags",
+  "width": 1728,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80,
+    80
+   ],
+   "controls": [
+    32,
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/bag-weighing",
+  "width": 1728,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/print-rejections",
+  "width": 1728,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/returns",
+  "width": 1728,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80
+   ],
+   "controls": [],
+   "next": 0
+  }
+ },
+ {
+  "route": "component/master-table-demo",
+  "width": 1440,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/bags",
+  "width": 1440,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80,
+    80
+   ],
+   "controls": [
+    32,
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/bag-weighing",
+  "width": 1440,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/print-rejections",
+  "width": 1440,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/returns",
+  "width": 1440,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80
+   ],
+   "controls": [],
+   "next": 0
+  }
+ },
+ {
+  "route": "component/master-table-demo",
+  "width": 1024,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/bags",
+  "width": 1024,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80,
+    80
+   ],
+   "controls": [
+    32,
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/bag-weighing",
+  "width": 1024,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/print-rejections",
+  "width": 1024,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/returns",
+  "width": 1024,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80
+   ],
+   "controls": [],
+   "next": 0
+  }
+ },
+ {
+  "route": "component/master-table-demo",
+  "width": 768,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/bags",
+  "width": 768,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80,
+    80
+   ],
+   "controls": [
+    32,
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/bag-weighing",
+  "width": 768,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/print-rejections",
+  "width": 768,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80,
+    80
+   ],
+   "controls": [
+    32
+   ],
+   "next": 0
+  }
+ },
+ {
+  "route": "manufacturing-execution/returns",
+  "width": 768,
+  "header": {
+   "height": 48,
+   "padding": "8px 0px",
+   "font": "16px",
+   "center": 80,
+   "centers": [
+    80
+   ],
+   "controls": [],
+   "next": 0
+  }
+ },
+ {
+  "route": "component/master-table-demo",
+  "width": 1728,
+  "toolbar": {
+   "width": 1498,
+   "bar": {
+    "left": 8,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 1482,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 1230.953125,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1458,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1490,
+    "top": 48,
+    "bottom": 648,
+    "width": 1482,
+    "height": 600
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/bags",
+  "width": 1728,
+  "toolbar": {
+   "width": 1498,
+   "bar": {
+    "left": 8,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 1482,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 1230.953125,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1458,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1490,
+    "top": 72,
+    "bottom": 696,
+    "width": 1482,
+    "height": 624
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/bag-weighing",
+  "width": 1728,
+  "toolbar": {
+   "width": 1498,
+   "bar": {
+    "left": 8,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 1482,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 1230.953125,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1458,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1490,
+    "top": 48,
+    "bottom": 696,
+    "width": 1482,
+    "height": 648
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/print-rejections",
+  "width": 1728,
+  "toolbar": {
+   "width": 1498,
+   "bar": {
+    "left": 8,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 1482,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 1230.953125,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1458,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1490,
+    "top": 48,
+    "bottom": 696,
+    "width": 1482,
+    "height": 648
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/returns",
+  "width": 1728,
+  "toolbar": {
+   "width": 1498,
+   "bar": {
+    "left": 8,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 1482,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 1230.953125,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1458,
+    "right": 1490,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1490,
+    "top": 48,
+    "bottom": 648,
+    "width": 1482,
+    "height": 600
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "component/master-table-demo",
+  "width": 1440,
+  "toolbar": {
+   "width": 1210,
+   "bar": {
+    "left": 8,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 1194,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 942.953125,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1170,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1202,
+    "top": 48,
+    "bottom": 648,
+    "width": 1194,
+    "height": 600
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/bags",
+  "width": 1440,
+  "toolbar": {
+   "width": 1210,
+   "bar": {
+    "left": 8,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 1194,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 942.953125,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1170,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1202,
+    "top": 72,
+    "bottom": 696,
+    "width": 1194,
+    "height": 624
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/bag-weighing",
+  "width": 1440,
+  "toolbar": {
+   "width": 1210,
+   "bar": {
+    "left": 8,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 1194,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 942.953125,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1170,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1202,
+    "top": 48,
+    "bottom": 696,
+    "width": 1194,
+    "height": 648
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/print-rejections",
+  "width": 1440,
+  "toolbar": {
+   "width": 1210,
+   "bar": {
+    "left": 8,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 1194,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 942.953125,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1170,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1202,
+    "top": 48,
+    "bottom": 696,
+    "width": 1194,
+    "height": 648
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/returns",
+  "width": 1440,
+  "toolbar": {
+   "width": 1210,
+   "bar": {
+    "left": 8,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 1194,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 496.453125,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 942.953125,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 1170,
+    "right": 1202,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 1202,
+    "top": 48,
+    "bottom": 648,
+    "width": 1194,
+    "height": 600
+   },
+   "search": {
+    "left": 184.453125,
+    "right": 504.453125,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "component/master-table-demo",
+  "width": 1024,
+  "toolbar": {
+   "width": 794,
+   "bar": {
+    "left": 8,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 778,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 449,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 526.953125,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 754,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 786,
+    "top": 48,
+    "bottom": 648,
+    "width": 778,
+    "height": 600
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/bags",
+  "width": 1024,
+  "toolbar": {
+   "width": 794,
+   "bar": {
+    "left": 8,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 778,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 449,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 526.953125,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 754,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 786,
+    "top": 72,
+    "bottom": 696,
+    "width": 778,
+    "height": 624
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/bag-weighing",
+  "width": 1024,
+  "toolbar": {
+   "width": 794,
+   "bar": {
+    "left": 8,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 778,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 449,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 526.953125,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 754,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 786,
+    "top": 48,
+    "bottom": 696,
+    "width": 778,
+    "height": 648
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/print-rejections",
+  "width": 1024,
+  "toolbar": {
+   "width": 794,
+   "bar": {
+    "left": 8,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 778,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 449,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 526.953125,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 754,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 786,
+    "top": 48,
+    "bottom": 696,
+    "width": 778,
+    "height": 648
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/returns",
+  "width": 1024,
+  "toolbar": {
+   "width": 794,
+   "bar": {
+    "left": 8,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 778,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 449,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 526.953125,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 259.046875,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 754,
+    "right": 786,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 786,
+    "top": 48,
+    "bottom": 648,
+    "width": 778,
+    "height": 600
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "component/master-table-demo",
+  "width": 768,
+  "toolbar": {
+   "width": 538,
+   "bar": {
+    "left": 8,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 522,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 353,
+    "top": 8,
+    "bottom": 40,
+    "width": 345,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 361,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 169,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 498,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 530,
+    "top": 48,
+    "bottom": 648,
+    "width": 522,
+    "height": 600
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/bags",
+  "width": 768,
+  "toolbar": {
+   "width": 538,
+   "bar": {
+    "left": 8,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 522,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 353,
+    "top": 8,
+    "bottom": 40,
+    "width": 345,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 361,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 169,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 498,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 530,
+    "top": 72,
+    "bottom": 696,
+    "width": 522,
+    "height": 624
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/bag-weighing",
+  "width": 768,
+  "toolbar": {
+   "width": 538,
+   "bar": {
+    "left": 8,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 522,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 353,
+    "top": 8,
+    "bottom": 40,
+    "width": 345,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 361,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 169,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 498,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 530,
+    "top": 48,
+    "bottom": 696,
+    "width": 522,
+    "height": 648
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/print-rejections",
+  "width": 768,
+  "toolbar": {
+   "width": 538,
+   "bar": {
+    "left": 8,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 522,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 353,
+    "top": 8,
+    "bottom": 40,
+    "width": 345,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 361,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 169,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 498,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 530,
+    "top": 48,
+    "bottom": 696,
+    "width": 522,
+    "height": 648
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "route": "manufacturing-execution/returns",
+  "width": 768,
+  "toolbar": {
+   "width": 538,
+   "bar": {
+    "left": 8,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 522,
+    "height": 32
+   },
+   "margin": "0px 0px 8px",
+   "left": {
+    "left": 8,
+    "right": 353,
+    "top": 8,
+    "bottom": 40,
+    "width": 345,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "filter",
+     "sort",
+     "group",
+     "query-divider",
+     "search"
+    ]
+   },
+   "end": {
+    "left": 361,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 169,
+    "height": 32,
+    "gap": "8px",
+    "ids": [
+     "columns",
+     "views",
+     "actions-divider",
+     "refresh",
+     "more"
+    ]
+   },
+   "more": {
+    "left": 498,
+    "right": 530,
+    "top": 8,
+    "bottom": 40,
+    "width": 32,
+    "height": 32
+   },
+   "table": {
+    "left": 8,
+    "right": 530,
+    "top": 48,
+    "bottom": 648,
+    "width": 522,
+    "height": 600
+   },
+   "search": {
+    "left": 137,
+    "right": 457,
+    "top": 8,
+    "bottom": 40,
+    "width": 320,
+    "height": 32
+   },
+   "heights": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "spacing": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "overflow": false
+  }
+ },
+ {
+  "popovers": [
+   {
+    "route": "component/master-table-demo",
+    "width": 1498,
+    "id": "filter",
+    "left": 8,
+    "right": 648,
+    "top": 45,
+    "bottom": 224,
+    "height": 696,
+    "anchor": [
+     8,
+     87.453125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1498,
+    "id": "sort",
+    "left": 95.453125,
+    "right": 715.453125,
+    "top": 45,
+    "bottom": 247,
+    "height": 696,
+    "anchor": [
+     95.453125,
+     127.453125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1498,
+    "id": "group",
+    "left": 135.453125,
+    "right": 555.453125,
+    "top": 45,
+    "bottom": 288,
+    "height": 696,
+    "anchor": [
+     135.453125,
+     167.453125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1498,
+    "id": "search-settings",
+    "left": 475.453125,
+    "right": 895.453125,
+    "top": 41,
+    "bottom": 266,
+    "height": 696,
+    "anchor": [
+     475.453125,
+     495.453125,
+     36
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1498,
+    "id": "columns",
+    "left": 1010,
+    "right": 1490,
+    "top": 45,
+    "bottom": 596,
+    "height": 696,
+    "anchor": [
+     1238.953125,
+     1270.953125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1498,
+    "id": "views",
+    "left": 1230,
+    "right": 1490,
+    "top": 45,
+    "bottom": 192,
+    "height": 696,
+    "anchor": [
+     1278.953125,
+     1401,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1498,
+    "id": "more-tools",
+    "left": 1230,
+    "right": 1490,
+    "top": 45,
+    "bottom": 160,
+    "height": 696,
+    "anchor": [
+     1458,
+     1490,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1210,
+    "id": "filter",
+    "left": 8,
+    "right": 648,
+    "top": 45,
+    "bottom": 224,
+    "height": 696,
+    "anchor": [
+     8,
+     87.453125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1210,
+    "id": "sort",
+    "left": 95.453125,
+    "right": 715.453125,
+    "top": 45,
+    "bottom": 247,
+    "height": 696,
+    "anchor": [
+     95.453125,
+     127.453125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1210,
+    "id": "group",
+    "left": 135.453125,
+    "right": 555.453125,
+    "top": 45,
+    "bottom": 288,
+    "height": 696,
+    "anchor": [
+     135.453125,
+     167.453125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1210,
+    "id": "search-settings",
+    "left": 475.453125,
+    "right": 895.453125,
+    "top": 41,
+    "bottom": 266,
+    "height": 696,
+    "anchor": [
+     475.453125,
+     495.453125,
+     36
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1210,
+    "id": "columns",
+    "left": 722,
+    "right": 1202,
+    "top": 45,
+    "bottom": 596,
+    "height": 696,
+    "anchor": [
+     950.953125,
+     982.953125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1210,
+    "id": "views",
+    "left": 942,
+    "right": 1202,
+    "top": 45,
+    "bottom": 192,
+    "height": 696,
+    "anchor": [
+     990.953125,
+     1113,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 1210,
+    "id": "more-tools",
+    "left": 942,
+    "right": 1202,
+    "top": 45,
+    "bottom": 160,
+    "height": 696,
+    "anchor": [
+     1170,
+     1202,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 794,
+    "id": "filter",
+    "left": 8,
+    "right": 648,
+    "top": 45,
+    "bottom": 224,
+    "height": 696,
+    "anchor": [
+     8,
+     40,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 794,
+    "id": "sort",
+    "left": 48,
+    "right": 668,
+    "top": 45,
+    "bottom": 247,
+    "height": 696,
+    "anchor": [
+     48,
+     80,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 794,
+    "id": "group",
+    "left": 88,
+    "right": 508,
+    "top": 45,
+    "bottom": 288,
+    "height": 696,
+    "anchor": [
+     88,
+     120,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 794,
+    "id": "search-settings",
+    "left": 366,
+    "right": 786,
+    "top": 41,
+    "bottom": 266,
+    "height": 696,
+    "anchor": [
+     428,
+     448,
+     36
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 794,
+    "id": "columns",
+    "left": 306,
+    "right": 786,
+    "top": 45,
+    "bottom": 596,
+    "height": 696,
+    "anchor": [
+     534.953125,
+     566.953125,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 794,
+    "id": "views",
+    "left": 526,
+    "right": 786,
+    "top": 45,
+    "bottom": 192,
+    "height": 696,
+    "anchor": [
+     574.953125,
+     697,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 794,
+    "id": "more-tools",
+    "left": 526,
+    "right": 786,
+    "top": 45,
+    "bottom": 160,
+    "height": 696,
+    "anchor": [
+     754,
+     786,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 538,
+    "id": "filter",
+    "left": 8,
+    "right": 530,
+    "top": 45,
+    "bottom": 224,
+    "height": 696,
+    "anchor": [
+     8,
+     40,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 538,
+    "id": "sort",
+    "left": 8,
+    "right": 530,
+    "top": 45,
+    "bottom": 247,
+    "height": 696,
+    "anchor": [
+     48,
+     80,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 538,
+    "id": "group",
+    "left": 88,
+    "right": 508,
+    "top": 45,
+    "bottom": 288,
+    "height": 696,
+    "anchor": [
+     88,
+     120,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 538,
+    "id": "columns",
+    "left": 50,
+    "right": 530,
+    "top": 45,
+    "bottom": 596,
+    "height": 696,
+    "anchor": [
+     369,
+     401,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 538,
+    "id": "views",
+    "left": 270,
+    "right": 530,
+    "top": 45,
+    "bottom": 192,
+    "height": 696,
+    "anchor": [
+     409,
+     441,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 538,
+    "id": "more-tools",
+    "left": 270,
+    "right": 530,
+    "top": 45,
+    "bottom": 160,
+    "height": 696,
+    "anchor": [
+     498,
+     530,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 160,
+    "id": "filter",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 284,
+    "height": 696,
+    "anchor": [
+     8,
+     40,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 160,
+    "id": "sort",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 303,
+    "height": 696,
+    "anchor": [
+     48,
+     80,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 160,
+    "id": "group",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 384,
+    "height": 696,
+    "anchor": [
+     88,
+     120,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 160,
+    "id": "columns",
+    "left": 8,
+    "right": 152,
+    "top": 8,
+    "bottom": 659,
+    "height": 696,
+    "anchor": [
+     64,
+     96,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 160,
+    "id": "views",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 192,
+    "height": 696,
+    "anchor": [
+     104,
+     136,
+     40
+    ]
+   },
+   {
+    "route": "component/master-table-demo",
+    "width": 160,
+    "id": "more-tools",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 160,
+    "height": 696,
+    "anchor": [
+     120,
+     152,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1498,
+    "id": "filter",
+    "left": 8,
+    "right": 648,
+    "top": 45,
+    "bottom": 349,
+    "height": 744,
+    "anchor": [
+     8,
+     87.453125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1498,
+    "id": "sort",
+    "left": 95.453125,
+    "right": 715.453125,
+    "top": 45,
+    "bottom": 247,
+    "height": 744,
+    "anchor": [
+     95.453125,
+     127.453125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1498,
+    "id": "group",
+    "left": 135.453125,
+    "right": 555.453125,
+    "top": 45,
+    "bottom": 288,
+    "height": 744,
+    "anchor": [
+     135.453125,
+     167.453125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1498,
+    "id": "search-settings",
+    "left": 475.453125,
+    "right": 895.453125,
+    "top": 41,
+    "bottom": 266,
+    "height": 744,
+    "anchor": [
+     475.453125,
+     495.453125,
+     36
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1498,
+    "id": "columns",
+    "left": 1010,
+    "right": 1490,
+    "top": 45,
+    "bottom": 596,
+    "height": 744,
+    "anchor": [
+     1238.953125,
+     1270.953125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1498,
+    "id": "views",
+    "left": 1230,
+    "right": 1490,
+    "top": 45,
+    "bottom": 192,
+    "height": 744,
+    "anchor": [
+     1278.953125,
+     1401,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1498,
+    "id": "more-tools",
+    "left": 1230,
+    "right": 1490,
+    "top": 45,
+    "bottom": 160,
+    "height": 744,
+    "anchor": [
+     1458,
+     1490,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1210,
+    "id": "filter",
+    "left": 8,
+    "right": 648,
+    "top": 45,
+    "bottom": 349,
+    "height": 744,
+    "anchor": [
+     8,
+     87.453125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1210,
+    "id": "sort",
+    "left": 95.453125,
+    "right": 715.453125,
+    "top": 45,
+    "bottom": 247,
+    "height": 744,
+    "anchor": [
+     95.453125,
+     127.453125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1210,
+    "id": "group",
+    "left": 135.453125,
+    "right": 555.453125,
+    "top": 45,
+    "bottom": 288,
+    "height": 744,
+    "anchor": [
+     135.453125,
+     167.453125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1210,
+    "id": "search-settings",
+    "left": 475.453125,
+    "right": 895.453125,
+    "top": 41,
+    "bottom": 266,
+    "height": 744,
+    "anchor": [
+     475.453125,
+     495.453125,
+     36
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1210,
+    "id": "columns",
+    "left": 722,
+    "right": 1202,
+    "top": 45,
+    "bottom": 596,
+    "height": 744,
+    "anchor": [
+     950.953125,
+     982.953125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1210,
+    "id": "views",
+    "left": 942,
+    "right": 1202,
+    "top": 45,
+    "bottom": 192,
+    "height": 744,
+    "anchor": [
+     990.953125,
+     1113,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 1210,
+    "id": "more-tools",
+    "left": 942,
+    "right": 1202,
+    "top": 45,
+    "bottom": 160,
+    "height": 744,
+    "anchor": [
+     1170,
+     1202,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 794,
+    "id": "filter",
+    "left": 8,
+    "right": 648,
+    "top": 45,
+    "bottom": 349,
+    "height": 744,
+    "anchor": [
+     8,
+     40,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 794,
+    "id": "sort",
+    "left": 48,
+    "right": 668,
+    "top": 45,
+    "bottom": 247,
+    "height": 744,
+    "anchor": [
+     48,
+     80,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 794,
+    "id": "group",
+    "left": 88,
+    "right": 508,
+    "top": 45,
+    "bottom": 288,
+    "height": 744,
+    "anchor": [
+     88,
+     120,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 794,
+    "id": "search-settings",
+    "left": 366,
+    "right": 786,
+    "top": 41,
+    "bottom": 266,
+    "height": 744,
+    "anchor": [
+     428,
+     448,
+     36
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 794,
+    "id": "columns",
+    "left": 306,
+    "right": 786,
+    "top": 45,
+    "bottom": 596,
+    "height": 744,
+    "anchor": [
+     534.953125,
+     566.953125,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 794,
+    "id": "views",
+    "left": 526,
+    "right": 786,
+    "top": 45,
+    "bottom": 192,
+    "height": 744,
+    "anchor": [
+     574.953125,
+     697,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 794,
+    "id": "more-tools",
+    "left": 526,
+    "right": 786,
+    "top": 45,
+    "bottom": 160,
+    "height": 744,
+    "anchor": [
+     754,
+     786,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 538,
+    "id": "filter",
+    "left": 8,
+    "right": 530,
+    "top": 45,
+    "bottom": 349,
+    "height": 744,
+    "anchor": [
+     8,
+     40,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 538,
+    "id": "sort",
+    "left": 8,
+    "right": 530,
+    "top": 45,
+    "bottom": 247,
+    "height": 744,
+    "anchor": [
+     48,
+     80,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 538,
+    "id": "group",
+    "left": 88,
+    "right": 508,
+    "top": 45,
+    "bottom": 288,
+    "height": 744,
+    "anchor": [
+     88,
+     120,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 538,
+    "id": "columns",
+    "left": 50,
+    "right": 530,
+    "top": 45,
+    "bottom": 596,
+    "height": 744,
+    "anchor": [
+     369,
+     401,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 538,
+    "id": "views",
+    "left": 270,
+    "right": 530,
+    "top": 45,
+    "bottom": 192,
+    "height": 744,
+    "anchor": [
+     409,
+     441,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 538,
+    "id": "more-tools",
+    "left": 270,
+    "right": 530,
+    "top": 45,
+    "bottom": 160,
+    "height": 744,
+    "anchor": [
+     498,
+     530,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 160,
+    "id": "filter",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 513,
+    "height": 744,
+    "anchor": [
+     8,
+     40,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 160,
+    "id": "sort",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 303,
+    "height": 744,
+    "anchor": [
+     48,
+     80,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 160,
+    "id": "group",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 384,
+    "height": 744,
+    "anchor": [
+     88,
+     120,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 160,
+    "id": "columns",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 696,
+    "height": 744,
+    "anchor": [
+     64,
+     96,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 160,
+    "id": "views",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 192,
+    "height": 744,
+    "anchor": [
+     104,
+     136,
+     40
+    ]
+   },
+   {
+    "route": "manufacturing-execution/bags",
+    "width": 160,
+    "id": "more-tools",
+    "left": 8,
+    "right": 152,
+    "top": 45,
+    "bottom": 160,
+    "height": 744,
+    "anchor": [
+     120,
+     152,
+     40
+    ]
+   }
+  ]
+ }
+]

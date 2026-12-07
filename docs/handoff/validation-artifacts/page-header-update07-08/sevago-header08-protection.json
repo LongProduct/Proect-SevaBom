@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "baseRows": true,
+    "compute": true,
+    "renderHeader": true,
+    "renderRows": true,
+    "renderFooter": true,
+    "applyWidths": true,
+    "resizeColumn": true,
+    "copySelectedRange": true,
+    "parseSearchClipboard": true,
+    "viewConfig": true,
+    "persistViews": true,
+    "loadViews": true,
+    "applySavedView": true,
+    "savePersonalView": true,
+    "resetDefaultView": true,
+    "resetTableLayout": true,
+    "refreshData": true,
+    "exportRows": true,
+    "exportDemo": true,
+    "src/shell.js": true,
+    "src/shared-sidebar.js": true,
+    "src/shared-header.js": true,
+    "src/modules/bags-scope.js": true,
+    "src/modules/bags-data.js": true,
+    "factory_sources_unchanged": true
+  },
+  "factoryFiles": 105,
+  "note": "Header07/08 compared with safe checkpoint08. Separately authored Footer12 CSS is retained, outside this protection claim."
+}

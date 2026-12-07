@@ -1,0 +1,400 @@
+{
+  "at": "2026-12-07T09:50:36.126Z",
+  "url": "http://127.0.0.1:6422",
+  "reference": "/Users/longho04157/Downloads/SEVAGO_Sidebar_V3.1.html",
+  "measured": {
+    "reference": {
+      "sidebar": {
+        "width": 214,
+        "height": 1148,
+        "cssWidth": "214px",
+        "cssHeight": "1148px",
+        "minHeight": "auto",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "0px",
+        "paddingRight": "0px",
+        "fontSize": "14px",
+        "lineHeight": "normal",
+        "borderRadius": "0px",
+        "gap": "normal",
+        "labelOffset": 43
+      },
+      "item": {
+        "width": 202,
+        "height": 44,
+        "cssWidth": "202px",
+        "cssHeight": "44px",
+        "minHeight": "0px",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "8px",
+        "paddingRight": "8px",
+        "fontSize": "14px",
+        "lineHeight": "normal",
+        "borderRadius": "7px",
+        "gap": "10px",
+        "labelOffset": 37
+      },
+      "child": {
+        "width": 202,
+        "height": 40,
+        "cssWidth": "202px",
+        "cssHeight": "40px",
+        "minHeight": "0px",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "36px",
+        "paddingRight": "8px",
+        "fontSize": "13px",
+        "lineHeight": "normal",
+        "borderRadius": "7px",
+        "gap": "10px",
+        "labelOffset": 36
+      },
+      "icon": {
+        "width": 19,
+        "height": 19,
+        "cssWidth": "19px",
+        "cssHeight": "19px",
+        "minHeight": "auto",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "0px",
+        "paddingRight": "0px",
+        "fontSize": "14px",
+        "lineHeight": "normal",
+        "borderRadius": "0px",
+        "gap": "normal",
+        "labelOffset": null
+      },
+      "nav": {
+        "width": 214,
+        "height": 1091,
+        "cssWidth": "214px",
+        "cssHeight": "1091px",
+        "minHeight": "0px",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "6px",
+        "paddingRight": "6px",
+        "fontSize": "14px",
+        "lineHeight": "normal",
+        "borderRadius": "0px",
+        "gap": "normal",
+        "labelOffset": 43
+      },
+      "collapsed": {
+        "width": 56,
+        "height": 1148,
+        "cssWidth": "56px",
+        "cssHeight": "1148px",
+        "minHeight": "auto",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "0px",
+        "paddingRight": "0px",
+        "fontSize": "14px",
+        "lineHeight": "normal",
+        "borderRadius": "0px",
+        "gap": "normal",
+        "labelOffset": 0
+      }
+    },
+    "actual": {
+      "sidebar": {
+        "width": 214,
+        "height": 1144,
+        "cssWidth": "214px",
+        "cssHeight": "1144px",
+        "minHeight": "0px",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "0px",
+        "paddingRight": "0px",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "borderRadius": "0px",
+        "gap": "normal",
+        "labelOffset": 44
+      },
+      "item": {
+        "width": 202,
+        "height": 40,
+        "cssWidth": "202px",
+        "cssHeight": "40px",
+        "minHeight": "40px",
+        "maxHeight": "40px",
+        "boxSizing": "border-box",
+        "paddingLeft": "8px",
+        "paddingRight": "8px",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "borderRadius": "7px",
+        "gap": "10px",
+        "labelOffset": 38
+      },
+      "child": {
+        "width": 202,
+        "height": 40,
+        "cssWidth": "202px",
+        "cssHeight": "40px",
+        "minHeight": "40px",
+        "maxHeight": "40px",
+        "boxSizing": "border-box",
+        "paddingLeft": "8px",
+        "paddingRight": "8px",
+        "fontSize": "13px",
+        "lineHeight": "20px",
+        "borderRadius": "7px",
+        "gap": "10px",
+        "labelOffset": 36
+      },
+      "icon": {
+        "width": 20,
+        "height": 20,
+        "cssWidth": "20px",
+        "cssHeight": "20px",
+        "minHeight": "auto",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "0px",
+        "paddingRight": "0px",
+        "fontSize": "20px",
+        "lineHeight": "20px",
+        "borderRadius": "0px",
+        "gap": "normal",
+        "labelOffset": null
+      },
+      "nav": {
+        "width": 214,
+        "height": 1104,
+        "cssWidth": "214px",
+        "cssHeight": "1104px",
+        "minHeight": "0px",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "6px",
+        "paddingRight": "6px",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "borderRadius": "0px",
+        "gap": "normal",
+        "labelOffset": 44
+      },
+      "collapsed": {
+        "width": 56,
+        "height": 1144,
+        "cssWidth": "56px",
+        "cssHeight": "1144px",
+        "minHeight": "0px",
+        "maxHeight": "none",
+        "boxSizing": "border-box",
+        "paddingLeft": "0px",
+        "paddingRight": "0px",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "borderRadius": "0px",
+        "gap": "normal",
+        "labelOffset": 0
+      }
+    },
+    "devtools": {
+      "font-size": "14px",
+      "box-sizing": "border-box",
+      "column-gap": "10px",
+      "height": "40px",
+      "line-height": "20px",
+      "max-height": "40px",
+      "min-height": "40px",
+      "padding-left": "8px",
+      "padding-right": "8px",
+      "width": "202px"
+    },
+    "allItems": [
+      {
+        "id": "bags",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "bag-weighing",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "print-rejections",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "returns",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "solder-requests",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "machine-status",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "stone-book",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "temporary-transfer",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "factory-layout",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "factory-layout-2",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "configuration",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      },
+      {
+        "id": "worker-teams",
+        "child": true,
+        "width": 202,
+        "height": 40,
+        "fontSize": "13px"
+      },
+      {
+        "id": "workers",
+        "child": true,
+        "width": 202,
+        "height": 40,
+        "fontSize": "13px"
+      },
+      {
+        "id": "reasons",
+        "child": true,
+        "width": 202,
+        "height": 40,
+        "fontSize": "13px"
+      },
+      {
+        "id": "mc-owners",
+        "child": true,
+        "width": 202,
+        "height": 40,
+        "fontSize": "13px"
+      },
+      {
+        "id": "scales",
+        "child": true,
+        "width": 202,
+        "height": 40,
+        "fontSize": "13px"
+      },
+      {
+        "id": "out-qc-kcs",
+        "child": true,
+        "width": 202,
+        "height": 40,
+        "fontSize": "13px"
+      },
+      {
+        "id": "mc-weighing",
+        "child": false,
+        "width": 202,
+        "height": 40,
+        "fontSize": "14px"
+      }
+    ],
+    "responsive": [
+      {
+        "viewport": 320,
+        "sidebar": 214,
+        "itemWidth": 202,
+        "itemHeight": 40
+      },
+      {
+        "viewport": 375,
+        "sidebar": 214,
+        "itemWidth": 202,
+        "itemHeight": 40
+      },
+      {
+        "viewport": 768,
+        "sidebar": 214,
+        "itemWidth": 202,
+        "itemHeight": 40
+      },
+      {
+        "viewport": 1440,
+        "sidebar": 214,
+        "itemWidth": 202,
+        "itemHeight": 40
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "Chrome 100% and DevTools computed width/height confirm exact border-box measurements",
+      "pass": true
+    },
+    {
+      "name": "Sidebar stays214px; Update22 current menu202x40 supersedes reference202x44; icons stay20px",
+      "pass": true
+    },
+    {
+      "name": "Level 2 matches reference: 202 × 40px, 13px font and same visual indentation",
+      "pass": true
+    },
+    {
+      "name": "Global button dimensions cannot inflate either menu level",
+      "pass": true
+    },
+    {
+      "name": "Collapsed Sidebar matches 56px reference with44x40px icon items",
+      "pass": true
+    },
+    {
+      "name": "Responsive widths retain exact Sidebar/menu dimensions with no clipping overflow",
+      "pass": true
+    },
+    {
+      "name": "Header remains 56px and browser reports no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

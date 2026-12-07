@@ -1,0 +1,95 @@
+{
+  "samples": [
+    {
+      "state": "active",
+      "selected": "true",
+      "height": 48,
+      "width": 102.015625,
+      "font": "500 14px / 20px Inter, Arial, sans-serif",
+      "color": "rgb(7, 85, 75)",
+      "background": "rgb(255, 255, 255)",
+      "border": "",
+      "borderBottom": "2px solid rgb(7, 85, 75)",
+      "outline": "rgb(7, 85, 75) none 3px",
+      "padding": "12px 16px",
+      "centerOffset": -1.5
+    },
+    {
+      "state": "inactive",
+      "selected": "false",
+      "height": 48,
+      "width": 130.359375,
+      "font": "500 14px / 20px Inter, Arial, sans-serif",
+      "color": "rgb(76, 77, 77)",
+      "background": "rgb(255, 255, 255)",
+      "border": "",
+      "borderBottom": "2px solid rgba(0, 0, 0, 0)",
+      "outline": "rgb(76, 77, 77) none 3px",
+      "padding": "12px 16px",
+      "centerOffset": -1.5
+    },
+    {
+      "state": "hover",
+      "selected": "false",
+      "height": 48,
+      "width": 130.359375,
+      "font": "500 14px / 20px Inter, Arial, sans-serif",
+      "color": "rgb(76, 77, 77)",
+      "background": "rgb(255, 255, 255)",
+      "border": "",
+      "borderBottom": "2px solid rgba(0, 0, 0, 0)",
+      "outline": "rgb(76, 77, 77) none 3px",
+      "padding": "12px 16px",
+      "centerOffset": -1.5
+    },
+    {
+      "state": "selected",
+      "selected": "true",
+      "height": 48,
+      "width": 130.359375,
+      "font": "500 14px / 20px Inter, Arial, sans-serif",
+      "color": "rgb(7, 85, 75)",
+      "background": "rgb(255, 255, 255)",
+      "border": "",
+      "borderBottom": "2px solid rgb(7, 85, 75)",
+      "outline": "rgb(7, 85, 75) none 3px",
+      "padding": "12px 16px",
+      "centerOffset": -1.5
+    },
+    {
+      "state": "keyboard-selected",
+      "selected": "true",
+      "height": 48,
+      "width": 92.125,
+      "font": "500 14px / 20px Inter, Arial, sans-serif",
+      "color": "rgb(7, 85, 75)",
+      "background": "rgb(255, 255, 255)",
+      "border": "",
+      "borderBottom": "2px solid rgb(7, 85, 75)",
+      "outline": "rgb(60, 149, 137) solid 2px",
+      "padding": "12px 16px",
+      "centerOffset": -1.5
+    }
+  ],
+  "cases": [
+    {
+      "scenario": "no-tabs",
+      "primary": 0,
+      "secondary": 0,
+      "gap": 0
+    },
+    {
+      "scenario": "primary-only",
+      "primary": 48,
+      "secondary": 0,
+      "gap": 0
+    },
+    {
+      "scenario": "both",
+      "primary": 48,
+      "secondary": 56,
+      "gap": 0
+    }
+  ],
+  "errors": []
+}

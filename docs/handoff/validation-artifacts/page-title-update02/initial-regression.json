@@ -1,0 +1,80 @@
+[
+  {
+    "suite": "master-layout-api",
+    "exit": 0,
+    "passed": 9,
+    "failures": []
+  },
+  {
+    "suite": "grid-ui-refinements",
+    "exit": 0,
+    "passed": 16,
+    "failures": []
+  },
+  {
+    "suite": "module-business-regression",
+    "exit": 0,
+    "passed": 6,
+    "failures": []
+  },
+  {
+    "suite": "grid-adapter",
+    "exit": 0,
+    "passed": 5,
+    "failures": []
+  },
+  {
+    "suite": "adaptive-width",
+    "exit": 1,
+    "passed": 8,
+    "failures": []
+  },
+  {
+    "suite": "master-table-playground",
+    "exit": 0,
+    "passed": 9,
+    "failures": []
+  },
+  {
+    "suite": "bags-page",
+    "exit": 0,
+    "passed": 16,
+    "failures": []
+  },
+  {
+    "suite": "bag-nested-tabs",
+    "exit": 0,
+    "passed": 10,
+    "failures": []
+  },
+  {
+    "suite": "bag-toolbar",
+    "exit": 0,
+    "passed": 8,
+    "failures": []
+  },
+  {
+    "suite": "bag-fields",
+    "exit": 0,
+    "passed": 7,
+    "failures": []
+  },
+  {
+    "suite": "shared-sidebar-v31",
+    "exit": 0,
+    "passed": 20,
+    "failures": []
+  },
+  {
+    "suite": "shared-sidebar-v31-size",
+    "exit": 0,
+    "passed": 7,
+    "failures": []
+  },
+  {
+    "suite": "factory-monitor-2",
+    "exit": 0,
+    "passed": 8,
+    "failures": []
+  }
+]

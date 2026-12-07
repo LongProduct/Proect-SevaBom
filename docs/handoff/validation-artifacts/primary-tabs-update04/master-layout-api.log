@@ -1,0 +1,9 @@
+PASS Master v1.0 component API exposes default toolbar order and optional tabs without empty space
+PASS Configuration creates independent table roots/data/default widths/order/pins/hidden columns
+PASS Default tool order/fixed search/header groups/feature flags reuse core DOM controls
+PASS Selection business actions receive only own rows, never range selection or legacy data
+PASS Search/filter/table configuration remain independent across root documents
+PASS Optional Header Slot uses same header DOM, retains 56px height and supports removal
+PASS Destroy cleans up composed group/selection observers, iframe roots and page DOM
+PASS New module and two pages are defined by configuration; route/sidebar/data/state remain independent
+PASS No JavaScript errors

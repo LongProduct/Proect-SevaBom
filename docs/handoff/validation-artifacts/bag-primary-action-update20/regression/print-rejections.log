@@ -1,0 +1,2 @@
+PASS 20 columns, independent 60 records, codes, decimals, title, tabs, warning and real demo XLSX export
+PASS status counts/colors, selection pruning, filter/empty, preserved page state, Bag isolation, responsive, no JS errors

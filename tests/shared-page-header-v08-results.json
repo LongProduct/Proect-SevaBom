@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-07T03:36:55.597Z",
+  "results": [
+    {
+      "name": "Four Component variants use one 48px header, semantic H1, optional slots, 32px controls and 12/8px gaps",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo Scope/action controls work; Demo Controls is the last Page Header action, not in the toolbar",
+      "status": "PASS"
+    },
+    {
+      "name": "Header keyboard navigation reaches Scope and actions; Enter executes the same Demo handlers",
+      "status": "PASS"
+    },
+    {
+      "name": "All four variants stay 48px with no control overlap or document overflow at 1440/1024/768/390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Redesigned MES pages move their exact business button once; no toolbar duplicate or optional empty slot",
+      "status": "PASS"
+    },
+    {
+      "name": "Weighing keeps its unconfigured workflow guard in Header and Contextual Action Bar after selection/refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "Bag Scope moves next to Title; draft/permission filtering and Apply keep existing scoped rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Header exports retain actual Bag/Print XLSX names and search/scope behavior; table More export unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Bag Header at mobile retains accessible action label, 32px Scope and no overlap; scope popover clamped",
+      "status": "PASS"
+    },
+    {
+      "name": "Page/module roundtrip preserves exact action DOM, instance configuration, scope, selection and independent legacy state",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared API adopts the original button, preserves callback/Viewer guards, configures optional actions and cleans up",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

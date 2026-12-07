@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-07T03:37:12.120Z",
+  "results": [
+    {
+      "name": "Canonical contiguous tool order; 32px controls, 16px Symbols, gap8/divider24/margin8; no toolbar quick/demo fields",
+      "status": "PASS"
+    },
+    {
+      "name": "More is a headerless shared menu: exact allowed actions, separator, 260px/4px/32px/6px; anchored without layout shift",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved Views create uses original storage/config envelope and displays independent full view name",
+      "status": "PASS"
+    },
+    {
+      "name": "View management retains update, rename, duplicate and personal-default/reload behavior",
+      "status": "PASS"
+    },
+    {
+      "name": "Restore default view confirms dirty config and preserves personal views/source; delete retains original safeguards",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing Sort/Group/Advanced Filter handlers drive active states and record results",
+      "status": "PASS"
+    },
+    {
+      "name": "Column configuration active state and layout-only reset preserve filter/sort/group/search/records",
+      "status": "PASS"
+    },
+    {
+      "name": "Generic export retains CSV/BOM/current filtered scope and full values",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo role/display controls live in Component Demo Controls and remain reachable for Viewer",
+      "status": "PASS"
+    },
+    {
+      "name": "Refresh button reuses deduplicated loader, busy/error/retry logic and retains configuration/identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Bag shortcuts move into Advanced Filter; missing date stays explicit; cancel/ESC does not apply",
+      "status": "PASS"
+    },
+    {
+      "name": "Bag Apply/Reset uses existing status callback and saved view restores the integrated shortcut",
+      "status": "PASS"
+    },
+    {
+      "name": "Bag More export is the same XLSX handler/scope as its protected right-side Business Action",
+      "status": "PASS"
+    },
+    {
+      "name": "MES capability menus preserve configured exports and guarded Business Actions; no demo-only controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 1440/1024/768/390 keeps 32px row, tool order, right actions, horizontal access and clamped menus",
+      "status": "PASS"
+    },
+    {
+      "name": "Configured state/instance persists across module roundtrip; mounting does not duplicate controls",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

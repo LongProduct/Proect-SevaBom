@@ -39,7 +39,7 @@ not only CSS declarations. These rules are mandatory for future modules/pages.
 | Click/focus a body cell | Switch to existing cell/range selection |
 | Ctrl/Cmd+C | Copy current-page source values for selected visible columns |
 
-Header content keeps existing title geometry and no new leading/drag icon. Dropdown
+Header content has no leading/drag icon. A filter icon follows the label only while a filter is applied (Update 17.5). Dropdown
 stays hidden except hover, open menu or keyboard focus; revealing it causes no layout
 shift. Resize/dropdown hit areas are isolated from column click and native drag.
 A 5px threshold rejects moved clicks; native drag handles reordering, with no trailing
@@ -268,26 +268,25 @@ quiet-zone pixel checks; `tests/barcode-preview-results.json`. Physical scanning
 on the actual factory device is explicitly UNVERIFIED and is required before
 operational acceptance of the page's Production format/scale/printing settings.
 
-## Shared Main Content Padding — 2026-11-30
+## Shared Main Content Padding — Update 01, 2026-12-07
 
-Master Layout main content uses `padding: 0 16px 16px`, provided by
-`--sevago-main-content-padding` on `.sevago-module-host` and consumed by `.sm-content`.
-Apply the same value on desktop and narrow screens, including Master Table Demo,
-Danh sách bag and Danh sách Cân Bag. No page-specific or nested spacing compensation.
-Keep 56px titles, primary/secondary tabs, toolbar, cell padding, 36px rows and footer
-unchanged. Adaptive width fills the new content width without storing computed growth.
+Shared Data Layout content uses `padding: 0 8px 8px` at every viewport size.
+`src/shell.css` owns the token on `.sm-content.sevago-data-content` and mixed-content
+hosts containing a visible direct `.sevago-data-page:not(.fm-page)`. Master Table Demo and all
+shared data pages use this rule; no page-specific or nested spacing compensation.
+The generic shell fallback remains `0 16px 16px`; specialized canvases, fullscreen
+layouts and placeholders keep their existing insets, including after visiting a data
+page in the same mounted host.
+
+Keep Header, Sidebar, shared titles, primary/secondary tabs, toolbar, cell padding,
+36px rows and footer unchanged. Adaptive width fills the additional 16px of width
+and the flex layout uses the additional 8px of height without storing computed growth.
+See [Master Layout](MASTER_LAYOUT.md#main-content-padding--global_shared-update-01-2026-12-07)
+for the owning selector and [fresh verification](../reports/MASTER_LAYOUT_PADDING_UPDATE_01_20261207.md).
 
 ## Multi-value Search — 2026-12-01
 
-Single Search keeps the current input and interactions. Multi-value paste displays
-an `N giá trị` chip in the same 320px × 32px control; no new toolbar row or expanded
-height. Reuse shared Popover/controls to view/filter/add/remove values and show separate
-value, Cell and record counts. The list scrolls internally; values beyond its first
-100 UI rows still participate in search. Search Menu adds a `Lọc kết quả` checkbox,
-default off. Search does not hide rows unless this option is explicitly enabled.
-No changes to 36px rows, header/body geometry, selection colors or existing table
-interactions. Full parsing/matching/completeness rules and public APIs have one source:
-[Shared Multi-value Search](../components/SHARED_COMPONENTS.md#shared-multi-value-search--search-multi--2026-12-01).
+Superseded by [Shared Table Search — Update 21](#shared-table-search--update-21-2026-12-07).
 
 ## Person Cell Display — PERSON-DISPLAY / 2026-12-02
 
@@ -314,3 +313,225 @@ Real/broken/missing photos use the same reserved slot and cannot shift adjacent 
 Conditional Formatting changes backgrounds only; selection and active borders retain
 priority. Resize/adaptive widths/pins/hide/show/virtualization use actual cell geometry.
 Regression includes 72/120/180/700px widths, row 36px and full-value copy/filter/search.
+
+
+## Shared Page Title / H1 — Update 02, 2026-12-07
+
+- Superseded by Updates 07/08/13: shared Page Header 48px border-box, padding `8px 0`; semantic H1 remains 16px/24px and has zero margin/padding.
+- Text: 16px, line-height 24px; retain the existing font family, font weight and color.
+- Alignment: flex with vertical center; retain the existing left alignment.
+- Following visible Primary Tabs/Secondary Tabs/Table begins immediately after H1;
+  hidden tabs reserve no height. Primary/Secondary Tab dimensions are unchanged.
+- Apply the one shared shell rule to MES, table demo and configuration-driven shared
+  pages; no per-page styles. A shared H1 on the legacy Factory Monitor also follows
+  the title contract. Independent iframe/page-owned headings remain unchanged.
+- Preserve Update 01 `0 8px 8px` data content padding and all Table/Toolbar/Cell styles.
+
+[Owning specification](MASTER_LAYOUT.md#page-title--h1--global_shared-update-02-2026-12-07),
+[fresh validation](../reports/MASTER_LAYOUT_TITLE_UPDATE_02_20261207.md).
+
+
+## Shared Advanced Data Table spacing — Update 03, 2026-12-07
+
+Table `div.content`: padding 8px on all sides. Toolbar `div.toolbar` (including
+`.sevago-toolbar`): margin `0 0 8px`; retain 32px height and existing control gaps.
+The shared `src/grid.css` owns both rules, with no per-page or iframe-host padding
+override and no narrower-screen padding exception.
+
+Keep grouped band 24px, leaf header / data row 36px, footer 48px (40px since Update 12), Cell padding and
+all typography/interaction rules unchanged. Existing flexible container sizing and
+adaptive column widths fill the additional space; no stored width/schema changes.
+Main Content padding, H1, Primary/Secondary Tabs, Header and Sidebar are unchanged.
+Specialized Factory canvases do not consume the shared table content rule.
+
+[Specification](MASTER_LAYOUT.md#table-content--toolbar-spacing--global_shared-update-03-2026-12-07),
+[fresh measurements and regression](../reports/TABLE_SPACING_UPDATE_03_20261207.md).
+
+
+## Shared Primary Tabs — Update 04, 2026-12-07
+
+Primary container `nav.tabs.sevago-primary-tabs`: 44px height/min-height/flex-basis.
+Direct tab buttons: 44px height/min-height, `10px 16px` padding, unchanged 14px/20px
+text, font weight/family/colors and horizontal widths. Label center and active /
+inactive / hover / selected / keyboard behavior remain unchanged.
+
+Preserve active underline, border, radius and horizontal scrolling. H1→Primary and
+Primary→visible Secondary/Table have no added gap. Visible Primary Tabs releases
+4px for content; absent Primary Tabs still reserves 0px. Secondary Tabs retains
+48px / 32px items / 8px padding (Update 05). No page-specific styles or JavaScript changes.
+
+[Owning spec](MASTER_LAYOUT.md#primary-tabs-height--global_shared-update-04-2026-12-07),
+[fresh evidence](../reports/PRIMARY_TABS_UPDATE_04_20261207.md).
+
+
+## Shared Secondary Tabs — Update 05, 2026-12-07
+
+`nav.sevago-secondary-tabs`: padding 8px, container height/min-height/flex-basis 48px.
+Keep full width and stretch behavior, 10px item gap, 32px item height, `6px 12px`
+item padding, 14px/18px font / weight 500, radius 6px and all border/color/active /
+hover/selected/focus states unchanged. Item labels remain vertically centered.
+
+Visible Secondary Tabs adjoins the following grid slot directly. Toolbar remains
+8px below its bottom through the existing Table Content padding; no added spacer,
+margin or wrapper. Hidden Secondary reserves zero height. Primary remains 44px;
+Main Content/H1/Table/Toolbar/Cell metrics are unchanged. Existing flex/adaptive table
+sizing uses the extra 8px of height without changing stored configuration.
+
+[Specification](MASTER_LAYOUT.md#secondary-tabs-padding--global_shared-update-05-2026-12-07),
+[fresh evidence](../reports/SECONDARY_TABS_UPDATE_05_20261207.md).
+
+
+## Shared Table Footer & Pagination — Updates 12/14, 2026-12-07
+
+`footer.grid-footer` (owner: `src/grid.css`, every Master Table instance):
+
+| Property | Value |
+| --- | --- |
+| Height / min-height | 40px, `box-sizing: border-box` (was 48px) |
+| Padding | `8px 0 0` (Update 14; 8px on all sides in Update 12). No horizontal padding |
+| Width | 100% of Table Content |
+| Pagination area, page buttons, Page Size | 24px high; button width 28px and Page Size width 100px unchanged |
+| Alignment | One line, vertically centered in the 32px content area: Record Count at the left table edge, Pagination at the right table edge |
+
+Typography, colors, borders, radius, gaps, Page Size options, Record / Range Count, row
+selection bar and pagination logic are unchanged. The released 8px goes to the table
+viewport; there is no gap between table and footer. When a narrow table cannot fit the
+controls, the footer scrolls horizontally as before without a visible scrollbar, so
+classic scrollbars cannot clip the 24px line. No page-specific overrides.
+
+[Fresh verification](../reports/TABLE_FOOTER_UPDATE_12_20261207.md).
+
+## Compact Master Table Toolbar — Update 06, 2026-12-07
+
+Split into two groups by Update 13 below. Order: Filter (icon/text), Sort, Group, divider, Search, Columns, Saved Views
+(icon/current name/chevron), divider, Refresh, More. Toolbar/control 32px, icons 16px,
+gap 8px, divider 24px, bottom margin 8px. Search 320px; narrow toolbar scrolls without
+wrapping. Icon-only tools have full native Tooltip and accessible labels. Active
+filter/sort/group/columns/search/format configuration is reflected by its tool.
+Simple shared menu: 260px, padding 4px, rows 32px, radius 6px; no title/X/backdrop;
+anchored popup clamped to viewport, outside/Escape/keyboard navigation supported.
+More includes formatting, separator, layout reset; Export is a toolbar button since Update 16.
+Views independently lists saved/current views and create/manage/default reset. Date/status
+shortcuts use existing Advanced Filter draft/Apply logic. Demo roles/states remain in
+Component Demo Controls; existing export formats/scopes are unchanged.
+
+## Shared Page Header — Updates 07/08, 2026-12-07
+
+Container 48px border-box, padding `8px 0` (Update 13; 56px / `12px 0` in Update 08),
+full width; vertically centered Left: semantic H1 (16px/24px, original font,
+weight/color), optional page Scope Selector (32px), gap 12px. Right: optional page
+business buttons (32px), gap 8px. Existing `.primary`/`.btn` shared buttons are reused;
+secondary actions retain outline style. All four variants use the same component and
+height. Unconfigured slots do not render. Scope is distinct from Advanced Filter.
+
+Primary Tabs 44px, Secondary Tabs 48px/padding8/items32, content padding8 and Toolbar
+margin8 stay unchanged. Header bottom directly adjoins Tabs/panel. Narrow titles and
+scope truncate; business icon buttons retain full accessible names/tooltips. Existing
+handlers, disabled/permission guards, selection bar and row actions remain intact.
+
+## Page Header & Toolbar alignment — Update 13, 2026-12-07
+
+| Surface | Value |
+| --- | --- |
+| `div.sevago-page-header` | 48px border-box, padding `8px 0` (was 56px / `12px 0`); Title 16px, Scope / Action 32px, vertically centered; four variants unchanged |
+| Component Demo Controls | Original button, in the Page Header Action Slot (last action); not in the Toolbar |
+| Toolbar Left Group | Filter, Sort, Group, divider, Search 320px |
+| Toolbar Right Group | Columns, Saved Views, divider, Refresh, More; right edge = table right edge |
+| Toolbar | Height 32px, controls 32px, gap 8px, margin-bottom 8px, flexible space between the groups |
+| Narrow table | Left Group scrolls, Right Group stays; ≤ 850px view name max 72px; ≤ 600px Saved Views icon only (full name in tooltip); ≤ 420px one scrolling line |
+| Popovers | Anchored to their trigger, clamped 8px inside the table viewport |
+
+The 8px released by the Header goes to the table viewport. Functions, icons, menus and the
+table engine are unchanged. [Fresh verification](../reports/PAGE_HEADER_TOOLBAR_UPDATE_13_20261207.md).
+
+## Shared Row Actions — Update 15, 2026-12-07
+
+| Actions of the record | Display |
+| --- | --- |
+| 0 | Empty cell |
+| 1 / 2 | 1 / 2 icons |
+| 3 or more | 1 Primary Action + More; 2 Primary Actions + More with `maxPrimary: 2` |
+
+| Surface | Value |
+| --- | --- |
+| Row / Button / Icon / Gap | 36px / 28 × 28px / 16px / 4px |
+| Cell inset | 8px left and right |
+| Column width | 46px (one slot), 76px (two), 108px (three); from the page configuration, the same for every record and unaffected by filters or permissions |
+| Column | Sticky right, empty header label (screen-reader text only), no resize, reorder or hide |
+| Button | Always visible, native tooltip; hover #E6EEED; disabled 45% opacity with the reason in the tooltip; destructive #B42318 |
+| More Menu | Shared Dropdown Menu 260px, rows 32px, icon + label; destructive actions last after a divider; opens down or up inside the viewport; closes on Escape, outside click and table scroll |
+
+More appears only with overflow actions. A destructive action never takes a Primary slot
+when More is shown. Action buttons do not change cell, range, column or row selection.
+[Contract](../components/SHARED_COMPONENTS.md#shared-row-actions--update-15),
+[fresh verification](../reports/ROW_ACTIONS_UPDATE_15_20261207.md).
+
+## Shared Table Export — Update 16, 2026-12-07
+
+| Surface | Value |
+| --- | --- |
+| Button | 32 × 32px, Download icon 16px, tooltip "Xuất dữ liệu", between Refresh and More; hidden when the page or role has no export |
+| Popover | 360px: format (Excel / CSV), scope (filtered / selected / all permitted) and columns (visible / all permitted), each with its record or column count |
+| Defaults | Excel, filtered data, visible columns |
+| Unavailable option | Disabled with its reason; an empty filtered result disables export instead of switching scope |
+
+"Dữ liệu đã lọc" also follows an active search. [Verification and limits](../reports/TABLE_EXPORT_UPDATE_16_20261207.md).
+
+## Column Filter — Updates 17 / 17.5, 2026-12-07
+
+| Surface | Value |
+| --- | --- |
+| Access | Column menu (dropdown or right click) → Lọc theo [Tên cột] |
+| Active icon | 14px, filled Primary #07554B, 4px after the label, only while an applied condition uses the column. Never in default, hover, selected-column or open-popover state. An indicator, not a button |
+| Layout | The icon sits inside the existing title box: column width, label start, pin, sort and dropdown do not move. A label without enough room is shortened with an ellipsis |
+| Popover | 320px: Xóa bộ lọc khỏi cột, value search, Chọn tất cả / Bỏ chọn tất cả, checked / total, values 28px with record count, Hủy / Áp dụng |
+| Value search | Narrows the list only; checked values outside the result stay checked. "Chọn N kết quả" adds the listed values |
+| Counts | Records that pass tab, scope and all other filters; the search box is not included |
+| Advanced Filter | Value lists ("Thuộc một trong" / "Không thuộc") for text, number and date too, including "(Trống)"; a click toggles one value |
+
+[Verification and rules](../reports/COLUMN_FILTER_UPDATE_17_20261207.md).
+
+## Tag / Badge ellipsis — Update 18, 2026-12-07
+
+| Surface | Value |
+| --- | --- |
+| Width | Hugs its content; maximum is the free cell width, following every column resize |
+| Not enough room | The Tag shrinks and its text ends with `…`; both 7px paddings and the border stay complete |
+| Beside an icon (Group, Flow, Lock) | Only the Tag shrinks |
+| Multi-select | Adaptive `+N` unchanged; a single long first Tag uses the same ellipsis |
+| Unchanged | Height 24px, row 36px, colors, radius 4px, 12px / 18px text |
+| Click on a shortened Tag | Smart Expanded Cell Preview with the full Tag |
+
+Applies to every `.cell-chip`: Status, Priority, Single Select, Label, Group and Multi-select.
+Copy, Search, Filter and Export use the record value. [Verification](../reports/TAG_ELLIPSIS_UPDATE_18_20261207.md).
+
+## Shared Table Loading State — Update 19, 2026-12-07
+
+| Surface | Value |
+| --- | --- |
+| Spinner | 40 × 40px, stroke 4px, round cap; active #07554B (28% of the circle), track #DCEAE7; 360° linear, 1.2s, infinite |
+| Text | "Đang tải dữ liệu...", 13px / 400, #737676; gap 8px |
+| Position | Centered in the Table Body, below the column header, group band and Summary Row |
+| Unchanged while loading | Page Header, Tabs, Toolbar, Column Header, Footer |
+| Initial Loading | Table without records |
+| Refreshing | Current rows, selection and scroll stay and remain usable; only the Refresh icon spins |
+| Reduced motion | No rotation; the text remains |
+
+[Verification](../reports/TABLE_LOADING_UPDATE_19_20261207.md).
+
+## Shared Table Search — Update 21, 2026-12-07
+
+| Surface | Value |
+| --- | --- |
+| Container | 320 × 32px, padding 0 8px, radius 6px, border #D5D9DC; text 13px, icons 16px |
+| Focus / open popover | Border #07554B on the whole container with an inner 1px ring; the input has no outline |
+| Content | Search icon, chip, input, "N kết quả" (red at 0), Clear, Options. Everything stays inside 320px |
+| Clear | Visible only with an active search |
+| Chip | "N giá trị" + chevron, 24px; the input beside it says "Dán thêm..." |
+| List popover | 340px: counts, select / deselect all, delete selected, value tokens, delete unmatched, clear, undo, textarea, replace, add |
+| Value list | Scrolls inside 180px; first 200 values with "Xem thêm"; a list search appears above 20 values |
+| Token colors | Green: matched. Grey: exists but hidden by a filter. Red: not in the data |
+| Options popover | 340px: Chứa từ khóa, Khớp chính xác, Tìm kiếm nhiều giá trị, scope (radio up to 6 fields, select above) |
+| No Search Results | "Không tìm thấy dữ liệu" with "Xóa tìm kiếm"; filters are kept |
+
+[Behavior and API](../components/SHARED_COMPONENTS.md#shared-table-search--update-21-2026-12-07), [verification](../reports/TABLE_SEARCH_UPDATE_21_20261207.md).

@@ -1,0 +1,139 @@
+{
+  "suites": [
+    {
+      "suite": "master-layout-api",
+      "exit": 0,
+      "passed": 9,
+      "failures": []
+    },
+    {
+      "suite": "grid-ui-refinements",
+      "exit": 0,
+      "passed": 16,
+      "failures": []
+    },
+    {
+      "suite": "module-business-regression",
+      "exit": 0,
+      "passed": 6,
+      "failures": []
+    },
+    {
+      "suite": "grid-adapter",
+      "exit": 0,
+      "passed": 5,
+      "failures": []
+    },
+    {
+      "suite": "module-shell",
+      "exit": 1,
+      "passed": 14,
+      "failures": [
+        "FAIL Standalone HTML works offline from file:// with embedded launcher assets Expected values to be strictly equal:"
+      ]
+    },
+    {
+      "suite": "manufacturing-execution",
+      "exit": 1,
+      "passed": 3,
+      "failures": [
+        "FAIL Launcher manufacturing group, embedded Figma logo, default bags route Expected values to be strictly equal:",
+        "FAIL 12 exact ordered top-level menus and 6 configuration children Expected values to be strictly deep-equal:",
+        "FAIL Configuration/reports expand and collapse; collapse sidebar and restore independently Expected values to be strictly equal:",
+        "FAIL Shared-table preparation uses separate contexts, existing engine unchanged Expected values to be strictly deep-equal:",
+        "FAIL Tablet/sidebar scroll/footer, Figma header geometry and zero JS errors Expected values to be strictly equal:"
+      ]
+    },
+    {
+      "suite": "launcher-drawer",
+      "exit": 0,
+      "passed": 6,
+      "failures": []
+    },
+    {
+      "suite": "bags-page",
+      "exit": 0,
+      "passed": 16,
+      "failures": []
+    },
+    {
+      "suite": "bag-nested-tabs",
+      "exit": 0,
+      "passed": 10,
+      "failures": []
+    },
+    {
+      "suite": "bag-toolbar",
+      "exit": 0,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "suite": "bag-fields",
+      "exit": 0,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "suite": "adaptive-width",
+      "exit": 0,
+      "passed": 9,
+      "failures": []
+    },
+    {
+      "suite": "master-table-playground",
+      "exit": 0,
+      "passed": 9,
+      "failures": []
+    },
+    {
+      "suite": "summary-row",
+      "exit": 0,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "suite": "shared-icons",
+      "exit": 0,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "suite": "shared-sidebar-v31-size",
+      "exit": 0,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "suite": "factory-monitor-2",
+      "exit": 0,
+      "passed": 8,
+      "failures": []
+    }
+  ],
+  "passed": 157,
+  "failed": 6,
+  "baselineFailuresMatch": true,
+  "baseline": [
+    {
+      "suite": "module-shell",
+      "exit": 1,
+      "passed": 14,
+      "failures": [
+        "FAIL Standalone HTML works offline from file:// with embedded launcher assets Expected values to be strictly equal:"
+      ]
+    },
+    {
+      "suite": "manufacturing-execution",
+      "exit": 1,
+      "passed": 3,
+      "failures": [
+        "FAIL Launcher manufacturing group, embedded Figma logo, default bags route Expected values to be strictly equal:",
+        "FAIL 12 exact ordered top-level menus and 6 configuration children Expected values to be strictly deep-equal:",
+        "FAIL Configuration/reports expand and collapse; collapse sidebar and restore independently Expected values to be strictly equal:",
+        "FAIL Shared-table preparation uses separate contexts, existing engine unchanged Expected values to be strictly deep-equal:",
+        "FAIL Tablet/sidebar scroll/footer, Figma header geometry and zero JS errors Expected values to be strictly equal:"
+      ]
+    }
+  ]
+}

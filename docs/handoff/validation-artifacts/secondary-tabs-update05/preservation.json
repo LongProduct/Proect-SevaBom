@@ -1,0 +1,12 @@
+{
+  "checkpoint": "/tmp/sevago-secondary-tabs05-20261207-085844/files",
+  "changedRuntimeSource": [
+    "src/shared-data-page.css"
+  ],
+  "changedTestSource": [
+    "tests/bag-nested-tabs.cjs"
+  ],
+  "primaryRulesUnchanged": true,
+  "secondaryItemAndStateRulesUnchanged": true,
+  "generatedHtmlIdentical": true
+}

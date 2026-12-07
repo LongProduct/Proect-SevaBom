@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-07T08:06:00.339Z",
+  "results": [
+    {
+      "name": "Primary becomes a Shared Primary Button with Plus, full label, 32px/padding6x12/brand color/hug width",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing create workflow is explicit and disabled; no export/create callback, records untouched after refresh/tabs/roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "Assignment export is byte-identical before/after for full list, search, Advanced Filter and Production Scope",
+      "status": "PASS"
+    },
+    {
+      "name": "General Export retains formats/scopes/columns, default filename and workbook; assignment entry mounts once and closes with ESC/outside",
+      "status": "PASS"
+    },
+    {
+      "name": "Viewer retains the previous assignment-export permission guard; general export stays independently available",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 1440/1024/768/390 preserves existing Header/Toolbar heights and no extra horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Other MES pages keep their Header actions/titles/rows unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

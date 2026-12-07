@@ -1,0 +1,11 @@
+{
+  "checkpoint": "/tmp/sevago-title-update02-20261207-083927/files",
+  "changedRuntimeSource": [
+    "src/shell.css"
+  ],
+  "changedTestSource": [
+    "tests/adaptive-width.cjs"
+  ],
+  "preExistingResultsPreserved": true,
+  "generatedHtmlIdentical": true
+}

@@ -14,10 +14,11 @@ Current launcher/icon contract: [App Launcher and Application Icons](APP_LAUNCHE
 | App Launcher / router | `SEVAGO_SHELL` | registerModule metadata, navigate, route/page config |
 | Shared Icon | `SEVAGO_ICON.create` | name, size, color, fill, weight, grade, opticalSize, className; [contract](ICON_SYSTEM.md) |
 | Sidebar | `SEVAGO_SHARED_SIDEBAR.create` | menu, active/expanded/collapsed state, onNavigate |
-| Page / title / tabs | `SEVAGO_UI.createDataPage` | title, tab keys/labels/callbacks, optional tabs |
+| Page Header | `SEVAGO_UI.createPageHeader` | title, optional Scope node and existing business button nodes; four variants |
+| Page / title / tabs | `SEVAGO_UI.createDataPage` | title, pageHeader, tab keys/labels/callbacks, optional tabs |
 | Data-module lifecycle | `SEVAGO_UI.defineDataModule` | pages, independent sources, selectRows callbacks |
 | Table host | `SEVAGO_UI.createTable` → `SEVAGO_GRID_HOST.create` | schema, source, config, toolbar, actions |
-| Toolbar | `SEVAGO_UI.mountToolbar` | tools/order/quick-filter bindings, feature visibility |
+| Toolbar | `SEVAGO_UI.mountToolbar` | canonical tools, Advanced Filter shortcut bindings, feature visibility |
 | Grouped Header band | `SEVAGO_UI.mountColumnGroups` | schema `group`; optional visibility |
 | Selection Bar | `SEVAGO_UI.mountSelection` + existing engine | copy label, selection label, actions |
 | Grid + Footer + Pagination | existing `SEVAGO_GRID.create` | existing instance options / public controller |
@@ -26,6 +27,15 @@ Current launcher/icon contract: [App Launcher and Application Icons](APP_LAUNCHE
 No new modal, pagination, checkbox, table engine or launcher is created by v1.0.
 All adapter-managed selectors/styles are shared or scoped to an isolated table Document.
 Bag compatibility class hooks/attributes remain available for existing tests/integrations.
+
+## Shared table spacing — Update 03
+
+Advanced Data Table's `.content` has 8px padding; `.toolbar` has margin `0 0 8px`.
+Both are owned by `src/grid.css` for iframe-hosted and legacy grid instances.
+`SEVAGO_GRID_HOST.create` inherits the engine's content spacing without overriding it.
+`SEVAGO_UI.mountToolbar` retains control order/gaps, 32px height and existing handlers.
+Header/Row/Cell metrics and all public APIs are unchanged. Adaptive/flex sizing fills
+the available width/height; no page-specific CSS is required.
 
 ## Add a data module using configuration
 
@@ -64,8 +74,7 @@ const definition = SEVAGO_UI.defineDataModule({
       defaultPinnedColumns: ['code'],
       defaultHiddenColumns: [],
       toolbar: {features: {group: true}},
-      primaryTitle: 'Xuất dữ liệu', primaryLabel: 'Xuất dữ liệu',
-      actions: {primary: api => exportRecords(api.getRows())},
+      export: {filename: 'SEVAGO_Danh_sach', sheetName: 'Danh sách'},
       selection: {copyLabel: 'Sao chép mã', actions: []}
     }
   }]
@@ -94,6 +103,9 @@ scope) stays in that module's custom lifecycle.
 returns `section`, `panel`, `primary`, `secondary`, `slot`, `setTabs`, `destroy`.
 
 - Tab item: `{key, label}`. Primary items are configured once on creation.
+- Shared Primary strip/items: 44px, item padding `10px 16px`, unchanged 14px/20px
+  typography and active/hover/keyboard behavior (Update 04). Secondary uses 48px
+  with 32px items and 8px container padding (Update 05); item gap/style stays unchanged. All sizing belongs to `shared-data-page.css`.
 - Tab options: `{items, label, attribute, onChange}`; `attribute` is an optional
   compatibility data attribute, not a new grid identifier.
 - `setTabs({primary, secondary, secondaryItems, secondaryGroup})` paints state only.
@@ -171,11 +183,10 @@ The root legacy page retains its own original behavior unchanged.
 ```js
 {
   label: 'Công cụ bảng',
-  // Omit order for the v1.0 default.
-  order: ['filter','sort','group','search','date','status','columns','more'],
+  // Canonical order is shared, not overridden per page (Update 06).
   features: {sort: true, group: true, columns: true, more: true},
   quickFilters: [{
-    key: 'status', options: [{key: 'open', label: 'Đang mở'}],
+    key: 'status', field: 'status', options: [{key: 'open', label: 'Đang mở'}],
     allLabel: 'Tất cả trạng thái',
     getValue: api => getStatusFromConfig(api.snapshot().config),
     onChange: (value, api) => applyStatusConfig(value, api),
@@ -196,7 +207,10 @@ there is no inferred business filter. The default native date control uses engin
 rewrite/disable grid algorithms or security guarantees. Permissions must be checked
 by business handlers; UI disable/hide is not backend authorization.
 
-Bag keeps its explicit legacy tool order. Missing Bag creation dates remain disabled
+Update 06 uses the same canonical order for Bag and other shared pages. Quick filters
+appear inside Advanced Filter, with Apply/Cancel semantics. A mapped `field` uses the
+existing Advanced condition editor when present, avoiding contradictory duplicate fields.
+Missing Bag creation dates remain disabled
 with their explanation; this task does not invent metadata or change demo records.
 
 ## Grouped Header adapter
@@ -558,13 +572,24 @@ retain already configured values. Reset/cancel do not touch applied data, produc
 scope, status tabs, sorting/grouping or Saved Views; Apply follows existing semantics.
 Detailed dimensions, responsive behavior and acceptance live in UI_SPECIFICATIONS.md.
 
+### Shared Data Layout content inset — Update 01
+
+The shared shell rule in `src/shell.css` sets `--sevago-main-content-padding: 0 8px 8px`
+for `.sm-content.sevago-data-content` and mixed-content hosts with a visible direct
+`.sevago-data-page` child. No page override is needed. Hidden mounted data pages do
+not change specialized layouts in the same host. Generic shell content retains its
+existing inset. Title/tabs/toolbar/grid APIs and internal spacing are unchanged;
+the existing adaptive grid fills the expanded content area.
+See [Master Layout](../standards/MASTER_LAYOUT.md#main-content-padding--global_shared-update-01-2026-12-07).
+
 ### Root-page title layout reuse
 
 The root Playground uses `sevago-master-layout` with the existing
 `sevago-data-content` / `sevago-data-page` composition. This opt-in aliases the
-existing Bag content/title rules without changing their values or other modules.
-Page titles still come exclusively from `createDataPage({title})`: 56px, zero H1
-margin, 20px/24px, inherited font/weight/color, centered vertically. Do not add
+shared content/title rules. Page titles come from `createDataPage({title})`; the
+shared Page Header also covers configuration-driven modules and MES. Updates 07/08/13:
+48px header container, 16px/24px semantic H1, zero title margin/padding, original
+font/weight/color, centered vertically with no flex shrink. Following visible tabs/table have no gap. Do not add
 page-specific title sizing or spacing overrides.
 
 ## Adaptive Multi-tag Cell — GLOBAL_SHARED, 2026-11-30
@@ -770,85 +795,52 @@ value when a summary cell truncates.
 
 ## Shared Multi-value Search — SEARCH-MULTI / 2026-12-01
 
-The existing `src/grid.js` search pipeline now accepts scalar input or a clipboard
-list. No page-specific matcher, clipboard engine or Search toolbar row is introduced.
-Single typed search remains contains/find/highlight with the same input and navigation.
+Superseded by Update 21 below. Original evidence: [report](../reports/MULTI_VALUE_SEARCH_REPORT.md).
 
-### Parsing and matching
+## Shared Table Search — Update 21, 2026-12-07
 
-The shared search label handles `paste` and reads `clipboardData.getData('text/plain')`
-before the browser's single-line input removes newlines. CR/LF, tab, comma and semicolon
-separate values; quoted CSV cells and doubled quotes are supported. Trim, remove empty
-values and case-insensitive duplicates while retaining first spelling/order. All
-values remain strings, including leading zeroes. A plain phrase is never split by
-ordinary spaces unless every token is an identifiable code pattern (leading-zero
-numeric code or letters/separators plus digits) or every token exists in the current
-identifier-column source. Typing a scalar phrase retains original search behavior.
+One search pipeline in `src/grid.js`, for typed text and value lists, inside the existing filter
+computation: scope / tab → filters → sort → **search** → pagination → groups. No page has its own matcher.
 
-Multiple values use OR. A Cell is one hit even if several values match; per-value
-Cell counts may therefore sum to more than the unique Cell count. Record count is
-unique stable IDs. Hidden columns remain outside the visible-column search scope;
-selected `searchField` remains authoritative. `searchable: false` excludes a field
-from the menu and matcher without changing column visibility.
+### Matching
 
-For multi-search, identifier columns use exact raw-string matching (array reference
-values are checked individually). Inference covers primaryKey, labels beginning with
-Mã/Code/ID/MO/PO, identifier-style keys and Barcode/QR/numbering types. Schema can set
-`identifier: true` or `searchMatch: 'exact'`; `searchMatch: 'contains'` explicitly
-opts out. Nonidentifier fields use contains. Single search remains contains even on
-identifier fields. Numeric formatting never converts a pasted identifier to Number.
+| Input | Rule |
+| --- | --- |
+| Typed text | Contains, case-insensitive; "Khớp chính xác" compares the whole value |
+| List | Exact in every searched column, OR between values. Person: employee ID, name or full label; arrays: each item; number / date: source or displayed form |
+| Codes | Always strings: `007`, `7` and `0070` differ |
+| Columns | `search.fields` of the page, also when hidden; without it, the visible columns. `searchable: false` excludes a field. The user can narrow to one field |
 
-One compiled Aho-Corasick matcher scans text for all values, including overlapping
-terms; exact identifier lookups use a Map. Hits/statistics are cached per source/query/
-search columns/filter/sort revision, not per pagination page. Data set/refresh and
-legacy detail-save paths invalidate the cache. This is an extension inside the
-existing shared search pipeline, not a second table engine.
+`identifier` / `searchMatch` only help to split a pasted line at spaces; they no longer relax list matching.
 
-### UI and state
+### Paste
 
-Two or more distinct values replace the input with `N giá trị` inside its existing
-320px-wide/32px-high search control. The chip opens the existing shared Popover:
-value list, found/not-found status, per-value Cell/record counts, search within the
-list, remove, multiline add and clear-all. Render the first 100 values with Xem thêm
-and a list filter; all values participate in matching regardless of rendered list
-rows. Removing down to one value restores ordinary input. Ctrl/Cmd+F focuses the chip
-in multi mode; Enter/Space opens its value manager. Single input shortcuts are unchanged.
+Newline, tab, comma and semicolon separate values; quoted Excel cells are supported. A line with spaces is
+split only when all parts are codes. Extra spaces, empty values and case-insensitive duplicates are dropped.
+Pasting appends to the list. A single pasted value is a normal search; pasting another one makes a list of
+both. In list mode, typed text is a draft until Enter, and Backspace in the empty input opens the list.
+Enter / Shift+Enter still visit matching Cells; typing still scrolls to the first match.
 
-Search Menu retains the column selector and adds `Lọc kết quả`, default false.
-Off: only highlight and navigate; ordinary rows remain visible. On: intersect ordinary
-filters with matching record IDs before pagination/group rendering. Clear removes
-search values/highlights only, preserving ordinary filters, sorts, groups and the
-search-filter option. Search values/option/metrics are transient instance state,
-not Saved View config. Row and column selections remain separate.
+### List
 
-Previous/Next/Enter traverses unique matching Cells over the entire filtered source,
-changes page, expands relevant groups and scrolls/focuses the hit. Footer remains
-matched-record count / source count; `#search-count` remains current Cell / Cell hits.
-Value totals are shown separately in the Popover, not added to the table footer.
+- A value is **matched** when it exists in the table data, even if a filter hides its records. "Xóa mã không khớp" therefore never removes a value that is only filtered out.
+- Deleting or replacing updates the table at once, without confirmation. Undo restores the list before the last deletion; adding values ends that undo step. Clear (×) and Escape are also undoable from Options → Tìm kiếm nhiều giá trị.
+- A list with one value stays exact.
 
-### API / source completeness
+### State and API
 
-`api.snapshot().search` exposes mode, values, filterResults, field, sourceComplete,
-matchedValues, unmatchedValues, unverifiedValues, matchedCells, matchedRecords and
-per-term `{value,cells,records}`. Compatibility `query` is scalar text or newline-joined
-values. `api.getRows()` retains existing semantics; `api.getSearchRows()` returns the
-matching subset of current ordinary-filtered rows across all loaded pagination pages.
-The two existing demo XLSX callbacks use this method only in multi mode; their single
-search/export scope and permissions are unchanged.
+Every change goes to page 1. Clearing keeps filters, sort, groups, columns and view. Search is not stored in Saved Views.
 
-`createTable(...,{search:{sourceComplete:false}})` must be used for a partial source.
-Unobserved terms report `unmatchedValues: null`, `unverifiedValues: N`, and UI “chưa
-xác minh”, never nonexistent. Reload context includes `search` metadata alongside
-legacy `query`. Current prototype sources are client-side complete sources; no current
-server pagination/search API exists. This update does not fetch unseen remote pages.
-A server integration must implement global source querying/loading, keep completeness
-false until the full authorized scope has been checked, and must not claim complete
-search or missing IDs from one cached page. Scope/access must restrict the source
-before search; search is not authorization.
+- `createTable(..., {search: {fields: ['code', 'worker'], sourceComplete: false}})`; both optional.
+- `api.setSearch(text | values, {match, field})` replaces the search.
+- `api.snapshot().search`: `mode`, `match`, `values`, `field`, `matchedValues`, `hiddenValues`, `unmatchedValues`, `unverifiedValues`, `matchedRecords`, `matchedCells`, `canUndo`, `terms`.
+- `api.getRows()` and `api.getSearchRows()` both return the searched records.
 
-Fresh browser results and machine timings: `tests/multi-value-search-results.json`.
-See [Search report](../reports/MULTI_VALUE_SEARCH_REPORT.md) and
-`tests/multi-value-search.cjs` for actual clipboard, pagination and partial-source cases.
+### Partial sources
+
+All current pages load their complete source. No Production API for multi-value search exists. A
+server-paged page must query the whole permitted source with the `search` object passed to its loader, and
+set `sourceComplete: false` until it does: unknown values then read "chưa xác minh" and cannot be deleted as unmatched.
 
 ## Shared Person Cell — PERSON-DISPLAY / 2026-12-02
 
@@ -920,3 +912,147 @@ name-only existing pages intentionally do not acquire fabricated employee IDs.
 Fresh acceptance: `tests/person-cell.cjs` / `tests/person-cell-results.json`.
 See [UI specification](../standards/UI_SPECIFICATIONS.md#person-cell-display--person-display--2026-12-02)
 and [feature checklist](../master-table/MASTER_TABLE_CHECKLIST.md#person-display--shared-person-cell--2026-12-02).
+
+## Compact Toolbar — Update 06
+
+`DEFAULT_TOOL_ORDER`: filter, sort, group, query-divider, search, columns, views,
+actions-divider, refresh, export, more. Shared adapter owns order and 32px controls/16px icons/
+8px gaps; native tooltips and ARIA labels are kept. Original search/filter/sort/group,
+columns, view persistence, export and reset handlers are reused. `toolbar.exportAction`
+and `exportTitle` still run a page-owned export directly from the Export button when the table
+has no `export` option; absent capability is not fabricated. More: rules/divider/reset-layout; independent Views: current
+and saved list/create/manage/reset default. Simple menus reuse engine popup lifecycle,
+260px/4px padding/32px items/6px radius; outside/Escape close and keyboard navigation.
+
+Additive controller presentation hooks: `configureToolbar`, `syncToolbar`,
+`openToolbarMenu`; `getDemoSettings`/`setDemoRole` only expose simulation for an instance
+configured `demoControls:true`. Normal business pages do not render Demo roles/states.
+Date/status shortcut originals remain engine-compatible endpoints in a hidden bank;
+visible Advanced Filter editors stage values until Apply. Original data/query engines
+and Saved View store/identity are unchanged. Refresh reflects the existing loader's
+busy/error/retry and last-updated status.
+
+## Shared Page Header — Updates 07/08
+
+```js
+const page = SEVAGO_UI.createDataPage({
+  section, title: 'Page Title',
+  pageHeader: {scopeSelector: optionalPageOwnedControl, actions: existingButtonNodes}
+});
+page.header.setScopeSelector(optionalControlOrNull);
+page.header.setActions(existingButtonNodes); // [] removes the optional slot
+```
+
+All four combinations of optional Scope/Actions use 48px border-box, padding 8px 0 (Update 13).
+H1 remains semantic, 16px/24px, original typography/color; Scope and shared `.primary`
+/ `.btn` controls are 32px, gaps 12px (title/scope) and 8px (actions). Header is a div,
+not the H1 itself. `createPageHeader` also supports standalone shared composition and
+returns `element`, `titleElement`, `setScopeSelector`, `setActions`, `addAction`,
+`removeAction`, `destroy`. Scope handlers/permissions/lifecycle belong to the page.
+Config-driven module pages accept `pageHeader` or a `{state,data}` factory.
+
+`createTable` automatically adopts its original configured primary/additional business
+buttons into its nearest owning shared page Header. It returns `primaryActionElement`:
+the same DOM button, with existing callback/disabled/ARIA guards. The controller keeps
+a reference across Documents. A unique page-prefixed DOM ID avoids collisions between
+mounted pages; `data-page-action="primary"` identifies its header role. No clone or
+second rendered button is created. Destroy restores the original node/id/document
+before Toolbar/host cleanup. No owner means existing standalone host behavior.
+Component's Demo Controls uses the same slot (Update 13). Selection/row actions stay in place.
+
+Toolbar (Update 13): `mountToolbar` renders `DEFAULT_TOOL_ORDER` in `.sevago-toolbar-left`
+(Filter … Search) and `.sevago-toolbar-end` (Columns … More, right aligned). Business buttons of
+a standalone table without a Page Header sit at the start of the right group.
+
+Bag reuses its existing `SEVAGO_BAG_SCOPE` trigger in the left slot, instead of Global
+Header. Factory2's specialized Global Header Scope stays unchanged. Existing Bag and
+Print exports move to right slot with identical XLSX handlers (Print Rejections: Toolbar Export since Update 16); Cân Bag moves with its
+existing disabled workflow guard, including the separate contextual action guard.
+No actions/scopes are invented on Returns or unimplemented pages. Four explicit UI
+demo variants live in Component → Layout Test; no business records are modified.
+
+## Shared Row Actions — Update 15
+
+```js
+SEVAGO_UI.createTable(slot, {
+  ...,
+  rowActions: {
+    maxPrimary: 1,            // 1 (default) or 2; used when a record has 3+ actions
+    // width: 46 | 76 | 108,  // optional; default follows items.length and maxPrimary
+    items: [
+      'open',                 // original Record Detail action; {id: 'open', visible: …} adds rules
+      {id: 'edit', label: 'Chỉnh sửa', icon: 'edit', priority: 1,
+       permission: ['editor', 'admin'],
+       visible: record => record.status !== 'done',
+       disabled: record => record.locked && 'Bản ghi đã khóa',
+       run: (record, api) => editRecord(record)},
+      {id: 'delete', label: 'Xóa', icon: 'trash', destructive: true, run: removeRecord}
+    ]
+  }
+});
+```
+
+- `priority`, `permission`, `visible`, `disabled` take a value or `(record, {role}) => value`.
+  Lower `priority` comes first; without it the configured order follows. A `permission` array
+  lists allowed roles. A `disabled` string is the reason shown in the tooltip. `role` is the
+  frontend role only; the backend must still authorize every action.
+- Rules are read again when the action runs. The same action cannot start twice on one record
+  while its promise is pending; a thrown error opens the shared dialog. A rule that throws hides
+  only its own action.
+- `icon` is a Shared Icon registry name. Without `rowActions` a table keeps the single
+  "Mở chi tiết" action, its 46px column and its existing callback.
+- A width with too few slots keeps every action reachable through More.
+- `api.setRowActions(config)` changes the configuration at runtime; `null` restores the page's.
+
+## Shared Table Export — Update 16
+
+```js
+SEVAGO_UI.createTable(slot, {
+  ...,
+  export: {                        // false: off; true: all defaults
+    permission: ['editor', 'admin'], // or ({role}) => boolean; enabled: boolean or function
+    formats: ['xlsx', 'csv'], scopes: ['filtered', 'selected', 'all'], columns: ['visible', 'all'],
+    defaults: {format: 'xlsx', scope: 'filtered', columns: 'visible'},
+    excludeColumns: ['cost'],      // never exported; or ({role}) => keys
+    allRows: () => authorizedRows, // default: the records loaded in this table
+    filename: 'SEVAGO_Danh_sach', sheetName: 'Danh sách', note: 'Shown in the popover'
+  }
+});
+```
+
+Omitted `export` keeps the earlier rule: on when `toolIds` is absent or contains `export`.
+`api.setExport(config)` changes it at runtime, `null` restores the page's. Values are the same raw
+values as copy. `permission` controls the interface only; a backend must authorize the data.
+Exports by template or business document stay page actions in the Page Header.
+
+## Column Filter — Updates 17 / 17.5
+
+No page configuration is needed. Column menu → Lọc theo [Tên cột] opens it; image, images, button
+and `filterable: false` columns open the Advanced Filter instead. The popover reads and writes
+`config.filters` / `filterGroups` / `logic`, so Saved Views, counts, pagination and Export follow.
+Programmatic filters may use `in` / `notin` with an array for every list type; `''` means empty,
+dates compare by day and numbers by value.
+
+## Shared Tag / Badge — Update 18
+
+Page renderers return `<span class="cell-chip [color]">text</span>` directly inside the cell. The
+shared class owns shrinking, ellipsis and padding; do not set `display`, width or a nested flex box on it.
+
+## Shared Loading — Update 19
+
+`SEVAGO_LOADING` (`src/shared-loading.js`) is the only table loading UI. The engine shows it for
+display state `loading`. Until a table is mounted, a page appends `SEVAGO_LOADING.create()` to its
+`.sevago-grid-slot` and removes it when ready; do not create page-specific loading text.
+
+A page with a slow first request can keep Toolbar, Column Header and Footer visible with the
+existing API: create the table with `data: []`, call `api.setDisplayState('loading')`, then
+`api.setData(rows)` and `api.setDisplayState('normal')`.
+
+## Shared Sidebar item sizing — Update 22
+
+The existing `SEVAGO_SHARED_SIDEBAR` component applies height/min/max40px, width100%
+and padding `0 8px` to every `button.nav-item`, including level1, level2 and the
+collapse/footer button, in expanded/collapsed and all interaction states. Border-box
+and flex centering prevent global button styles from inflating items. The navigation
+list keeps its existing6px horizontal insets; footer fills the Sidebar parent. Colors,
+typography, icons, radii and all navigation/permission/flyout/tooltip APIs stay unchanged.
