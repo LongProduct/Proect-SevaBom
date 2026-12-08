@@ -1,0 +1,29 @@
+PASS Canonical contiguous tool order; 32px controls, 16px Symbols, gap8/divider24/margin8; no toolbar quick/demo fields
+PASS More is a headerless shared menu: exact allowed actions, separator, 260px/4px/32px/6px; anchored without layout shift
+PASS Saved Views create uses original storage/config envelope and displays independent full view name
+PASS View management retains update, rename, duplicate and personal-default/reload behavior
+PASS Restore default view confirms dirty config and preserves personal views/source; delete retains original safeguards
+PASS Existing Sort/Group/Advanced Filter handlers drive active states and record results
+PASS Column configuration active state and layout-only reset preserve filter/sort/group/search/records
+PASS Generic export retains CSV/BOM/current filtered scope and full values
+PASS Demo role/display controls live in Component Demo Controls and remain reachable for Viewer
+PASS Refresh button reuses deduplicated loader, busy/error/retry logic and retains configuration/identity
+PASS Bag shortcuts move into Advanced Filter; missing date stays explicit; cancel/ESC does not apply
+PASS Bag Apply/Reset uses existing status callback and saved view restores the integrated shortcut
+node:internal/process/promises:332
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+    at download (/Users/longho04157/Documents/Project SEVA BOM/tests/shared-toolbar-v06.cjs:19:48)
+    at /Users/longho04157/Documents/Project SEVA BOM/tests/shared-toolbar-v06.cjs:33:259
+    at async test (/Users/longho04157/Documents/Project SEVA BOM/tests/shared-toolbar-v06.cjs:12:34)
+    at async /Users/longho04157/Documents/Project SEVA BOM/tests/shared-toolbar-v06.cjs:33:1 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0

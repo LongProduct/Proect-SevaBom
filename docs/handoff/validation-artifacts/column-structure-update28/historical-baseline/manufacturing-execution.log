@@ -1,0 +1,43 @@
+FAIL Launcher manufacturing group, embedded Figma logo, default bags route Expected values to be strictly equal:
+
+'84' !== '60'
+
+FAIL 12 exact ordered top-level menus and 6 configuration children Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'Danh sách bag',
+-   'Danh sách Cân Bag',
+-   'Quản lý từ chối In',
+-   'Quản lý đổi trả',
+-   'Quản lý yêu cầu cấp Solder',
+-   'Quản lý trạng thái máy móc',
+-   'Đá sổ',
+-   'Điều chuyển tạm',
+-   'Layout Nhà máy',
+-   'Cấu hình',
+-   'Cân MC',
+-   'Báo cáo'
+- ]
+
+PASS Every page has independent route/container and active state; remaining pages are placeholders
+FAIL Configuration/reports expand and collapse; collapse sidebar and restore independently Expected values to be strictly equal:
+
+'true' !== 'false'
+
+PASS Current module data, table identity, query, selection, and scroll fully preserved
+PASS Back/Forward, direct child route, page persistence and invalid-route fallback
+FAIL Shared-table preparation uses separate contexts, existing engine unchanged Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    default: 'bags',
++   pages: 19
+-   pages: 18
+  }
+
+FAIL Tablet/sidebar scroll/footer, Figma header geometry and zero JS errors The expression evaluated to a falsy value:
+
+  assert(await aside.locator('.ss-list').evaluate(x=>x.scrollHeight>x.clientHeight))
+

@@ -32,7 +32,7 @@ production scope, order validation, status transition rules, or API authorizatio
 | Global Header | 56px, existing 8px/12px padding and 12px gap |
 | Sidebar | Shared Sidebar V3.1: 214px, collapsed 56px; all shared `button.nav-item` 40px, fill parent width, padding `0 8px` (Update 22 supersedes the earlier level 1 44px / footer 56px). Legacy Sidebar unchanged. |
 | Shared Data Layout content | Shared padding `0 8px 8px` (top/right/bottom/left: 0/8/8/8), all viewport sizes; specialized layouts retain their existing insets |
-| Page Header / Title | 48px border-box, padding `8px 0` (Update 13); semantic H1 16px/24px, weight/color unchanged; Scope/Actions 32px; title–scope gap 12px / actions gap 8px (Updates 07/08) |
+| Page Header / Title | 48px border-box, padding `8px 0` (48px reconfirmed 2026-12-08); semantic H1 16px/24px, weight/color unchanged; Scope/Actions 32px; title–scope gap 12px / actions gap 8px (Updates 07/08) |
 | Primary Tabs | White, hug width, max-width 100%, 44px, top radii 8px, active underline (Update 04) |
 | Primary items | Hug, 10px/16px item padding, 44px height, 14px/20px, weight 500 |
 | Secondary Tabs | White, fill width, padding 8px on all sides, 48px total (Update 05) |
@@ -42,7 +42,7 @@ production scope, order validation, status transition rules, or API authorizatio
 | Search | Fixed 320px in the shared data-page adapter; never the flexible spacer |
 | Quick filters | Configured date/status shortcuts in Advanced Filter; original values/handlers retained |
 | Grid | 36px rows/leaf headers, 9px horizontal padding, existing grid lines |
-| Grouped column band | Optional 24px above unchanged leaf header; reads actual column geometry |
+| Column Header / UPDATE28 | Single36px; native Group23px + Leaf36px =59px; same Column Structure as Management and Saved Views; no external band |
 | Utility columns | Engine STT 46px; Actions 46 / 76 / 108px by page configuration, 46px by default (Update 15) |
 | Footer | 40px border-box, padding `8px 0 0`, full width; secondary text, counts left / pagination right at the table edges, controls 24px (Updates 12/14) |
 | Pagination | Fixed24×24px buttons, icons16px, gap4px; Page Size outer height24px and hug width (Update23); Footer40px / padding8px 0 0 unchanged |
@@ -192,7 +192,7 @@ if every visible column is fixed or capped, filling is mathematically impossible
 Configure a non-fixed fallback with sufficient headroom for pages requiring full fill.
 
 Actual data row/body height stays exactly 36px, leaf headers 36px and optional grouped
-band 24px. Content remains one line with ellipsis; full content wraps only in the
+native group row23px (multi-level total59px). Content remains one line with ellipsis; full content wraps only in the
 existing floating preview. Adaptive width never changes fonts, padding, badges,
 avatars, icons, row count, virtualization math or vertical density.
 
@@ -300,7 +300,7 @@ Fresh verification and before/after measurements:
 ## Page Title / H1 — GLOBAL_SHARED, Update 02, 2026-12-07
 
 Historical Update 02 milestone, superseded by Update 08: the Page Title used a fixed
-40px area and 16px text with 24px line-height. Current Header standard is 48px below.
+40px area and 16px text with 24px line-height. Current Header standard is56px in UPDATE29 below.
 `src/shell.css` owns one rule for `.me-workspace .me-page > h1` and
 `.sevago-module-host .sevago-data-page > h1`, covering MES, Master Table Demo and
 configuration-driven modules. `flex: none`, zero margin/padding and `display: flex;
@@ -376,12 +376,12 @@ Toolbar begins after only the existing 8px Table Content inset, with no extra ma
 
 ## Shared Page Header — Updates 07/08/13, 2026-12-07
 
-Update 13 replaces the 56px / `12px 0` of Update 08: all four variants use
+Update29 supersedes Update13: all four variants use
 48px, padding `8px 0`, border-box, fill width. The semantic H1 is a separate 16px/24px
 heading, zero margin/padding, original Inter/600/color. Optional Scope (gap 12px) and
 business controls (gap 8px) are 32px and vertically centered. Optional slots are absent
 when unconfigured. Long titles truncate with their full native title; controls remain
-on one line, with labelled icon actions on narrow screens, without wrapping the header.
+on one line. Update29 moves lower-priority actions to Overflow on narrow screens, without wrapping the header.
 
 `createDataPage({pageHeader:{scopeSelector,actions}})` exposes `layout.header` with
 `setScopeSelector`, `setActions`, `addAction`, `removeAction`. Custom pages own callbacks,
@@ -413,3 +413,38 @@ Sidebar width214/56, colors, typography, 20px icons, gaps, existing item/footer 
 focus/hover/active styles, tooltips, flyouts, permissions and routing are retained.
 Flyout buttons are a separate surface without `.nav-item` and retain their styling.
 [Fresh measurements and regression](../reports/SIDEBAR_NAVIGATION_UPDATE_22_20261207.md).
+
+
+## HOTFIX27.1 / UPDATE28 — Column Header structure
+
+The external24px group band is superseded by native Header rows. Single-level Header
+is36px; with any visible genuine group it is23+36=59px, at most2 levels. Ungrouped
+fields/utilities use rowspan2; grouped Header width/colspan derive only from visible
+child tracks. Both levels are sticky; Data Row remains36px. No other Layout padding,
+Header/Sidebar/Title/Tabs/Toolbar/Footer geometry is changed.
+
+Column Management reads the same `config.columnStructure` and `config.columns`.
+Ordinary tables remain Flat. Grouping requires explicit Page defaults or a user View
+operation; Cell Types classification never creates groups. Groups/columns can move
+without rebuilding the table; Saved Views and Reset preserve Page protections.
+[Current contract](../components/SHARED_COMPONENTS.md#hotfix-271--update-28--one-column-structure-2026-12-08).
+
+
+## UPDATE29 — Current Page Header Action Contract
+
+This supersedes the Header geometry/actions in Updates07/08/13. Shared Header48px
+border-box, padding8px 0; semantic H1 font16px/24px; existing family/weight/color.
+Scope and actions32px, title/scope gap12px. Buttons hug content, padding6px12px,
+icons16px Rounded, action gap8px; Overflow32×32.
+
+0 actions: no group;1: direct;2: Secondary→Primary;3+: max2 direct then Overflow.
+At most one Primary; caller-configured priority determines the direct Secondary and
+menu order. Responsive allocation moves Secondary first; Primary remains when it
+fits. Extreme narrow layouts can move all actions to Overflow, retaining usable
+Title/Scope. No wrapping, overlap or layout shift. Overflow is last and never empty.
+
+Business buttons stay in Page Header; Table tools, selection and row actions remain
+in place. Same Button DOM/callback/permission/disabled state; Shared Bottom End
+Popover,4px gap, Shift/Flip/internal scroll and outside/Escape/keyboard cleanup.
+Component Layout Test provides0/1/2/3/5/Responsive cases.
+[API and detailed shared contract](../components/SHARED_COMPONENTS.md#update29--shared-page-header-action-system-2026-12-08).

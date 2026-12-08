@@ -62,9 +62,9 @@
   {
     "id": "FN-COLPANEL",
     "group": "Master Table / Column",
-    "name": "Column Management",
-    "description": "Mở Cột / reorder bằng handle trong panel / pin / reset.",
-    "rule": "Handle chỉ dùng trong panel, không thêm handle vào header.",
+    "name": "Column Management V2",
+    "description": "Mở Cột / Eye/More / tree group / kéo cột hoặc cả nhóm / pin/width/fit/reset / Saved Views.",
+    "rule": "280px; rows36; controls28; More222; Create/Rename/Ungroup/Add/Move/Remove; same Column Structure; query/filter/sort/row-group/selection giữ nguyên.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -82,9 +82,9 @@
   {
     "id": "FN-GROUPHEADER",
     "group": "Master Table / Core",
-    "name": "Grouped Header",
-    "description": "Quan sát band / resize và pin cột / cuộn ngang.",
-    "rule": "Band 24px, leaf 36px; labels/segments theo live column geometry.",
+    "name": "Native Multi-level Header",
+    "description": "Tạo/đổi nhóm tại Quản lý cột / resize/pin/visibility/scroll.",
+    "rule": "Single36; Group23 + Leaf36 =59px; native rowspan/colspan; same Column Structure, no external band.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -884,7 +884,7 @@
     "group": "Layout & Shell",
     "name": "Main Content / H1",
     "description": "Container và title dùng shared layout hiện tại.",
-    "rule": "padding 0 8px 8px; Page Header 48px, padding 8px 0; semantic H1 font16/24, margin0, weight600; optional scope/actions32.",
+    "rule": "padding 0 8px 8px; Page Header48px, padding8px 0; semantic H1 font16/24, margin0, weight600; optional scope/actions32.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -912,6 +912,26 @@
   {
     "id": "SHELL-11",
     "group": "Layout & Shell",
+    "name": "Page Header Action System / UPDATE29",
+    "description": "0/1/2/3/5/Responsive demos, original business Button nodes.",
+    "rule": "Header48/Title16/buttons32/hug/padding6x12/icons16/gap8; max2 direct/one Primary; Secondary→Primary→Overflow; Bottom End4px; permission/disabled retained.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-12",
+    "group": "Layout & Shell",
+    "name": "Toolbar Floating Popover / HOTFIX27.2",
+    "description": "Filter/Sort/Row Group/Columns/Saved Views/More dùng chung floating Portal.",
+    "rule": "Bottom Start;4px offset; live trigger; Shift/Flip; available-height scroll; Columns280px; active/toggle/outside/Escape; no backdrop/layout shift.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SHELL-13",
+    "group": "Layout & Shell",
     "name": "Toolbar order / compact",
     "description": "Giữ controls, labels, search, More; Demo Controls nằm ở Page Header Action Slot.",
     "rule": "32px controls; Material Symbols Rounded16px FILL0/wght400/GRAD0/opsz20/currentColor; gap8; trái: Filter/Sort/Group/divider/Search; phải, sát mép Table: Columns/Views/divider/Refresh/Export/More; search320px; không ép search fill toàn toolbar.",
@@ -920,7 +940,7 @@
     "source": "src/modules/playground-page.js"
   },
   {
-    "id": "SHELL-12",
+    "id": "SHELL-14",
     "group": "Layout & Shell",
     "name": "Record Count / Footer",
     "description": "Count theo filtered source; range count chỉ khi có range.",
@@ -930,7 +950,7 @@
     "source": "src/modules/playground-page.js"
   },
   {
-    "id": "SHELL-13",
+    "id": "SHELL-15",
     "group": "Layout & Shell",
     "name": "Mounted instance / two handoff tabs",
     "description": "Chuyển Layout Demo ↔ Feature Checklist rồi quay lại.",
@@ -942,6 +962,16 @@
   {
     "id": "COL-01",
     "group": "Column / schema protection",
+    "name": "Column Management V2 / UPDATE27–28",
+    "description": "Mở Quản lý cột trên Toolbar; cùng Column State, không dựng lại bảng.",
+    "rule": "280px; Search32; rows36; list4; controls28; gap8; indent16; Rounded16; More222. Real Column Structure/Create/Rename/Ungroup/Add/Move/Remove; Single36 or native23+36=59; query/filter/sort/row-group/selection/Saved Views giữ nguyên.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/grid.js"
+  },
+  {
+    "id": "COL-02",
+    "group": "Column / schema protection",
     "name": "Fixed / widthLocked",
     "description": "Cột fixed hoặc user locked không nhận auto growth.",
     "rule": "Fixed constraints và maxWidth thắng adaptive fill; không ghi computed width vào config.",
@@ -950,7 +980,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-02",
+    "id": "COL-03",
     "group": "Column / schema protection",
     "name": "Flex Grow / fallback",
     "description": "Phân bổ phần dư theo baseWidth × grow.",
@@ -960,7 +990,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-03",
+    "id": "COL-04",
     "group": "Column / schema protection",
     "name": "Min / Max width",
     "description": "Tôn trọng schema bounds và user width.",
@@ -970,7 +1000,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-04",
+    "id": "COL-05",
     "group": "Column / schema protection",
     "name": "Required / hideable:false",
     "description": "Không cho ẩn required columns.",
@@ -980,7 +1010,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-05",
+    "id": "COL-06",
     "group": "Column / schema protection",
     "name": "reorderable:false",
     "description": "Không di chuyển locked columns.",
@@ -990,7 +1020,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-06",
+    "id": "COL-07",
     "group": "Column / schema protection",
     "name": "Suspended pin on narrow viewport",
     "description": "Tạm cho cột ghim cuộn khi tổng ghim vượt budget.",
@@ -1000,17 +1030,17 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-07",
+    "id": "COL-08",
     "group": "Column / schema protection",
     "name": "Header dropdown hit area",
-    "description": "Hover/focus hiển thị menu button không layout shift.",
+    "description": "Hover/focus hiển thị menu button ở cuối cụm icon; không đổi độ rộng cột (HOTFIX 28.1).",
     "rule": "Dropdown không chọn cột/reorder/resize; anchor đúng header, clamp viewport.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
   },
   {
-    "id": "COL-08",
+    "id": "COL-09",
     "group": "Column / schema protection",
     "name": "Click vs Drag 5px",
     "description": "Phân biệt pointer click, drag reorder và resize.",
@@ -1020,7 +1050,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-09",
+    "id": "COL-10",
     "group": "Column / schema protection",
     "name": "Reorder drag preview / drop indicator",
     "description": "Nguồn highlight; preview và line xanh xuyên body.",
@@ -1030,7 +1060,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-10",
+    "id": "COL-11",
     "group": "Column / schema protection",
     "name": "Hidden selected IDs",
     "description": "Ẩn cột đang được chọn rồi show lại.",
@@ -1040,11 +1070,11 @@
     "source": "src/grid.js"
   },
   {
-    "id": "COL-11",
+    "id": "COL-12",
     "group": "Column / schema protection",
     "name": "Header sort priority / filter dot",
     "description": "Hiển thị trạng thái sort/filter tương ứng config.",
-    "rule": "Không chiếm chỗ icon datatype hoặc đẩy title; priority index khi multisort.",
+    "rule": "Pin → Filter → Sort → Dropdown cùng một hàng flex, gap 4px, căn giữa Header 36px / 59px (HOTFIX 28.1); priority index khi multisort.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/grid.js"
@@ -2660,6 +2690,66 @@
     "source": "src/modules/playground-page.js"
   },
   {
+    "id": "SC-layout-header-0",
+    "group": "Playground / layout",
+    "name": "Actions · 0",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-header-1",
+    "group": "Playground / layout",
+    "name": "Actions · 1",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-header-2",
+    "group": "Playground / layout",
+    "name": "Actions · 2",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-header-3",
+    "group": "Playground / layout",
+    "name": "Actions · 3",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-header-5",
+    "group": "Playground / layout",
+    "name": "Actions · 5",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
+    "id": "SC-layout-header-responsive",
+    "group": "Playground / layout",
+    "name": "Actions · Responsive",
+    "description": "Scenario hiện có trong layout.",
+    "rule": "Chuyển bằng Primary/Secondary Tabs hoặc Demo Controls; dùng shared table hiện tại, fixture/state riêng; scenario có thể chủ động reset config/transient theo source.",
+    "implementation": "EXISTING",
+    "notes": "",
+    "source": "src/modules/playground-page.js"
+  },
+  {
     "id": "SC-stress-60",
     "group": "Playground / stress",
     "name": "60 bản ghi",
@@ -2730,7 +2820,7 @@
     "source": "src/modules/playground-page.js"
   },
   {
-    "id": "GAP-274",
+    "id": "GAP-283",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Percentage Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2740,7 +2830,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-275",
+    "id": "GAP-284",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Time Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2750,7 +2840,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-276",
+    "id": "GAP-285",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Duration Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2760,7 +2850,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-277",
+    "id": "GAP-286",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Multiple Users Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2770,7 +2860,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-278",
+    "id": "GAP-287",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Icon Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2780,7 +2870,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-279",
+    "id": "GAP-288",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Hierarchy Cell",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2790,7 +2880,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-280",
+    "id": "GAP-289",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Server global Search / Pagination",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",
@@ -2800,7 +2890,7 @@
     "source": "src/grid.js"
   },
   {
-    "id": "GAP-281",
+    "id": "GAP-290",
     "group": "Chưa triển khai / Chưa xác minh",
     "name": "Physical barcode scan",
     "description": "Ghi nhận riêng để Dev/BA/QC quyết định phạm vi tiếp theo.",

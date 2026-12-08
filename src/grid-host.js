@@ -15,6 +15,6 @@ window.SEVAGO_GRID_HOST=Object.freeze({async create(container,options){
  const release=()=>iframe.contentWindow?.dispatchEvent(new iframe.contentWindow.Event('pointerup'));
  window.addEventListener('pointerup',release,{capture:true,signal:bridge.signal});
  window.addEventListener('blur',release,{signal:bridge.signal});
- document.addEventListener('pointerdown',e=>{if(e.target!==iframe)api.dismissTransient();},{capture:true,signal:bridge.signal});
+ document.addEventListener('pointerdown',e=>{if(e.target!==iframe&&!api.ownsTransientTarget?.(e.target))api.dismissTransient();},{capture:true,signal:bridge.signal});
  return Object.freeze({iframe,api,destroy(){SEVAGO_IMAGE_PREVIEW.closeForDocument(doc);SEVAGO_BARCODE_PREVIEW.closeForDocument(doc);bridge.abort();api.suspend();iframe.remove();}});
 }});

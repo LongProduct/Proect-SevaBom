@@ -1,0 +1,584 @@
+# @ID|nhóm|tên|priority|scenario|source
+# d mô tả · n anatomy · m đo (nhãn=t:|a: selector) · s state (nhãn=selector[:hover|:focus]) · v variants · r quy tắc · a nghiệm thu · x thao tác demo · g giới hạn
+# Danh sách ngăn bằng " ;; ". t: = trong bảng (iframe), a: = trong ứng dụng.
+
+@A-01|A. Master Layout & Header|Master Layout|P0|cells/all|src/shell.css, src/shared-data-page.css
+d Khung chung của mọi trang dữ liệu: Global Header phía trên, Sidebar bên trái, vùng nội dung bên phải.
+n Global Header → Sidebar → Main Content → Page Header → Primary Tabs → Secondary Tabs → Table Panel
+m Global Header=a:.app-header ;; Sidebar=a:.workspace .sevago-shared-sidebar ;; Main Content=a:.workspace main ;; Table Panel=a:.sevago-data-panel ;; Vùng bảng=t:.content
+v Có / không Primary Tabs ;; Có / không Secondary Tabs ;; Sidebar mở rộng / thu gọn
+r Main Content có padding 0 8px 8px ở mọi viewport ;; Trang không cuộn; chỉ thân bảng và danh sách menu cuộn bên trong ;; Đổi chiều rộng Sidebar thì bảng tự tính lại cột, không tải lại dữ liệu
+a Không có thanh cuộn ngang toàn trang ở 1440 / 1024 / 768px ;; Khoảng cách giữa các vùng đúng số đo ;; Thu gọn Sidebar, bảng lấp đầy phần trống
+x spot a:.workspace main
+
+@A-02|A. Master Layout & Header|Global Header|P0|cells/all|src/shared-header.js
+d Thanh đầu ứng dụng, giữ nguyên khi đổi trang hoặc đổi ứng dụng.
+n Nút App Launcher → Logo ứng dụng → Tên ứng dụng → Thông báo → Vạch ngăn → Tài khoản
+m Header=a:.app-header ;; Nút App Launcher=a:#apps ;; Logo=a:.app-header .app-logo ;; Tên ứng dụng=a:.app-header>strong ;; Thông báo=a:#notifications ;; Tài khoản=a:#user
+s App Launcher · Default=a:#apps ;; App Launcher · Hover=a:#apps:hover ;; App Launcher · Focus=a:#apps:focus
+r Header cố định, không cuộn theo nội dung ;; Đổi ứng dụng chỉ thay Logo và Tên
+a Cao 56px ở mọi viewport ;; Logo và Tên đổi đúng theo ứng dụng ;; Tab bàn phím đi qua đủ các nút
+x spot a:.app-header
+
+@A-03|A. Master Layout & Header|Logo và Module Icon|P0|cells/all|src/application-icons.js
+d Icon nhận diện ứng dụng, dùng chung một asset cho Header và App Launcher.
+n Khung icon → Nền ứng dụng → Ký hiệu
+m Icon trên Header=a:.app-header .sevago-app-icon ;; Icon trong Launcher=a:.sl-app .sevago-app-icon
+v Header 32px ;; App Launcher 60px
+r Một registry icon duy nhất; không tạo bản sao cho từng trang ;; Ứng dụng chưa có icon riêng dùng asset gốc
+a Icon Header và Launcher của cùng ứng dụng giống nhau ;; Không méo tỉ lệ
+x click a:#apps
+
+@A-04|A. Master Layout & Header|Module Title|P0|cells/all|src/shared-header.js
+d Tên ứng dụng đang mở.
+n Text
+m Title=a:.app-header>strong
+r Một dòng, rút gọn bằng … khi thiếu chỗ ;; Đọc từ khai báo ứng dụng, không gõ cứng ở trang
+a Đổi ứng dụng thì tên đổi theo ;; Viewport hẹp không đẩy các nút bên phải ra ngoài
+x spot a:.app-header>strong
+
+@A-05|A. Master Layout & Header|Notification|P1|cells/all|src/shell.js, src/modules/playground-page.js
+d Nút thông báo với chấm số lượng.
+n Nút → Icon chuông → Badge số
+m Nút=a:#notifications ;; Badge=a:#notifications>span
+s Default=a:#notifications ;; Hover=a:#notifications:hover
+r Trong Module Component, bấm chuông mở hộp thoại "Môi trường Demo"
+a Nút bấm được bằng chuột và bàn phím ;; Badge không làm đổi chiều cao Header
+g PARTIAL: giao diện có sẵn, chưa có dịch vụ thông báo hoặc danh sách thật.
+x click a:#notifications
+
+@A-06|A. Master Layout & Header|User Avatar, Account và Role|P0|cells/all|src/shared-header.js
+d Avatar, tên tài khoản và vai trò của người đang dùng.
+n Avatar → Tên tài khoản → Vai trò → Mũi tên
+m Khối tài khoản=a:#user ;; Avatar=a:#user img
+s Default=a:#user ;; Hover=a:#user:hover
+r Vai trò chỉ là thông tin hiển thị; quyền thật phải do backend kiểm tra ;; Viewport hẹp: khối thu nhỏ, không xuống dòng
+a Tên dài rút gọn bằng … ;; Không che Title ở viewport nhỏ
+g PARTIAL: chưa có menu tài khoản hoặc đăng xuất; vai trò Demo đổi trong Demo Controls.
+x spot a:#user
+
+@A-07|A. Master Layout & Header|Page Header|P0|layout/header-all|src/shared-data-page.js, src/shared-data-page.css
+d Hàng đầu của trang: tiêu đề, phạm vi dữ liệu và nút nghiệp vụ.
+n Bên trái: Page Title → Scope (nếu có) ;; Bên phải: Action Group (nếu có)
+m Page Header=a:.sevago-page-header ;; Khối trái=a:.sevago-page-header-left ;; Action Group=a:.sevago-page-actions
+v Chỉ Title ;; Title + Actions ;; Title + Scope ;; Title + Scope + Actions
+r Cao 48px, padding 8px 0 ;; Mọi control cao 32px, căn giữa dọc ;; Nút nghiệp vụ đặt ở đây; công cụ bảng đặt ở Toolbar
+a Đủ 4 biến thể, chiều cao không đổi ;; Không xuống dòng ở 390px
+x spot a:.sevago-page-header
+
+@A-08|A. Master Layout & Header|Page Title|P0|layout/header-title|src/shared-data-page.css
+d Tiêu đề trang, là thẻ H1 duy nhất của trang.
+n H1
+m H1=a:.sevago-page-title
+r Một dòng, rút gọn bằng …; tên đầy đủ trong tooltip
+a Có đúng một H1 ;; Cỡ chữ 16px, không có margin
+x spot a:.sevago-page-title
+
+@A-09|A. Master Layout & Header|Page Scope|P1|layout/header-scope|src/shared-data-page.js
+d Vị trí cho bộ chọn phạm vi dữ liệu của trang, ngay sau tiêu đề.
+n Khe Scope → Control do trang cung cấp
+m Khe Scope=a:.sevago-page-scope ;; Control=a:.sevago-page-scope select
+r Control cao 32px, rộng tối đa 360px ;; Trang tự xử lý dữ liệu khi đổi phạm vi; Shared Header không biết nghiệp vụ
+a Không có Scope thì không để lại khoảng trống ;; Tên dài rút gọn, không đẩy Action Group
+x spot a:.sevago-page-scope
+
+@A-10|A. Master Layout & Header|Business Action Group|P0|layout/header-5|src/shared-page-actions.js
+d Nhóm nút nghiệp vụ ở góc phải Page Header (UPDATE 29).
+n Secondary → Primary → Overflow (…)
+m Nhóm=a:.sevago-page-actions ;; Secondary=a:.sevago-page-actions>.btn ;; Primary=a:.sevago-page-actions>.primary ;; Overflow=a:.sevago-page-action-overflow ;; Icon=a:.sevago-page-actions>.primary .sevago-icon
+s Primary · Default=a:.sevago-page-actions>.primary ;; Primary · Hover=a:.sevago-page-actions>.primary:hover ;; Secondary · Default=a:.sevago-page-actions>.btn ;; Secondary · Hover=a:.sevago-page-actions>.btn:hover
+v 0 Action: không có nhóm ;; 1: hiện trực tiếp ;; 2: Secondary → Primary ;; Từ 3: Secondary → Primary → Overflow ;; Responsive
+r Tối đa 2 nút trực tiếp và 1 Primary ;; Thứ tự theo priority của Page ;; Thiếu chỗ: Secondary vào Overflow trước ;; Rất hẹp: Primary cũng vào Overflow ;; Nút gốc giữ nguyên callback, quyền và disabled
+a Đúng thứ tự với 0 / 1 / 2 / 3 / 5 Action ;; Overflow luôn ngoài cùng bên phải ;; Callback chạy đúng một lần ;; Không xuống dòng
+x spot a:.sevago-page-actions
+
+@A-11|A. Master Layout & Header|Action Overflow Menu|P1|layout/header-5|src/shared-page-actions.js, src/shared-floating-popover.js
+d Menu chứa các Action không hiện trực tiếp.
+n Nút (…) → Popover → Danh sách Action
+m Menu=a:.sevago-page-action-menu ;; Dòng Action=a:.sevago-page-action-menu .popover-content>button
+s Dòng · Default=a:.sevago-page-action-menu .popover-content>button ;; Dòng · Hover=a:.sevago-page-action-menu .popover-content>button:hover
+r Mở Bottom End, cách nút 4px ;; Đóng bằng ESC, bấm ngoài, bấm lại nút hoặc bấm vào bảng ;; Hết Action ẩn thì nút (…) biến mất
+a Không che nút (…) ;; Không tràn viewport ;; Điều hướng được bằng phím mũi tên
+x click a:.sevago-page-action-overflow
+
+@A-12|A. Master Layout & Header|Primary Tabs|P0|cells/all|src/shared-data-page.js, src/shared-data-page.css
+d Nhóm dữ liệu cấp 1 của trang.
+n Thanh tab → Tab → Gạch chân active
+m Thanh tab=a:.sevago-primary-tabs ;; Tab=a:.sevago-primary-tabs button
+s Default=a:.sevago-primary-tabs button:not(.active) ;; Hover=a:.sevago-primary-tabs button:not(.active):hover ;; Active=a:.sevago-primary-tabs button.active ;; Focus=a:.sevago-primary-tabs button.active:focus
+r Rộng theo nội dung, cuộn ngang khi thiếu chỗ ;; Phím ← → Home End chuyển tab ;; Đổi tab dùng lại cùng một bảng
+a Cao 44px ;; Chỉ một tab active ;; Dùng được bằng bàn phím
+x spot a:.sevago-primary-tabs
+
+@A-13|A. Master Layout & Header|Secondary Tabs|P1|features/columns|src/shared-data-page.js, src/shared-data-page.css
+d Trạng thái con của Primary Tab.
+n Container → Tab dạng pill
+m Container=a:.sevago-secondary-tabs ;; Tab=a:.sevago-secondary-tabs button
+s Default=a:.sevago-secondary-tabs button:not(.active) ;; Hover=a:.sevago-secondary-tabs button:not(.active):hover ;; Active=a:.sevago-secondary-tabs button.active
+r Chỉ hiện khi Primary Tab có trạng thái con ;; Danh sách dài cuộn ngang, không xuống dòng
+a Container 48px, tab 32px ;; Không có trạng thái con thì không để lại khoảng trống
+x spot a:.sevago-secondary-tabs
+
+@B-01|B. Application Menu & List Menu|App Launcher|P0|cells/all|src/shell.js, src/shell.css
+d Drawer chuyển ứng dụng, mở từ nút 9 chấm trên Header.
+n Tiêu đề và nút đóng → Ô tìm kiếm → Nhóm ứng dụng (cuộn) → Chân Drawer
+m Drawer=a:.sevago-launcher ;; Phần đầu=a:.sl-head ;; Danh sách=a:.sl-list ;; Lưới ứng dụng=a:.sl-app-grid ;; Chân Drawer=a:.sl-footer
+v Đang mở ;; Đang tìm kiếm ;; Không có kết quả
+r Nền tối phủ toàn trang, khóa cuộn phía sau ;; Đóng bằng ESC, nút X hoặc bấm ngoài ;; Trạng thái trang đang mở được giữ khi quay lại
+a Lưới 4 cột ;; Focus vào ô tìm kiếm khi mở ;; Đóng xong focus về nút 9 chấm
+x click a:#apps
+
+@B-02|B. Application Menu & List Menu|Application Tile|P0|cells/all|src/shell.css, src/application-icons.js
+d Một ứng dụng trong Launcher (UPDATE 24).
+n Icon 60px → Tên (tối đa 2 dòng)
+m Tile=a:.sl-app ;; Icon=a:.sl-app .sevago-app-icon
+s Default=a:.sl-app ;; Hover=a:.sl-app:hover ;; Focus=a:.sl-app:focus
+r Chỉ hiện Icon và Tên; mô tả nằm trong tooltip và vẫn tìm được ;; Ứng dụng chưa triển khai mở trang "Chưa triển khai"
+a Tên dài cắt ở dòng 2 bằng … ;; Tooltip có đủ tên, mô tả và trạng thái
+x click a:#apps ;; spot a:.sl-app
+
+@B-03|B. Application Menu & List Menu|Launcher Search|P1|cells/all|src/shell.js
+d Tìm ứng dụng theo tên hoặc mô tả.
+n Icon → Input
+m Khung tìm kiếm=a:.sl-search ;; Input=a:.sevago-launcher input
+r Không phân biệt dấu và hoa thường ;; Nhóm không có kết quả bị ẩn
+a Gõ "cham cong" ra Sevago Attendance ;; Xóa từ khóa thì hiện lại đủ ứng dụng
+x click a:#apps ;; type a:.sevago-launcher input=cham cong
+
+@B-04|B. Application Menu & List Menu|Sidebar Navigation|P0|cells/all|src/shared-sidebar.js
+d Menu trang của ứng dụng (Shared Sidebar V3.1).
+n Danh sách menu (cuộn) → Nút Ẩn điều hướng (cố định đáy)
+m Sidebar=a:#hf-sidebar .sevago-shared-sidebar ;; Danh sách=a:#hf-sidebar .ss-list ;; Nút thu gọn=a:#hf-sidebar .collapse
+v Mở rộng 214px ;; Thu gọn 56px ;; Đang tải quyền ;; Không có mục khả dụng
+r Mục không có quyền không hiện ;; Danh sách dài cuộn bên trong, thanh cuộn chỉ hiện khi hover ;; Trạng thái mở, cuộn và active giữ theo từng ứng dụng
+a Chiều rộng đúng 214 / 56px ;; Nút thu gọn luôn thấy khi menu dài ;; Cuộn không làm cuộn trang
+x sidebar
+
+@B-05|B. Application Menu & List Menu|Menu Item|P0|cells/all|src/shared-sidebar.js
+d Một dòng menu cấp 1.
+n Icon 20px → Label → Mũi tên (menu cha)
+m Menu cấp 1=a:#hf-sidebar .nav-item ;; Icon=a:#hf-sidebar .ss-icon ;; Label=a:#hf-sidebar .ss-label
+s Default=a:#hf-sidebar .ss-list>.nav-item:not(.selected):not(.ss-parent-active) ;; Hover=a:#hf-sidebar .ss-list>.nav-item:not(.selected):not(.ss-parent-active):hover ;; Selected=a:#hf-sidebar .nav-item.selected ;; Focus=a:#hf-sidebar .ss-list>.nav-item:focus
+r Mọi trạng thái cao 40px (UPDATE 22) ;; Selected có vạch xanh bên trái và aria-current ;; Label dài rút gọn, tooltip chỉ hiện khi bị cắt
+a Đổi trạng thái không dịch chữ hoặc icon ;; Chỉ một mục selected
+x sidebar ;; spot a:#hf-sidebar .nav-item.selected
+
+@B-06|B. Application Menu & List Menu|Menu cha / Menu con|P0|cells/all|src/shared-sidebar.js
+d Menu 2 cấp, mở và đóng tại chỗ.
+n Menu cha → Mũi tên xoay → Nhóm menu con có đường dẫn dọc
+m Menu cha=a:#hf-sidebar [data-sidebar-group] ;; Nhóm con=a:#hf-sidebar .ss-children ;; Menu con=a:#hf-sidebar .ss-child
+s Cha đang chứa trang active=a:#hf-sidebar .ss-parent-active ;; Con · Default=a:#hf-sidebar .ss-child:not(.selected) ;; Con · Hover=a:#hf-sidebar .ss-child:not(.selected):hover
+r Tối đa 2 cấp ;; Bấm cha chỉ mở hoặc đóng, không chuyển trang ;; Trang con active thì cha tự mở ;; Cha không còn con được phép thì ẩn
+a Menu con 40px, chữ 13px ;; aria-expanded đúng ;; Bấm con chuyển trang đúng một lần
+x sidebar child
+
+@B-07|B. Application Menu & List Menu|Sidebar thu gọn và Flyout|P1|cells/all|src/shared-sidebar.js
+d Khi thu gọn, menu cha mở danh sách con thành bảng nổi bên cạnh.
+n Icon menu cha → Flyout → Tên nhóm → Menu con
+m Sidebar thu gọn=a:#hf-sidebar .sevago-shared-sidebar ;; Flyout=a:.ss-flyout ;; Dòng Flyout=a:.ss-flyout button
+r Bấm ngoài, ESC, cuộn hoặc đổi trang thì đóng ;; Phím ↑ ↓ Home End di chuyển ;; Không tràn viewport
+a Rộng 56px, icon căn giữa ;; Flyout mở đúng cạnh menu ;; ESC trả focus về menu cha
+x sidebar collapsed
+
+@B-08|B. Application Menu & List Menu|Sidebar Tooltip|P1|cells/all|src/shared-sidebar.js
+d Hiện tên đầy đủ của menu.
+n Hộp chữ nền tối
+m Tooltip=a:.ss-tooltip
+r Mở rộng: chỉ hiện khi tên bị cắt ;; Thu gọn: luôn hiện ;; Xuất hiện khi hover hoặc focus bàn phím
+a Tên ngắn khi mở rộng không có tooltip ;; Có aria-describedby
+x sidebar tip
+
+@C-01|C. Master Table|Table Toolbar|P0|features/query|src/shared-data-page.js, src/grid.js
+d Công cụ của bảng, chia hai nhóm trái và phải.
+n Trái: Bộ lọc → Sắp xếp → Nhóm dữ liệu → vạch → Tìm kiếm ;; Phải: Quản lý cột → Chế độ xem → vạch → Làm mới → Xuất → Công cụ khác
+m Toolbar=t:.toolbar ;; Nút Bộ lọc=t:#filter ;; Nút icon=t:#sort ;; Vạch ngăn=t:.sevago-toolbar-divider ;; Chế độ xem=t:#views ;; Icon=t:#sort .sevago-icon
+s Nút · Default=t:#sort ;; Nút · Hover=t:#sort:hover ;; Nút · Focus=t:#sort:focus
+v Mặc định ;; Đang có bộ lọc hoặc sắp xếp (nền xanh nhạt và số đếm) ;; Viewport hẹp cuộn ngang một dòng
+r Nhóm phải sát mép phải bảng ;; Công cụ đang dùng có nền active ;; Trang tắt được từng công cụ bằng features ;; Không đặt nút nghiệp vụ ở đây
+a Control 32px, icon 16px, gap 8px ;; Thứ tự công cụ đúng ;; 390px vẫn một dòng
+x spot t:.toolbar
+
+@C-02|C. Master Table|Table Viewport|P0|cells/all|src/grid.js, src/grid-host.js
+d Vùng cuộn chứa header, thân và chân tổng của bảng. Mỗi bảng chạy trong Document riêng.
+n Thead sticky → Tbody → Tfoot Summary (nếu bật)
+m Vùng cuộn=t:#table-scroll ;; Bảng=t:#data-table ;; Header=t:#data-table thead
+r Bảng chỉ xem, không sửa ô ;; Mỗi trang có state riêng; đổi trang không mất state ;; role=grid, aria-readonly=true
+a Header luôn thấy khi cuộn dọc ;; Cột ghim và cột thao tác luôn thấy khi cuộn ngang ;; Header và thân thẳng cột
+x spot t:#table-scroll
+
+@C-03|C. Master Table|Column Header|P0|features/query|src/grid.js, src/grid.css
+d Ô tiêu đề cột: chọn cột, kéo đổi thứ tự, mở menu và đổi độ rộng.
+n Label (fill, …) → Pin → Filter → Sort → Dropdown → Mép kéo độ rộng
+m Ô header=t:th[data-key=c_number] ;; Label=t:th[data-key=c_number] .column-title ;; Cụm icon khi hover=t:th[data-key=c_number] .column-header-icons:hover ;; Dropdown khi hover=t:th[data-key=c_number] .column-action:hover ;; Mép kéo=t:th[data-key=c_number] .resize-handle
+s Default=t:th[data-key=c_number] ;; Selected=t:th.column-selected
+v Single-level 36px ;; Cột ngoài nhóm 59px ;; Đang ghim / lọc / sắp xếp ;; Đang chọn
+r Icon nằm một hàng, gap 4px, Dropdown cuối (HOTFIX 28.1) ;; Dropdown chỉ hiện khi hover, focus hoặc đang mở ;; Bấm chọn cột; kéo từ 5px mới là đổi thứ tự
+a Label và icon cùng tâm dọc ;; Label dài có … ;; Dropdown, mép kéo và chọn cột không kích hoạt nhầm nhau
+x col c_number
+
+@C-04|C. Master Table|Multi-level Header|P2|layout/grouped|src/grid.js, src/grid.css
+d Header 2 cấp cho nhóm cột (UPDATE 28).
+n Group Header (colspan) → Column Header ;; Cột ngoài nhóm: rowspan 2
+m Cả header=t:#data-table thead ;; Group Header=t:th.column-group-header ;; Cột con=t:#head-row th[data-key]
+v 36px khi không có nhóm hiển thị ;; 23 + 36 = 59px khi có nhóm
+r Chiều rộng nhóm bằng tổng cột con đang hiện ;; Ẩn hết cột con thì ẩn nhóm ;; Tối đa 2 cấp ;; Nhóm được ghim theo cả nhóm
+a Tổng 59px, dòng dữ liệu vẫn 36px ;; Cả hai cấp sticky ;; Resize, ẩn hoặc đổi thứ tự vẫn thẳng cột
+x spot t:th.column-group-header
+
+@C-05|C. Master Table|Data Row|P0|states/default|src/grid.js, src/grid.css
+d Một bản ghi, luôn cao 36px.
+n Số thứ tự / Checkbox → Ô dữ liệu → Cột thao tác
+m Dòng=t:.record-row
+s Default=t:.record-row:not(.row-active) td.data-cell ;; Hover ô=t:.record-row:not(.row-active) td.data-cell:hover
+v Default ;; Hover ;; Active (có ô đang chọn) ;; Đã tick
+r Không đổi chiều cao theo nội dung ;; Active khác với đã tick: chỉ tick mới mở thanh thao tác hàng loạt
+a Mọi dòng 36px với dữ liệu dài, nhiều dòng hoặc rỗng
+x spot t:.record-row
+
+@C-06|C. Master Table|Data Cell|P0|states/selected-cell|src/grid.js, src/grid.css
+d Ô dữ liệu chỉ xem, một dòng, rút gọn bằng ….
+n Cell → cell-inner → Renderer theo kiểu dữ liệu
+m Ô=t:td.data-cell ;; Ô đang chọn=t:td.cell-focused
+s Default=t:td.data-cell:not(.cell-selected) ;; Đang chọn=t:td.cell-focused
+v Default ;; Hover ;; Focus ;; Trong vùng chọn ;; Đã copy ;; Tô màu điều kiện
+r Rỗng hiển thị — ;; Copy luôn lấy giá trị gốc đầy đủ ;; Màu chọn ưu tiên hơn tô màu điều kiện
+a Viền focus không làm đổi kích thước ô ;; Không có ô nào sửa được
+x cell 0,c_longtext
+
+@C-07|C. Master Table|Cột STT / Checkbox|P0|states/selected-row|src/grid.js, src/grid.css
+d Cột đầu cố định: hiện số thứ tự, đổi thành checkbox khi hover hoặc đã tick.
+n Số thứ tự ↔ Checkbox
+m Cột=t:td.row-check ;; Checkbox=t:td.row-check input ;; Chọn tất cả=t:#select-all
+v Số thứ tự ;; Hover ;; Đã tick ;; Chọn tất cả một phần
+r Rộng 46px, luôn ghim trái ;; Số thứ tự đánh theo kết quả hiện tại ;; Không thể ẩn, kéo hoặc đổi độ rộng
+a Hover đổi số thành checkbox tại chỗ ;; Chọn tất cả có trạng thái một phần
+x spot t:td.row-check
+
+@C-08|C. Master Table|Row Actions Column|P1|features/row-actions|src/grid.js, src/grid.css
+d Cột thao tác theo từng bản ghi, ghim bên phải (UPDATE 15).
+n Primary Action (icon) → More (…)
+m Cột=t:td.actions ;; Nút=t:td.actions button ;; Icon=t:td.actions button .sevago-icon
+v 0 Action ;; 1 ;; 2 ;; Từ 3 có More ;; maxPrimary 1 hoặc 2
+r Cột rộng 46 / 76 / 108px theo cấu hình Page, bằng nhau ở mọi dòng ;; Quyền, ẩn, khóa và ưu tiên tính theo bản ghi ;; Hành động nguy hiểm nằm cuối sau vạch ngăn
+a Cột không nhảy độ rộng khi cuộn ;; Bấm Action không chọn dòng
+x click t:[data-row-more]
+
+@C-09|C. Master Table|Summary Row|P2|features/summary|src/grid.js, src/grid.css
+d Dòng tổng ở đáy bảng, mặc định tắt.
+n Nhãn Tổng → Giá trị theo cột
+m Dòng tổng=t:.summary-row ;; Ô=t:.summary-row td.summary-cell
+v Dính đáy / theo nội dung ;; SUM, COUNT, AVG, MIN, MAX, Custom ;; Trang / Sau lọc / Tất cả
+r Cấu hình theo Page bằng summary.showSummary ;; Không được chọn, copy hoặc tính là bản ghi
+a Cao 36px, thẳng cột khi resize và ghim ;; Đổi bộ lọc thì số đổi theo phạm vi
+x check a:[data-summary-prop=show] ;; spot t:.summary-row
+
+@C-10|C. Master Table|Group Row|P2|features/query|src/grid.js
+d Dòng tiêu đề khi nhóm bản ghi.
+n Mũi tên → Trường: Giá trị → Số lượng
+m Dòng nhóm=t:.group-row
+v Mở ;; Thu ;; Cấp 1 / Cấp 2
+r Không tính là bản ghi ;; Khác với nhóm cột trên Header
+a Thu gọn không làm mất dòng đã tick
+x click t:#group ;; select t:#group-first=ttOrder ;; click t:#group-apply ;; spot t:.group-row
+
+@C-11|C. Master Table|Table Footer|P0|cells/all|src/grid.js, src/grid.css
+d Chân bảng: số bản ghi và phân trang.
+n Trái: số bản ghi và số ô đã chọn ;; Phải: Pagination → Page Size
+m Footer=t:.grid-footer ;; Số bản ghi=t:#record-summary
+r Dạng "kết quả / tổng bản ghi"; chọn nhiều ô thì thêm "N ô đã chọn"
+a Cao 40px, hai đầu thẳng mép bảng ;; Số đúng khi lọc và tìm kiếm
+x spot t:.grid-footer
+
+@C-12|C. Master Table|Pagination|P0|features/search|src/grid.js, src/grid.css
+d Chuyển trang.
+n Đầu → Trước → Số trang … → Sau → Cuối
+m Nhóm=t:.pagination ;; Nút=t:#pages button ;; Trang hiện tại=t:#pages button.active ;; Icon=t:#pages button .ico
+s Default=t:#pages button:not(.active):not(:disabled) ;; Hover=t:#pages button:not(.active):not(:disabled):hover ;; Active=t:#pages button.active ;; Disabled=t:#pages button:disabled
+r Trên 7 trang thì rút gọn bằng … ;; Đầu và cuối khóa nút tương ứng
+a Nút 24 × 24px, icon 16px, gap 4px ;; Có aria-current ở trang hiện tại
+x spot t:.pagination
+
+@C-13|C. Master Table|Page Size|P1|features/search|src/grid.js
+d Số bản ghi mỗi trang.
+n Select → Mũi tên
+m Control=t:.pagination .page-size
+v 50 ;; 100 ;; Tất cả
+r Đổi số lượng thì về trang 1 ;; "Tất cả" vẫn ảo hóa dòng
+a Cao 24px, rộng theo nội dung ;; Đổi 50 → Tất cả hiển thị đúng tổng
+x spot t:#page-size
+
+@C-14|C. Master Table|Column Management Panel|P1|features/columns|src/shared-column-management.js, src/shared-column-management.css
+d Bảng quản lý cột V2 (UPDATE 27, 27.1, 28).
+n Tiêu đề và (…) → Tìm tên cột → Số cột hiện / tổng → Danh sách (cuộn) → Hiện tất cả / Khôi phục mặc định
+m Panel=t:.column-manager ;; Ô tìm=t:#column-query ;; Danh sách=t:#column-list ;; Dòng cột=t:.column-option ;; Nút Mắt=t:.column-manager .cm-visibility ;; Icon=t:.column-manager .cm-visibility .sevago-icon
+s Dòng · Default=t:.column-option ;; Dòng · Hover=t:.column-option:hover
+v Danh sách phẳng ;; Cây nhóm cột ;; Cột ẩn (xám) ;; Cột bắt buộc (khóa) ;; Nhóm hiện một phần
+r Dòng: tay kéo → icon kiểu dữ liệu → tên → ghim / khóa → mắt → (…) ;; Đầu và chân cố định ;; Thay đổi áp dụng ngay, không đóng bảng ;; Không có lớp phủ nền
+a Rộng 280px, dòng 36px ;; Cột bắt buộc không ẩn được ;; Luôn còn ít nhất một cột
+x click t:#columns
+
+@C-15|C. Master Table|Column More Menu|P1|features/columns|src/shared-column-management.js
+d Menu (…) của từng cột, từng nhóm và của cả bảng trong Quản lý cột.
+n Tên cột → Thao tác
+m Menu=t:.column-manager-menu ;; Dòng=t:.column-manager-menu button
+v Cột: ghim, độ rộng, tự khớp, đặt lại, lên / xuống, nhóm ;; Nhóm: đổi tên, thêm cột, hủy nhóm ;; Chung: tạo nhóm, hiện tất cả, đặt lại độ rộng, bỏ ghim, khôi phục
+r Mục không hợp lệ bị khóa ;; ESC đóng menu con trước, panel sau
+a Rộng 222px ;; Không bị danh sách cắt ;; Không tràn viewport
+x click t:#columns ;; click t:[data-column-more=c_number]
+
+@C-16|C. Master Table|Column Context Menu|P1|features/query|src/grid.js
+d Menu của cột mở từ Dropdown hoặc chuột phải trên header.
+n Tên cột → Sắp xếp → Lọc → Ghim → Độ rộng → Ẩn → Di chuyển
+m Menu=t:.popover[data-column-key] ;; Dòng=t:.popover[data-column-key] .menu-option
+r Bám theo header khi cuộn ngang; header bị che thì đóng ;; Cùng state với Quản lý cột
+a Thao tác ở menu cập nhật ngay panel Quản lý cột ;; Không chọn nhầm cột khi mở
+x menu c_number
+
+@C-17|C. Master Table|Advanced Filter Popover|P0|features/query|src/grid.js, src/grid.css
+d Bộ lọc nhiều điều kiện.
+n Tiêu đề và trợ giúp → Và / Hoặc → Các dòng điều kiện → Thêm điều kiện / nhóm → Đặt lại / Hủy / Áp dụng
+m Popover=t:.advanced-filter ;; Dòng điều kiện=t:.advanced-filter .condition-row ;; Control=t:.advanced-filter .condition-row .control
+v 0 điều kiện ;; 1 ;; Từ 2: hiện Và / Hoặc ;; Có nhóm lồng
+r Chỉnh trên bản nháp, bấm Áp dụng mới lọc ;; Điều kiện thiếu giá trị thì khóa Áp dụng ;; Chỉ phần danh sách cuộn
+a Hủy hoặc ESC không đổi dữ liệu ;; Control 32px, thẳng hàng
+x click t:#filter ;; click t:#add-filter
+
+@C-18|C. Master Table|Column Filter Popover|P1|features/query|src/grid.js, src/grid.css
+d Lọc nhanh một cột bằng danh sách giá trị (UPDATE 17).
+n Xóa bộ lọc → Tìm giá trị → Chọn / Bỏ chọn tất cả → Danh sách có số lượng → Hủy / Áp dụng
+m Popover=t:.column-filter-popover ;; Dòng giá trị=t:.column-filter-value
+r Mở từ menu cột "Lọc theo…" ;; Ghi chung điều kiện với Bộ lọc nâng cao
+a Số lượng đúng theo phạm vi hiện tại ;; Tìm giá trị không làm mất lựa chọn
+x menu ttOrder ;; click t:[data-menu=quick-filter]
+
+@C-19|C. Master Table|Sort Popover|P1|features/query|src/grid.js
+d Sắp xếp nhiều cột theo thứ tự ưu tiên.
+n Dòng sắp xếp (kéo, trường, chiều, xóa) → Thêm cột → Đặt lại / Áp dụng
+m Popover=t:.popover ;; Dòng=t:.sort-row
+r Dòng trên ưu tiên cao hơn ;; Không cho trùng trường
+a Kéo đổi ưu tiên rồi Áp dụng, số thứ tự trên header đổi theo
+x click t:#sort ;; click t:#add-sort
+
+@C-20|C. Master Table|Row Grouping Popover|P2|features/query|src/grid.js
+d Chọn tối đa 2 trường để nhóm bản ghi.
+n Cấp 1 → Cấp 2 → Mở tất cả / Thu tất cả / Áp dụng
+m Popover=t:.popover ;; Select=t:#group-first
+r Cấp 2 trùng Cấp 1 thì bị bỏ qua
+a Chọn "Không nhóm" trả bảng về phẳng
+x click t:#group
+
+@C-21|C. Master Table|Saved Views Menu|P1|features/views|src/grid.js
+d Danh sách chế độ xem và thao tác quản lý.
+n Mặc định → View cá nhân → vạch → Tạo / Quản lý / Khôi phục
+m Menu=t:.sevago-dropdown-menu ;; Dòng=t:.sevago-dropdown-menu .menu-option
+s Dòng · Đang chọn=t:.sevago-dropdown-menu .menu-option.selected
+r Tên view đang dùng hiện trên nút Toolbar ;; View đang dùng có dấu tick
+a Tên dài rút gọn, không đẩy Toolbar
+x click t:#views
+
+@C-22|C. Master Table|Search Options Popover|P1|features/search|src/grid.js
+d Chọn cách tìm và phạm vi tìm.
+n Chế độ tìm kiếm → Phạm vi trường
+m Popover=t:.search-options-popover
+v Chứa từ khóa ;; Khớp chính xác ;; Tìm kiếm nhiều giá trị
+r Áp dụng ngay khi đổi ;; Tùy chọn khác mặc định thì nút (…) ở trạng thái active
+a Đổi phạm vi thì số kết quả đổi theo
+x click t:#search-settings
+
+@C-23|C. Master Table|Search Values Popover|P1|features/search|src/grid.js
+d Quản lý danh sách mã đã dán (UPDATE 21).
+n Tổng kết khớp / không khớp → Ô thêm mã → Danh sách giá trị → Xóa / Xóa mã không khớp / Hoàn tác
+m Popover=t:.search-values-popover ;; Chip N giá trị=t:#search-values-chip
+v Khớp ;; Không khớp (đỏ) ;; Bị bộ lọc ẩn (xám)
+r Trên 20 mã có ô tìm trong danh sách ;; Hoàn tác một bước
+a Số khớp và không khớp đúng ;; Xóa mã thì bảng cập nhật ngay
+x click a:[data-search-case=missing] ;; click t:#search-values-chip
+
+@C-24|C. Master Table|Conditional Formatting Manager|P2|features/formatting|src/grid.js, src/grid.css
+d Quản lý quy tắc tô màu.
+n Màu thông minh → Dòng quy tắc (kéo, màu, phạm vi, trường, phép so, giá trị, xóa) → Thêm điều kiện → Xóa tất cả / Hủy / Áp dụng
+m Popover=t:.rule-manager ;; Dòng quy tắc=t:.rule-manager .rule-row ;; Ô màu=t:.rule-manager .rule-color
+r Chỉ vai trò Admin trong mô phỏng ;; Bản nháp đến khi Áp dụng ;; Danh sách dài cuộn bên trong
+a Thêm 18 quy tắc vẫn bấm được "Thêm điều kiện" ;; Thiếu giá trị thì khóa Áp dụng
+x click t:#more-tools ;; click t:[data-menu=rules] ;; click t:#rule-add
+
+@C-25|C. Master Table|Export Popover|P1|features/export|src/grid.js
+d Chọn định dạng, phạm vi và cột để xuất (UPDATE 16).
+n Định dạng → Phạm vi dữ liệu → Cột dữ liệu → Nút xuất
+m Popover=t:.popover ;; Dòng lựa chọn=t:.export-option
+r Lựa chọn không dùng được hiện lý do ;; Trang có thể giới hạn định dạng, cột, vai trò hoặc tắt hẳn
+a Số bản ghi và số cột hiện đúng ;; Tắt Export thì nút biến mất
+x click t:#export-data
+
+@C-26|C. Master Table|Expanded Cell Preview|P1|states/preview|src/grid.js, src/grid.css
+d Lớp mở rộng tại chỗ để đọc hết nội dung ô bị rút gọn.
+n Khung cùng độ rộng ô → Nội dung đầy đủ (cuộn dọc)
+m Preview=t:.expanded-cell-preview
+v Mở xuống ;; Mở lên ;; Cuộn bên trong
+r Rộng đúng bằng ô gốc, cao tối đa 240px ;; Không làm dòng cao hơn ;; Cuộn bảng thì bám theo, ô bị che thì đóng
+a Nội dung ngắn không mở ;; Copy ra giá trị gốc ;; Không che cột bên cạnh
+x spot t:.expanded-cell-preview
+
+@C-27|C. Master Table|Contextual Selection Bar|P1|states/selected-row|src/grid.js, src/shared-data-page.js
+d Thanh thao tác hàng loạt khi đã tick bản ghi.
+n Số bản ghi đã chọn → Action do Page cấu hình → Bỏ chọn
+m Thanh=t:#selection-toolbar
+r Chỉ checkbox mới mở thanh này; chọn ô hoặc cột thì không
+a Số lượng đúng ;; Bỏ chọn tất cả thì thanh biến mất
+x spot t:#selection-toolbar
+
+@D-01|D. Shared UI Components|Button|P0|layout/header-2|src/grid.css, src/shared-data-page.css
+d Nút dùng chung: Primary, Secondary và Icon.
+n Icon 16px (tùy chọn) → Label
+m Primary=a:.sevago-page-actions>.primary ;; Secondary=a:.sevago-page-actions>.btn ;; Icon Button=t:#refresh-data
+s Primary · Default=a:.sevago-page-actions>.primary ;; Primary · Hover=a:.sevago-page-actions>.primary:hover ;; Primary · Focus=a:.sevago-page-actions>.primary:focus ;; Secondary · Default=a:.sevago-page-actions>.btn ;; Secondary · Hover=a:.sevago-page-actions>.btn:hover ;; Icon · Default=t:#refresh-data ;; Icon · Hover=t:#refresh-data:hover
+v Primary ;; Secondary ;; Icon only ;; Disabled
+r Cao 32px ;; Icon-only phải có aria-label và title ;; Disabled dùng thuộc tính disabled và nêu lý do trong title
+a Đủ 3 biến thể và trạng thái ;; Mỗi nhóm nghiệp vụ tối đa 1 Primary
+x spot a:.sevago-page-actions
+
+@D-02|D. Shared UI Components|Input và Select|P0|features/query|src/grid.css
+d Ô nhập và danh sách chọn trong popover, dialog.
+n Nhãn → Control
+m Select=t:.advanced-filter .f-op ;; Input=t:.advanced-filter input.f-value ;; Chọn trường=t:.advanced-filter .f-field
+s Input · Default=t:.advanced-filter input.f-value ;; Input · Focus=t:.advanced-filter input.f-value:focus
+r Dùng control gốc của trình duyệt, class .control ;; Ô nhập theo kiểu dữ liệu: text, number, date
+a Cao 32px ;; Focus nhìn thấy rõ ;; Có nhãn hoặc aria-label
+x click t:#filter ;; click t:#add-filter
+
+@D-03|D. Shared UI Components|Search Field|P0|features/search|src/grid.css, src/grid.js
+d Ô tìm kiếm của bảng.
+n Icon → Input → Số kết quả / Chip → Xóa → Tùy chọn (…)
+m Search=t:.search ;; Input=t:#search ;; Icon=t:.search .sevago-icon
+s Default=t:.search ;; Focus=t:.search:focusin
+v Rỗng ;; Có từ khóa ;; Nhiều giá trị ;; Không có kết quả
+r 320 × 32px ở mọi trạng thái ;; Viền focus nằm ở khung ngoài ;; Nút Xóa chỉ hiện khi có giá trị
+a Gõ, dán và xóa không làm dịch Toolbar
+x type t:#search=PG-0001
+
+@D-04|D. Shared UI Components|Checkbox|P0|cells/advanced|src/grid.css
+d Checkbox chọn dòng và ô Boolean chỉ xem.
+n Ô vuông → Dấu tick
+m Checkbox=t:td.row-check input ;; Boolean chỉ xem=t:.readonly-check
+v Trống ;; Đã tick ;; Một phần ;; Chỉ xem
+r Ô Boolean trong bảng không bấm đổi được
+a Trạng thái một phần đúng ở "Chọn tất cả"
+x spot t:#select-all
+
+@D-05|D. Shared UI Components|Tag / Badge|P0|features/tags|src/grid.css, src/grid.js
+d Nhãn trạng thái và nhãn nhiều giá trị (UPDATE 18).
+n Nền → Text → +N (nhiều nhãn)
+m Tag=t:td[data-key=ttOrder] .cell-chip ;; Nhiều nhãn=t:.multi-tags ;; Số +N=t:.tag-count:not([hidden])
+v Xám ;; Xanh lá ;; Xanh dương ;; Đỏ ;; Bị rút gọn
+r Rộng theo nội dung, co lại khi cột hẹp ;; Co lại vẫn đủ padding hai bên và có … ;; Màu theo giá trị, không theo vị trí
+a Cột 72px vẫn thấy … và đủ padding ;; Bấm tag bị cắt mở Preview
+x spot t:td[data-key=ttOrder]
+
+@D-06|D. Shared UI Components|Dropdown Menu|P0|features/formatting|src/grid.css, src/grid.js
+d Menu hành động gọn, dùng cho Toolbar, Row Actions và Views.
+n Icon 16px → Label → Dấu tick (nếu chọn)
+m Menu=t:.sevago-dropdown-menu ;; Dòng=t:.sevago-dropdown-menu .menu-option
+s Default=t:.sevago-dropdown-menu .menu-option ;; Hover=t:.sevago-dropdown-menu .menu-option:hover
+v Thường ;; Đang chọn ;; Disabled ;; Nguy hiểm (đỏ)
+r role=menu; ↑ ↓ Home End di chuyển; ESC đóng và trả focus
+a Dòng 32px ;; Không có tiêu đề, nút X hoặc lớp phủ
+x click t:#more-tools
+
+@D-07|D. Shared UI Components|Floating Popover|P0|features/popovers|src/shared-floating-popover.js
+d Cơ chế định vị chung cho mọi popover của Toolbar và Page Header (HOTFIX 27.2).
+n Nút kích hoạt → Khoảng cách 4px → Bảng nổi
+m Popover=t:.popover
+v Bottom Start (Toolbar) ;; Bottom End (Page Header) ;; Lật lên trên
+r Không che nút kích hoạt ;; Cách mép viewport 8px ;; Thiếu chỗ thì dịch ngang, lật hướng hoặc cuộn bên trong ;; Nút giữ trạng thái active khi mở
+a Đúng ở mọi kích thước viewport ;; Bấm lại nút, bấm ngoài hoặc ESC đều đóng ;; Cuộn bên trong không bị giật về đầu
+x click t:#columns ;; spot t:#columns
+
+@D-08|D. Shared UI Components|Tooltip|P1|cells/overflow|src/grid.js
+d Tooltip gốc của trình duyệt cho nút và Tag Tooltip cho ô nhiều nhãn.
+n Hộp chữ
+m Tag Tooltip=t:.tag-tooltip
+r Ô nhiều nhãn: rê chuột 450ms thì hiện đủ nhãn ;; Không hiện khi đang mở menu hoặc kéo chọn
+a Nút icon nào cũng có title ;; Tooltip không tràn viewport
+x tip 1,c_multiselect
+
+@D-09|D. Shared UI Components|Dialog / Modal|P0|features/views|src/grid.js, src/grid.css
+d Hộp thoại cho nhập tên, xác nhận và xem chi tiết.
+n Tiêu đề và nút đóng → Nội dung → Chân với Hủy / Xác nhận
+m Dialog=t:#main-dialog ;; Tiêu đề=t:#main-dialog .dialog-header
+r Dùng <dialog> gốc, giữ focus bên trong ;; Đóng bằng X, ESC hoặc bấm ngoài
+a Focus trả về đúng chỗ ;; Có lớp phủ nền
+x click t:#views ;; click t:[data-menu=view-new]
+
+@D-10|D. Shared UI Components|Image Preview Modal|P1|cells/advanced|src/shared-image-preview.js
+d Xem ảnh lớn và bộ ảnh.
+n Header → Sân khấu ảnh → Footer (đếm, trước / sau, thu phóng)
+m Modal=a:.sevago-image-modal
+v Một ảnh ;; Nhiều ảnh ;; Ảnh lỗi
+r 800 × 640px, tối đa viewport trừ 48px ;; Ảnh contain, không méo ;; Kích thước modal không đổi khi chuyển ảnh
+a ← → chuyển ảnh, ESC đóng ;; Đóng xong trả focus và vị trí cuộn
+x click t:td[data-key=c_images] [data-preview]
+
+@D-11|D. Shared UI Components|Barcode / QR Preview Modal|P1|cells/advanced|src/shared-barcode-preview.js
+d Phóng to mã vạch hoặc QR để quét.
+n Header → Mã SVG → Giá trị → Sao chép / In
+m Modal=a:.sevago-barcode-modal
+v Code 128 ;; QR ;; Giá trị không hợp lệ
+r 480 × 480px, đen trên trắng, đủ vùng trống ;; Giá trị không mã hóa được thì báo lỗi
+a Giá trị hiển thị đúng nguyên văn, giữ số 0 đầu
+g UNVERIFIED: chưa quét thử bằng thiết bị nhà máy. Nút In cần callback nghiệp vụ.
+x click t:td[data-key=c_barcode] [data-preview]
+
+@D-12|D. Shared UI Components|Loading State|P0|states/loading|src/shared-loading.js, src/grid.css
+d Trạng thái tải lần đầu (UPDATE 19).
+n Spinner 40px → "Đang tải dữ liệu..."
+m Vùng trạng thái=t:#grid-state ;; Spinner=t:.sevago-spinner
+v Tải lần đầu: spinner giữa thân bảng ;; Làm mới: giữ dữ liệu, xoay icon Làm mới
+r Header, Toolbar và Footer giữ nguyên ;; Tôn trọng prefers-reduced-motion
+a Spinner ở giữa thân bảng ;; Làm mới không xóa dữ liệu đang xem
+x spot t:#grid-state
+
+@D-13|D. Shared UI Components|Empty / Error State|P0|states/error|src/grid.js
+d Thông báo khi bảng không có gì để hiển thị hoặc tải lỗi.
+n Icon → Tiêu đề → Mô tả → Nút khắc phục
+m Vùng trạng thái=t:#grid-state ;; Nút=t:#grid-state button
+v Không có dữ liệu ;; Không có kết quả tìm kiếm ;; Không có kết quả lọc ;; Lỗi kết nối
+r Mỗi nguyên nhân có nội dung và nút riêng
+a Nút đưa người dùng về trạng thái có dữ liệu ;; Vẫn dùng được Toolbar
+x spot t:#grid-state
+
+@D-14|D. Shared UI Components|Toast|P1|features/clipboard|src/grid.js, src/grid.css
+d Thông báo ngắn sau thao tác, tự ẩn sau 3,2 giây.
+n Hộp chữ
+m Toast=t:#toast
+r role=status, không chiếm focus ;; Chỉ một toast tại một thời điểm
+a Copy xong có thông báo; lỗi clipboard không báo thành công
+x cell 0,c_longtext ;; key t:#table-scroll=Delete
+
+@D-15|D. Shared UI Components|Person / Avatar|P1|cells/overflow|src/shared-person.js
+d Hiển thị nhân viên: ảnh và "[MSNV] - Họ và tên".
+n Avatar 25px → [MSNV] → Họ và tên
+m Ô Person=t:td[data-key=c_person] .person-cell ;; Avatar=t:td[data-key=c_person] .person-avatar
+v Ảnh ;; Chữ viết tắt ;; Hình mặc định ;; Thiếu mã hoặc tên
+r MSNV là chuỗi, giữ số 0 đầu ;; Thiếu chỗ thì cắt tên trước, giữ mã ;; Ảnh lỗi thì về chữ viết tắt
+a Tìm và lọc được theo mã và tên ;; Không tự tạo phần bị thiếu
+x spot t:td[data-key=c_person]
+
+@D-16|D. Shared UI Components|Image Thumbnail|P2|cells/advanced|src/grid.js, src/grid.css
+d Ảnh thu nhỏ trong ô.
+n Ảnh → +N
+m Ảnh=t:td[data-key=c_image] img
+v Một ảnh ;; Nhiều ảnh
+r Bấm ảnh mở Image Preview Modal
+a Không làm dòng cao hơn 36px
+g PARTIAL: luôn hiện 2 ảnh và +N (N = tổng − 2), chưa tự co theo cột. Có 1 hoặc 2 ảnh thì số +N sai. Ảnh lỗi trong ô chưa có hình thay thế.
+x spot t:td[data-key=c_images]
+
+@D-17|D. Shared UI Components|Icon System|P0|cells/all|src/shared-icon.js, src/shared-icon-registry.json
+d Icon giao diện dùng Material Symbols Rounded, font cục bộ.
+n Span → Glyph
+m Icon Toolbar=t:#sort .sevago-icon ;; Icon Sidebar=a:.workspace .ss-icon
+v 16 ;; 20 ;; 24 ;; 32 ;; 48px
+r Fill 0, Weight 400, Grade 0, màu currentColor ;; Gọi bằng tên trong registry; tên lạ báo lỗi ;; Không tải font từ Internet
+a Offline vẫn hiện đủ icon ;; Icon trang trí có aria-hidden
+g PARTIAL: Pin, Filter, Dropdown trên header cột, icon phân trang và icon trong ô vẫn là SVG nét cũ.
+x spot t:.toolbar

@@ -28,6 +28,8 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 
 ## Modules and pages
 
+- [Interactive Component Handoff](handoff/SEVAGO_COMPONENT_HANDOFF.html): one offline file; rebuild with
+  `python3 docs/handoff/tools/component/build.py --measure`, then `node docs/handoff/tools/component/validate.cjs`.
 - [Component](modules/component/README.md): Master Table Demo ownership and route.
 - [Module architecture](modules/MODULE_ARCHITECTURE.md): lifecycle and historical integration.
 - [Manufacturing Execution](modules/manufacturing-execution/README.md): page document index.

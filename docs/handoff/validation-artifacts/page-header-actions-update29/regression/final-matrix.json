@@ -1,0 +1,58 @@
+[
+  {
+    "name": "master-layout-api",
+    "log": "master-layout-api.log",
+    "passed": 9,
+    "failed": 0,
+    "exit": 0
+  },
+  {
+    "name": "grid-adapter",
+    "log": "grid-adapter.log",
+    "passed": 5,
+    "failed": 0,
+    "exit": 0
+  },
+  {
+    "name": "module-business-regression",
+    "log": "module-business-regression.log",
+    "passed": 6,
+    "failed": 0,
+    "exit": 0
+  },
+  {
+    "name": "shared-header-toolbar-update13",
+    "log": "shared-header-toolbar-update13.log",
+    "passed": 8,
+    "failed": 0,
+    "exit": 0
+  },
+  {
+    "name": "shared-toolbar-v06",
+    "log": "shared-toolbar-v06-final.log",
+    "passed": 17,
+    "failed": 0,
+    "exit": 0
+  },
+  {
+    "name": "shared-table-export-update16",
+    "log": "shared-table-export-update16.log",
+    "passed": 9,
+    "failed": 0,
+    "exit": 0
+  },
+  {
+    "name": "launcher-component",
+    "log": "launcher-component-final.log",
+    "passed": 9,
+    "failed": 0,
+    "exit": 0
+  },
+  {
+    "name": "shared-toolbar-popover-hotfix272",
+    "log": "shared-toolbar-popover-hotfix272.log",
+    "passed": 12,
+    "failed": 0,
+    "exit": 0
+  }
+]

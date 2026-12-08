@@ -1,85 +1,85 @@
 {
-  "at": "2026-12-03T10:50:32.618Z",
+  "at": "2026-12-08T04:49:11.341Z",
   "results": [
     {
       "name": "Playground: 1/12/100/1000 clipboard values, fixed search height, OR and distinct metrics",
       "status": "PASS",
-      "ms": 2149
+      "ms": 3621
     },
     {
-      "name": "Popover manages values, per-value/cell/record metrics, paging and optional filtering",
+      "name": "Popover manages values and metrics; results are always filtered; clear restores all rows",
       "status": "PASS",
-      "ms": 1841
+      "ms": 1481
     },
     {
       "name": "Identifier exactness/leading zeroes, duplicate cells/records, delimiters, overlaps and phrases",
       "status": "PASS",
-      "ms": 749
+      "ms": 1176
     },
     {
-      "name": "Previous/Next crosses pagination; filter/sort/group and clear preserve ordinary filters",
+      "name": "Enter / Shift+Enter visit matches from all pages; filter/sort/group and clear preserve ordinary filters",
       "status": "PASS",
-      "ms": 787
+      "ms": 745
     },
     {
       "name": "Native Master Table copy/paste and 1000-code performance across all loaded pages",
       "status": "PASS",
-      "ms": 1462
+      "ms": 1786
     },
     {
       "name": "Manual refresh invalidates cached search matches without clearing the query",
       "status": "PASS",
-      "ms": 155
+      "ms": 188
     },
     {
       "name": "Partial-source safety reports unknown instead of nonexistent",
       "status": "PASS",
-      "ms": 293
+      "ms": 463
     },
     {
       "name": "Existing demo export scope consumes multi-search matches only",
       "status": "PASS",
-      "ms": 444
+      "ms": 847
     }
   ],
   "timings": [
     {
       "scenario": "Playground 60 rows / 50 columns",
       "values": 12,
-      "ms": 238,
-      "cells": 212
+      "ms": 211,
+      "cells": 12
     },
     {
       "scenario": "Playground 60 rows / 50 columns",
       "values": 100,
-      "ms": 239,
-      "cells": 1061
+      "ms": 599,
+      "cells": 60
     },
     {
       "scenario": "Playground 60 rows / 50 columns",
       "values": 1000,
-      "ms": 279,
-      "cells": 1061
+      "ms": 615,
+      "cells": 60
     },
     {
       "scenario": "1202 rows / code column",
       "values": 1,
-      "ms": 17
+      "ms": 9
     },
     {
       "scenario": "1202 rows / code column",
       "values": 12,
-      "ms": 17
+      "ms": 13
     },
     {
       "scenario": "1202 rows / code column",
       "values": 100,
-      "ms": 17
+      "ms": 24
     },
     {
       "scenario": "1202 rows / code column",
       "values": 1000,
-      "ms": 18
+      "ms": 34
     }
   ],
   "errors": []

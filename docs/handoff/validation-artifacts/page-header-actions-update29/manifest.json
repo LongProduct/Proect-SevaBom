@@ -1,0 +1,174 @@
+{
+  "build.log": {
+    "bytes": 42,
+    "sha256": "72d54180b7419e9dd573580e113138458caab6cd7bd5e1bafe1767c3d1fb61e7"
+  },
+  "focused/actions-0.png": {
+    "bytes": 179323,
+    "sha256": "591a96f37ba3150fac4d4d5e0b7cfc9b6f9e34300c67c7dea07bfb2516b4f97b"
+  },
+  "focused/actions-1.png": {
+    "bytes": 181837,
+    "sha256": "c3c18349236b3a7501b8ae181e5c58f974cffcfe78090fd0da613f2c3b787944"
+  },
+  "focused/actions-2.png": {
+    "bytes": 183348,
+    "sha256": "353388c53ea6ea3843eb3cd90f81c829184ac2f061c562f9283395c5aa8a16d2"
+  },
+  "focused/actions-3.png": {
+    "bytes": 183682,
+    "sha256": "24515a4ece55bc09761ad6032370e76ae91ad1b2938ca5a02cc3b87922bf7c8d"
+  },
+  "focused/actions-5.png": {
+    "bytes": 183847,
+    "sha256": "d733c87eeb2c94798402e6aaa9506c6d8312f50878f53d3547943eaeb86a5183"
+  },
+  "focused/bag-weighing.png": {
+    "bytes": 212874,
+    "sha256": "fec6a6e8effba17d2384df48b7b88e89b5235b3650c8482fd7e79a69cb438e61"
+  },
+  "focused/bags.png": {
+    "bytes": 258218,
+    "sha256": "102dd32038c72097ca091262ae48987eb542c4a16d6de531ad89af6d060a672f"
+  },
+  "focused/master-table-demo.png": {
+    "bytes": 197668,
+    "sha256": "fe600d4b597029565ce3e3c5869a62cbe42d3808d55eefb35825e8b74d11510d"
+  },
+  "focused/overflow.png": {
+    "bytes": 189377,
+    "sha256": "fe10ef8671e6ccbe6006958f38e84af420066e40fabf9c91cf0ea9d44566154f"
+  },
+  "focused/print-rejections.png": {
+    "bytes": 196485,
+    "sha256": "1c9a7b702e52ee5074a588034f3b0d2dea60b2c05d44a370035290d4ab6c40d3"
+  },
+  "focused/responsive-1024.png": {
+    "bytes": 156102,
+    "sha256": "6bacc2925db2a370a49c6217c14ba1c53afd2f3a6d733f1b297959ca0274060f"
+  },
+  "focused/responsive-1440.png": {
+    "bytes": 183944,
+    "sha256": "67072bf73be5d7c542bf103b5c11272c357a60f980123d219b4ca11f640cc777"
+  },
+  "focused/responsive-390.png": {
+    "bytes": 53038,
+    "sha256": "c5788eabfee71adbd43f83a8bf0e6b41943ad5b22c839279119165237c1bdf8f"
+  },
+  "focused/responsive-768.png": {
+    "bytes": 114220,
+    "sha256": "efb6f3c8c72ead1ed0c2a9549c68034679d4b8f0fd6a5c4794ffa42b57e232cd"
+  },
+  "focused/results.json": {
+    "bytes": 19381,
+    "sha256": "c1a9c2ebcc7aa8f3201d1a40a7dd28a251c0c235f2465622afdf308d44ee43ca"
+  },
+  "focused/returns.png": {
+    "bytes": 229524,
+    "sha256": "ce36d546503aa7cc76b3d2565beb424db0731a02b342bb4305c4cb9134770d6f"
+  },
+  "focused.log": {
+    "bytes": 1308,
+    "sha256": "b263fbe273a5468d1afaf50714401c2d9c063ee6c8189efbab060fd8fe2cbdef"
+  },
+  "handoff-build.log": {
+    "bytes": 216,
+    "sha256": "ef26bde6cfe7b1300347a67b1a9d0aff101b5631bf195a4d04f3001cf311734b"
+  },
+  "handoff-interactions.log": {
+    "bytes": 716,
+    "sha256": "c453cdad95898f217df1bb51469265807f0d55833731f4730e4541f476e47b88"
+  },
+  "handoff-validation.log": {
+    "bytes": 609,
+    "sha256": "fdd5c0287c87229e1da1cd07bbdfdde518a3e2b5977adea553ba09f690b8c374"
+  },
+  "interaction-validation.json": {
+    "bytes": 1445,
+    "sha256": "de01cf540a3af94b1cae0cd7946828adf2f0333397a22dc7017eda6374f59896"
+  },
+  "offline-actions/master-actions.png": {
+    "bytes": 217217,
+    "sha256": "7d9c30b8450b16a33d549956ed5ca919fa96ef8886d6d5fb8138c3d4c890c726"
+  },
+  "offline-actions/results.json": {
+    "bytes": 293,
+    "sha256": "247a987463db0597745fab79bb179769df7b44bb866eddeb010a73d15dbf0dde"
+  },
+  "offline-actions/visual-actions.png": {
+    "bytes": 214133,
+    "sha256": "2757d7d7997c71baadabe6af84d4445acf542c5007ec541a4fe36886772c84f9"
+  },
+  "offline-actions.log": {
+    "bytes": 138,
+    "sha256": "d8d39f1a20949f711e3d869d5df4a1e39f3034225d8c075d47f2c256a5256f17"
+  },
+  "offline-columns.log": {
+    "bytes": 147,
+    "sha256": "39a058b4de9bad1360007fcdfc505c37e29631f05e8da9b0c533d1a3a6f5e57f"
+  },
+  "protection.json": {
+    "bytes": 398,
+    "sha256": "f061cb3dbc8c12a55f1e1856f5ef445b65c3b3ed08cdfe97a0346c4c3f2924e4"
+  },
+  "regression/final-matrix.json": {
+    "bytes": 1115,
+    "sha256": "e76ee3495277f06a0a66615fb854d338ff60a7cd110219065d04cda0c4509631"
+  },
+  "regression/grid-adapter.log": {
+    "bytes": 376,
+    "sha256": "6ac651e4b008ad4e2ba6423b95501e4439bdf10fb93e72994bb8c22ad6479f83"
+  },
+  "regression/launcher-component-final.log": {
+    "bytes": 905,
+    "sha256": "571637ef1c93211da134196b74ccc3fbeee98f21ce9803f55302a113ca525660"
+  },
+  "regression/launcher-component.log": {
+    "bytes": 955,
+    "sha256": "2b5b30b2eccbaeb2263ec2385256826076fc396c8d12365022a3b7975809ce89"
+  },
+  "regression/master-layout-api.log": {
+    "bytes": 761,
+    "sha256": "e15c148ef4444d7005027ffef58e0077d4b79493ae3f17c0edfe9648745ec22e"
+  },
+  "regression/matrix.json": {
+    "bytes": 495,
+    "sha256": "c49057daf2289b055ed539500790b190c8ad68fbb9232d5f54ef18d5eb0001f3"
+  },
+  "regression/module-business-regression.log": {
+    "bytes": 399,
+    "sha256": "448737cddb309da9a459aa4808ec71418989a99c6f2679a7bf3de6308d16e43e"
+  },
+  "regression/shared-header-toolbar-update13.log": {
+    "bytes": 819,
+    "sha256": "712304a8d2de748abc83da99008abf436e5872e4c143787b44cddaaecb788e6e"
+  },
+  "regression/shared-table-export-update16.log": {
+    "bytes": 965,
+    "sha256": "b12a4df2fa44a4a27f467bae1883df6e71817d78163f15e5bfdf7c570171ffb8"
+  },
+  "regression/shared-toolbar-popover-hotfix272.log": {
+    "bytes": 1109,
+    "sha256": "c549ed41cdfa991d14ecc3ae6f7fab1bca7b96c0e655e5209773943fc95fa346"
+  },
+  "regression/shared-toolbar-v06-final.log": {
+    "bytes": 1695,
+    "sha256": "9f98f3cd68d997361830022220fd47e034df0e45621bc0e392c1563fa5c7926a"
+  },
+  "regression/shared-toolbar-v06.log": {
+    "bytes": 1994,
+    "sha256": "03d2ffe4b9135cf7d0a67f05429653e2726e03a3b97e01154a79882ede0afb83"
+  },
+  "runtime-audit.log": {
+    "bytes": 43,
+    "sha256": "680b41187d7892c526b7e3ac1dd9659b118166e15f99dcd5d3150eee7ec38e5e"
+  },
+  "validation.json": {
+    "bytes": 1327,
+    "sha256": "d0f32720d68bd9278aceab5b0b75803df11f491928f21e77b28ac8d36f6cade2"
+  },
+  "verification-summary.json": {
+    "bytes": 179,
+    "sha256": "ed1def8ea4a020953c054586d2e6eccea9f35d207617c49520367f350db08077"
+  }
+}

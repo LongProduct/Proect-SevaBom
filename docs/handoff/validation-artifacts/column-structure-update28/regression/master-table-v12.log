@@ -1,0 +1,15 @@
+PASS A Column management required/fixed locks, count, actual panel drag and layout-only reset
+PASS A Saved View UI create/update/rename/duplicate/default/delete with transient state excluded
+PASS A Views isolate user/page/table and safely reconcile changed schema
+PASS B Arrow/Home/End/Cmd/Page movement and native Tab exit preserve read-only cells
+PASS B Shift range expands/contracts from anchor and copies full values without row actions
+PASS C Quick filter reuses type-aware draft, cancels safely and renders header indicator
+PASS C Nested AND/OR, membership, ends-with/date ranges, scope-safe source and draft apply
+PASS C Quick sort/remove, custom status order, typed dates/numbers, stable ties and priority panel drag
+PASS C Custom comparator and null ordering are stable without mutating source order
+PASS D Manual data source refresh deduplicates requests and preserves state/valid selections
+PASS D Refresh failure keeps old records/config/last success time and permits retry
+PASS E 50-column / 10,000-record windowing retains track geometry, pinned columns, grouped bands and ID selections
+PASS E Virtualized keyboard range copies non-DOM cells; selected-column reorder/resize remains independent
+PASS E Native column drag survives horizontal window changes within its schema group and keeps unrelated selected IDs
+PASS E Automatic windowing is gated by width/data size and the feature flag can disable it

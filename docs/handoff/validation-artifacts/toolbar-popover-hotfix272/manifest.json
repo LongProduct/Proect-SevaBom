@@ -1,0 +1,178 @@
+{
+  "build.log": {
+    "bytes": 42,
+    "sha256": "98575a97d6a232579de9b17e72635aa4b68117657e2cb6c7213c898e45ece222"
+  },
+  "column-structure-preservation.log": {
+    "bytes": 2331,
+    "sha256": "b979cfa43e6e27ec13a6c5c452a118910ef1b83aebf394daa813893e8cf78459"
+  },
+  "focused/columns-1440.png": {
+    "bytes": 255207,
+    "sha256": "cd1b800e4a1a89f944d72bb31616ab897a65e4c6ea1316db50df186cec4a36a2"
+  },
+  "focused/columns-390.png": {
+    "bytes": 71424,
+    "sha256": "64da32a1398349ece43bf458809a8ae7894b5e3f7559ed3895a7f0382f0b9ee1"
+  },
+  "focused/columns-768.png": {
+    "bytes": 137868,
+    "sha256": "29bd057e5d364a2701f5a8c89214e2e5e7e174f542dd24a20d7e38bbd51820c5"
+  },
+  "focused/constrained-list.png": {
+    "bytes": 97878,
+    "sha256": "108b7451a3f817c6d944573291650c1559ef4f0a3e6e02eb1477545d4e1a8902"
+  },
+  "focused/filter-1440.png": {
+    "bytes": 236746,
+    "sha256": "b9f63056cabaf3e19e6f75c072298e24525e6ce95aee07484fc55b7801d3d001"
+  },
+  "focused/filter-390.png": {
+    "bytes": 59611,
+    "sha256": "020a2bea58649055401288e170121c5293fa4b4831e64f6191db1103d51f9cb3"
+  },
+  "focused/filter-768.png": {
+    "bytes": 127468,
+    "sha256": "428f12ac97eff2190372a24807f4d37bd0ac0170f14f18ad3c2d53c5d3d165f9"
+  },
+  "focused/group-1440.png": {
+    "bytes": 253009,
+    "sha256": "6819feaa50c9ad3950581922a56df021caa7e8fa957a94b93164465823323326"
+  },
+  "focused/group-390.png": {
+    "bytes": 62946,
+    "sha256": "afe66f989c430829dbba29089e5608f8b140cedb3927e185d888d0811a6efff1"
+  },
+  "focused/group-768.png": {
+    "bytes": 135297,
+    "sha256": "74eefea6a3948adbf56831e2260e3eab7549f332f54eb1e14407927a1fee9f9e"
+  },
+  "focused/more-tools-1440.png": {
+    "bytes": 263999,
+    "sha256": "f6e72db306ed50252bcdd127c8cc61f35f457ee97c251bb7f301e5ce5bc483f7"
+  },
+  "focused/more-tools-390.png": {
+    "bytes": 77505,
+    "sha256": "c768276b574af3d0465d8825a502450ae9ffae73a7a29d928a127431f9ca91d2"
+  },
+  "focused/more-tools-768.png": {
+    "bytes": 151297,
+    "sha256": "a54b3feba2ec7f3397303735b806b6ec720c6b568e552c4b20dabc0d8bea2897"
+  },
+  "focused/results.json": {
+    "bytes": 59518,
+    "sha256": "f22013ca06414917686708e26331a57049871b74bb133e06fbbfdf8ae083cea3"
+  },
+  "focused/sort-1440.png": {
+    "bytes": 246964,
+    "sha256": "636f1b02a276915dae5b437b0e18614244b0f9d50bdc444fc5e2cf6f22c378ed"
+  },
+  "focused/sort-390.png": {
+    "bytes": 65788,
+    "sha256": "636055dc4f6b5494033ee63dc4c42f065c8582036df02138552e925aca835b58"
+  },
+  "focused/sort-768.png": {
+    "bytes": 134184,
+    "sha256": "85faa9d9c7a8d6d82f7d25798061aa2f5b7878c7abb7402689d457031b962985"
+  },
+  "focused/views-1440.png": {
+    "bytes": 265220,
+    "sha256": "bc3f3a44283401337151dc21942e84ef26584bf788b687bc2b65f91757b19de3"
+  },
+  "focused/views-390.png": {
+    "bytes": 77831,
+    "sha256": "3687d26ce341c482549314188d980ff4714244ab277a6a94f2464dc7d11e85cc"
+  },
+  "focused/views-768.png": {
+    "bytes": 151714,
+    "sha256": "25f7354c8a518156ec6cf55b2a87bc02d102a3412337d5fa70e47b73fd294039"
+  },
+  "focused.log": {
+    "bytes": 1109,
+    "sha256": "c549ed41cdfa991d14ecc3ae6f7fab1bca7b96c0e655e5209773943fc95fa346"
+  },
+  "handoff-build.log": {
+    "bytes": 216,
+    "sha256": "ff5d34fbbf1d31b21f014b080fd3fe116643b3aa4e4fb22bd7bfa188c2a0dfa9"
+  },
+  "handoff-interactions.log": {
+    "bytes": 716,
+    "sha256": "c453cdad95898f217df1bb51469265807f0d55833731f4730e4541f476e47b88"
+  },
+  "handoff-validate.log": {
+    "bytes": 609,
+    "sha256": "fdd5c0287c87229e1da1cd07bbdfdde518a3e2b5977adea553ba09f690b8c374"
+  },
+  "interaction-validation.json": {
+    "bytes": 1445,
+    "sha256": "ece35535403d67c620d966fa7d0ce4f23733a07e798f156acd3ff6e85a7a3cfc"
+  },
+  "offline/offline-handoff-results.json": {
+    "bytes": 210,
+    "sha256": "08d753d2599d243fad957f8bc4a2b765ba961a81691e26ca6b2dd71d127f61ef"
+  },
+  "offline/offline-master.png": {
+    "bytes": 225795,
+    "sha256": "ec5efdfe1d9c333bba9b8f2985d4ef4754c0fe91f303fdf0775824dc58cda9e1"
+  },
+  "offline/offline-visual.png": {
+    "bytes": 225286,
+    "sha256": "cb02cdaa2bb0177945bc7d2b7d02925d4d95e17a3349871b403db3639701bcc5"
+  },
+  "offline.log": {
+    "bytes": 147,
+    "sha256": "39a058b4de9bad1360007fcdfc505c37e29631f05e8da9b0c533d1a3a6f5e57f"
+  },
+  "protection.json": {
+    "bytes": 303,
+    "sha256": "c381146e158a946b3557871885a9ea31933b7fbf3476d978c2d9042ac854fb43"
+  },
+  "regression/grid-adapter.log": {
+    "bytes": 376,
+    "sha256": "6ac651e4b008ad4e2ba6423b95501e4439bdf10fb93e72994bb8c22ad6479f83"
+  },
+  "regression/master-layout-api.log": {
+    "bytes": 761,
+    "sha256": "e15c148ef4444d7005027ffef58e0077d4b79493ae3f17c0edfe9648745ec22e"
+  },
+  "regression/matrix.json": {
+    "bytes": 374,
+    "sha256": "ab1b26b0357de989af859ad1dc7645acb800a39c3a11bce27162ab6e49e03fd9"
+  },
+  "regression/shared-column-filter-update17.log": {
+    "bytes": 1306,
+    "sha256": "2b5c2662ef30cc1cf7746118d72f627efe898184e4a2e0fc859a9639f65650bc"
+  },
+  "regression/shared-header-toolbar-update13.log": {
+    "bytes": 818,
+    "sha256": "cb1e2ed49503c271d67ccc19480e8df69d8c7efcc2d575929ea62d6e87cf9302"
+  },
+  "regression/shared-search-update21.log": {
+    "bytes": 1426,
+    "sha256": "71911a9b90d727825feabaf98a77d50cb941a4910d1467893ad0571faca8ad03"
+  },
+  "regression/shared-table-export-update16.log": {
+    "bytes": 965,
+    "sha256": "84f109d31f7eebbb1984ed960f112549868768f3000d6ec5c8688afe41491d17"
+  },
+  "shared-column-management-update27-results.json": {
+    "bytes": 2604,
+    "sha256": "8fcd78848d5f5baf2061004240de4ca118d34e89f3fd0a6bf15b0c28b31d6abd"
+  },
+  "shared-column-structure-update28-results.json": {
+    "bytes": 3412,
+    "sha256": "40245d9ff9480e3bd06ce15d38bd24f946450954d46729e3e4bd0f07c7c1c8b1"
+  },
+  "v2-preservation.log": {
+    "bytes": 1715,
+    "sha256": "94f4327c77a64a385ca3847b1f338d3a62c13df7816c1cce89b2c74da333f918"
+  },
+  "validation.json": {
+    "bytes": 1327,
+    "sha256": "83233b8918d3588b11a55458e8428760622e8df3c262f0550afc616c85fd4ebc"
+  },
+  "verification-summary.json": {
+    "bytes": 461,
+    "sha256": "167ffad5ce3ec7ec6f7a75c8eabcc00e3cf44370cc04bc7d72986c1234bed6d0"
+  }
+}

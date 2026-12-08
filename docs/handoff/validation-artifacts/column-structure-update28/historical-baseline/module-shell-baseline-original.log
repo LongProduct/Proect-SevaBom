@@ -1,0 +1,60 @@
+FAIL Original shell geometry and DOM retained; shared table spacing follows Update 03 Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    [
+      '.workspace',
+      0,
+      56,
+...
+      '.toolbar',
++     272,
++     224,
++     1424,
+-     268,
+-     220,
+-     1432,
+      32
+    ],
+    [
+      '#table-scroll',
++     272,
++     264,
++     1424,
++     781
+-     268,
+-     252,
+-     1432,
+-     805
+    ],
+    [
+      '.grid-footer',
++     272,
++     1045,
++     1424,
++     40
+-     268,
+-     1057,
+-     1432,
+-     32
+    ]
+  ]
+
+PASS Launcher: 7 groups, 4 columns, exact local assets, real count and active app
+PASS Launcher close methods and guide do not clear existing grid selection/search
+PASS Independent pending modules: header/sidebar/content, no grid business data
+PASS Search keyword, hit position, pagination and scroll survive module switch
+PASS Filter, multi-sort, group/collapse config survive without mutating records
+PASS Widths, pins, hidden columns, reorder, selection toolbar and both scroll axes persist
+PASS Range selection, full TSV copy and footer count survive roundtrip
+PASS Back / Forward and direct hash routes switch without reloading
+PASS Record Detail legacy routing, module return, Back and action bar preserved
+PASS Show All virtualization and module isolation after viewport changes
+PASS Extend registry without editing current module; catalog count updates
+PASS Tablet launcher fits viewport and uses 4 columns with scroll
+FAIL Standalone HTML works offline from file:// with embedded launcher assets Expected values to be strictly equal:
+
+27 !== 26
+
+PASS No JavaScript errors

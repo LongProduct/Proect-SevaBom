@@ -1,25 +1,21 @@
 {
-  "at": "2026-12-03T10:42:20.775Z",
+  "at": "2026-12-08T04:51:48.717Z",
   "results": [
     {
       "name": "Default 60 authorized Bags, 56 verified fields, 36px read-only rows and original footer",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'Mã Demo',\n+   'Văn bản · Text',\n+   'Ghi chú dài · Long Text',\n+   'Số lượng · Number',\n+   'Giá trị · Currency',\n+   'Trạng thái · Single Select',\n+   'Nhiều nhãn · Multi Select',\n+   'Người phụ trách · Person',\n+   'Nhóm phụ trách · Group',\n+   'Ngày · Date',\n+   'Ngày giờ · DateTime',\n+   'Đã duyệt · Checkbox',\n+   'Ảnh · Image',\n+   'Nhiều ảnh · Multiple Images',\n+   'Tệp đính kèm · Attachment',\n+   'Website · URL',\n+   'Email · Email',\n+   'Điện thoại · Phone',\n+   'Mã vạch · Barcode',\n+   'Thành tiền · Formula',\n+   'Tra cứu · Lookup',\n+   'Bản ghi liên quan · Relation',\n+   'Liên kết một chiều · One-way Link',\n+   'Liên kết hai chiều · Two-way Link',\n+   'Tiến độ · Progress',\n+   'Đánh giá · Rating',\n+   'Vị trí · Location',\n+   'Chữ ký · Signature',\n+   'Luồng duyệt · Flow',\n+   'Hành động · Button',\n+   'Số thứ tự · Numbering',\n+   'Người tạo · Created By',\n+   'Người sửa · Modified By',\n+   'Thời gian tạo · Created Time',\n+   'Thời gian sửa · Modified Time',\n+   'Mã QR · QR Code',\n+   'Thập phân',\n+   'Số 0',\n+   'Số âm',\n+   'Số lớn',\n-   'Mã bag',\n    'Ưu tiên',\n+   'Một nhãn',\n+   'Nhiều dòng',\n+   'Chuỗi liền',\n+   'Nhiều Reference',\n+   'Trạng thái',\n+   'Ngày tạo',\n+   'Nhân viên · Avatar',\n+   'Fixed Width',\n+   'Mô tả linh hoạt'\n-   'TT hiện tại',\n-   'TT thực thi',\n-   'Module điều phối',\n-   'Công đoạn hiện tại',\n-   'Người được điều phối',\n-   'Người giữ bag',\n-   'Order group',\n-   'Order Type',\n-   'Unit',\n-   'Line Wax / Line SX',\n-   'Mã Order',\n-   'Mã KH',\n-   'Mã MPS',\n-   'Mã Casting Order',\n-   'Mã sản phẩm',\n-   'Mã thiết kế',\n-   'SL dự kiến',\n-   'SL thực tế',\n-   'TL IN',\n-   'TL metal',\n-   'TL đá',\n-   'Loại NL',\n-   'Hàm lượng vàng',\n-   'Tuổi NL',\n-   'Màu NL',\n-   'OUT',\n-   'Carot',\n-   'Vụn phế phẩm',\n-   'TL vụn',\n-   'TL bụi',\n-   'Dẻ đúc casting (CAS)',\n-   'Dẻ đúc HTJ (FCS)',\n-   'Dẻ 24K (24K)',\n-   'TL Vụn HTJ (HPS)',\n-   'TL Vụn đúc (DCS)',\n-   'TL Vụn trứng cá (SHS)',\n-   'TL Vụn findings (DFS)',\n-   'TL Vụn REJ (RFS)',\n-   'TL Bụi HTJ (HPD)',\n-   'TL Bụi móc máy (DCD)',\n-   'TL Bụi sprue (SPD)',\n-   'TL Vụn sản xuất (PPS)',\n-   'Tổng OUT',\n-   'Hàm lượng',\n-   'SL còn lại',\n-   'Ngày bắt đầu dự kiến',\n-   'Ngày đồng bộ dự kiến',\n-   'Ngày hoàn thành dự kiến',\n-   'Số lý do Pause',\n-   'Thời gian Pause',\n-   'Số lý do Pending chủ quan',\n-   'Thời gian Pending chủ quan',\n-   'Số lý do Pending khách quan',\n-   'Thời gian Pending khách quan'\n  ]\n"
+      "status": "PASS"
     },
     {
       "name": "Scope drafts do not update header/data/pagination before Apply; descendants disabled",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Trang 2', exact: true })\n"
+      "status": "PASS"
     },
     {
       "name": "Four-level cascading choices and stopping at Site / Workshop / Line / Workcenter",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-scope-field=\"workshop\"]')\n    - locator resolved to <button disabled type=\"button\" aria-haspopup=\"dialog\" class=\"bag-scope-select\" data-scope-field=\"workshop\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying click action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
       "name": "Reset edits only draft; X, outside and Escape cancel; dropdown search and permissions",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-scope-reset]')\n"
+      "status": "PASS"
     },
     {
       "name": "Every business status has matching data, tabs scroll on one line",
@@ -27,53 +23,43 @@
     },
     {
       "name": "Advanced Order group / Order Type filters combine with scope, sort and group",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#filter')\n    - locator resolved to <button id=\"filter\" class=\"filter\" data-popup-trigger=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
       "name": "Search navigates across pages, highlights and reports empty results without changing source",
-      "status": "FAIL",
-      "detail": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#search')\n    - locator resolved to <input id=\"search\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Tìm trong bảng\" placeholder=\"Tìm kiếm dữ liệu Demo...\"/>\n    - fill(\"BAG-00060\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
       "name": "Cell and range copy, no native text selection, exact footer count and Escape",
-      "status": "FAIL",
-      "detail": "locator.boundingBox: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('td[data-row=bag-1][data-key=code]')\n"
+      "status": "PASS"
     },
     {
       "name": "Checkbox/STT, indeterminate, Select All, Bag-only action bar and scope pruning",
-      "status": "FAIL",
-      "detail": "locator.check: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-select-row=bag-1]')\n"
+      "status": "PASS"
     },
     {
       "name": "Resize, Auto-fit, hide/show, pin/sticky alignment and full-height drop feedback",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#columns')\n    - locator resolved to <button class=\"btn\" id=\"columns\" title=\"Tùy chỉnh cột\" data-popup-trigger=\"\" aria-label=\"Tùy chỉnh cột\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
-      "name": "Expanded truncated preview, readonly record action, loading and empty states",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#columns')\n    - locator resolved to <button class=\"btn\" id=\"columns\" title=\"Tùy chỉnh cột\" data-popup-trigger=\"\" aria-label=\"Tùy chỉnh cột\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
+      "name": "Expanded truncated preview, readonly record action and real refresh without demo controls",
+      "status": "PASS"
     },
     {
       "name": "Excel export is a real XLSX archive with 60 demo Bag rows",
-      "status": "FAIL",
-      "detail": "page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================"
+      "status": "PASS"
     },
     {
       "name": "Applied scope/table configuration/selection/scroll survive other pages and modules",
-      "status": "FAIL",
-      "detail": "locator.check: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-select-row=bag-2]')\n"
+      "status": "PASS"
     },
     {
       "name": "Legacy table data/query unaffected and shortcuts isolated",
-      "status": "FAIL",
-      "detail": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#search')\n    - locator resolved to <input id=\"search\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Tìm trong bảng\" placeholder=\"Tìm kiếm dữ liệu Demo...\"/>\n    - fill(\"BAG-00012\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
       "name": "Tablet: scope/dropdowns fit viewport, toolbar and header stay one line",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n0 !== 32\n"
+      "status": "PASS"
     },
     {
       "name": "No JavaScript errors",

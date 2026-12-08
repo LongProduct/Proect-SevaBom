@@ -1,0 +1,34 @@
+[
+  {
+    "name": "master-layout-api",
+    "exit": 0
+  },
+  {
+    "name": "grid-adapter",
+    "exit": 0
+  },
+  {
+    "name": "module-business-regression",
+    "exit": 0
+  },
+  {
+    "name": "shared-header-toolbar-update13",
+    "exit": 0
+  },
+  {
+    "name": "shared-toolbar-v06",
+    "exit": 1
+  },
+  {
+    "name": "shared-table-export-update16",
+    "exit": 0
+  },
+  {
+    "name": "launcher-component",
+    "exit": 1
+  },
+  {
+    "name": "shared-toolbar-popover-hotfix272",
+    "exit": 0
+  }
+]

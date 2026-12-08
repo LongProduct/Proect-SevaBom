@@ -8,6 +8,29 @@ directly in Chrome/Edge. All runtime, fonts, photos, icons, source excerpts and
 screenshots needed by the portal are embedded. No server/npm/Production API is needed.
 Print / Save PDF prints the selected section; use browser print settings for paper size.
 
+## HOTFIX 28.1 — Column Header icon row
+
+Label, Pin, Filter, Sort and Dropdown share one centered row in 36px and 59px headers.
+[Evidence](validation-artifacts/header-icons-hotfix281/).
+
+## HOTFIX27.1 / UPDATE28 — Shared Column Structure
+
+Column Management and native Header read one view structure. Default Demo is Flat36;
+genuine groups use23+36=59 Header with native rowspan/colspan and sticky/virtual tracks.
+Real Create/Rename/Ungroup/Add/Move/Remove actions live in V2 menus. Group pinning is
+atomic; the narrow app popup can portal without changing Layout. Hidden columns,
+Page protections, records,Row Grouping and Saved Views are preserved. The old external
+24px band is removed. [Report](../reports/COLUMN_STRUCTURE_UPDATE_28_20261208.md) /
+[Evidence](validation-artifacts/column-structure-update28/).
+
+## UPDATE 27 — Column Management V2
+
+Both Handoffs embed the actual shared V2 panel and its existing Column State adapter:
+280px/tree groups/Eye/222px More/drag preview/auto-scroll, Rounded16px and local75-glyph
+font. Header/Footer remain fixed; column-only edits retain query/filter/sort/group/
+selection. Component demo covers4/50/56/grouped/required/pinned schemas.
+[Report](../reports/COLUMN_MANAGEMENT_UPDATE_27_20261208.md) / [Evidence](validation-artifacts/column-management-update27/).
+
 ## Update25 — Toolbar Icon Assets, 2026-12-08
 
 Shared Toolbar tools use the exact Material Symbols Rounded mapping through Shared
@@ -71,7 +94,7 @@ align with the table edges. Height 40px and 24px controls unchanged. Both handof
 
 ## Update 13 — Page Header & Toolbar alignment, 2026-12-07
 
-Page Header 48px / padding 8px 0 (supersedes the 56px below). Component's Demo Controls moved
+Page Header is 48px / padding 8px 0 (Update 13; UPDATE 29 briefly used 56px). Component's Demo Controls moved
 to the Page Header Action Slot. Toolbar: Left Group (Filter, Sort, Group, divider, Search) and
 Right Group (Columns, Saved Views, divider, Refresh, More) flush with the table's right edge.
 Rules, measured styles and screenshots are refreshed in both HTML handoffs.
@@ -83,7 +106,7 @@ Rules, measured styles and screenshots are refreshed in both HTML handoffs.
 Both handoffs use the current shared source. Toolbar: canonical compact order,
 independent Saved Views/Refresh, headerless More, existing export/reset handlers.
 Date/status shortcuts live in Advanced Filter; roles/states in Component Demo Controls.
-Page Header: 56px border-box/padding12/0, semantic Title16/24, optional Scope/actions32,
+Page Header: 48px border-box/padding8/0, semantic Title16/24, optional Scope/actions32,
 title–scope gap12/actions gap8. Update 08 supersedes the earlier 40px title-area rule.
 Original business buttons move once from Toolbar to Header with callbacks/guards;
 Bag Scope moves beside Title. Contextual/row actions stay in place. Component → Layout
@@ -264,3 +287,20 @@ Application source, generated HTML, UI, CSS, routes, tokens, data, business logi
 pre-existing uncommitted changes are preserved. Build was executed with writes routed
 to `/tmp/sevago-handoff-isolated-build/`; no application artifact was regenerated in place.
 Only `docs/handoff/` and the handoff link in `docs/README.md` belong to this delivery.
+
+
+## HOTFIX27.2 — Toolbar popovers
+
+Both generated Handoffs embed the same shared Floating Popover and original Toolbar
+handlers. Six surfaces use Bottom Start,4px offset, live trigger, Shift/Flip and
+available-height internal scrolling. Columns stays280px. No backdrop/layout shift;
+active trigger, toggle/outside/Escape and owned submenu behavior are preserved.
+[Implementation and verification](../reports/TOOLBAR_POPOVER_HOTFIX_27_2_20261208.md).
+
+
+## UPDATE29 — Shared Page Header Action System
+
+Current Header48px, Title16px, buttons32px/hug/padding6x12/icons16/gap8.
+0/1/2/3/5/Responsive demo cases use original Button nodes and shared Bottom End/4px
+Popover; max2 direct/one Primary; Secondary moves into Overflow first. No Table engine
+or workflow replacement. [Report](../reports/PAGE_HEADER_ACTION_SYSTEM_UPDATE29_20261208.md).

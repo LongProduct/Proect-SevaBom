@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "one_table_factory": true,
+    "bags_only_explicit_group_opt_in": true,
+    "shell_unchanged": true,
+    "sidebar_unchanged": true,
+    "global_header_unchanged": true,
+    "business_schemas_data_unchanged": true,
+    "assets_outside_icon_font_unchanged": true,
+    "figma_build_inputs_preserved": true,
+    "historical_business_baseline_unchanged": true
+  },
+  "sourceChanges": [
+    "src/grid-host.js",
+    "src/grid.css",
+    "src/grid.js",
+    "src/modules/bags-page.js",
+    "src/modules/playground-page.js",
+    "src/shared-column-management.css",
+    "src/shared-column-management.js",
+    "src/shared-data-page.js",
+    "src/shared-icon-registry.json"
+  ],
+  "assetChanges": [
+    "assets/fonts/material-symbols-rounded/README.md",
+    "assets/fonts/material-symbols-rounded/manifest.json",
+    "assets/fonts/material-symbols-rounded/material-symbols-rounded.woff2"
+  ],
+  "fontSha256": "d26c3633e19e63f39d77d8931f6e8e453dbba820c14fe93b8b0b8b602415c804"
+}

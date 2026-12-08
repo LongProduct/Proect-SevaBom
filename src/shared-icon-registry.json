@@ -85,7 +85,10 @@
     "toolbarExport": "download",
     "toolbarMore": "more_horiz",
     "toolbarDropdown": "keyboard_arrow_down",
-    "toolbarClear": "close"
+    "toolbarClear": "close",
+    "dragIndicator": "drag_indicator",
+    "columnUp": "expand_less",
+    "columnDown": "expand_more"
   },
   "sidebar": {
     "bags": "bag",

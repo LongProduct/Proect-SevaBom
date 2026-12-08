@@ -1,0 +1,143 @@
+[
+  {
+    "route": "bags",
+    "groups": [
+      {
+        "id": "schema-Tr%E1%BA%A1ng%20th%C3%A1i-0",
+        "label": "Trạng thái",
+        "columns": [
+          "status",
+          "execution",
+          "currentModule",
+          "operation",
+          "assignedTo",
+          "holder"
+        ]
+      },
+      {
+        "id": "schema-%C4%90%C6%A1n%20h%C3%A0ng%20%2F%20s%E1%BA%A3n%20ph%E1%BA%A9m-1",
+        "label": "Đơn hàng / sản phẩm",
+        "columns": [
+          "orderGroup",
+          "orderType",
+          "unit",
+          "productionLine",
+          "orderCode",
+          "customerCode",
+          "mpsCode",
+          "castingOrderCode",
+          "productCode",
+          "designCode"
+        ]
+      },
+      {
+        "id": "schema-S%E1%BB%91%20l%C6%B0%E1%BB%A3ng-2",
+        "label": "Số lượng",
+        "columns": [
+          "plannedQuantity",
+          "actualQuantity"
+        ]
+      },
+      {
+        "id": "schema-Tr%E1%BB%8Dng%20l%C6%B0%E1%BB%A3ng-3",
+        "label": "Trọng lượng",
+        "columns": [
+          "inputWeight",
+          "metalWeight",
+          "stoneWeight"
+        ]
+      },
+      {
+        "id": "schema-Nguy%C3%AAn%20li%E1%BB%87u-4",
+        "label": "Nguyên liệu",
+        "columns": [
+          "materialType",
+          "goldContent",
+          "materialAge",
+          "materialColor"
+        ]
+      },
+      {
+        "id": "schema-Tr%E1%BB%8Dng%20l%C6%B0%E1%BB%A3ng%20hao%20h%E1%BB%A5t-5",
+        "label": "Trọng lượng hao hụt",
+        "columns": [
+          "outWeight",
+          "carotWeight",
+          "scrapWeight",
+          "fragmentWeight",
+          "dustWeight",
+          "castingScrapCAS",
+          "castingScrapFCS",
+          "scrap24K",
+          "fragmentHPS",
+          "fragmentDCS",
+          "fragmentSHS",
+          "fragmentDFS",
+          "fragmentRFS",
+          "dustHPD",
+          "dustDCD",
+          "dustSPD",
+          "productionScrapPPS",
+          "totalOutWeight",
+          "lossContent",
+          "remainingQuantity"
+        ]
+      },
+      {
+        "id": "schema-Th%E1%BB%9Di%20gian%20d%E1%BB%B1%20ki%E1%BA%BFn-6",
+        "label": "Thời gian dự kiến",
+        "columns": [
+          "plannedStart",
+          "plannedSync",
+          "plannedEnd"
+        ]
+      },
+      {
+        "id": "schema-Pause-7",
+        "label": "Pause",
+        "columns": [
+          "pauseReasons",
+          "pauseDuration"
+        ]
+      },
+      {
+        "id": "schema-Pending-8",
+        "label": "Pending",
+        "columns": [
+          "pendingInternalReasons",
+          "pendingInternalDuration",
+          "pendingExternalReasons",
+          "pendingExternalDuration"
+        ]
+      }
+    ],
+    "header": {
+      "levels": 2,
+      "height": 59
+    }
+  },
+  {
+    "route": "bag-weighing",
+    "groups": [],
+    "header": {
+      "levels": 1,
+      "height": 36
+    }
+  },
+  {
+    "route": "print-rejections",
+    "groups": [],
+    "header": {
+      "levels": 1,
+      "height": 36
+    }
+  },
+  {
+    "route": "returns",
+    "groups": [],
+    "header": {
+      "levels": 1,
+      "height": 36
+    }
+  }
+]

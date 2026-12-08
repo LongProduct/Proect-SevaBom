@@ -1,0 +1,12 @@
+PASS Six Toolbar popovers: real anchors,4px gap, viewport bounds, active state, no layout shift at 1440
+PASS Six Toolbar popovers: real anchors,4px gap, viewport bounds, active state, no layout shift at 768
+PASS Six Toolbar popovers: real anchors,4px gap, viewport bounds, active state, no layout shift at 390
+PASS Click same trigger / outside in source and application document closes, without backdrop
+PASS Collision: flip above near lower edge; internally scroll without covering trigger
+PASS Tall panel is constrained below and keeps fixed Column Management header/footer; no trigger overlap
+PASS Live resize promotes the same open panel, preserves Search and tracks real trigger
+PASS Column child menu remains owned; width changes work; Escape closes child before parent
+PASS Filter draft/Apply, Sort, Row Group, Saved Views and More retain original handlers
+PASS Mobile Filter field picker and Sort controls remain interactive in application Portal
+PASS Filter preserves its existing640/680/700/720px widths as draft content changes
+PASS Portal cleanup on module suspend; no unhandled JavaScript errors

@@ -8,7 +8,7 @@ async function test(name,run){try{await run();results.push({name,status:'PASS'})
 async function demo(){await p.goto(base+'/?u15='+Math.random()+'#/apps/component/master-table-demo');await p.evaluate(()=>SEVAGO_PLAYGROUND.ready.then(()=>SEVAGO_PLAYGROUND.selectScenario('features','row-actions')));f=await(await p.locator('iframe.shared-grid-instance:visible').first().elementHandle()).contentFrame();await f.waitForFunction(()=>document.querySelector('.record-row .row-action .sevago-icon'));}
 const snap=()=>p.evaluate(async()=>(await SEVAGO_PLAYGROUND.ready).api.snapshot()),prop=(k,v)=>p.locator(`[data-row-prop=${k}]`).selectOption(String(v));
 const row=i=>f.locator('.record-row').nth(i),ids=i=>row(i).locator('.row-action').evaluateAll(es=>es.map(e=>e.dataset.rowAction||'more')),more=i=>row(i).locator('[data-row-more]');
-const widths=()=>f.evaluate(()=>[...new Set([...document.querySelectorAll('td.actions,#head-row>th:last-child')].map(e=>Math.round(e.getBoundingClientRect().width)))]);
+const widths=()=>f.evaluate(()=>[...new Set([...document.querySelectorAll('td.actions,thead th.right-pinned')].map(e=>Math.round(e.getBoundingClientRect().width)))]);
 const menuIds=()=>f.locator('.sevago-dropdown-menu>.popover-content>*').evaluateAll(es=>es.map(e=>e.dataset.menu||'divider'));
 try{
 await demo();
@@ -59,7 +59,7 @@ await test('Shared API: rules re-read on click, async run guarded and errors sho
 });
 await test('Virtualized 50-column table, Summary Row and leaving the scenario keep the column aligned',async()=>{
  await p.evaluate(async()=>{await SEVAGO_PLAYGROUND.selectScenario('stress','50');const api=(await SEVAGO_PLAYGROUND.ready).api;api.setRowActions({maxPrimary:2,items:['open',...['a','b','c'].map(id=>({id,label:id,icon:'edit',run(){}}))]});api.setSummary({showSummary:true,columns:{c_number:'sum'}});});assert((await snap()).virtualization.columns);assert.deepEqual(await widths(),[108]);
- const g=await f.evaluate(()=>{const x=e=>e.getBoundingClientRect();return{head:x(document.querySelector('#head-row>th:last-child')).left,body:x(document.querySelector('td.actions')).left,foot:x(document.querySelector('.summary-trail')).left,inset:x(document.querySelector('.row-action')).left-x(document.querySelector('td.actions')).left}});assert(Math.abs(g.head-g.body)<.6&&Math.abs(g.foot-g.body)<.6);assert.equal(Math.round(g.inset),8);
+ const g=await f.evaluate(()=>{const x=e=>e.getBoundingClientRect();return{head:x(document.querySelector('thead th.right-pinned')).left,body:x(document.querySelector('td.actions')).left,foot:x(document.querySelector('.summary-trail')).left,inset:x(document.querySelector('.row-action')).left-x(document.querySelector('td.actions')).left}});assert(Math.abs(g.head-g.body)<.6&&Math.abs(g.foot-g.body)<.6);assert.equal(Math.round(g.inset),8);
  await p.evaluate(()=>SEVAGO_PLAYGROUND.selectScenario('cells','all'));assert.deepEqual(await widths(),[46]);assert.deepEqual(await ids(0),['open']);assert.equal(await p.locator('[data-testid=row-action-controls]').isVisible(),false);
 });
 await test('Business pages keep one Mở chi tiết action, 46px column and the original callback',async()=>{

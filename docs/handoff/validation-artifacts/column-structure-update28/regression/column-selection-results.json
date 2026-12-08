@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-08T03:39:16.053Z",
+  "results": [
+    {
+      "name": "Single header click highlights all rendered cells including empty cells without per-cell borders",
+      "status": "PASS"
+    },
+    {
+      "name": "Shift-click expands/contracts from stable ID anchor in either direction",
+      "status": "PASS"
+    },
+    {
+      "name": "Copy contains current-page records in display order, full values and blank cells; no row action",
+      "status": "PASS"
+    },
+    {
+      "name": "Dropdown opens below own header and never selects/reorders a column",
+      "status": "PASS"
+    },
+    {
+      "name": "Selected column manual resize and auto-fit preserve column IDs and 36px geometry",
+      "status": "PASS"
+    },
+    {
+      "name": "Native drag moves only source ID, preserves selected IDs and does not trigger trailing click selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Selection survives virtual scroll, pin/unpin, hide/show and ID-based shift after reorder",
+      "status": "PASS"
+    },
+    {
+      "name": "Hidden selected IDs are retained but omitted from clipboard output",
+      "status": "PASS"
+    },
+    {
+      "name": "Body click switches to cell/range selection; row IDs remain independent; Escape clears columns",
+      "status": "PASS"
+    },
+    {
+      "name": "Copying one blank column clears clipboard without adding row actions",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty state retains selected header; data reload, filter/sort/group and root isolation preserve correct copy",
+      "status": "PASS"
+    },
+    {
+      "name": "Pointer jitter selects; cancelled/outside release and drag cancellation never select wrong header",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard header selection, horizontal scroll and adaptive container resize retain state",
+      "status": "PASS"
+    },
+    {
+      "name": "Implemented Bag/weighing pages keep independent column state through navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "No JS errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

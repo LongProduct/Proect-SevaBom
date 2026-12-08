@@ -1,0 +1,14 @@
+{
+  "checkpoint": "/tmp/sevago-header29-20261208-111303",
+  "changedExistingRuntimePaths": [
+    "src/shared-floating-popover.js",
+    "src/modules/bag-weighing-page.js",
+    "src/modules/playground-page.js",
+    "src/shared-data-page.css",
+    "src/shared-data-page.js"
+  ],
+  "unintendedChanges": [],
+  "missingProtectedFiles": [],
+  "weighingOnlyIconMetadata": true,
+  "oneTableFactory": true
+}

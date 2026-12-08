@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08T02:12:12.946Z",
+  "date": "2026-12-08T05:17:01.498Z",
   "results": [
     {
       "name": "True manual pointer resize and selected columns persist",
@@ -34,7 +34,7 @@
       "status": "PASS"
     },
     {
-      "name": "Grouped Header mounts actual 24px adapter",
+      "name": "Native Group Header uses actual23+36=59 rows and shared Column Structure",
       "status": "PASS"
     },
     {

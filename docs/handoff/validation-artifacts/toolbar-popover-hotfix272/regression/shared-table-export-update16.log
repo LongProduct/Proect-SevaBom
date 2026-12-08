@@ -1,0 +1,10 @@
+PASS Toolbar: 32×32 Download button, 16px icon, tooltip, between Refresh and More; no export in More
+PASS Defaults are Excel + filtered data; real XLSX equals the filtered records and visible columns in display order
+PASS Selected, all and searched scopes; visible or all columns; CSV keeps BOM and full values
+PASS No matching record disables export instead of switching scope; the popover never changes data, filters or selection
+PASS Page configuration and role: CSV only, excluded column, Admin only, off; role is re-read when exporting
+PASS Business pages: Print Rejections moved from Header to Toolbar; Bag keeps its business export; Weighing and Returns stay off
+PASS Shared API: legacy exportAction runs directly, partial source blocks "all", Excel limits and unsafe text are handled
+  10,000 × 50 XLSX 4460 ms 76.4 MB
+PASS 10,000 records × 50 columns export to XLSX; popover inside the viewport at 1440 / 1024 / 768px
+PASS No uncaught JavaScript errors

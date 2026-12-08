@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T10:31:04.541Z",
+  "at": "2026-12-08T04:53:47.010Z",
   "results": [
     {
       "name": "Master v1.0 component API exposes default toolbar order and optional tabs without empty space",
@@ -7,23 +7,19 @@
     },
     {
       "name": "Configuration creates independent table roots/data/default widths/order/pins/hidden columns",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n4 !== 3\n"
+      "status": "PASS"
     },
     {
       "name": "Default tool order/fixed search/header groups/feature flags reuse core DOM controls",
-      "status": "FAIL",
-      "detail": "The expression evaluated to a falsy value:\n\n  assert((await f.locator('.sevago-column-group').allTextContents()).includes('Values'))\n"
+      "status": "PASS"
     },
     {
       "name": "Selection business actions receive only own rows, never range selection or legacy data",
-      "status": "FAIL",
-      "detail": "locator.check: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-select-row]').first()\n    - locator resolved to <input type=\"checkbox\" aria-label=\"Chọn PG-00001\" data-select-row=\"playground-1\"/>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <iframe title=\"Bảng dữ liệu\" class=\"shared-grid-instance\" allow=\"clipboard-read; clipboard-write\" srcdoc=\"<!doctype html>↵<html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>SEVAGO — Advanced Data Table</title><style>@font-face{font-family:Inter;src:url('data:font/woff2;base64,d09GMgABAAAABV/wABMAAAANdbgABV91AAQAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGsECG4mzChyBvlY/SFZBUtdnP01WQVKBKAZgP1NUQVSBXCc0AIHKLC+BNgqIy2iHsAQwm+8sATYCJAPbZAvbaAAEIAWaTAeCgA…></iframe> from <section class=\"sevago-data-page\">…</section> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <iframe title=\"Bảng dữ liệu\" class=\"shared-grid-instance\" allow=\"clipboard-read; clipboard-write\" srcdoc=\"<!doctype html>↵<html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>SEVAGO — Advanced Data Table</title><style>@font-face{font-family:Inter;src:url('data:font/woff2;base64,d09GMgABAAAABV/wABMAAAANdbgABV91AAQAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGsECG4mzChyBvlY/SFZBUtdnP01WQVKBKAZgP1NUQVSBXCc0AIHKLC+BNgqIy2iHsAQwm+8sATYCJAPbZAvbaAAEIAWaTAeCgA…></iframe> from <section class=\"sevago-data-page\">…</section> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    47 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <iframe title=\"Bảng dữ liệu\" class=\"shared-grid-instance\" allow=\"clipboard-read; clipboard-write\" srcdoc=\"<!doctype html>↵<html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>SEVAGO — Advanced Data Table</title><style>@font-face{font-family:Inter;src:url('data:font/woff2;base64,d09GMgABAAAABV/wABMAAAANdbgABV91AAQAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGsECG4mzChyBvlY/SFZBUtdnP01WQVKBKAZgP1NUQVSBXCc0AIHKLC+BNgqIy2iHsAQwm+8sATYCJAPbZAvbaAAEIAWaTAeCgA…></iframe> from <section class=\"sevago-data-page\">…</section> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
       "name": "Search/filter/table configuration remain independent across root documents",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n1 !== 2\n"
+      "status": "PASS"
     },
     {
       "name": "Optional Header Slot uses same header DOM, retains 56px height and supports removal",
@@ -31,13 +27,11 @@
     },
     {
       "name": "Destroy cleans up composed group/selection observers, iframe roots and page DOM",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n2 !== 1\n"
+      "status": "PASS"
     },
     {
       "name": "New module and two pages are defined by configuration; route/sidebar/data/state remain independent",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '0 / 60 bản ghi'\n- '1 / 2 bản ghi'\n"
+      "status": "PASS"
     },
     {
       "name": "No JavaScript errors",

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T10:50:23.357Z",
+  "date": "2026-12-08T04:50:58.964Z",
   "measurements": {
     "personAvatar": {
       "rect": {
@@ -112,7 +112,7 @@
       "status": "PASS"
     },
     {
-      "name": "Explicit schema searchMatch contains remains authoritative for Person IDs",
+      "name": "Value lists stay exact for Person IDs, also with searchMatch contains",
       "status": "PASS"
     },
     {

@@ -45,51 +45,51 @@
   "benchmarks": [
     {
       "scenario": "60",
-      "elapsedMs": 426,
+      "elapsedMs": 559,
       "records": 60,
-      "renderedRows": 34,
+      "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "1200",
-      "elapsedMs": 349,
+      "elapsedMs": 475,
       "records": 1200,
-      "renderedRows": 34,
+      "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "10000",
-      "elapsedMs": 679,
+      "elapsedMs": 852,
       "records": 10000,
-      "renderedRows": 34,
+      "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "50",
-      "elapsedMs": 373,
+      "elapsedMs": 517,
       "records": 1200,
-      "renderedRows": 34,
+      "renderedRows": 36,
       "renderedColumns": 10
     },
     {
       "scenario": "long",
-      "elapsedMs": 310,
+      "elapsedMs": 440,
       "records": 60,
-      "renderedRows": 34,
+      "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "mixed",
-      "elapsedMs": 315,
+      "elapsedMs": 398,
       "records": 60,
-      "renderedRows": 34,
+      "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "grouped-pinned",
-      "elapsedMs": 419,
+      "elapsedMs": 619,
       "records": 1200,
-      "renderedRows": 34,
+      "renderedRows": 36,
       "renderedColumns": 10
     }
   ]

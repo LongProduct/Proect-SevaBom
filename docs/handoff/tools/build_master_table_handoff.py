@@ -29,24 +29,27 @@ batch('Layout & Shell','SHELL',[
 ('Notification / Profile','Controls hiện tại mở thông báo môi trường demo.','Không phải notification service hoặc authorization backend.'),
 ('Sidebar / active page','Sidebar Component chỉ có Master Table Demo.','Giữ active menu và label; không di chuyển page nghiệp vụ khác.'),
 ('Collapse / Expand Sidebar','Ẩn/mở điều hướng bằng control có sẵn.','240px / 64px; main/table ResizeObserver cập nhật chiều rộng.'),
-('Main Content / H1','Container và title dùng shared layout hiện tại.','padding 0 8px 8px; Page Header 48px, padding 8px 0; semantic H1 font16/24, margin0, weight600; optional scope/actions32.'),
+('Main Content / H1','Container và title dùng shared layout hiện tại.','padding 0 8px 8px; Page Header48px, padding8px 0; semantic H1 font16/24, margin0, weight600; optional scope/actions32.'),
 ('Primary Tabs','Cell Types / Table Features / UI States / Layout Test / Stress Test.','Shared Primary tabs 44px; active indicator; scenario config trên cùng mounted table.'),
 ('Secondary Tabs','Scenario phụ theo từng primary.','Container48; item32; padding8; gap10; không thêm toolbar.'),
+('Page Header Action System / UPDATE29','0/1/2/3/5/Responsive demos, original business Button nodes.','Header48/Title16/buttons32/hug/padding6x12/icons16/gap8; max2 direct/one Primary; Secondary→Primary→Overflow; Bottom End4px; permission/disabled retained.'),
+('Toolbar Floating Popover / HOTFIX27.2','Filter/Sort/Row Group/Columns/Saved Views/More dùng chung floating Portal.','Bottom Start;4px offset; live trigger; Shift/Flip; available-height scroll; Columns280px; active/toggle/outside/Escape; no backdrop/layout shift.'),
 ('Toolbar order / compact','Giữ controls, labels, search, More; Demo Controls nằm ở Page Header Action Slot.','32px controls; Material Symbols Rounded16px FILL0/wght400/GRAD0/opsz20/currentColor; gap8; trái: Filter/Sort/Group/divider/Search; phải, sát mép Table: Columns/Views/divider/Refresh/Export/More; search320px; không ép search fill toàn toolbar.'),
 ('Record Count / Footer','Count theo filtered source; range count chỉ khi có range.','Footer 40px, padding 8px 0 0, pagination buttons24×24/icons16/gap4; Page Size24px/hug; count bên trái, pagination bên phải; không thêm metric.'),
 ('Mounted instance / two handoff tabs','Chuyển Layout Demo ↔ Feature Checklist rồi quay lại.','Không recreate table; giữ filter/sort/selection/scroll trong cùng phiên.')], 'src/modules/playground-page.js')
 batch('Column / schema protection','COL',[
+('Column Management V2 / UPDATE27–28','Mở Quản lý cột trên Toolbar; cùng Column State, không dựng lại bảng.','280px; Search32; rows36; list4; controls28; gap8; indent16; Rounded16; More222. Real Column Structure/Create/Rename/Ungroup/Add/Move/Remove; Single36 or native23+36=59; query/filter/sort/row-group/selection/Saved Views giữ nguyên.'),
 ('Fixed / widthLocked','Cột fixed hoặc user locked không nhận auto growth.','Fixed constraints và maxWidth thắng adaptive fill; không ghi computed width vào config.'),
 ('Flex Grow / fallback','Phân bổ phần dư theo baseWidth × grow.','Ưu tiên flexible chưa custom; fallback có headroom. Nếu mọi cột fixed/capped, không thể fill bằng toán học.'),
 ('Min / Max width','Tôn trọng schema bounds và user width.','Data min72; utility46; manual max theo schema hoặc1200.'),
 ('Required / hideable:false','Không cho ẩn required columns.','Không cho ẩn toàn bộ data columns; utility ngoài schema giữ ổn định.'),
 ('reorderable:false','Không di chuyển locked columns.','Reconcile vị trí mặc định cho locked columns; panel và header cùng quy tắc.'),
 ('Suspended pin on narrow viewport','Tạm cho cột ghim cuộn khi tổng ghim vượt budget.','Không xóa cấu hình pinned; mở rộng màn hình khôi phục.'),
-('Header dropdown hit area','Hover/focus hiển thị menu button không layout shift.','Dropdown không chọn cột/reorder/resize; anchor đúng header, clamp viewport.'),
+('Header dropdown hit area','Hover/focus hiển thị menu button ở cuối cụm icon; không đổi độ rộng cột (HOTFIX 28.1).','Dropdown không chọn cột/reorder/resize; anchor đúng header, clamp viewport.'),
 ('Click vs Drag 5px','Phân biệt pointer click, drag reorder và resize.','Không trailing click sau drag; không header handle mới.'),
 ('Reorder drag preview / drop indicator','Nguồn highlight; preview và line xanh xuyên body.','Thứ tự chỉ đổi khi drop; cancel/ESC xóa indicator và giữ order.'),
 ('Hidden selected IDs','Ẩn cột đang được chọn rồi show lại.','Selection theo ID; hidden không highlight/copy, membership giữ cho tới khi context reset.'),
-('Header sort priority / filter dot','Hiển thị trạng thái sort/filter tương ứng config.','Không chiếm chỗ icon datatype hoặc đẩy title; priority index khi multisort.')])
+('Header sort priority / filter dot','Hiển thị trạng thái sort/filter tương ứng config.','Pin → Filter → Sort → Dropdown cùng một hàng flex, gap 4px, căn giữa Header 36px / 59px (HOTFIX 28.1); priority index khi multisort.')])
 batch('Selection / Clipboard / Keyboard','SEL',[
 ('Blank cells selected','Chọn cả cột chứa cell rỗng.','Highlight cả ô rỗng và row mới mount; không recolor nội dung.'),
 ('Original Shift anchor','Shift-click nhiều lần từ cùng anchor.','Hỗ trợ hai chiều, expand/shrink; reorder bám Column IDs.'),

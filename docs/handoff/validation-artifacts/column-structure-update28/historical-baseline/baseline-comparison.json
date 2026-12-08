@@ -1,0 +1,20 @@
+[
+  {
+    "suite": "module-shell",
+    "beforeFailures": 2,
+    "afterFailures": 2,
+    "sameFailures": true
+  },
+  {
+    "suite": "manufacturing-execution",
+    "beforeFailures": 5,
+    "afterFailures": 5,
+    "sameFailures": true
+  },
+  {
+    "suite": "bag-nested-tabs",
+    "beforeFailures": 8,
+    "afterFailures": 8,
+    "sameFailures": true
+  }
+]

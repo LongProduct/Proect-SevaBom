@@ -39,7 +39,7 @@ not only CSS declarations. These rules are mandatory for future modules/pages.
 | Click/focus a body cell | Switch to existing cell/range selection |
 | Ctrl/Cmd+C | Copy current-page source values for selected visible columns |
 
-Header content has no leading/drag icon. A filter icon follows the label only while a filter is applied (Update 17.5). Dropdown
+Header content has no leading/drag icon. A filter icon is shown only while a filter is applied (Update 17.5); icon position: Hotfix 28.1 below. Dropdown
 stays hidden except hover, open menu or keyboard focus; revealing it causes no layout
 shift. Resize/dropdown hit areas are isolated from column click and native drag.
 A 5px threshold rejects moved clicks; native drag handles reordering, with no trailing
@@ -66,7 +66,7 @@ adaptive widths, fixed utility columns and floating previews remain protected.
 | P0-06 Quick sort | Menu asc/desc/remove; header priority indicator; title click remains column selection |
 | P0-07 Multi sort | Existing popover has field/direction/remove and dedicated item drag handle; no duplicate fields |
 | P0-08 AND/OR | Root logic plus max two nested group levels; typed operators; draft/apply, cancel and draft reset |
-| P0-09 Columns | Existing popover search/count/visibility/pin/width/panel drag/reset; required and schema locks explained |
+| P0-09 Columns | UPDATE27:280px V2 panel, Eye visibility, tree groups,222px per-column More, real drag/auto-scroll; required/schema locks retained |
 | P0-10 Refresh | Existing More action, loading/success/error/retry; last-success tooltip; no polling or extra caption row |
 | P0-11 Virtualization | Existing 36px row renderer plus optional wide-column window; sticky/pinned/grouped alignment and logical selection/copy preserved |
 
@@ -317,7 +317,7 @@ Regression includes 72/120/180/700px widths, row 36px and full-value copy/filter
 
 ## Shared Page Title / H1 — Update 02, 2026-12-07
 
-- Superseded by Updates 07/08/13: shared Page Header 48px border-box, padding `8px 0`; semantic H1 remains 16px/24px and has zero margin/padding.
+- Superseded by Updates 07/08/13: shared Page Header48px border-box, padding `8px 0` (48px reconfirmed 2026-12-08); semantic H1 remains 16px/24px and has zero margin/padding.
 - Text: 16px, line-height 24px; retain the existing font family, font weight and color.
 - Alignment: flex with vertical center; retain the existing left alignment.
 - Following visible Primary Tabs/Secondary Tabs/Table begins immediately after H1;
@@ -418,7 +418,7 @@ Component Demo Controls; existing export formats/scopes are unchanged.
 
 ## Shared Page Header — Updates 07/08, 2026-12-07
 
-Container 48px border-box, padding `8px 0` (Update 13; 56px / `12px 0` in Update 08),
+Container48px border-box, padding `8px 0` (48px reconfirmed 2026-12-08),
 full width; vertically centered Left: semantic H1 (16px/24px, original font,
 weight/color), optional page Scope Selector (32px), gap 12px. Right: optional page
 business buttons (32px), gap 8px. Existing `.primary`/`.btn` shared buttons are reused;
@@ -434,7 +434,7 @@ handlers, disabled/permission guards, selection bar and row actions remain intac
 
 | Surface | Value |
 | --- | --- |
-| `div.sevago-page-header` | 48px border-box, padding `8px 0` (was 56px / `12px 0`); Title 16px, Scope / Action 32px, vertically centered; four variants unchanged |
+| `div.sevago-page-header` | 48px border-box, padding `8px 0` (48px reconfirmed 2026-12-08); Title 16px, Scope / Action 32px, vertically centered; four variants unchanged |
 | Component Demo Controls | Original button, in the Page Header Action Slot (last action); not in the Toolbar |
 | Toolbar Left Group | Filter, Sort, Group, divider, Search 320px |
 | Toolbar Right Group | Columns, Saved Views, divider, Refresh, More; right edge = table right edge |
@@ -442,7 +442,7 @@ handlers, disabled/permission guards, selection bar and row actions remain intac
 | Narrow table | Left Group scrolls, Right Group stays; ≤ 850px view name max 72px; ≤ 600px Saved Views icon only (full name in tooltip); ≤ 420px one scrolling line |
 | Popovers | Anchored to their trigger, clamped 8px inside the table viewport |
 
-The 8px released by the Header goes to the table viewport. Functions, icons, menus and the
+Update29 briefly used 56px; Header is 48px again (2026-12-08); the table viewport adapts to the available space. Functions, icons, menus and the
 table engine are unchanged. [Fresh verification](../reports/PAGE_HEADER_TOOLBAR_UPDATE_13_20261207.md).
 
 ## Shared Row Actions — Update 15, 2026-12-07
@@ -594,3 +594,109 @@ Toolbar consumers (Component and all configured business pages) use the same map
 the isolated legacy debug bootstrap is not a Shared Toolbar consumer. Generic dropdown
 menus/row icons keep their earlier aliases through the existing generic icon callback.
 [Fresh verification](../reports/TOOLBAR_ICON_UPDATE_25_20261208.md).
+
+
+## Column Management V2 — UPDATE 27
+
+Source of truth: approved `SEVAGO_Column_Management_V2.html` (visual/interaction only).
+The application keeps its current Master Table renderer and state algorithms.
+
+| Property | Value |
+|---|---|
+| Popover width |280px; viewport margin8px; hug height capped at viewport−16px |
+| Header padding |12px |
+| Search height |32px |
+| List padding / item height |4px /36px |
+| Action control / gap |28×28px /8px |
+| Group indent |16px |
+| Per-column / global More width |222px |
+| Icons |Shared Material Symbols Rounded16px,0/400/0/20,currentColor |
+| Backdrop |None for panel/child menus |
+
+Row order is Handle / Type / Label / fixed16px Lock/Pin slot / Eye / More. Handles reveal only
+on hover/focus, hidden labels and types are gray, full labels remain in native
+Tooltips, the indicator slot reserves its width to prevent shifts. Groups have
+expand/collapse and partial visibility. Header/Footer stay fixed; the list scrolls.
+Width editing is only in More; engine clamps to schema bounds and minimum72px.
+Menu actions update the existing table immediately; query/filter/sort/group/selection
+are retained. The existing reset-confirmation dialog and full Saved View lifecycle
+are retained. Responsive placement must be measured in the actual iframe viewport.
+See [Shared Component contract](../components/SHARED_COMPONENTS.md#column-management-v2--update-27-2026-12-08)
+and [fresh verification](../reports/COLUMN_MANAGEMENT_UPDATE_27_20261208.md).
+
+
+## HOTFIX 27.1 + UPDATE 28 — Column Structure and native Header
+
+- Column Management and Master Table use the same `config.columnStructure` and
+  `config.columns`. Flat Header means Flat List. Only genuine configured groups get
+  Tree List; hidden members retain their order/membership. Cell Type categories never
+  generate groups. Existing business groups remain unless explicitly ungrouped and
+  permitted by Page constraints.
+- Header: Single36px; Group Level1=23px; Leaf Level2=36px; Multi total59px; Data Row36px.
+  Native rowspan2 for ungrouped columns; visible-child colspan for groups. Group
+  titles center vertically/horizontally; child widths sum exactly after resize,
+  visibility, pin and reorder. Both levels stick; no external group band.
+- Panel V2 remains280px, Search32, rows36, action28, gap8, indent16, More222. Header/
+  Footer stay fixed while the list scrolls. Panel placement shrinks the scroll area
+  to fit beside its Toolbar trigger instead of covering it.
+- Group CRUD and membership actions live in the existing More menus. Name/member
+  form uses the same222px owned surface, no backdrop; error/locked states explain
+  rejected changes. Collapse changes panel presentation only. Header Context Menu
+  uses the same group editor.
+- No nested groups beyond2 Header levels. Saved Views save structure/columns; Reset
+  restores the Page's explicit genuine defaults. View groups never change schema,
+  field type, data, API, permissions or Row Grouping.
+- Demo opens Single-level/Flat by default. Component → Table Features → Quản lý cột
+  offers Single/Multi,4/50/56 fields,required and pinned cases; all real group actions
+  are available through the same panel.
+
+[Shared contract](../components/SHARED_COMPONENTS.md#hotfix-271--update-28--one-column-structure-2026-12-08)
+/ [fresh report](../reports/COLUMN_STRUCTURE_UPDATE_28_20261208.md).
+
+
+UPDATE28 responsive/freeze details: Column Management can portal its280px surface to
+the existing application viewport when its iframe is narrower, without changing
+Sidebar or Main Content. Full labels,32px Footer actions and owned222px menus remain
+usable at390px. Resize keeps the same panel/Search/form. Grouped-column pin actions
+state “Ghim cả nhóm / Bỏ ghim cả nhóm”; the group freezes/suspends as a unit. Group
+Header typography retains12px/weight500; leaf/body typography stays unchanged.
+
+
+## HOTFIX 27.2 — Toolbar popover placement
+
+All six Toolbar panels (Filter, Sort, Row Group, Columns, Saved Views, More) use
+the shared Floating Popover/Portal. Bottom Start; live trigger;4px offset;8px viewport
+safety margin; horizontal Shift and vertical Flip when needed. Height is bounded by
+the available space on that side, with scrolling inside. Column Management remains
+280px; all other widths, content, typography, spacing and handlers are retained.
+No toolbar overlap when opening below, backdrop or flow/layout shift. Trigger remains
+active (`aria-expanded=true`); toggle, outside and Escape close. Track resize, viewport
+and ancestor scroll, including same-origin application Portal on narrow Table frames.
+
+
+## UPDATE29 — Page Header UI / Responsive Actions
+
+- Header48px border-box/padding8px 0; semantic Title16px/24px, existing weight/color.
+- Shared Buttons32px, hug width, padding6px12px, icons16px Rounded/currentColor, gap8px.
+-0: no Action Group.1: direct.2: Secondary→Primary.3+: max2 direct→Overflow.
+- Max1 Primary; Overflow32×32 always last and only when it has menu entries.
+- Caller priority/permission visibility and native Disabled state apply to both surfaces.
+- Responsive: Secondary enters Overflow first; preserve Primary when it fits. At extreme
+  widths use Overflow for all actions, preserving readable Title/Scope and full menu labels.
+- Shared Popover: Bottom End,4px gap, Shift/Flip/available-height scroll; no backdrop,
+  wrapping, trigger occlusion or layout shift. Toggle/outside/Escape/keyboard supported.
+
+Table Toolbar/selection/row action placement is unchanged.
+[API/ownership](../components/SHARED_COMPONENTS.md#update29--shared-page-header-action-system-2026-12-08).
+
+## Column Header icon row — HOTFIX 28.1, 2026-12-08
+
+| Property | Value |
+| --- | --- |
+| Structure | Label, then one `.column-header-icons` flex row: Pin → Filter → Sort → Dropdown |
+| Alignment | Vertically centered in the whole cell: 36px, or 59px for a column outside groups (rowspan 2) |
+| Icon gap / wrap | 4px / nowrap, icons never shrink |
+| Label | Fills the remaining width, Ellipsis |
+| Dropdown | On hover, focus or open menu; takes no space otherwise |
+
+When a very narrow column cannot hold every icon, the Dropdown stays visible and the Pin side is clipped.

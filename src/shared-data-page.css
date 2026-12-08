@@ -26,18 +26,25 @@
 .sevago-data-content{display:flex;flex-direction:column;overflow:hidden}
 .sevago-config-page{flex:1;min-height:0}
 
-/* Shared Page Header, Updates 07/08/13: one semantic H1, real page-owned controls. */
-.sevago-page-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 48px;height:48px;min-height:48px;width:100%;min-width:0;padding:8px 0}
-.sevago-page-header-left{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;height:32px}
+/* Shared Page Header and Action System — UPDATE29. */
+.sevago-page-header{box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 48px;height:48px;min-height:48px;width:100%;min-width:0;padding:8px 0}
+.sevago-page-header-left{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;height:32px;overflow:hidden}
 .sevago-page-header .sevago-page-title{display:block;flex:0 1 auto;min-width:0;height:auto;min-height:0;margin:0;padding:0;font-size:16px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sevago-page-scope{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:360px;height:32px}
 .sevago-page-scope>:is(button,select){box-sizing:border-box;min-width:0;max-width:100%;height:32px;min-height:32px;max-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sevago-page-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;height:32px;max-width:65%;min-width:0}
-.sevago-page-actions>button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;min-width:0;height:32px;min-height:32px;max-height:32px;padding:6px 12px;font-size:14px;font-weight:500;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sevago-page-actions>button:is(.btn,.primary){border-radius:4px}
-.sevago-page-actions>button>.ico{width:16px;height:16px;flex:none}
-.sevago-page-actions>button>span:not(.sevago-icon){overflow:hidden;text-overflow:ellipsis}
+.sevago-page-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;height:32px;min-width:0;white-space:nowrap}
+.sevago-page-action-bank{position:fixed;left:-10000px;top:0;display:flex;width:max-content;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.sevago-page-actions>button,.sevago-page-action-bank>button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;width:max-content;min-width:0;height:32px;min-height:32px;max-height:32px;padding:6px 12px;font-size:14px;font-weight:500;line-height:18px;white-space:nowrap;border-radius:4px}
+.sevago-page-actions :is(.ico,.sevago-icon),.sevago-page-action-bank :is(.ico,.sevago-icon),.sevago-page-action-menu :is(.ico,.sevago-icon){width:16px;height:16px;flex:none}
+.sevago-page-actions>.sevago-page-action-overflow{width:32px;min-width:32px;max-width:32px;padding:0}
+.sevago-page-actions>.sevago-page-action-overflow[aria-expanded=true]{background:#e6eeed;color:var(--brand,#07554b)}
 .sevago-page-header [hidden]{display:none!important}
-@media(max-width:850px){.sevago-page-actions{max-width:max(65%,112px)}.sevago-page-actions>button:has(.ico,.sevago-icon){flex:0 0 32px;width:32px;padding:6px}.sevago-page-actions>button:has(.ico,.sevago-icon)>span:not(.sevago-icon){display:none}.sevago-page-header-left:has(.sevago-page-scope)>.sevago-page-title{max-width:48%}}
-
-.sevago-page-actions:not(:has(>button:not([hidden]))),.sevago-page-scope:has(>[hidden]){display:none}
+.sevago-page-scope:has(>[hidden]){display:none}
+.sevago-page-action-menu{box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.sevago-page-action-menu>.popover-content{min-height:0;overflow:auto;padding:0}
+.sevago-page-action-menu .popover-content>button{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:32px;min-height:32px;flex:none;padding:0 10px;border:0;border-radius:4px;background:white;color:var(--text,#303434);font:400 14px/20px Inter,Arial,sans-serif;white-space:nowrap;text-align:left}
+.sevago-page-action-menu .popover-content>button>span:not(.sevago-icon){min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sevago-page-action-menu .popover-content>button:is(:hover,:focus-visible){background:#e6eeed;color:var(--brand,#07554b)}
+.sevago-page-action-menu .popover-content>button:is(:disabled,[aria-disabled=true]){opacity:.45;cursor:not-allowed}
+.sevago-page-action-menu .popover-content>button[data-header-measuring]{width:max-content;padding:6px 12px;font:500 14px/18px Inter,Arial,sans-serif}
+.sevago-page-action-menu .popover-content>button.btn[data-header-measuring]{border:1px solid transparent}

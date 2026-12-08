@@ -1,21 +1,8 @@
 /* SEVAGO Master Layout v1.0: composition only; no record state or grid algorithms. */
 (()=>{
 'use strict';
- function mountColumnGroups(doc,{schema,compatibility=false}){
-  const scroll=doc.querySelector('#table-scroll'),region=scroll.parentElement,head=doc.querySelector('#head-row');
-  const band=doc.createElement('div');band.className='sevago-column-groups'+(compatibility?' bag-column-groups':'');band.setAttribute('aria-label','Nhóm cột');region.insertBefore(band,scroll);
-  const style=doc.createElement('style');style.textContent='.grid-region{flex-direction:column}.sevago-column-groups{position:relative;flex:0 0 24px;height:24px;overflow:hidden;background:#f3f3f6;border-bottom:1px solid var(--grid-border);user-select:none}.sevago-column-group{position:absolute;top:0;height:24px;box-sizing:border-box;border-right:1px solid var(--grid-border);background:#f3f3f6;line-height:24px;font-size:12px;font-weight:500;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px}.sevago-column-group.pinned{z-index:2}';doc.head.append(style);
-  const definitions=new Map(schema.map(c=>[c.key,c]));let raf=0;
-  function paint(){raf=0;const origin=band.getBoundingClientRect();band.style.width=scroll.clientWidth+'px';const segments=[];
-   for(const th of head.children){const key=th.dataset.key,definition=definitions.get(key),group=definition?.group||'',pin=th.classList.contains('pinned')?'pinned':th.classList.contains('right-pinned')?'right':'normal',r=th.getBoundingClientRect(),last=segments.at(-1);th.setAttribute('aria-label',group?group+' / '+definition.label:definition?.label||(th.classList.contains('row-check')?'Chọn bản ghi':'Thao tác'));if(last&&last.group===group&&last.pin===pin&&Math.abs(last.right-r.left)<2){last.right=r.right;}else segments.push({group,pin,left:r.left,right:r.right});}
-   band.replaceChildren(...segments.map(s=>{const el=doc.createElement('div');el.className='sevago-column-group'+(compatibility?' bag-column-group':'')+(s.pin!=='normal'?' pinned':'');el.textContent=s.group;el.title=s.group;el.style.left=(s.left-origin.left)+'px';el.style.width=(s.right-s.left)+'px';return el;}));
-  }
-  const schedule=()=>{if(!raf)raf=doc.defaultView.requestAnimationFrame(paint);};
-  const mutation=new doc.defaultView.MutationObserver(schedule);mutation.observe(head,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
-  const resize=new doc.defaultView.ResizeObserver(schedule);resize.observe(scroll);scroll.addEventListener('scroll',schedule,{passive:true});doc.addEventListener('sevago:grid-geometry',schedule);paint();
-  return {destroy(){mutation.disconnect();resize.disconnect();scroll.removeEventListener('scroll',schedule);doc.removeEventListener('sevago:grid-geometry',schedule);doc.defaultView.cancelAnimationFrame(raf);band.remove();style.remove();}};
- }
-
+ // Compatibility API: explicit callers now mount native groups through the same engine.
+ function mountColumnGroups(doc,{schema}){const groups=[];let current=null;for(const c of schema){if(!c.group){current=null;continue;}if(!current||current.label!==c.group){current={id:'schema-'+encodeURIComponent(c.group)+'-'+groups.length,label:c.group,columns:[]};groups.push(current);}current.columns.push(c.key);}return SEVAGO_GRID.mountColumnStructure(doc,groups);}
  const DEFAULT_TOOL_ORDER=Object.freeze(['filter','sort','group','query-divider','search','columns','views','actions-divider','refresh','export','more']);
  // Update 13: same order in two groups; everything from Columns on is aligned to the right edge.
  const RIGHT_TOOLS=new Set(DEFAULT_TOOL_ORDER.slice(DEFAULT_TOOL_ORDER.indexOf('columns')));
@@ -47,7 +34,7 @@
   for(const key of DEFAULT_TOOL_ORDER){const control=controls.get(key);if(features[key]===false){control.hidden=true;continue;}(RIGHT_TOOLS.has(key)?end:left).append(control);}
   const bank=doc.createElement('div');bank.hidden=true;bank.className='sevago-toolbar-legacy-controls';for(const control of controls.values())if(!left.contains(control)&&!end.contains(control))bank.append(control);
   const owned=new Set(controls.values());for(const control of originalChildren)if(control!==right&&!owned.has(control))right.append(control);
-  toolbar.replaceChildren(left,end,bank);const scroll=()=>api.dismissTransient();for(const node of [left,toolbar]){node.addEventListener('scroll',scroll,{passive:true});cleanup.push(()=>node.removeEventListener('scroll',scroll));}
+  toolbar.replaceChildren(left,end,bank);const scroll=()=>{if(!api.repositionTransient?.())api.dismissTransient();};for(const node of [left,toolbar]){node.addEventListener('scroll',scroll,{passive:true});cleanup.push(()=>node.removeEventListener('scroll',scroll));}
   const style=doc.createElement('style');style.textContent=`
    .toolbar.sevago-toolbar{gap:8px;overflow:visible;align-items:center;flex:0 0 32px;height:32px;min-height:32px;max-height:32px;margin:0 0 8px}
    .sevago-toolbar-left{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;height:32px}
@@ -94,13 +81,11 @@
   const element=doc.createElement('div');element.className='sevago-page-header';
   const left=doc.createElement('div');left.className='sevago-page-header-left';
   const heading=doc.createElement('h1');heading.className='sevago-page-title';heading.textContent=title;heading.title=title;
-  left.append(heading);element.append(left);let scopeSlot=null,actionSlot=null;
+  left.append(heading);element.append(left);let scopeSlot=null;const actionGroup=SEVAGO_PAGE_ACTIONS.mount({element,left});
   function setScopeSelector(node){scopeSlot?.remove();scopeSlot=null;if(node){scopeSlot=doc.createElement('div');scopeSlot.className='sevago-page-scope';scopeSlot.append(node);left.append(scopeSlot);}}
-  function addAction(node){if(!actionSlot){actionSlot=doc.createElement('div');actionSlot.className='sevago-page-actions';element.append(actionSlot);}actionSlot.append(node);}
-  function removeAction(node){if(node.parentElement===actionSlot)node.remove();if(actionSlot&&!actionSlot.children.length){actionSlot.remove();actionSlot=null;}}
-  function setActions(nodes=[]){actionSlot?.remove();actionSlot=null;nodes.forEach(addAction);}
+  const {addAction,removeAction,setActions}=actionGroup;
   setScopeSelector(scopeSelector);setActions(actions);
-  return Object.freeze({element,titleElement:heading,setScopeSelector,setActions,addAction,removeAction,destroy(){element.remove();}});
+  return Object.freeze({element,titleElement:heading,setScopeSelector,setActions,addAction,removeAction,refreshActions:actionGroup.refresh,closeActions:actionGroup.close,destroy(){actionGroup.destroy();element.remove();}});
  }
  function createDataPage({section,title,primaryTabs={},secondaryTabs={},compatibility={},pageHeader={}}){
   const doc=section.ownerDocument;section.classList.add('sevago-data-page');if(compatibility.page)section.classList.add(compatibility.page);section.replaceChildren();
@@ -133,14 +118,13 @@
   const doc=host.iframe.contentDocument,mounted=[];
   if(!options.actions?.primary)doc.querySelector('#create').hidden=true;
   try{
-   if(options.schema?.some(c=>c.group)&&options.columnGroups!==false)mounted.push(mountColumnGroups(doc,{schema:options.schema,compatibility:options.compatibility===true}));
    const toolbar=typeof options.toolbar==='function'?options.toolbar(host.api):options.toolbar||{};
    mounted.push(mountToolbar(doc,{api:host.api,...toolbar}));mounted.push(mountSelection(doc,options.selection,host.api));
    const pageLayout=pageLayouts.get(container.closest('.sevago-data-page'));
    const primaryActionElement=doc.querySelector('#create');
-   function placePageAction(button){if(!pageLayout)return;const parent=button.parentElement,next=button.nextSibling,originalId=button.id;if(button===primaryActionElement){button.id=options.id+'-primary-action';button.dataset.pageAction='primary';}if(!button.hasAttribute('aria-label'))button.setAttribute('aria-label',button.textContent.trim());pageLayout.header.addAction(button);mounted.push({destroy(){pageLayout.header.removeAction(button);button.id=originalId;delete button.dataset.pageAction;parent.insertBefore(button,next);}});}
-   if(options.actions?.primary)placePageAction(primaryActionElement);
-   for(const action of options.additionalActions||[]){if(typeof action.run!=='function')throw Error('Toolbar action requires run: '+action.id);const button=doc.createElement('button');button.type='button';button.className='btn';button.dataset.businessAction=action.id;button.textContent=action.label;button.onclick=()=>action.run(host.api);doc.querySelector('.toolbar-right').append(button);mounted.push({destroy:()=>button.remove()});placePageAction(button);}
+   function placePageAction(button,metadata={}){if(!pageLayout)return;const parent=button.parentElement,next=button.nextSibling,originalId=button.id;if(button===primaryActionElement){button.id=options.id+'-primary-action';button.dataset.pageAction='primary';}if(!button.hasAttribute('aria-label'))button.setAttribute('aria-label',button.textContent.trim());pageLayout.header.addAction({element:button,...metadata});mounted.push({destroy(){pageLayout.header.removeAction(button);button.id=originalId;delete button.dataset.pageAction;parent.insertBefore(button,next);}});}
+   if(options.actions?.primary){const oldIcon=pageLayout?primaryActionElement.querySelector('svg.ico,img'):null,name=options.primaryIcon||(options.demoControls?'settings':'plus');if(oldIcon){const icon=SEVAGO_ICON.create({name,size:16,fill:0,weight:400,grade:0,opticalSize:20},{document:doc});oldIcon.replaceWith(icon);mounted.push({destroy(){icon.replaceWith(oldIcon);}});}placePageAction(primaryActionElement,{priority:options.primaryActionPriority||0,primary:true});}
+   for(const action of options.additionalActions||[]){if(typeof action.run!=='function')throw Error('Toolbar action requires run: '+action.id);const button=doc.createElement('button');button.type='button';button.className='btn';button.dataset.businessAction=action.id;button.textContent=action.label;button.onclick=()=>action.run(host.api);doc.querySelector('.toolbar-right').append(button);mounted.push({destroy:()=>button.remove()});placePageAction(button,{priority:action.priority||0,primary:Boolean(action.primary),visible:action.visible??true});}
    return Object.freeze({...host,primaryActionElement,destroy(){mounted.reverse().forEach(component=>component.destroy());host.destroy();}});
   }catch(error){mounted.reverse().forEach(component=>component.destroy());host.destroy();throw error;}
  }

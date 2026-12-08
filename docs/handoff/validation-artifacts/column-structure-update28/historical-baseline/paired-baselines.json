@@ -1,0 +1,100 @@
+[
+  {
+    "suite": "bags-page",
+    "variant": "current",
+    "exit": 1,
+    "passed": 2,
+    "failures": [
+      "FAIL Default 60 authorized Bags, 56 verified fields, 36px read-only rows and original footer Expected values to be strictly deep-equal:",
+      "FAIL Scope drafts do not update header/data/pagination before Apply; descendants disabled locator.click: Timeout 5000ms exceeded.",
+      "FAIL Four-level cascading choices and stopping at Site / Workshop / Line / Workcenter locator.click: Timeout 5000ms exceeded.",
+      "FAIL Reset edits only draft; X, outside and Escape cancel; dropdown search and permissions locator.click: Timeout 5000ms exceeded.",
+      "FAIL Advanced Order group / Order Type filters combine with scope, sort and group locator.click: Timeout 5000ms exceeded.",
+      "FAIL Search navigates across pages, highlights and reports empty results without changing source locator.fill: Timeout 5000ms exceeded.",
+      "FAIL Cell and range copy, no native text selection, exact footer count and Escape locator.boundingBox: Timeout 5000ms exceeded.",
+      "FAIL Checkbox/STT, indeterminate, Select All, Bag-only action bar and scope pruning locator.check: Timeout 5000ms exceeded.",
+      "FAIL Resize, Auto-fit, hide/show, pin/sticky alignment and full-height drop feedback locator.click: Timeout 5000ms exceeded.",
+      "FAIL Expanded truncated preview, readonly record action and real refresh without demo controls locator.click: Timeout 5000ms exceeded.",
+      "FAIL Excel export is a real XLSX archive with 60 demo Bag rows locator.click: Timeout 5000ms exceeded.",
+      "FAIL Applied scope/table configuration/selection/scroll survive other pages and modules locator.check: Timeout 5000ms exceeded.",
+      "FAIL Legacy table data/query unaffected and shortcuts isolated locator.fill: Timeout 5000ms exceeded.",
+      "FAIL Tablet: scope/dropdowns fit viewport, toolbar and header stay one line Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "suite": "bags-page",
+    "variant": "baseline",
+    "exit": 1,
+    "passed": 2,
+    "failures": [
+      "FAIL Default 60 authorized Bags, 56 verified fields, 36px read-only rows and original footer Expected values to be strictly deep-equal:",
+      "FAIL Scope drafts do not update header/data/pagination before Apply; descendants disabled locator.click: Timeout 5000ms exceeded.",
+      "FAIL Four-level cascading choices and stopping at Site / Workshop / Line / Workcenter locator.click: Timeout 5000ms exceeded.",
+      "FAIL Reset edits only draft; X, outside and Escape cancel; dropdown search and permissions locator.click: Timeout 5000ms exceeded.",
+      "FAIL Advanced Order group / Order Type filters combine with scope, sort and group locator.click: Timeout 5000ms exceeded.",
+      "FAIL Search navigates across pages, highlights and reports empty results without changing source locator.fill: Timeout 5000ms exceeded.",
+      "FAIL Cell and range copy, no native text selection, exact footer count and Escape locator.boundingBox: Timeout 5000ms exceeded.",
+      "FAIL Checkbox/STT, indeterminate, Select All, Bag-only action bar and scope pruning locator.check: Timeout 5000ms exceeded.",
+      "FAIL Resize, Auto-fit, hide/show, pin/sticky alignment and full-height drop feedback locator.click: Timeout 5000ms exceeded.",
+      "FAIL Expanded truncated preview, readonly record action and real refresh without demo controls locator.click: Timeout 5000ms exceeded.",
+      "FAIL Excel export is a real XLSX archive with 60 demo Bag rows locator.click: Timeout 5000ms exceeded.",
+      "FAIL Applied scope/table configuration/selection/scroll survive other pages and modules locator.check: Timeout 5000ms exceeded.",
+      "FAIL Legacy table data/query unaffected and shortcuts isolated locator.fill: Timeout 5000ms exceeded.",
+      "FAIL Tablet: scope/dropdowns fit viewport, toolbar and header stay one line Expected values to be strictly equal:"
+    ]
+  },
+  {
+    "suite": "bag-fields",
+    "variant": "current",
+    "exit": 1,
+    "passed": 2,
+    "failures": [
+      "FAIL All 56 Figma fields plus STT/actions; exact labels/order/width; none hidden Expected values to be strictly equal:",
+      "FAIL Nine actual grouped headers; header/body/colgroup widths aligned; 36px read-only rows frame.waitForFunction: Timeout 5000ms exceeded.",
+      "FAIL Horizontal scroll exposes final Pending fields; group bands follow columns and retain pinned utility masks locator.boundingBox: Timeout 5000ms exceeded.",
+      "FAIL New numeric fields participate in sorting/filtering; search reaches offscreen design field locator.fill: Timeout 5000ms exceeded.",
+      "FAIL XLSX supports all 56 columns including AA through BD locator.click: Timeout 5000ms exceeded."
+    ]
+  },
+  {
+    "suite": "bag-fields",
+    "variant": "baseline",
+    "exit": 1,
+    "passed": 2,
+    "failures": [
+      "FAIL All 56 Figma fields plus STT/actions; exact labels/order/width; none hidden Expected values to be strictly equal:",
+      "FAIL Nine actual grouped headers; header/body/colgroup widths aligned; 36px read-only rows frame.waitForFunction: Timeout 5000ms exceeded.",
+      "FAIL Horizontal scroll exposes final Pending fields; group bands follow columns and retain pinned utility masks locator.boundingBox: Timeout 5000ms exceeded.",
+      "FAIL New numeric fields participate in sorting/filtering; search reaches offscreen design field locator.fill: Timeout 5000ms exceeded.",
+      "FAIL XLSX supports all 56 columns including AA through BD locator.click: Timeout 5000ms exceeded."
+    ]
+  },
+  {
+    "suite": "bag-toolbar",
+    "variant": "current",
+    "exit": 1,
+    "passed": 2,
+    "failures": [
+      "FAIL Toolbar fills inner table width; search is fixed 320px; controls 32px high and aligned with 8px gap and 24px dividers frame.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.",
+      "FAIL Status quick filter uses Bag status, shows real count, combines with tabs and syncs advanced filter clear Expected values to be strictly equal:",
+      "FAIL Date control integrated into Advanced Filter with explicit missing-source state; no fabricated date or plus action locator.click: Timeout 5000ms exceeded.",
+      "FAIL Add Bag remains at the Page Header right edge; fixed search does not grow at larger widths Expected values to be strictly equal:",
+      "FAIL Tablet has independently scrollable tabs/tools; all controls accessible, no wrapping or page overflow Expected values to be strictly equal:",
+      "FAIL Scope/tab/toolbar filter state persists across module switch; legacy toolbar remains untouched locator.click: Timeout 5000ms exceeded."
+    ]
+  },
+  {
+    "suite": "bag-toolbar",
+    "variant": "baseline",
+    "exit": 1,
+    "passed": 2,
+    "failures": [
+      "FAIL Toolbar fills inner table width; search is fixed 320px; controls 32px high and aligned with 8px gap and 24px dividers frame.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.",
+      "FAIL Status quick filter uses Bag status, shows real count, combines with tabs and syncs advanced filter clear Expected values to be strictly equal:",
+      "FAIL Date control integrated into Advanced Filter with explicit missing-source state; no fabricated date or plus action locator.click: Timeout 5000ms exceeded.",
+      "FAIL Add Bag remains at the Page Header right edge; fixed search does not grow at larger widths Expected values to be strictly equal:",
+      "FAIL Tablet has independently scrollable tabs/tools; all controls accessible, no wrapping or page overflow Expected values to be strictly equal:",
+      "FAIL Scope/tab/toolbar filter state persists across module switch; legacy toolbar remains untouched locator.click: Timeout 5000ms exceeded."
+    ]
+  }
+]

@@ -1,75 +1,61 @@
 {
-  "at": "2026-12-03T10:27:38.711Z",
+  "at": "2026-12-08T04:53:26.811Z",
   "results": [
     {
       "name": "Single header click highlights all rendered cells including empty cells without per-cell borders",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"empty\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Shift-click expands/contracts from stable ID anchor in either direction",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"worker\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Copy contains current-page records in display order, full values and blank cells; no row action",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"note\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Dropdown opens below own header and never selects/reorders a column",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"note\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Selected column manual resize and auto-fit preserve column IDs and 36px geometry",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"note\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Native drag moves only source ID, preserves selected IDs and does not trigger trailing click selection",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"note\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Selection survives virtual scroll, pin/unpin, hide/show and ID-based shift after reorder",
-      "status": "FAIL",
-      "detail": "locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('td[data-key=note]').first()\n"
+      "status": "PASS"
     },
     {
       "name": "Hidden selected IDs are retained but omitted from clipboard output",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"note\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Body click switches to cell/range selection; row IDs remain independent; Escape clears columns",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('td[data-row=col-1][data-key=empty]')\n"
+      "status": "PASS"
     },
     {
       "name": "Copying one blank column clears clipboard without adding row actions",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"empty\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Empty state retains selected header; data reload, filter/sort/group and root isolation preserve correct copy",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"worker\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Pointer jitter selects; cancelled/outside release and drag cancellation never select wrong header",
-      "status": "FAIL",
-      "detail": "locator.boundingBox: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=\"worker\"] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "Keyboard header selection, horizontal scroll and adaptive container resize retain state",
-      "status": "FAIL",
-      "detail": "locator.focus: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-drag-column=code]')\n"
+      "status": "PASS"
     },
     {
       "name": "Implemented Bag/weighing pages keep independent column state through navigation",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('th[data-key=code] .column-title')\n"
+      "status": "PASS"
     },
     {
       "name": "No JS errors",

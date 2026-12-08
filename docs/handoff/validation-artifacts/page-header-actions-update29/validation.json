@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-08T04:25:18.227Z",
+  "results": [
+    {
+      "name": "Navigation / index / search / full catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual shared runtime / independent mini-table / 36px rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Multi-value paste / matched and unmatched / chip",
+      "status": "PASS"
+    },
+    {
+      "name": "Column resize control changes computed width, row remains 36",
+      "status": "PASS"
+    },
+    {
+      "name": "Advanced Filter real popover and draft",
+      "status": "PASS"
+    },
+    {
+      "name": "Image gallery global modal fixed size / navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "35 individual cell renderer demos mount",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline Pagination uses24x24 controls/icons16/gap4 and Page Size24px/hug",
+      "status": "PASS"
+    },
+    {
+      "name": "All section rendering, source references and search",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 390px documentation without page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "Standalone offline no HTTP dependencies",
+      "status": "PASS",
+      "requests": []
+    }
+  ]
+}

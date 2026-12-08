@@ -534,3 +534,72 @@ Evidence: `tests/shared-search-update21.cjs`; [report](../reports/TABLE_SEARCH_U
 - [x] Responsive/overflow, disabled/empty/active, navigation/search/filter and offline handoffs.
 
 [Fresh results and limitations](../reports/PAGINATION_SIZE_UPDATE_23_20261208.md).
+
+
+## UPDATE 27 — Column Management V2, 2026-12-08
+
+| Acceptance | Validation |
+|---|---|
+|280px panel,32px Search,36px rows,28px controls,16px symbols,222px More | Computed browser dimensions |
+|Eye/Eye Off, no checkbox/inline width;pin/required/type/tooltip states | Actual shared panel and schema fixtures |
+|Per-column pin,width,fit,reset,up/down;global/footer actions | Real Column State and Header Context Menu |
+|Groups:expand/collapse,partial,show/hide,child reorder,whole-group drag | Immutable schema groups;locked positions retained |
+|Native drag preview/drop indicator/source opacity/edge auto-scroll | Playwright mouse/native drag |
+|Query/filter/sort/group/page/selection/source preservation | Before/after snapshots and source equality |
+|Saved View Save/Apply/remount reconciliation | Existing persistence API |
+|4/50/56 columns,required/pinned/fixed cases | Module Component controls and real Bag56 |
+|Responsive and owned menu cleanup;offline Handoff |390/768/1024/1440px and local file |
+
+[Fresh results and pre-existing regression limitations](../reports/COLUMN_MANAGEMENT_UPDATE_27_20261208.md).
+
+
+## HOTFIX 27.1 / UPDATE 28 — Column Structure / Multi-level Header
+
+| Acceptance | Fresh coverage |
+|---|---|
+| Flat Header ↔ Flat List;no Cell Type/category groups | Default Demo and schema metadata opt-out |
+| Genuine business groups retained | All Shared Table pages;Bag56 default groups |
+| Create/Rename/Ungroup;Add/Move/Remove field | Real More menus and live Header |
+| Group/child drag;hidden member positions | Native gestures,canonical structure/order |
+| Required groups/fixed column protection | Schema flags and legacy View reconciliation |
+| Single36 / Group23+Leaf36=59 / Row36 | Computed geometry,native rowspan/colspan |
+| Width/visibility/pin/reorder;sticky and virtual56×1200 | Child-track sums,alignment,scroll/windowing |
+| Group collapse independent of Table;all hidden removes Header group | Shared state and59↔36 transitions |
+| Search/filter/sort/row grouping/selection/source/schema unchanged | Before/after snapshots and equality |
+| Saved Views + Reset | Save/Apply/new instance/legacy View/default restore |
+| Responsive/no backdrop;same one Table instance |390/768/1024/1440px |
+
+[Tests and limitations](../reports/COLUMN_STRUCTURE_UPDATE_28_20261208.md).
+
+- Real390px application (expanded Sidebar):280px Column popup and222px group form
+  use an owned application portal; labels/Footer usable; create-group works; module
+  navigation cleans it up; resizing promotes the same panel and keeps Search.
+- Group pin actions and membership keep one frozen group boundary; fully pinned
+  groups suspend together when too wide, with stored pins retained.
+- Canonical legacy order and the additive shared structure API agree with Header/
+  panel; view state is kept separate from unchanged business schema and Row Grouping.
+
+
+## HOTFIX 27.2 — Toolbar Floating Popover
+
+- [x] One live-anchor placement controller for Filter, Sort, Row Group, Columns, Saved Views, More.
+- [x] Bottom Start /4px offset; Shift/Flip; available-height internal scrolling.
+- [x]280px Column Management; original dimensions, callbacks and view state.
+- [x] Active trigger; toggle/outside/Escape; owned submenu Escape priority; no backdrop/flow shift.
+- [x] Desktop/mobile application Portal, resize/content/scroll tracking and suspend cleanup.
+
+Fresh evidence: `tests/shared-toolbar-popover-hotfix272.cjs` and
+[report](../reports/TOOLBAR_POPOVER_HOTFIX_27_2_20261208.md).
+
+
+## UPDATE29 — Page Header Actions
+
+- [x] Header48px, semantic Title16px, controls32px/hug/padding6x12/icons16/gap8.
+- [x]0/1/2/3/5 actions; max2 direct and1 Primary; ordered Secondary→Primary→Overflow.
+- [x] Original action nodes/callbacks, caller permission visibility and native Disabled state.
+- [x] Priority/configurable responsive overflow; no wrap/overlap, no empty group/menu.
+- [x] Shared Bottom End Portal,4px gap, keyboard/outside/Escape and cleanup.
+- [x] Toolbar tools/row/selection actions preserved; Module Component demos.
+
+Verification: `tests/shared-page-header-actions-update29.cjs`;
+[report](../reports/PAGE_HEADER_ACTION_SYSTEM_UPDATE29_20261208.md).

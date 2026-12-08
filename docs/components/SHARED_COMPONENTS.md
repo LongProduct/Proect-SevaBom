@@ -19,7 +19,7 @@ Current launcher/icon contract: [App Launcher and Application Icons](APP_LAUNCHE
 | Data-module lifecycle | `SEVAGO_UI.defineDataModule` | pages, independent sources, selectRows callbacks |
 | Table host | `SEVAGO_UI.createTable` → `SEVAGO_GRID_HOST.create` | schema, source, config, toolbar, actions |
 | Toolbar | `SEVAGO_UI.mountToolbar` | canonical tools, Advanced Filter shortcut bindings, feature visibility |
-| Grouped Header band | `SEVAGO_UI.mountColumnGroups` | schema `group`; optional visibility |
+| Native Column Header | same `SEVAGO_GRID` / `Column Structure` | Single36px or Group23px + Leaf36px; max2 levels |
 | Selection Bar | `SEVAGO_UI.mountSelection` + existing engine | copy label, selection label, actions |
 | Grid + Footer + Pagination | existing `SEVAGO_GRID.create` | existing instance options / public controller |
 | Dialog/Popover/Tooltip/Checkbox | existing engine component system | public callbacks/renderers only |
@@ -149,7 +149,8 @@ Additional composition options:
 | `defaultPinnedColumns` | Field keys; utility columns keep engine behavior |
 | `defaultHiddenColumns` | Field keys hidden initially |
 | `config.columns` | Existing complete column config wins over the above defaults |
-| `columnGroups: false` | Disable optional group band; otherwise use schema `group` |
+| `columnGroups: true` | Explicitly declare genuine default groups from schema `group`; default is flat |
+| `columnStructure` | Explicit group definitions `{id,label,columns,required?,locked?}` for Page defaults |
 | `toolbar` | Toolbar config or function of `api` returning config |
 | `selection` | Copy label and configured selection business actions |
 | `additionalActions` | Optional right-side actions `{id,label,run(api)}` |
@@ -215,12 +216,13 @@ with their explanation; this task does not invent metadata or change demo record
 
 ## Grouped Header adapter
 
-`mountColumnGroups(doc,{schema,compatibility})` adds a 24px presentation band outside
-the existing scroll container/36px leaf header. It measures live rendered widths,
-order, pin offsets and scroll positions; it watches header changes. Reorder/hide may
-split a logical group into contiguous segments. Resize/pin behavior and virtual row
-math are still owned by the unchanged engine. Cleanup removes observers/listeners.
-This is not a rewritten multi-row table renderer.
+Native Header now reads the same `config.columnStructure` and `config.columns` as
+Column Management. Single-level is36px; actual groups add a23px Level1 above36px
+leaf headers (59px total). Ungrouped fields/utilities use native `rowspan=2`; groups
+use visible-child `colspan`. Both levels stick within the same table scroll surface.
+There is no external24px group band. `mountColumnGroups(doc,{schema})` remains as an
+explicit compatibility API delegating to `SEVAGO_GRID.mountColumnStructure`; it does
+not mount another renderer or infer groups while a panel is opened.
 
 ## Contextual selection actions
 
@@ -294,7 +296,7 @@ non-fixed fallback to guarantee fill. Utility columns are never fallback candida
 
 Reset restores the schema base and growth eligibility. Drag resize starts from the
 actual rendered width, avoiding a jump on an expanded column. Width calculations never
-read record contents or change 36px row/leaf-header heights, 24px grouped band height,
+read record contents or change 36px row/leaf-header heights, 23px native group row /59px total multi-level Header,
 cell padding, typography, one-line ellipsis or floating expanded preview behavior.
 
 ## Column selection and header gestures
@@ -308,7 +310,7 @@ Menus resolve the current live header after scrolling, pinning or rebuilding it.
 
 - Header click selects one business column; Shift-click replaces the range using the
   original anchor ID and current visible order. Releasing Shift retains the selection.
-- Native header drag reorders one source column, retaining selected IDs. Resize and
+- Native header drag reorders one source column using the same current Column Structure, retaining selected IDs (UPDATE 28). Resize and
   dropdown gestures never start column selection/reorder. Moved pointer clicks (5px)
   are rejected; dragend/cancel does not generate another selection.
 - `api.snapshot()` exposes additive `selectedColumns` (IDs) and `columnAnchor` fields.
@@ -588,7 +590,7 @@ The root Playground uses `sevago-master-layout` with the existing
 `sevago-data-content` / `sevago-data-page` composition. This opt-in aliases the
 shared content/title rules. Page titles come from `createDataPage({title})`; the
 shared Page Header also covers configuration-driven modules and MES. Updates 07/08/13:
-48px header container, 16px/24px semantic H1, zero title margin/padding, original
+56px header container (Update29), 16px/24px semantic H1, zero title margin/padding, original
 font/weight/color, centered vertically with no flex shrink. Following visible tabs/table have no gap. Do not add
 page-specific title sizing or spacing overrides.
 
@@ -943,7 +945,7 @@ page.header.setScopeSelector(optionalControlOrNull);
 page.header.setActions(existingButtonNodes); // [] removes the optional slot
 ```
 
-All four combinations of optional Scope/Actions use 48px border-box, padding 8px 0 (Update 13).
+All four combinations of optional Scope/Actions use48px border-box, padding8px 0 (48px reconfirmed 2026-12-08).
 H1 remains semantic, 16px/24px, original typography/color; Scope and shared `.primary`
 / `.btn` controls are 32px, gaps 12px (title/scope) and 8px (actions). Header is a div,
 not the H1 itself. `createPageHeader` also supports standalone shared composition and
@@ -1095,3 +1097,192 @@ Toolbar consumers (Component and all configured business pages) use the same map
 the isolated legacy debug bootstrap is not a Shared Toolbar consumer. Generic dropdown
 menus/row icons keep their earlier aliases through the existing generic icon callback.
 [Fresh verification](../reports/TOOLBAR_ICON_UPDATE_25_20261208.md).
+
+
+## Column Management V2 — UPDATE 27, 2026-12-08
+
+`SEVAGO_COLUMN_MANAGEMENT.mount` in `src/shared-column-management.js` is the one
+Shared Column Management presentation. The existing `customize()` entry point in
+`src/grid.js` supplies a live adapter over **the same** `S.config.columns`, schema
+constraints, `resizeColumn`, `autoFit`, layout reset and Saved Views. It does not own
+another config store or table renderer. `build.py` includes its scoped CSS and JS;
+all Shared Toolbar consumers and the compatibility bootstrap reuse it.
+
+- Panel 280px, viewport-constrained intrinsic height; header padding12px, Search32px,
+  internal list padding4px/rows36px, group indent16px, gap8px, controls28×28px.
+  Header/Footer are fixed in the flex surface while only the list scrolls.
+- Row anatomy: hover/focus Drag Handle → Data Type → ellipsized full-tooltip Label →
+  one fixed16px indicator slot (Lock takes priority, otherwise Pin only when applicable) → Eye/Eye Off → More.
+  Required fields cannot hide; schema reorder/resize locks remain authoritative.
+- More is a viewport-positioned222px child menu portalled to this Document body:
+  Pin/Unpin, Width form, Auto-fit, Reset Width, Move Up/Down. No row width input or
+  visibility checkbox. All icons use the existing Shared Icon, Rounded16px,
+  FILL0/wght400/GRAD0/opsz20/currentColor. The official local subset adds `drag_indicator`.
+- The panel reads the actual `config.columnStructure`; it never groups by data type
+  or Cell Types classification. UPDATE28 adds Create/Rename/Ungroup and membership
+  editing. Business schema stays immutable; view groups live only in display config.
+- Native handle drag has a floating preview, source opacity.35, insertion indicator,
+  edge auto-scroll and cleanup on end/cancel/close. Search does not drop hidden
+  columns from the state; moving a visible group moves all members, including matches
+  omitted by the Search. Group collapse is instance-local presentation state.
+- Header Global More: Show All / Reset All Widths / Unpin All / Restore Column Config.
+  Footer: Show All / Restore Defaults. Column-only edits do not clear query,
+  filters/sorts/record groups, page, checked rows, column IDs or cell focus/range.
+  Full View apply/reset retains its existing intentional selection-reset behavior.
+- Saved View persistence and public table APIs are unchanged. Page schema bounds and
+  fixed/resizable locks apply to width edits; minimum data width remains72px. Existing
+  viewport pin suspension is retained; a suspended pin explains its state in Tooltip.
+- Owned child menus have no backdrop; outside/Escape close them, viewport resize
+  repositions them, and root close/suspend/destroy cleans up listeners/drag state.
+
+Component → Master Table Demo → Table Features → Quản lý cột exposes demo-only
+schema cases (few/flat4, many/flat50,56, grouped, required/locked, pinned/fixed). Only
+switching to a different demo schema intentionally recreates that demo instance;
+column operations never recreate it. No business schema/data is modified; Bags explicitly opts into its pre-existing genuine schema groups.
+[Verification report](../reports/COLUMN_MANAGEMENT_UPDATE_27_20261208.md).
+
+
+## HOTFIX 27.1 / UPDATE 28 — One Column Structure, 2026-12-08
+
+This section supersedes UPDATE27 restrictions on group CRUD and cross-group movement.
+
+### Page/default configuration and view state
+
+```js
+// Classification metadata alone does not create Column Groups.
+columnGroups: false,
+// Genuine Page defaults can be explicit, including protected business groups:
+columnStructure: [
+  {id: 'business-status', label: 'Trạng thái',
+   columns: ['status', 'execution'], required: true, locked: true}
+]
+// Alternatively columnGroups:true opts into contiguous schema.group declarations.
+```
+
+The engine initializes those defaults into `config.columnStructure`, an array of
+`{id,label,columns,source,required,locked}`. `config.columns` remains authoritative
+for field order, width, hidden and pin. Member order is reconciled from that order;
+all hidden members remain in the structure. Field IDs/types/business schema are never
+edited. Ordinary tables are Flat unless an actual structure is provided; Master Table
+Demo opts out of its Cell Type categories. Bags explicitly preserves its previously
+rendered business groups. No hardcoded Basic/Advanced/Overflow/Định danh groups exist
+in the panel or Header engine.
+
+### Interaction
+
+- Global More and Column More create a named group and choose fields. Group More
+  renames, edits membership and ungroups. Column More adds/moves/removes membership.
+  Ungroup removes only the display group, retaining fields, data and order.
+- Native group/child drag shares the same movement validator as Header drag. Groups
+  move as complete units; children can move between groups or out. No nested groups.
+  Non-adjacent selected fields become a contiguous group without scrambling other
+  fields; protected group membership and fixed column positions block invalid moves.
+- Collapse is only panel presentation state; it does not change Table visibility.
+  Group Eye derives all/none/partial from child visibility. Hiding every child removes
+  that Group Header and, when no groups remain visible, restores36px Single Header.
+- Page `required`/`locked` group flags cannot be forged by Saved View state. Required
+  defaults survive reconciliation; protected groups cannot be renamed/ungrouped or
+  lose members. `reorderable:false` columns retain their configured position.
+- Header Context Menu opens the same group editor. Column edits preserve Search,
+  Filter, Sort, Row Grouping, checked IDs, cell focus/range and Page state. Row Grouping
+  remains `config.groups`, independent of `config.columnStructure`.
+
+### Native Header and persistence
+
+The actual `<thead>` has at most2 rows. Group row23px; leaf row36px; total59px; data
+rows36px. Ungrouped headers use `rowspan=2`, group cells use visible-member `colspan`.
+Widths use computed child tracks after adaptive sizing/resize/hide/reorder. Both
+levels are sticky. Pin/unpin from a grouped column applies to the whole group. Membership changes
+keep group pin state uniform; a fully pinned group exceeds the viewport budget only
+as a whole unit, so its display pins suspend together without changing stored flags.
+Legacy mixed-pin configs remain intact and are projected into aligned pinned/scroll
+segments sharing one Group ID; widths/colspans still sum to visible members. This never creates another group in Column Structure. Column
+virtualization uses the same tracks and semantic rows, with no spacer/fake fields.
+
+Saved Views store structure together with columns; old Views lacking it reconcile to
+Page defaults. Layout reset restores both defaults while preserving query/filter/
+sort/row grouping/selection. `api.configureColumnStructure()` is an additive shared
+view-configuration API; Backend/API/permission contracts are unchanged.
+
+[Implementation and fresh verification](../reports/COLUMN_STRUCTURE_UPDATE_28_20261208.md).
+
+
+#### Narrow application viewport and reconciliation
+
+When the table iframe is too narrow for280px plus margins, only this popover/owned
+menus are portalled to the existing application Document. The same Table instance,
+Column State, schema and handlers remain in its original Document. Coordinates track
+the real Toolbar button; pointer ownership prevents the host from dismissing a menu
+while it is being used. Resize can promote an already-open panel without losing its
+Search/form state. Close, outside/Escape, module suspend and destroy remove it and
+owned listeners. Header/Sidebar/content structure and CSS are unchanged.
+
+Legacy fragmented column order is packed into contiguous groups using the same
+canonical state shown by Header/panel. A config incompatible with a Page-locked field
+restores genuine default order/structure while retaining field widths/hidden/pins;
+no column or record is deleted. Valid saved structures retain their exact order.
+
+
+## HOTFIX 27.2 — Shared Toolbar Floating Popover (2026-12-08)
+
+Filter, Sort, Row Group, Column Management, Saved Views and More share
+`SEVAGO_FLOATING_POPOVER.mount` (`src/shared-floating-popover.js`). The surface is
+portalled to its Document body; an application-hosted iframe narrower than296px
+promotes the same surface to the existing application Document. Content, handlers,
+Table instance and state remain unchanged; no backdrop or new layout wrapper.
+
+Placement uses the live trigger rectangle, Bottom Start, offset4px, viewport margin8px.
+Shift horizontally; flip above when content cannot fit below and above has more
+space. Max-height is the available space on the chosen side, with internal scrolling;
+never pull a tall panel over its trigger to force it into the viewport. Existing
+preferred widths remain unchanged, including Column Management280px. Native
+visualViewport, resize, ancestor scroll and content/size changes recompute placement.
+Promoted coordinates account for the iframe's location, border and scale.
+
+`aria-expanded=true` keeps the original Toolbar active appearance for the entire open
+lifetime. Trigger click toggles; outside pointer/Escape closes. Owned Column Management
+submenus stay interactive; their Escape closes the child first. Destroy/suspend removes
+surfaces, observers and listeners. No business actions, Table state, routing or Page
+layout changes.
+
+Toolbar adapter calls the additive `repositionTransient()` API on horizontal scroll;
+non-floating surfaces retain their previous dismiss behavior.
+
+
+## UPDATE29 — Shared Page Header Action System (2026-12-08)
+
+This supersedes the Header geometry/action treatment in Updates07/08/13.
+Header48px border-box, padding8px 0; semantic H1 font16px/24px, existing family,
+weight/color; Scope/control32px; title–scope gap12px. Shared `.btn`/`.primary`
+actions use hug width, padding6px12px, gap8px and Rounded Symbols16px.
+
+`createPageHeader` retains existing node APIs and accepts either Button nodes or
+`{element,priority,primary,visible}` entries. Higher numeric priority wins, original
+array order breaks ties. `visible` is a caller-resolved boolean/predicate; no role
+or permission rules are invented here. Native hidden/display/ARIA visibility and
+Disabled states remain authoritative. `refreshActions()` reevaluates a predicate;
+native state/label changes are observed. An unresolved predicate (undefined/null) stays
+hidden until it returns true, preventing a permission-loading flash. At most one effective Primary: choose the
+highest-priority visible primary candidate; additional candidates use Secondary UI.
+
+0 visible actions: no Action Group.1: direct.2: Secondary→Primary.3+: at most two
+business actions, Secondary→Primary→Overflow. Without a Primary, highest-priority
+Secondary actions use the available direct slots. Overflow32×32 is always last and
+only exists when there are entries inside. Same original Button nodes move between
+Header and the menu; callbacks/listeners/disabled/permission state are not copied.
+
+When space is insufficient, move Secondary into Overflow first, keeping Primary
+whenever it fits. Full button labels are retained; there is no icon-only substitution
+or wrapping. At extremely narrow widths where even Primary plus the required Overflow
+cannot fit beside a minimal title/scope area, all actions remain reachable in Overflow.
+Title/scope truncate inside the left slot; no overlap or page-wide overflow.
+
+Overflow reuses Shared Floating Popover with Bottom End,4px offset, Shift/Flip and
+available-height scroll. No backdrop/layout shift. Trigger toggle, outside (including
+isolated Table iframes), Escape, menu keyboard navigation and suspend/destroy cleanup.
+Table tools stay in Toolbar; selection/row actions remain untouched. Only configured
+business buttons are displayed; no new production workflow.
+
+Component→Master Table Demo→Layout Test exposes Actions0/1/2/3/5/Responsive, alongside
+existing Scope variants. Demo actions are explicitly labelled, run real demo handlers
+and never modify production records.

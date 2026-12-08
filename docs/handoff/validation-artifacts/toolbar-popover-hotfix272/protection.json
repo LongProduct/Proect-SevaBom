@@ -1,0 +1,12 @@
+{
+  "checkpoint": "/tmp/sevago-popover272-20261208-110013",
+  "changedExistingRuntimePaths": [
+    "src/shared-column-management.js",
+    "src/grid.css",
+    "src/grid.js",
+    "src/shared-data-page.js"
+  ],
+  "unintendedRuntimeChanges": [],
+  "missingProtectedFiles": [],
+  "singleTableFactory": true
+}

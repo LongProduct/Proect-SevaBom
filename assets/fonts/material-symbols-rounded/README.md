@@ -3,8 +3,8 @@
 Official Google font, not the legacy Material Icons font. Apache-2.0 license is
 retained in `LICENSE` and also embedded in both standalone HTML distributions.
 
-- Font: `material-symbols-rounded.woff2`, 93,444 bytes, 74 symbols.
-- SHA-256: `2fb004bd5193cd449c11ac06098e63dc12e5bb83b97283bc2e15a0d4e60d5202`.
+- Font: `material-symbols-rounded.woff2`, 94,116 bytes, 75 symbols.
+- SHA-256: `d26c3633e19e63f39d77d8931f6e8e453dbba820c14fe93b8b0b8b602415c804`.
 - [Official documentation](https://developers.google.com/fonts/docs/material_symbols).
 - [Official variable-font repository](https://github.com/google/material-design-icons/tree/master/variablefont).
 - `manifest.json` retains exact Google Fonts CSS/WOFF2 URLs, pinned upstream
@@ -27,3 +27,6 @@ and exact registry/subset agreement; it never downloads or updates the font.
 Update25 adds four official glyphs for Toolbar-only aliases: `sort_by_alpha`,
 `list_alt`, `settings_applications`, `keyboard_arrow_down`. Existing generic/Sidebar
 aliases and glyph codepoints are unchanged. Full provenance is in the updated manifest.
+
+UPDATE27 adds the official `drag_indicator` glyph for Shared Column Management V2;
+all existing aliases/codepoints are retained. The font manifest records provenance.

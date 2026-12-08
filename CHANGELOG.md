@@ -1,5 +1,30 @@
 # Changelog
 
+## Page Header height, 2026-12-08
+
+- Shared Page Header is 48px with padding `8px 0` again on every page. UPDATE 29 had set 56px; its action rules stay.
+
+## Column Header icon alignment — HOTFIX 28.1, 2026-12-08
+
+- Label, Pin, Filter, Sort and Dropdown sit on one centered row in 36px and 59px headers, including sticky and virtual columns. Gap 4px, Dropdown last.
+- The Dropdown still appears on hover, focus or while its menu is open; it now takes its own place, so Pin moves left of it instead of being covered.
+- Auto-fit reserves room for the icons. Header and row heights are unchanged.
+- Shared Floating Popover (Hotfix 27.2): scrolling inside a panel no longer jumps back to the top, e.g. with 14 formatting rules.
+
+## HOTFIX27.1 / UPDATE28 — Column Structure and native multi-level Header, 2026-12-08
+
+- Shared Column Structure drives Header, Column Management and Saved Views. Flat tables no longer infer groups from Cell Types classification; Bags retains its genuine business groups through explicit Page configuration.
+- Create/Rename/Ungroup and membership editing/drag in existing V2 More menus, with schema protections and unchanged records/types.
+- Native Header36 or23+36=59px, rowspan/colspan,computed child widths,sticky/pin/virtual tracks; Data Rows remain36px. Removed the external24px band.
+- Updated specs,Feature Checklist,Component scenarios and HTML Handoffs. [Report](docs/reports/COLUMN_STRUCTURE_UPDATE_28_20261208.md).
+
+## Column Management V2 — UPDATE 27, 2026-12-08
+
+- Shared280px panel with Eye visibility, schema-group tree,222px More menus, width form and global/footer actions. Existing Column State/Saved Views remain authoritative.
+- Whole-group/child drag, floating preview, drop feedback and edge auto-scroll; schema locks, minimum72px and viewport pin suspension retained. Column-only edits preserve query/filter/sort/group/selection.
+- Material Symbols Rounded16px and one additional official local glyph; Component demo cases4/50/56/grouped/required/pinned.
+- Updated Shared/UI specifications, Feature Checklist and HTML Handoffs. [Report](docs/reports/COLUMN_MANAGEMENT_UPDATE_27_20261208.md).
+
 ## Shared Toolbar icons — Update25, 2026-12-08
 
 - Official Material Symbols Rounded mapping for all Shared Master Table Toolbar tools and search/dropdown controls, via the existing Shared Icon component.
@@ -146,3 +171,19 @@ selection, native header reorder and independent dropdown/resize interactions.
 - Ghost Add/Reset/Cancel, lightweight nested groups and searchable schema field picker.
 - Draft validation, body-only scroll and responsive trigger-anchored placement.
 - Existing evaluator, source scope, Saved Views, counts and table geometry retained.
+
+
+## 2026-12-08 — HOTFIX27.2 Toolbar Popover Positioning
+
+- Share one body/application Portal positioning controller across Filter, Sort, Row Group, Columns, Saved Views and More.
+- Live Bottom Start anchor,4px gap, Shift/Flip and side-aware max-height/internal scroll; preserve trigger active state and original callbacks.
+- Track resize/ancestor scroll/content; preserve owned menu Escape priority and remove observers on suspend/destroy.
+- Update shared specification, UI/checklist and generated offline Handoffs.
+
+
+## 2026-12-08 — UPDATE29 Page Header Action System
+
+- Shared Header56px/Title16px; max2 direct actions/one Primary, priority-controlled Secondary→Primary→Overflow.
+- Move original Button nodes into shared Bottom End/4px menu on responsive layouts; retain permission/visibility/disabled state and callbacks.
+- Component demos0/1/2/3/5/Responsive; no new production business actions or Table tool movement.
+- Keep existing Button/Material Symbols and Floating Popover; synchronize specifications and generated Handoffs.

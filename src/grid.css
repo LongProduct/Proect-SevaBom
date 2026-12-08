@@ -14,11 +14,13 @@ main.detail-open>:not(#record-detail-page){display:none!important}.record-detail
 body:has(main.detail-open) .floating-selection{display:none!important}
 /* Interaction refinements: stable header geometry, blue cell states and anchored expansion. */
 :root{--cell-active-border:#316bff;--cell-selection-bg:#ebf1ff;--cell-selection-border:#adc5ff;--cell-expanded-bg:#fff;--cell-expanded-border:#316bff}
-#data-table th .th-content{gap:5px}
-#data-table th .column-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#data-table th .column-action{position:absolute;right:8px;top:5px;width:20px;min-width:20px;height:25px;padding:1px;opacity:0;pointer-events:auto;background:#f3f3f6;border-radius:3px;z-index:10;box-shadow:-4px 0 3px #f3f3f6}
-#data-table th:hover .column-action,#data-table th:focus-within .column-action,#data-table th .column-action[aria-expanded=true]{opacity:1;pointer-events:auto}
-#data-table th .th-content>.pin-icon,#data-table th .th-content>small{margin-right:0}
+/* Hotfix 28.1: label fills and truncates; the icon row never wraps or shrinks, dropdown last. */
+#data-table th .th-content{gap:4px;justify-content:flex-end}
+#data-table th .column-title{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#data-table th .column-header-icons{display:flex;flex:none;flex-wrap:nowrap;align-items:center;gap:4px;overflow:visible}
+#data-table th .column-header-icons>*{flex:none;margin:0}
+#data-table th .column-action{display:none;align-items:center;justify-content:center;width:20px;min-width:20px;height:24px;padding:0;border-radius:3px}
+#data-table th:hover .column-action,#data-table th:focus-within .column-action,#data-table th .column-action[aria-expanded=true]{display:inline-flex}
 #data-table td.data-cell:not(.pinned){position:relative}
 #data-table .record-row td.data-cell:hover:not(.cell-selected){background:#f7f8fa!important}
 #data-table .record-row td.cell-selected{background:var(--cell-selection-bg)!important;box-shadow:inset 0 0 0 1px var(--cell-selection-border)}
@@ -54,7 +56,7 @@ body:has(main.detail-open) .floating-selection{display:none!important}
 .column-drag-preview{position:fixed;left:-10000px;top:0;max-width:280px;padding:8px 12px;border:1px solid #E5E7EB;border-radius:5px;background:#fff;color:#303434;font:500 13px/20px Inter,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
 
 /* Whole-column selection changes background only, never geometry or content colors. */
-#data-table #head-row th.column-selected,
+#data-table thead th.column-selected,
 #data-table #body-rows tr.record-row td.data-cell.column-selected{background:var(--cell-selection-bg)!important;box-shadow:none}
 #data-table td.column-selected .cell-inner{background:transparent}
 
@@ -236,8 +238,6 @@ body:has(main.detail-open) .floating-selection{display:none!important}
 .export-error{margin:8px 0 0;color:#b42318;font-size:12px}
 
 /* Active Column Filter indicator: inside the original title box, clear of the hover dropdown. */
-#data-table th .column-title.filtered{display:flex;align-items:center;gap:4px;padding-right:20px}
-.column-label{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .column-filter-active{display:inline-flex;flex:0 0 14px;color:var(--brand,#07554b)}.column-filter-active>.ico{width:14px;height:14px;fill:currentColor}
 .column-filter-popover{display:flex;flex-direction:column;overflow:hidden}.column-filter-popover>.popover-content{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
 .column-filter-popover .popover-head strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.column-filter-popover .muted{margin:0}
@@ -263,3 +263,26 @@ body:has(main.detail-open) .floating-selection{display:none!important}
 .sevago-loading-slot{box-sizing:border-box;position:absolute;inset:0;z-index:5;padding:84px 8px 48px}.sevago-loading-slot[tabindex]{cursor:pointer}
 @keyframes sevago-loading-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.sevago-spinner{animation:none}}
+
+
+/* UPDATE28: the same Header/Column Structure, max two native semantic rows. */
+#data-table thead{position:sticky;top:0;z-index:6}
+#data-table thead th{top:auto}
+#data-table.multi-level-header #column-group-row{height:23px;max-height:23px}
+#data-table.multi-level-header #head-row{height:36px;max-height:36px}
+#data-table.multi-level-header th.column-group-header{height:23px!important;min-height:23px;max-height:23px!important;padding:0 8px;line-height:22px;text-align:center;vertical-align:middle;font:500 12px/22px Inter,Arial,sans-serif;border-color:var(--grid-border);background:#f3f3f6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#data-table.multi-level-header th.ungrouped-header{height:59px!important;min-height:59px;max-height:59px!important;vertical-align:middle}
+#data-table.virtual-columns.multi-level-header thead{height:59px}
+#data-table.virtual-columns.multi-level-header #column-group-row{display:grid;grid-template-columns:var(--grid-columns);width:100%;height:23px}
+#data-table.virtual-columns.multi-level-header #column-group-row th.ungrouped-header{display:flex;align-items:center;height:59px;z-index:7}
+#data-table.virtual-columns.multi-level-header #column-group-row .column-group-header{display:block}
+#data-table.virtual-columns.multi-level-header #head-row{height:36px}
+.grid-region:has(#data-table.multi-level-header)>.grid-state{inset-block-start:59px;margin-top:0}
+.grid-region.has-summary:has(#data-table.multi-level-header)>.grid-state{inset-block-start:95px}
+
+/* HOTFIX27.2: owned floating Toolbar surfaces, no backdrop or flow geometry. */
+.toolbar [data-popup-trigger][aria-expanded=true]{background:#e6eeed;color:var(--brand,#07554b)}
+.popover[data-toolbar-popover]{box-sizing:border-box;overscroll-behavior:contain}
+.popover[data-toolbar-popover]:not(.column-manager):not(.advanced-filter):not(.rule-manager){display:flex;flex-direction:column;overflow:hidden}
+.popover[data-toolbar-popover]>.popover-head{flex:none}
+.popover[data-toolbar-popover]:not(.column-manager)>.popover-content{min-height:0;overflow-y:auto;overscroll-behavior:contain}

@@ -1,0 +1,13 @@
+{
+  "update": "27 /27.1 /28",
+  "codeGroups": 21,
+  "v2Preservation": 17,
+  "relevantRegression": 139,
+  "handoffValidation": 12,
+  "handoffInteractions": 13,
+  "offline": 2,
+  "passed": 204,
+  "failed": 0,
+  "historicalBaselineFailures": 40,
+  "report": "docs/reports/COLUMN_STRUCTURE_UPDATE_28_20261208.md"
+}

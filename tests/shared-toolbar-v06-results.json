@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T03:37:12.120Z",
+  "at": "2026-12-08T04:28:13.831Z",
   "results": [
     {
       "name": "Canonical contiguous tool order; 32px controls, 16px Symbols, gap8/divider24/margin8; no toolbar quick/demo fields",
@@ -50,7 +50,7 @@
       "status": "PASS"
     },
     {
-      "name": "Bag More export is the same XLSX handler/scope as its protected right-side Business Action",
+      "name": "Bag Toolbar list/assignment exports retain filtered values;UPDATE20 Header Primary keeps its creation guard",
       "status": "PASS"
     },
     {

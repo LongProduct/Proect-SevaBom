@@ -1,0 +1,13 @@
+PASS No icon by default, on hover, on a selected column or while the filter is open; only an applied filter shows one Primary icon; no layout shift
+PASS Popover: clear, select all / none, value search, checkbox + record count, cancel / apply; cancel changes nothing
+PASS Applying writes one shared condition: Advanced Filter row, filter count, active icon, record count and page 1
+PASS Editing, then deleting the condition in Advanced Filter updates the Column Filter
+PASS Several columns combine with AND; counts follow the other columns; clearing one column leaves the others
+PASS Other operators stay until the selection changes; OR and groups are preserved
+PASS Typed values: empty, dates by day, numbers, tags, person, checkbox and case variants match the records
+PASS Saved Views store and restore the condition; Export and pagination use the filtered records; main search is unchanged
+PASS Header interactions intact with an active filter: menu, select, Shift select, resize, reorder; Escape and Cancel keep the applied state
+PASS Redesigned pages sync both ways; Bag status shortcut, tabs and page counts follow
+  open 278 ms, apply 186 ms
+PASS 10,000 unique values stay responsive; popover inside the viewport at 1440 / 1024 / 768 / 390px and follows its column
+PASS No uncaught JavaScript errors

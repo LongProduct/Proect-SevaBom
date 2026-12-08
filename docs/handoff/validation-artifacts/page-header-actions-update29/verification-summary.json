@@ -1,0 +1,10 @@
+{
+  "focused": 12,
+  "regression": 75,
+  "handoffValidation": 12,
+  "handoffInteractions": 13,
+  "offlineActions": 2,
+  "offlineColumns": 2,
+  "failed": 0,
+  "totalPassed": 116
+}

@@ -1,0 +1,17 @@
+PASS Real Master Table Demo:280px panel,36px rows,28px controls,16px Rounded icons; no inline widths/checkboxes
+PASS Demo Controls provide true few/many/56-column, group/flat,required and pinned/fixed cases
+PASS Visibility/group partial state/required lock synchronize Table immediately without closing panel
+PASS Group collapse/search/clear retains hierarchy;full labels remain in Tooltip and ellipsis has no layout shift
+PASS Per-column More menu is222px with six real actions;fixed width controls disabled
+PASS Width input validates minimum72/schema bounds;auto-fit/reset and pin synchronize with Column Context Menu
+PASS Move up/down stays inside group;whole-group move preserves every other relative order and locked column
+PASS Native child drag:handle on hover, floating preview,source opacity,drop indicator and stable result
+PASS Native whole-group drag moves all children;cross-group child transfer and locked source protection
+PASS Column operations preserve query/filter/sort/group,selection,focus/range,page and source records
+PASS Saved Views retain visibility/order/width/pin across Save/Apply and remount
+PASS Global menu retains four actions plus Create Group;show all,reset widths,unpin all and default restore only columns
+PASS Last visible optional column cannot be hidden;required columns stay visible in group/global actions
+PASS 56-column flat list:internal scroll,fixed Header/Footer,edge auto-scroll during drag and no leaked drag state
+PASS Responsive390/768/1024/1440:panel/menu remain within viewport after resize;outside and Escape close without backdrop
+PASS Real Bags56-column page and other Shared Toolbar consumers use the same V2;rows remain36px
+PASS No uncaught JavaScript errors

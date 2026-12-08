@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T10:47:53.354Z",
+  "at": "2026-12-08T04:54:13.151Z",
   "browser": "Chrome via Playwright",
   "results": [
     {
@@ -7,7 +7,7 @@
       "status": "PASS"
     },
     {
-      "name": "Only hovered header reveals its dropdown; title geometry stays unchanged",
+      "name": "Only hovered header reveals its dropdown; title start and column widths stay unchanged",
       "status": "PASS"
     },
     {

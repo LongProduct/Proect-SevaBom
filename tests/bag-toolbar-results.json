@@ -1,39 +1,33 @@
 {
-  "at": "2026-12-03T10:45:58.285Z",
+  "at": "2026-12-08T04:52:43.273Z",
   "results": [
     {
-      "name": "Tabs hug content at wide desktop; page-colored remaining strip, 48px height, 8px top corners",
+      "name": "Tabs hug content at wide desktop; page-colored remaining strip, 44px height, 8px top corners",
       "status": "PASS"
     },
     {
-      "name": "Toolbar fills inner table width; search is fixed 320px; controls 32px high and aligned with 12px gap",
-      "status": "FAIL",
-      "detail": "frame.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.\n    at eval (eval at evaluate (:311:30), <anonymous>:1:380)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      "name": "Toolbar fills inner table width; search is fixed 320px; controls 32px high and aligned with 8px gap and 24px dividers",
+      "status": "PASS"
     },
     {
       "name": "Status quick filter uses Bag status, shows real count, combines with tabs and syncs advanced filter clear",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n9 !== 12\n"
+      "status": "PASS"
     },
     {
-      "name": "Date control visible with explicit missing-source state; no fabricated date or plus action",
-      "status": "FAIL",
-      "detail": "The expression evaluated to a falsy value:\n\n  assert(await f.locator('#date').isVisible())\n"
+      "name": "Date control integrated into Advanced Filter with explicit missing-source state; no fabricated date or plus action",
+      "status": "PASS"
     },
     {
-      "name": "Export remains at right edge; fixed search does not grow at larger widths",
-      "status": "FAIL",
-      "detail": "Cannot read properties of null (reading 'x')"
+      "name": "Add Bag remains at the Page Header right edge; fixed search does not grow at larger widths",
+      "status": "PASS"
     },
     {
       "name": "Tablet has independently scrollable tabs/tools; all controls accessible, no wrapping or page overflow",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n0 !== 32\n"
+      "status": "PASS"
     },
     {
       "name": "Scope/tab/toolbar filter state persists across module switch; legacy toolbar remains untouched",
-      "status": "FAIL",
-      "detail": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#status')\n    - locator resolved to <select id=\"status\" aria-label=\"Trạng thái\">…</select>\n  - attempting select option action\n    2 × waiting for element to be visible and enabled\n      - element is not visible\n    - retrying select option action\n    - waiting 20ms\n    2 × waiting for element to be visible and enabled\n      - element is not visible\n    - retrying select option action\n      - waiting 100ms\n    59 × waiting for element to be visible and enabled\n       - element is not visible\n     - retrying select option action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
       "name": "No JavaScript errors",

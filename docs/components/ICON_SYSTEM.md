@@ -114,9 +114,18 @@ and callbacks are retained. No extra text label is added.
 | Dropdown / search-value chip | `keyboard_arrow_down` |
 | Xóa tìm kiếm | `close` |
 
-The official local WOFF2 subset is74 glyphs (the prior70 plus4 missing glyphs), with
+At UPDATE25 the official local WOFF2 subset was74 glyphs (the prior70 plus4 missing glyphs), with
 Apache-2.0 and pinned provenance retained. Runtime needs no Google connection. Shared
 Toolbar consumers (Component and all configured business pages) use the same mapping;
 the isolated legacy debug bootstrap is not a Shared Toolbar consumer. Generic dropdown
 menus/row icons keep their earlier aliases through the existing generic icon callback.
 [Fresh verification](../reports/TOOLBAR_ICON_UPDATE_25_20261208.md).
+
+
+## Column Management V2 — UPDATE 27
+
+The same Shared Icon component serves all V2 panel/type/action/menu icons at16px,
+FILL0/weight400/grade0/opticalSize20/currentColor. `dragIndicator` adds the official
+`drag_indicator` glyph; `columnUp`/`columnDown` reuse existing Rounded chevrons.
+The current official local subset contains75 glyphs (94,116 bytes). Existing alias
+values and codepoints remain unchanged. Machine/Workstation assets are untouched.

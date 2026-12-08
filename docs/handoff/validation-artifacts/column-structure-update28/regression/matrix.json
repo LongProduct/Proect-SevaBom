@@ -1,0 +1,81 @@
+[
+  {
+    "suite": "master-layout-api",
+    "exit": 0,
+    "passed": 9,
+    "failures": []
+  },
+  {
+    "suite": "module-business-regression",
+    "exit": 0,
+    "passed": 6,
+    "failures": []
+  },
+  {
+    "suite": "grid-ui-refinements",
+    "exit": 0,
+    "passed": 16,
+    "failures": []
+  },
+  {
+    "suite": "grid-adapter",
+    "exit": 0,
+    "passed": 5,
+    "failures": []
+  },
+  {
+    "suite": "adaptive-width",
+    "exit": 0,
+    "passed": 9,
+    "failures": []
+  },
+  {
+    "suite": "column-selection",
+    "exit": 0,
+    "passed": 15,
+    "failures": []
+  },
+  {
+    "suite": "shared-icons",
+    "exit": 0,
+    "passed": 12,
+    "failures": []
+  },
+  {
+    "suite": "master-table-v12",
+    "exit": 0,
+    "passed": 15,
+    "failures": []
+  },
+  {
+    "suite": "shared-column-filter-update17",
+    "exit": 0,
+    "passed": 12,
+    "failures": []
+  },
+  {
+    "suite": "shared-search-update21",
+    "exit": 0,
+    "passed": 14,
+    "failures": []
+  },
+  {
+    "suite": "shared-table-export-update16",
+    "exit": 0,
+    "passed": 9,
+    "failures": []
+  },
+  {
+    "suite": "launcher-component",
+    "exit": 0,
+    "passed": 9,
+    "failures": []
+  },
+  {
+    "suite": "shared-header-toolbar-update13",
+    "exit": 0,
+    "passed": 8,
+    "failures": [],
+    "log": "shared-header-toolbar-update13-final.log"
+  }
+]

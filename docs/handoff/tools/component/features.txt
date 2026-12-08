@@ -1,0 +1,521 @@
+# @ID|nhóm|tên|priority|scenario|dependency (phẩy)
+# d mô tả · f luồng · r quy tắc · e edge case · a nghiệm thu · x demo · g giới hạn · y minh họa đúng/sai · k mục audit cũ được bao phủ
+
+@LAY-01|Layout & Điều hướng|Chuyển ứng dụng bằng App Launcher|P0|cells/all|
+d Mở danh sách ứng dụng, tìm và chuyển ứng dụng.
+f Bấm nút 9 chấm ;; Gõ tên hoặc mô tả ;; Bấm ứng dụng
+r Tìm không dấu ;; Trang đang mở được treo lại, không bị hủy ;; Quay lại vẫn còn bộ lọc, vị trí cuộn và lựa chọn
+e Ứng dụng chưa triển khai mở trang thông báo ;; Không có kết quả tìm
+a Mở / đóng bằng chuột và ESC ;; Chuyển đi rồi quay lại không mất state bảng
+x click a:#apps ;; type a:.sevago-launcher input=kho
+k SHELL-01,SHELL-02,SHELL-03,SHELL-04,SHELL-05
+
+@LAY-02|Layout & Điều hướng|Điều hướng trang bằng Sidebar|P0|cells/all|
+d Chuyển trang trong ứng dụng bằng menu 1 hoặc 2 cấp.
+f Bấm menu cha để mở ;; Bấm menu con để chuyển trang
+r Menu không có quyền thì ẩn ;; Trang con active thì menu cha tự mở
+e Đang tải quyền ;; Không có mục khả dụng ;; Menu dài phải cuộn
+a Đúng một mục selected ;; Dùng được bằng Tab và Enter
+x sidebar child
+k SHELL-06
+
+@LAY-03|Layout & Điều hướng|Thu gọn / mở rộng Sidebar|P1|cells/all|LAY-02
+d Thu Sidebar còn icon để bảng rộng hơn.
+f Bấm "Ẩn điều hướng" ;; Bấm icon menu cha để mở Flyout ;; Bấm lại để mở rộng
+r Bảng tự tính lại độ rộng cột, không tải lại dữ liệu ;; Giữ bộ lọc, lựa chọn và vị trí cuộn
+e Viewport hẹp ;; Đang mở popover của bảng
+a 214 ↔ 56px ;; Header và thân bảng vẫn thẳng cột
+x click a:.workspace [data-sidebar-collapse]
+k SHELL-07
+
+@LAY-04|Layout & Điều hướng|Page Header: Title, Scope, Action|P0|layout/header-all|
+d Lắp các phần của Page Header theo cấu hình trang.
+f Chọn từng biến thể Header trong Layout Test ;; So chiều cao và vị trí
+r 56px ở cả 4 biến thể ;; Phần không dùng không để lại khoảng trống
+e Title rất dài ;; Viewport 390px
+a Đúng 4 biến thể ;; Không chồng lấn
+x spot a:.sevago-page-header
+k SHELL-08,SC-layout-header-title,SC-layout-header-actions,SC-layout-header-scope,SC-layout-header-all
+
+@LAY-05|Layout & Điều hướng|Sắp xếp Business Action và Overflow|P0|layout/header-5|LAY-04
+d Tự chia Action thành trực tiếp và Overflow theo số lượng, ưu tiên và chiều rộng.
+f Chọn Actions 0 / 1 / 2 / 3 / 5 ;; Bấm (…) ;; Chạy một Action ;; Chọn Responsive và thu hẹp
+r Secondary → Primary → Overflow ;; Tối đa 2 nút trực tiếp, 1 Primary ;; Secondary vào Overflow trước
+e Action bị ẩn hoặc khóa khi menu đang mở ;; Trang khai báo 2 Primary ;; Cực hẹp: mọi Action vào Overflow
+a Đúng ở 0 / 1 / 2 / 3 / 5 ;; Callback chạy một lần ;; Không xuống dòng
+x click a:.sevago-page-action-overflow
+y actions
+k SHELL-11,SC-layout-header-0,SC-layout-header-1,SC-layout-header-2,SC-layout-header-3,SC-layout-header-5,SC-layout-header-responsive
+
+@LAY-06|Layout & Điều hướng|Tabs cấp 1 và cấp 2|P0|layout/both|LAY-04
+d Lọc dữ liệu theo nhóm và trạng thái con.
+f Bấm Primary Tab ;; Bấm Secondary Tab ;; Thử phím ← →
+r Đổi tab dùng lại cùng một bảng ;; Thiếu chỗ thì cuộn ngang
+e Không có tab ;; Chỉ có Primary ;; Rất nhiều tab
+a 44px và 48px ;; Không tab thì nội dung dồn lên, không để trống
+x spot a:.sevago-secondary-tabs
+k SHELL-09,SHELL-10,SC-layout-no-tabs,SC-layout-primary-only,SC-layout-both
+
+@LAY-07|Layout & Điều hướng|Định vị Popover an toàn|P0|features/popovers|
+d Mọi popover của Toolbar và Page Header dùng chung một cách tính vị trí.
+f Mở lần lượt Bộ lọc, Sắp xếp, Cột, Views, Công cụ khác ;; Thu nhỏ cửa sổ khi đang mở
+r Cách nút 4px, không che nút ;; Dịch ngang, lật hướng hoặc cuộn bên trong khi thiếu chỗ ;; Không có lớp phủ nền
+e Viewport thấp ;; Bảng hẹp dưới 296px: chuyển ra lớp ứng dụng ;; Danh sách dài hơn khung một chút
+a Không popover nào tràn viewport ;; Bấm lại nút, bấm ngoài, ESC đều đóng ;; Cuộn bên trong giữ nguyên vị trí
+x click t:#columns ;; spot t:#columns
+y popover
+k SHELL-12,SC-features-popovers
+
+@LAY-08|Layout & Điều hướng|Toolbar một dòng, hai nhóm|P0|features/query|
+d Toolbar giữ thứ tự cố định và không xuống dòng.
+f Xem nhóm trái và phải ;; Thu hẹp cửa sổ ;; Cuộn ngang Toolbar
+r Công cụ đang dùng có nền active và số đếm ;; Viewport hẹp: ẩn chữ, cuộn một dòng
+e Tên View rất dài ;; Trang tắt bớt công cụ
+a Control 32px ;; Nhóm phải sát mép bảng
+x spot t:.toolbar
+k SHELL-13
+
+@CORE-01|Bảng · Nền tảng|Hiển thị dữ liệu chỉ xem|P0|states/default|
+d Bảng hiển thị dữ liệu, không cho sửa trực tiếp.
+f Chọn một ô ;; Nhấn Delete, F2 hoặc dán ;; Nhấn Enter hoặc bấm đúp để mở chi tiết
+r Delete, Backspace, F2 và dán chỉ hiện thông báo ;; Enter mở Record Detail ;; Sửa dữ liệu tại trang chi tiết
+e Vai trò Viewer ;; Dán từ Excel
+a Không thao tác nào trong bảng làm đổi dữ liệu ;; Không có contenteditable
+x cell 0,c_longtext ;; key t:#table-scroll=Delete
+k FN-READONLY,SEL-13,REFRESH-06,SC-states-default,SC-states-disabled,SC-states-permissions
+
+@CORE-02|Bảng · Nền tảng|Dòng cố định 36px|P0|stress/long|CORE-01
+d Mọi bản ghi cao 36px với mọi loại nội dung.
+f Mở Long Content ;; Cuộn dọc ;; So các dòng
+r Nội dung dài rút gọn bằng …; xem đủ bằng Preview ;; Không có tùy chọn mật độ dòng
+e Văn bản nhiều dòng ;; Chuỗi dài không dấu cách ;; Ảnh và nhiều nhãn
+a Đo mọi dòng đều 36px
+x spot t:.record-row
+y row
+k SC-stress-long,SC-cells-overflow
+
+@CORE-03|Bảng · Nền tảng|Sticky Header và cột ghim|P0|stress/grouped-pinned|CORE-01
+d Header, cột STT, cột ghim và cột thao tác luôn thấy khi cuộn.
+f Cuộn dọc ;; Cuộn ngang ;; Kiểm tra các cột cố định
+r STT ghim trái, thao tác ghim phải ;; Vị trí ghim tính theo độ rộng hiển thị thật
+e Header 2 cấp ;; Nhiều cột ghim ;; Ảo hóa cột
+a Header và thân thẳng cột ở mọi vị trí cuộn ;; Nội dung cuộn không lộ dưới cột ghim
+x spot t:#data-table thead
+k SC-stress-grouped-pinned
+
+@CORE-04|Bảng · Nền tảng|Phân trang và số bản ghi|P0|features/search|CORE-01
+d Chia trang và hiện tổng số bản ghi theo kết quả hiện tại.
+f Bấm số trang ;; Bấm Đầu / Cuối ;; Đổi 50 → 100 → Tất cả
+r Số đếm theo kết quả lọc và tìm kiếm ;; Đổi lọc, tìm, sắp xếp thì về trang 1 ;; Đổi trang bỏ ô đang chọn, giữ dòng đã tick
+e Một trang duy nhất ;; Trên 7 trang ;; 0 bản ghi
+a Nút ở đầu và cuối bị khóa đúng ;; Footer đúng số
+x click t:#pages button[aria-label="Trang 2"] ;; spot t:#pages button.active
+k FN-PAGE,SHELL-14,REFRESH-04
+
+@CORE-05|Bảng · Nền tảng|Ảo hóa dòng|P0|stress/10000|CORE-02
+d Chỉ dựng các dòng trong vùng nhìn để cuộn mượt với dữ liệu lớn.
+f Mở 10.000 bản ghi ;; Cuộn nhanh ;; Nhảy xuống cuối bằng Ctrl/Cmd + End
+r Dựa trên dòng 36px, dựng dư vài dòng hai đầu ;; Lựa chọn, copy và lọc tính trên dữ liệu, không trên DOM
+e Cuộn rất nhanh ;; Nhóm dữ liệu ;; "Tất cả" trên một trang
+a Số dòng trong DOM luôn nhỏ ;; Copy vùng vượt màn hình đủ dữ liệu
+x spot t:#table-scroll
+k FN-VIRTUAL,PERF-01,PERF-03,PERF-06,SC-stress-60,SC-stress-1200,SC-stress-10000
+
+@CORE-06|Bảng · Nền tảng|Ảo hóa cột|P2|stress/50|CORE-05,CORE-03
+d Chỉ dựng các cột trong vùng nhìn khi bảng rất rộng.
+f Mở 50 cột ;; Cuộn ngang tới cuối
+r Tự bật khi từ 40 cột, hiển thị "Tất cả" và từ 1.000 bản ghi; Page có thể ép bật hoặc tắt ;; Cột ghim, cột đang focus và đang kéo luôn được giữ
+e Kéo cột ra ngoài vùng nhìn ;; Header 2 cấp
+a Cột thẳng hàng khi cuộn ;; Copy cột ngoài vùng nhìn đủ dữ liệu
+x spot t:#table-scroll
+k PERF-02,SC-stress-50
+
+@CORE-07|Bảng · Nền tảng|State độc lập theo trang|P0|features/views|CORE-01
+d Mỗi trang giữ riêng cấu hình, lựa chọn và vị trí cuộn.
+f Đặt bộ lọc ;; Mở App Launcher sang ứng dụng khác ;; Quay lại Component
+r Đổi trang chỉ treo, không hủy bảng ;; Popover đang mở được đóng khi rời trang
+e Hai bảng cùng lúc ;; Hủy bảng khi gỡ trang
+a Quay lại đúng trạng thái cũ ;; Phím tắt không tác động bảng đang ẩn
+x spot t:#data-table
+k FN-STATE,SHELL-15,PERF-05,PERF-07
+
+@CORE-08|Bảng · Nền tảng|Các trạng thái của bảng|P0|states/empty|CORE-01
+d Hiển thị đúng thông báo theo nguyên nhân bảng trống.
+f Mở Initial Loading ;; Empty ;; No Search Results ;; No Filter Results ;; Error
+r Mỗi trạng thái có nội dung và nút khắc phục riêng ;; Toolbar và Header vẫn dùng được
+e Header 2 cấp ;; Có Summary Row
+a Đủ 5 trạng thái ;; Nút khắc phục hoạt động
+x spot t:#grid-state
+k SC-states-loading,SC-states-empty,SC-states-no-search,SC-states-no-filter,SC-states-error,SC-layout-empty
+
+@CORE-09|Bảng · Nền tảng|Làm mới thủ công|P0|features/refresh|CORE-08
+d Tải lại dữ liệu theo yêu cầu, không tự động cập nhật.
+f Bấm Làm mới ;; Xem icon xoay ;; Thử lỗi trong Demo Controls → Refresh lỗi mô phỏng
+r Bấm liên tục chỉ gửi một yêu cầu ;; Giữ cấu hình, trang và vị trí cuộn ;; Dòng đã tick còn tồn tại thì giữ ;; Lỗi thì giữ dữ liệu cũ
+e Bản ghi bị xóa sau khi tải ;; ID trùng hoặc thiếu bị từ chối
+a Dữ liệu không biến mất khi đang tải ;; Thời điểm cập nhật chỉ đổi khi thành công
+x click t:#refresh-data
+k FN-REFRESH,REFRESH-01,REFRESH-02,REFRESH-03,REFRESH-05,SC-features-refresh,SC-states-refreshing
+
+@CORE-10|Bảng · Nền tảng|Số lượng cột và bản ghi bất kỳ|P0|layout/few|COL-01
+d Bảng hiển thị đúng với ít hoặc nhiều cột, ít hoặc nhiều bản ghi.
+f Mở Ít cột, Nhiều cột ;; Mở 1 bản ghi, Ít bản ghi
+r Ít cột thì lấp đầy chiều rộng ;; Ít bản ghi không kéo giãn dòng
+e 1 cột ;; 0 bản ghi
+a Không có khoảng trống bên phải ;; Dòng vẫn 36px
+x spot t:#data-table
+k SC-layout-few,SC-layout-many,SC-layout-one,SC-layout-sparse
+
+@SEL-101|Bảng · Chọn & Sao chép|Chọn ô và dòng active|P0|states/selected-cell|CORE-01
+d Bấm một ô để đặt ô hiện tại.
+f Bấm một ô ;; Xem viền xanh và nền dòng
+r Dòng active chỉ đổi nền, không tick checkbox ;; ESC bỏ chọn
+e Ô rỗng ;; Ô đang tô màu điều kiện
+a Không mở thanh thao tác hàng loạt ;; Chiều cao dòng không đổi
+x cell 2,c_longtext
+y select
+k FN-CELL,SEL-03,SEL-12,SC-states-selected-cell,SC-features-selection
+
+@SEL-102|Bảng · Chọn & Sao chép|Chọn vùng ô bằng chuột|P0|states/range|SEL-101
+d Kéo chuột để chọn nhiều ô liền kề.
+f Nhấn giữ một ô ;; Kéo tới ô khác ;; Thả chuột
+r Kéo tới mép thì bảng tự cuộn ;; Footer hiện số ô đã chọn ;; Shift + bấm mở rộng vùng
+e Kéo qua cột ghim ;; Vùng vượt màn hình
+a Vùng chọn đúng hai chiều ;; Không bôi đen chữ
+x spot t:td.cell-selected
+k FN-RANGE,SC-states-range
+
+@SEL-103|Bảng · Chọn & Sao chép|Chọn một hoặc nhiều cột|P1|states/selected-column|SEL-101
+d Bấm tiêu đề để chọn cả cột; Shift + bấm để chọn dải cột.
+f Bấm tiêu đề cột ;; Giữ Shift và bấm cột khác
+r Cột đầu tiên là mốc, mở rộng và thu hẹp được hai chiều ;; Bấm vào ô thì bỏ chọn cột ;; Kéo từ 5px là đổi thứ tự, không phải chọn
+e Cột có ô rỗng ;; Cột bị ẩn sau khi chọn ;; Đổi thứ tự cột
+a Mọi ô của cột đổi nền ;; Nhãn màu giữ nguyên màu
+x col c_number
+k FN-COLUMN,FN-MULTICOLUMN,SEL-01,SEL-02,COL-11,SC-states-selected-column
+
+@SEL-104|Bảng · Chọn & Sao chép|Tick bản ghi và Chọn tất cả|P0|states/selected-row|CORE-01
+d Tick checkbox để thao tác hàng loạt.
+f Rê chuột vào STT ;; Tick một dòng ;; Shift + tick dòng khác ;; Bấm Chọn tất cả
+r Chọn tất cả áp dụng cho các dòng đang hiển thị ở trang hiện tại ;; Lưu theo ID, giữ khi đổi trang
+e Chọn một phần ;; Bản ghi bị lọc mất ;; Bản ghi bị xóa sau khi làm mới
+a Thanh thao tác hiện đúng số lượng ;; Checkbox đầu cột có trạng thái một phần
+x spot t:#selection-toolbar
+k FN-ROWS,FN-CONTEXT,SEL-04,SEL-05,SC-states-selected-row
+
+@SEL-105|Bảng · Chọn & Sao chép|Di chuyển bằng bàn phím|P0|features/selection|SEL-101
+d Dùng bàn phím đi giữa các ô, mở rộng vùng chọn.
+f Chọn một ô ;; ↑ ↓ ← → ;; Home / End ;; Ctrl/Cmd + Home / End ;; PageUp / PageDown ;; Giữ Shift để mở rộng
+r Tab rời khỏi bảng theo thứ tự trang ;; Không chiếm phím khi đang nhập liệu hoặc mở dialog ;; Tự cuộn tới ô
+e Ô đầu và cuối ;; Cột ghim ;; Đang nhóm dữ liệu
+a Không kẹt focus ;; Ô hiện tại luôn nằm trong vùng nhìn
+x cell 0,c_longtext ;; key t:#table-scroll=ArrowDown ;; key t:#table-scroll=ArrowRight ;; spot t:td.cell-focused
+k FN-KEYBOARD,FN-KEYRANGE,SEL-09,SEL-10,SEL-11
+
+@SEL-106|Bảng · Chọn & Sao chép|Sao chép ô và vùng|P0|features/clipboard|SEL-102
+d Ctrl/Cmd + C sao chép giá trị gốc, dán được vào Excel.
+f Chọn ô hoặc vùng ;; Ctrl/Cmd + C ;; Dán vào Excel
+r Vùng copy dạng TSV, đúng số dòng và cột ;; Lấy giá trị đầy đủ, không lấy phần rút gọn hoặc +N ;; Tab và xuống dòng trong ô đổi thành khoảng trắng
+e Mã có số 0 đầu ;; Ô rỗng ;; Trình duyệt chặn clipboard
+a Dán vào Excel đúng ô ;; Bị chặn thì không báo thành công
+x cell 0,demoCode
+y copy
+k FN-COPYCELL,FN-COPYRANGE,SEL-06,SEL-08,SC-features-clipboard
+
+@SEL-107|Bảng · Chọn & Sao chép|Sao chép cột|P1|features/clipboard|SEL-103,SEL-106
+d Sao chép toàn bộ giá trị của các cột đã chọn.
+f Chọn cột ;; Ctrl/Cmd + C
+r Lấy các bản ghi của trang hiện tại theo thứ tự hiển thị ;; Không gồm tiêu đề, STT và cột thao tác
+e "Tất cả" với 10.000 bản ghi ;; Nhóm đang thu gọn
+a Đủ số dòng của trang, kể cả dòng ngoài màn hình
+x col demoCode
+k FN-COPYCOLUMN,SEL-07
+
+@COL-01|Bảng · Cột|Độ rộng thích ứng|P0|layout/flexible|CORE-01
+d Cột tự chia phần trống để lấp đầy bảng.
+f Mở Flexible Width ;; Thu gọn Sidebar ;; Xem cột giãn
+r Cột chữ nhận phần dư theo flexGrow ;; Cột cố định, STT và thao tác không giãn ;; Độ rộng hiển thị không ghi vào cấu hình
+e Mọi cột đều cố định ;; Có maxWidth
+a Không có khoảng trống bên phải ;; Khôi phục View không lưu độ rộng giãn
+x spot t:#data-table
+k FN-WIDTH,COL-03,PERF-04,SC-layout-flexible
+
+@COL-02|Bảng · Cột|Kéo đổi độ rộng|P1|features/query|COL-01
+d Kéo mép phải tiêu đề để đổi độ rộng một cột.
+f Rê tới mép phải tiêu đề ;; Kéo ;; Bấm đúp để tự khớp
+r Tối thiểu 72px, tối đa theo cấu hình hoặc 1200px ;; Chỉ đổi một cột, không đổi chiều cao dòng
+e Cột khóa độ rộng không có mép kéo ;; Đang cuộn ngang
+a Header, thân, nhóm cột và dòng tổng đổi cùng lúc
+x spot t:th[data-key=c_number] .resize-handle
+k FN-RESIZE,COL-04,SC-layout-fixed,COL-02
+
+@COL-03|Bảng · Cột|Tự khớp và đặt lại độ rộng|P1|features/query|COL-02
+d Khớp cột theo nội dung hoặc trả về mặc định.
+f Mở menu cột ;; Tự khớp độ rộng ;; Đặt lại độ rộng cột
+r Tính trên tối đa 1.200 bản ghi đầu, rộng tối đa 460px ;; Chừa chỗ cho icon trên tiêu đề
+e Cột khóa độ rộng ;; Giá trị rất dài
+a Sau khi tự khớp, tiêu đề không bị cắt khi hover
+x menu c_number ;; spot t:[data-menu=fit]
+k FN-AUTOFIT
+
+@COL-04|Bảng · Cột|Kéo đổi thứ tự cột|P1|features/query|CORE-01
+d Kéo tiêu đề tới vị trí mới.
+f Giữ tiêu đề và kéo ;; Xem vạch xanh ;; Thả
+r Vạch xanh chạy xuyên thân bảng ;; Thứ tự chỉ đổi khi thả ;; Cột trong nhóm chỉ đổi chỗ trong nhóm; cột ngoài không chen vào giữa nhóm
+e Nhấn ESC khi đang kéo ;; Cột khóa thứ tự ;; Kéo tới mép để cuộn
+a Hủy kéo thì thứ tự giữ nguyên ;; Không bị chọn cột sau khi thả
+x spot t:th[data-key=c_number]
+k FN-REORDER,COL-06,COL-09,COL-10
+
+@COL-05|Bảng · Cột|Ghim cột|P1|layout/pinned|CORE-03
+d Giữ cột bên trái khi cuộn ngang.
+f Mở menu cột ;; Ghim cột này ;; Cuộn ngang ;; Bỏ ghim
+r Có "Ghim từ đầu đến cột này" và "Bỏ ghim tất cả" ;; Cột trong nhóm ghim theo cả nhóm ;; Màn hình quá hẹp: tạm ngưng ghim, không xóa cấu hình
+e Ghim nhiều cột ;; View cũ ghim một phần nhóm
+a Cột ghim thẳng hàng ;; Mở rộng màn hình thì ghim trở lại
+x menu demoCode ;; spot t:[data-menu=pin]
+y pin
+k FN-PIN,COL-07,SC-layout-pinned
+
+@COL-06|Bảng · Cột|Ẩn / hiện cột|P1|features/columns|CORE-01
+d Chọn cột nào được hiển thị.
+f Mở Quản lý cột ;; Bấm icon mắt ;; Bấm Hiện tất cả
+r Cột bắt buộc không ẩn được ;; Luôn còn ít nhất một cột ;; Cột ẩn vẫn nằm đúng chỗ trong danh sách
+e Cột đang lọc hoặc sắp xếp bị ẩn ;; Cột đang là phạm vi tìm kiếm
+a Bảng cập nhật ngay, panel không đóng ;; Số cột hiện / tổng đúng
+x click t:#columns ;; spot t:.cm-visibility
+k FN-VISIBILITY,COL-05,SC-layout-hidden
+
+@COL-07|Bảng · Cột|Quản lý cột V2|P1|features/columns|COL-02,COL-04,COL-05,COL-06,LAY-07
+d Một nơi để tìm, ẩn hiện, ghim, đổi độ rộng và sắp thứ tự cột.
+f Mở Quản lý cột ;; Tìm tên cột ;; Kéo tay nắm ;; Mở (…) của một cột
+r Dùng chung state với bảng và menu cột ;; Giữ tìm kiếm, lọc, sắp xếp và lựa chọn ;; Kéo gần mép thì danh sách tự cuộn
+e 56 cột ;; Tìm không thấy ;; Viewport 390px
+a Thay đổi ở panel và ở header luôn khớp nhau
+x click t:#columns ;; type t:#column-query=ngay
+k FN-COLPANEL,COL-01,SC-features-columns
+
+@COL-08|Bảng · Cột|Nhóm cột do người dùng tạo|P2|features/columns|COL-07,COL-09
+d Tự gom cột thành nhóm trong chế độ xem.
+f Quản lý cột → (…) → Tạo nhóm cột ;; Đặt tên và chọn cột ;; Đổi tên, thêm / chuyển / đưa cột ra ;; Hủy phân nhóm
+r Chỉ đổi cách hiển thị, không đổi schema hoặc dữ liệu ;; Hủy nhóm không xóa cột ;; Nhóm bắt buộc và cột khóa được bảo vệ ;; Thu gọn nhóm trong panel không ẩn cột trên bảng
+e Tên rỗng hoặc trùng ;; Đưa cột cuối cùng ra khỏi nhóm ;; View lưu từ bản cũ
+a Panel và Header đổi cùng lúc ;; Lưu View rồi mở lại đúng nhóm
+x click t:#columns ;; click t:[data-global-more] ;; click t:[data-cm-action=group-new]
+
+@COL-09|Bảng · Cột|Header 2 cấp|P2|layout/grouped|CORE-03,COL-01
+d Hiện tên nhóm phía trên các cột con.
+f Mở Grouped Header ;; Cuộn ngang ;; Ẩn hết cột của một nhóm
+r 23 + 36 = 59px ;; Cột ngoài nhóm cao hết 59px ;; Không còn nhóm hiển thị thì về 36px
+e Nhóm còn 1 cột ;; Ảo hóa cột ;; Resize cột con
+a Nhóm rộng bằng tổng cột con ;; Tên nhóm căn giữa
+x spot t:th.column-group-header
+y header
+k FN-GROUPHEADER,SC-layout-grouped
+
+@COL-10|Bảng · Cột|Icon trạng thái trên tiêu đề|P1|features/query|COL-05,QRY-03,QRY-06
+d Tiêu đề cho biết cột đang ghim, lọc hoặc sắp xếp.
+f Ghim, lọc và sắp xếp cùng một cột ;; Rê chuột vào tiêu đề
+r Pin → Filter → Sort → Dropdown trên một hàng, gap 4px ;; Sort hiện thứ tự ưu tiên và chiều
+e Cột 72px đủ 4 trạng thái: Dropdown luôn thấy, phía Pin bị cắt ;; Cột cao 59px
+a Icon cùng tâm với tiêu đề ;; Không xuống dòng hoặc chồng nhau
+x menu ttOrder ;; click t:[data-menu=asc] ;; spot t:th[data-key=ttOrder]
+y icons
+k COL-08,COL-12
+
+@COL-11|Bảng · Cột|Khôi phục cấu hình bảng|P1|features/columns|COL-07
+d Trả thứ tự, độ rộng, ghim, ẩn hiện và nhóm cột về mặc định.
+f Công cụ khác → Khôi phục cấu hình bảng ;; Xác nhận
+r Giữ tìm kiếm, bộ lọc, sắp xếp, nhóm dòng và quy tắc tô màu ;; Có thay đổi chưa lưu thì hỏi lại
+e Đang dùng View cá nhân
+a Cột về đúng mặc định của trang ;; Bộ lọc không mất
+x click t:#more-tools ;; spot t:[data-menu=reset-layout]
+k FN-LAYOUTRESET
+
+@QRY-01|Bảng · Tìm, Lọc, Sắp xếp|Tìm kiếm một từ khóa|P0|features/search|CORE-04
+d Gõ để chỉ còn các bản ghi khớp, trên mọi trang.
+f Gõ vào ô tìm kiếm ;; Enter / Shift + Enter đi giữa các ô khớp ;; Bấm X để xóa
+r Không phân biệt hoa thường ;; Kết hợp AND với bộ lọc ;; Về trang 1; số bản ghi, phân trang và xuất file khớp nhau ;; Ctrl/Cmd + F đưa focus vào ô tìm
+e Không có kết quả ;; Kết quả nằm ở trang khác ;; Làm mới khi đang tìm
+a Chữ khớp được tô nổi ;; Xóa tìm kiếm giữ nguyên bộ lọc và cột
+x type t:#search=PG-0001
+k FN-SEARCH,FN-SEARCHNAV,SEARCH-08,SEARCH-09,SEARCH-12,SC-features-query
+
+@QRY-02|Bảng · Tìm, Lọc, Sắp xếp|Tìm kiếm nhiều giá trị|P1|features/search|QRY-01
+d Dán danh sách mã từ Excel để lọc chính xác.
+f Copy các mã ;; Dán vào ô tìm kiếm ;; Dán tiếp để thêm ;; Bấm chip "N giá trị" để quản lý
+r Tách theo xuống dòng, tab, phẩy, chấm phẩy ;; Khớp chính xác, kết hợp OR, bỏ trùng ;; Giữ số 0 đầu: 000001 khác 1 ;; Trên 20 mã có ô tìm trong danh sách
+e Mã không tồn tại (đỏ) ;; Mã bị bộ lọc ẩn (xám) ;; 1.000 mã ;; Hoàn tác sau khi xóa
+a Số khớp / không khớp đúng ;; "Xóa mã không khớp" không xóa mã bị bộ lọc ẩn
+x click a:[data-search-case=first] ;; click t:#search-values-chip
+y zero
+g BLOCKER: chưa có Production API tìm nhiều giá trị. Trang phân trang từ server phải tìm ở server.
+k FN-MULTISEARCH,SEARCH-01,SEARCH-02,SEARCH-03,SEARCH-04,SEARCH-05,SEARCH-06,SEARCH-07,SEARCH-11,SC-features-search
+
+@QRY-03|Bảng · Tìm, Lọc, Sắp xếp|Bộ lọc nâng cao|P0|features/query|CORE-04,LAY-07
+d Lọc theo nhiều điều kiện, có nhóm Và / Hoặc.
+f Bấm Bộ lọc ;; Thêm điều kiện ;; Chọn trường, phép so, giá trị ;; Áp dụng
+r Chỉnh trên bản nháp ;; Nhóm lồng tối đa 2 cấp ;; Phạm vi và quyền của trang luôn áp trước, OR không vượt qua được ;; Áp dụng thì về trang 1
+e Điều kiện thiếu giá trị ;; Khoảng giá trị ngược ;; Nhóm rỗng
+a Hủy / ESC không đổi bảng ;; Số trên nút Bộ lọc đúng số điều kiện
+x click t:#filter ;; click t:#add-filter
+k FN-FILTER,FN-FILTERLOGIC,FILTER-01,FILTER-02,FILTER-03,FILTER-04,FILTER-06,FILTER-07
+
+@QRY-04|Bảng · Tìm, Lọc, Sắp xếp|Phép so theo kiểu dữ liệu|P0|features/query|QRY-03
+d Mỗi kiểu dữ liệu có phép so và ô nhập phù hợp.
+f Thêm điều kiện ;; Đổi trường từ chữ sang số, ngày, trạng thái ;; Xem danh sách phép so
+r Chữ: chứa, không chứa, bằng, không bằng, bắt đầu, kết thúc ;; Số: = ≠ > ≥ < ≤, trong khoảng ;; Ngày: là ngày, trước, sau, khoảng ;; Trạng thái / Người: là, không phải, thuộc, không thuộc, chứa ;; Có / Không: là, không phải ;; Mọi kiểu trừ Có / Không: trống, không trống, thuộc một trong, không thuộc
+e Ô rỗng ;; Ngày không hợp lệ ;; Danh sách giá trị dài
+a Không dùng ô chữ cho số hoặc ngày ;; Trống / không trống không đòi giá trị
+x click t:#filter ;; click t:#add-filter ;; select t:.f-field=c_number ;; spot t:.f-op
+k FILTER-05,OP-*
+
+@QRY-05|Bảng · Tìm, Lọc, Sắp xếp|Lọc nhanh trên cột|P1|features/query|QRY-03
+d Tick các giá trị muốn giữ của một cột.
+f Menu cột → Lọc theo… ;; Tìm và tick giá trị ;; Áp dụng
+r Cùng điều kiện với Bộ lọc nâng cao, đồng bộ hai chiều ;; Số lượng tính sau các bộ lọc khác ;; Không sửa điều kiện nằm trong nhóm
+e Đang dùng Hoặc ;; Cột có điều kiện phức tạp ;; Giá trị trống
+a Sửa một nơi, nơi kia đổi theo ;; Icon lọc chỉ hiện khi đã áp dụng
+x menu ttOrder ;; click t:[data-menu=quick-filter]
+k FN-QUICKFILTER,COLFILTER-01,COLFILTER-02,COLFILTER-03,COLFILTER-04
+
+@QRY-06|Bảng · Tìm, Lọc, Sắp xếp|Sắp xếp một và nhiều cột|P0|features/query|CORE-04
+d Sắp xếp theo kiểu dữ liệu, nhiều mức ưu tiên.
+f Menu cột → Sắp xếp tăng / giảm ;; Hoặc Toolbar → Sắp xếp → Thêm cột ;; Kéo đổi ưu tiên ;; Áp dụng
+r Ô trống luôn nằm cuối ;; Giá trị bằng nhau giữ thứ tự gốc ;; Bấm tiêu đề là chọn cột, không phải sắp xếp
+e Số âm và thập phân ;; Thứ tự tùy chỉnh theo schema ;; Bỏ sắp xếp một cột
+a Không cho trùng trường ;; Số ưu tiên trên tiêu đề đúng
+x menu c_number ;; click t:[data-menu=desc] ;; spot t:th[data-key=c_number]
+k FN-SORT,FN-QUICKSORT,QUERY-01,QUERY-02,QUERY-03
+
+@QRY-07|Bảng · Tìm, Lọc, Sắp xếp|Nhóm bản ghi|P2|features/query|CORE-05
+d Gom bản ghi theo 1 hoặc 2 trường.
+f Nhóm dữ liệu ;; Chọn Cấp 1, Cấp 2 ;; Áp dụng ;; Mở / thu từng nhóm
+r Nhóm trong phạm vi trang hiện tại ;; Dòng nhóm không tính là bản ghi ;; Độc lập với nhóm cột
+e Giá trị trống vào nhóm "Trống" ;; Thu tất cả
+a Dòng đã tick không mất khi thu nhóm ;; Số lượng mỗi nhóm đúng
+x click t:#group ;; select t:#group-first=ttOrder ;; click t:#group-apply ;; spot t:.group-row
+k FN-GROUP,QUERY-04,QUERY-05
+
+@QRY-08|Bảng · Tìm, Lọc, Sắp xếp|Chế độ và phạm vi tìm kiếm|P1|features/search|QRY-01
+d Chọn cách khớp và trường cần tìm.
+f Bấm (…) trong ô tìm ;; Chọn Chứa từ khóa / Khớp chính xác ;; Chọn một trường
+r Mặc định tìm ở các cột đang hiển thị ;; Page có thể cấu hình search.fields ;; Trường không cho tìm thì không xuất hiện
+e Cột đang chọn bị ẩn thì về "Tất cả trường"
+a Kết quả đổi ngay ;; Nút (…) active khi khác mặc định
+x click t:#search-settings
+k SEARCH-10
+
+@VIEW-101|Bảng · Chế độ xem & Xuất|Lưu và áp dụng chế độ xem|P1|features/views|COL-07,QRY-03,QRY-06
+d Lưu cách hiển thị của bảng để dùng lại.
+f Chỉnh cột và bộ lọc ;; Chế độ xem → Tạo chế độ xem ;; Đặt tên ;; Chọn lại View khác
+r Lưu cột, nhóm cột, lọc, sắp xếp, nhóm dòng, tô màu, số dòng mỗi trang ;; Không lưu dữ liệu, dòng tick hoặc ô đang chọn ;; Tách riêng theo người dùng, trang và bảng
+e Tên trùng hoặc rỗng ;; View lưu từ schema cũ ;; Trình duyệt chặn lưu
+a Tải lại trang vẫn còn View ;; Áp dụng đúng cấu hình đã lưu
+x click t:#views
+g PARTIAL: lưu cục bộ trên trình duyệt. Đồng bộ server và chia sẻ View chưa có; Page có callback onViewsChange.
+k FN-VIEWS,VIEW-01,VIEW-02,VIEW-08,VIEW-09,VIEW-10,SC-features-views
+
+@VIEW-102|Bảng · Chế độ xem & Xuất|Quản lý chế độ xem|P2|features/views|VIEW-101
+d Cập nhật, đổi tên, nhân bản, đặt mặc định và xóa View.
+f Chế độ xem → Quản lý chế độ xem ;; Chọn thao tác
+r Xóa View phải xác nhận, không xóa dữ liệu ;; View mặc định cá nhân tự áp dụng khi mở trang
+e Chưa chọn View cá nhân thì khóa Cập nhật, Đổi tên, Xóa
+a Đủ 5 thao tác ;; Xóa View mặc định thì về mặc định hệ thống
+x click t:#views ;; click t:[data-menu=view-manage]
+k VIEW-03,VIEW-04,VIEW-05,VIEW-06,VIEW-07
+
+@VIEW-103|Bảng · Chế độ xem & Xuất|Xuất Excel / CSV|P1|features/export|QRY-03,SEL-104
+d Xuất dữ liệu bảng theo phạm vi và cột.
+f Bấm Xuất dữ liệu ;; Chọn định dạng, phạm vi, cột ;; Bấm Xuất
+r Đã lọc / đã chọn / toàn bộ được phép ;; Excel ghi dạng chữ để giữ số 0 đầu ;; CSV UTF-8 BOM, chặn công thức (= + - @)
+e 0 bản ghi đã chọn ;; Nguồn chưa tải đủ thì khóa "Toàn bộ" ;; Cột không được phép xuất
+a File mở đúng tiếng Việt ;; Số dòng khớp phạm vi
+x click t:#export-data
+k FN-EXPORT,SC-features-export
+
+@ADV-01|Bảng · Hỗ trợ & Nâng cao|Xem đầy đủ nội dung ô|P1|states/preview|SEL-101
+d Bấm ô bị rút gọn để đọc hết tại chỗ.
+f Bấm một ô có … ;; Cuộn nội dung ;; ESC để đóng
+r Rộng bằng ô, cao tối đa 240px ;; Mở xuống, thiếu chỗ thì mở lên ;; Ô hiển thị đủ thì không mở
+e Ô sát đáy bảng ;; Cuộn bảng khi đang mở ;; Chuỗi 800 ký tự không dấu cách
+a Không che cột bên cạnh ;; Dòng vẫn 36px ;; Copy ra giá trị gốc
+x spot t:.expanded-cell-preview
+y preview
+k FN-PREVIEW*,MEDIA-01,MEDIA-02,MEDIA-03,MEDIA-04,SC-states-preview
+
+@ADV-02|Bảng · Hỗ trợ & Nâng cao|Nhiều nhãn và +N|P1|features/tags|CORE-02
+d Hiện tối đa số nhãn vừa cột, phần còn lại gộp thành +N.
+f Kéo thanh Độ rộng cột ;; Rê chuột để xem đủ nhãn ;; Bấm để mở Preview
+r Đo theo độ rộng thật ;; Nhãn đầu quá dài thì co và có … ;; Không hiện +0
+e Cột 72px ;; Không có nhãn ;; 1 nhãn dài
+a Số +N đúng với phần bị ẩn ;; Copy, lọc, tìm theo đủ nhãn
+x spot t:td[data-key=c_multiselect]
+y tag
+k FN-TAGS,MEDIA-05,MEDIA-13,TAG-01,TAG-02,SC-features-tags
+
+@ADV-03|Bảng · Hỗ trợ & Nâng cao|Xem ảnh và bộ ảnh|P1|cells/advanced|CORE-01
+d Bấm ảnh để xem lớn, chuyển ảnh, thu phóng.
+f Bấm ảnh trong ô ;; ← → chuyển ảnh ;; ESC đóng
+r Khung 800 × 640px không đổi khi chuyển ảnh ;; Khóa cuộn phía sau
+e Ảnh lỗi ;; Một ảnh thì ẩn nút chuyển
+a Số thứ tự ảnh đúng ;; Đóng xong về đúng ô
+x click t:td[data-key=c_images] [data-preview]
+g PARTIAL: ô nhiều ảnh luôn hiện 2 ảnh và +N, chưa co theo cột.
+k FN-IMAGE,FN-IMAGES,MEDIA-06,MEDIA-07,MEDIA-08
+
+@ADV-04|Bảng · Hỗ trợ & Nâng cao|Xem Barcode / QR để quét|P1|cells/advanced|CORE-01
+d Phóng to mã để quét hoặc sao chép.
+f Bấm mã trong ô ;; Xem mã lớn ;; Sao chép giá trị
+r Code 128 hoặc QR theo cấu hình cột ;; Đen trên trắng, không kéo méo
+e Giá trị rỗng ;; Ký tự không hỗ trợ ;; Mã quá dài
+a Giá trị hiện đúng nguyên văn ;; Không mã hóa được thì báo lỗi
+x click t:td[data-key=c_barcode] [data-preview]
+g UNVERIFIED: chưa quét bằng thiết bị nhà máy.
+k FN-BARCODE,MEDIA-09,MEDIA-10,GAP-290
+
+@ADV-05|Bảng · Hỗ trợ & Nâng cao|Mở tệp, liên kết và bản ghi liên quan|P2|cells/advanced|CORE-01
+d Xem nhanh tệp đính kèm, website, email, điện thoại và bản ghi liên kết.
+f Bấm vào nội dung ô ;; Xem trong popover hoặc dialog
+r Chỉ xem, không sửa liên kết ;; Tệp tải được từ dialog
+e Tên tệp dài ;; Không có bản ghi liên quan
+a Không biến ô thành ô nhập
+x spot t:td[data-key=c_attachment]
+g PARTIAL: nội dung tệp là dữ liệu Demo, chưa nối kho tệp.
+k MEDIA-11,MEDIA-12
+
+@ADV-06|Bảng · Hỗ trợ & Nâng cao|Row Actions theo bản ghi|P1|features/row-actions|CORE-03,SEL-104
+d Nút thao tác trên từng dòng, tự gộp vào More.
+f Chọn cấu hình Action ở thanh Demo ;; Bấm icon trên dòng ;; Bấm (…)
+r 0–2 Action hiện icon; nhiều hơn thì 1–2 Primary và More ;; Quyền, ẩn, khóa và ưu tiên theo bản ghi, đọc lại khi bấm ;; Hành động nguy hiểm ở cuối
+e Dòng không có Action ;; Action bị khóa kèm lý do ;; Cuộn khi menu đang mở
+a Độ rộng cột đồng nhất ;; Bấm Action không tick dòng
+x click t:[data-row-more]
+k ROWACT-*,SC-features-row-actions
+
+@ADV-07|Bảng · Hỗ trợ & Nâng cao|Summary Row|P2|features/summary|CORE-03,QRY-03
+d Dòng tổng theo cột với phạm vi rõ ràng.
+f Bật Show Summary Row ;; Đổi Aggregation và Scope ;; Lọc dữ liệu và xem số đổi
+r Phạm vi Trang / Sau lọc / Tất cả ;; Nguồn chưa tải đủ phải dùng hàm aggregate của nguồn ;; Mặc định tắt
+e Không có số ;; Đang tải ;; Cột không tính được
+a Dính đáy khi cuộn ;; Thẳng cột với header
+x check a:[data-summary-prop=show] ;; spot t:.summary-row
+k SC-features-summary
+
+@ADV-08|Bảng · Hỗ trợ & Nâng cao|Tô màu theo điều kiện|P2|features/formatting|QRY-04,VIEW-101
+d Tô nền ô hoặc dòng theo quy tắc.
+f Công cụ khác → Tô màu theo điều kiện ;; Thêm quy tắc ;; Chọn màu và phạm vi ;; Áp dụng
+r Quy tắc khớp đầu tiên được dùng ;; 8 màu nhạt; chỉ đổi nền ;; Màu lựa chọn ưu tiên hơn ;; "Quá hạn" chỉ có khi Page cấu hình ngày mốc
+e Nhiều quy tắc cùng khớp ;; 18 quy tắc ;; Giá trị không hợp lệ
+a Kéo đổi ưu tiên thì màu đổi ;; Khôi phục cấu hình bảng không xóa quy tắc
+x click t:#more-tools ;; click t:[data-menu=rules] ;; click t:#rule-add
+k FN-FORMATTING,CF-*,SC-features-formatting
+
+@ADV-09|Bảng · Hỗ trợ & Nâng cao|Hiển thị nhân viên thống nhất|P1|stress/mixed|CORE-02
+d Mọi cột người dùng có cùng dạng "[MSNV] - Họ và tên".
+f Xem cột Người phụ trách, Người tạo, Người sửa ;; Tìm bằng mã và bằng tên ;; Thu hẹp cột
+r MSNV là chuỗi, giữ số 0 đầu ;; Cắt tên trước, giữ mã ;; Không tự tạo phần thiếu
+e Thiếu mã, tên hoặc ảnh ;; Ảnh lỗi ;; Dữ liệu chuỗi cũ
+a Copy ra đủ mã và tên ;; Lọc, sắp xếp, nhóm theo cùng nhãn
+x spot t:td[data-key=c_person]
+k PERSON-*,SC-stress-mixed

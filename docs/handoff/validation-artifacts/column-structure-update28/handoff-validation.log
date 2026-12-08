@@ -1,0 +1,11 @@
+PASS Navigation / index / search / full catalog
+Đang khởi tạo shared component…
+PASS Actual shared runtime / independent mini-table / 36px rows
+PASS Multi-value paste / matched and unmatched / chip
+PASS Column resize control changes computed width, row remains 36
+PASS Advanced Filter real popover and draft
+PASS Image gallery global modal fixed size / navigation
+PASS 35 individual cell renderer demos mount
+PASS Offline Pagination uses24x24 controls/icons16/gap4 and Page Size24px/hug
+PASS All section rendering, source references and search
+PASS Responsive 390px documentation without page overflow
