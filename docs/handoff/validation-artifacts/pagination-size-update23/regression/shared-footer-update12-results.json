@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-08T01:40:28.031Z",
+  "results": [
+    {
+      "name": "Master Table Demo: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Bags: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Bag Weighing: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Print Rejections: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Returns: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy grid: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Pagination, page size, record count and range count keep working; footer height never changes",
+      "status": "PASS"
+    },
+    {
+      "name": "Classic scrollbars at 390px: the footer still scrolls to Page Size without clipping the 24px controls",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

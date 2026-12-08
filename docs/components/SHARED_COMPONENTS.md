@@ -1056,3 +1056,42 @@ collapse/footer button, in expanded/collapsed and all interaction states. Border
 and flex centering prevent global button styles from inflating items. The navigation
 list keeps its existing6px horizontal insets; footer fills the Sidebar parent. Colors,
 typography, icons, radii and all navigation/permission/flyout/tooltip APIs stay unchanged.
+
+## Shared Pagination sizing — Update23
+
+The existing engine pagination renderer and handlers are reused unchanged. Shared
+`src/grid.css` owns24×24px fixed/nonshrinking buttons,16px icons,4px gaps and a24px
+outer Page Size control with intrinsic width. Labels/icons center on both axes. First,
+Previous, numbered, Next and Last buttons share the same dimensions in all states.
+Footer40px / padding8px 0 0, Page Size options, radii, colors and all state/page logic
+are retained. Overflow scrolls rather than squeezing controls.
+
+## Toolbar icon mapping — Update25, 2026-12-08
+
+Shared Master Table Toolbar uses `SEVAGO_ICON.create` and Toolbar-specific registry
+aliases (`toolbarFilter`, `toolbarSort`, etc.). Existing generic aliases and Sidebar /
+Row Action / menu mappings remain unchanged. All icons are Material Symbols Rounded,
+16×16px, FILL0 / weight400 / grade0 / opticalSize20 / currentColor. The existing32px
+buttons, labels/tooltips/counts, Left/Right grouping, ordering, gaps/padding, states
+and callbacks are retained. No extra text label is added.
+
+| Function | Official Material Symbol |
+| --- | --- |
+| Bộ lọc | `filter_alt` |
+| Sắp xếp | `sort_by_alpha` |
+| Nhóm dữ liệu | `list_alt` |
+| Quản lý cột | `settings` |
+| Chế độ xem | `settings_applications` |
+| Tìm kiếm | `search` |
+| Làm mới dữ liệu | `refresh` |
+| Xuất dữ liệu | `download` |
+| Công cụ khác / Search settings | `more_horiz` |
+| Dropdown / search-value chip | `keyboard_arrow_down` |
+| Xóa tìm kiếm | `close` |
+
+The official local WOFF2 subset is74 glyphs (the prior70 plus4 missing glyphs), with
+Apache-2.0 and pinned provenance retained. Runtime needs no Google connection. Shared
+Toolbar consumers (Component and all configured business pages) use the same mapping;
+the isolated legacy debug bootstrap is not a Shared Toolbar consumer. Generic dropdown
+menus/row icons keep their earlier aliases through the existing generic icon callback.
+[Fresh verification](../reports/TOOLBAR_ICON_UPDATE_25_20261208.md).

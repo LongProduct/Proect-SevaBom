@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-08T01:55:32.252Z",
+  "results": [
+    {
+      "name": "All27 tiles show only existing Icon+Title; metadata/search data/assets/groups/names unchanged and items shrink",
+      "status": "PASS"
+    },
+    {
+      "name": "Description-only Vietnamese search works with/without accents; exact result order, empty state and clear match before",
+      "status": "PASS"
+    },
+    {
+      "name": "Long titles clamp to2 lines with full DOM/Tooltip labels; mixed single/two-line titles align in the same grid",
+      "status": "PASS"
+    },
+    {
+      "name": "Drawer Header/Search/Footer and their fixed positions remain unchanged while compact body scrolls",
+      "status": "PASS"
+    },
+    {
+      "name": "Tile click/keyboard navigation, Escape/outside, current state and mounted page/query/selection survive roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive320/390/768/1440:4 columns,60px icon slots,8px gap, centered <=2-line titles and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Master HTML Handoff runs offline with Icon+Title-only tiles and Description search/tooltip",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

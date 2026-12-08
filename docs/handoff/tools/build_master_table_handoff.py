@@ -24,7 +24,7 @@ def batch(group,prefix,items,source='src/grid.js'):
 batch('Layout & Shell','SHELL',[
 ('Global Header','Giữ header, logo, tên ứng dụng và các controls hiện tại.','Header 56px; nội dung không thay khi chuyển tab bàn giao.'),
 ('Application Icon & Title','Component dùng gear tím; tên Component trên header.','Cùng asset registry với App Launcher; icon slot 32px, title actual 16px/600.'),
-('App Launcher','Mở menu ứng dụng hiện có, search tên/mô tả.','Drawer 604px max viewport; 4 columns; ESC/outside đóng; giữ registry.'),
+('App Launcher','Mở menu ứng dụng hiện có, search tên/mô tả.','Drawer604px max viewport; 4 columns; icon+Title only, gap8, max2 lines/ellipsis; Description retained for Search/tooltip; ESC/outside close; same registry.'),
 ('Application search','Tìm Component và tên ứng dụng có/không dấu.','Accent-insensitive; name + description; count tự tính; empty state rõ.'),
 ('Notification / Profile','Controls hiện tại mở thông báo môi trường demo.','Không phải notification service hoặc authorization backend.'),
 ('Sidebar / active page','Sidebar Component chỉ có Master Table Demo.','Giữ active menu và label; không di chuyển page nghiệp vụ khác.'),
@@ -32,8 +32,8 @@ batch('Layout & Shell','SHELL',[
 ('Main Content / H1','Container và title dùng shared layout hiện tại.','padding 0 8px 8px; Page Header 48px, padding 8px 0; semantic H1 font16/24, margin0, weight600; optional scope/actions32.'),
 ('Primary Tabs','Cell Types / Table Features / UI States / Layout Test / Stress Test.','Shared Primary tabs 44px; active indicator; scenario config trên cùng mounted table.'),
 ('Secondary Tabs','Scenario phụ theo từng primary.','Container48; item32; padding8; gap10; không thêm toolbar.'),
-('Toolbar order / compact','Giữ controls, labels, search, More; Demo Controls nằm ở Page Header Action Slot.','32px controls; icons16; gap8; trái: Filter/Sort/Group/divider/Search; phải, sát mép Table: Columns/Views/divider/Refresh/Export/More; search320px; không ép search fill toàn toolbar.'),
-('Record Count / Footer','Count theo filtered source; range count chỉ khi có range.','Footer 40px, padding 8px 0 0, control 24px; count bên trái, pagination bên phải; không thêm metric.'),
+('Toolbar order / compact','Giữ controls, labels, search, More; Demo Controls nằm ở Page Header Action Slot.','32px controls; Material Symbols Rounded16px FILL0/wght400/GRAD0/opsz20/currentColor; gap8; trái: Filter/Sort/Group/divider/Search; phải, sát mép Table: Columns/Views/divider/Refresh/Export/More; search320px; không ép search fill toàn toolbar.'),
+('Record Count / Footer','Count theo filtered source; range count chỉ khi có range.','Footer 40px, padding 8px 0 0, pagination buttons24×24/icons16/gap4; Page Size24px/hug; count bên trái, pagination bên phải; không thêm metric.'),
 ('Mounted instance / two handoff tabs','Chuyển Layout Demo ↔ Feature Checklist rồi quay lại.','Không recreate table; giữ filter/sort/selection/scroll trong cùng phiên.')], 'src/modules/playground-page.js')
 batch('Column / schema protection','COL',[
 ('Fixed / widthLocked','Cột fixed hoặc user locked không nhận auto growth.','Fixed constraints và maxWidth thắng adaptive fill; không ghi computed width vào config.'),

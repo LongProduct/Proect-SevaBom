@@ -45,6 +45,7 @@ production scope, order validation, status transition rules, or API authorizatio
 | Grouped column band | Optional 24px above unchanged leaf header; reads actual column geometry |
 | Utility columns | Engine STT 46px; Actions 46 / 76 / 108px by page configuration, 46px by default (Update 15) |
 | Footer | 40px border-box, padding `8px 0 0`, full width; secondary text, counts left / pagination right at the table edges, controls 24px (Updates 12/14) |
+| Pagination | Fixed24×24px buttons, icons16px, gap4px; Page Size outer height24px and hug width (Update23); Footer40px / padding8px 0 0 unchanged |
 | Page sizes | 50 default, 100, Show All; virtualization retained |
 
 The secondary item bottom inset is 8px; toolbar uses the shared content's 8px top inset,

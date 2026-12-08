@@ -834,7 +834,7 @@
     "group": "Layout & Shell",
     "name": "App Launcher",
     "description": "Mở menu ứng dụng hiện có, search tên/mô tả.",
-    "rule": "Drawer 604px max viewport; 4 columns; ESC/outside đóng; giữ registry.",
+    "rule": "Drawer604px max viewport; 4 columns; icon+Title only, gap8, max2 lines/ellipsis; Description retained for Search/tooltip; ESC/outside close; same registry.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -914,7 +914,7 @@
     "group": "Layout & Shell",
     "name": "Toolbar order / compact",
     "description": "Giữ controls, labels, search, More; Demo Controls nằm ở Page Header Action Slot.",
-    "rule": "32px controls; icons16; gap8; trái: Filter/Sort/Group/divider/Search; phải, sát mép Table: Columns/Views/divider/Refresh/Export/More; search320px; không ép search fill toàn toolbar.",
+    "rule": "32px controls; Material Symbols Rounded16px FILL0/wght400/GRAD0/opsz20/currentColor; gap8; trái: Filter/Sort/Group/divider/Search; phải, sát mép Table: Columns/Views/divider/Refresh/Export/More; search320px; không ép search fill toàn toolbar.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"
@@ -924,7 +924,7 @@
     "group": "Layout & Shell",
     "name": "Record Count / Footer",
     "description": "Count theo filtered source; range count chỉ khi có range.",
-    "rule": "Footer 40px, padding 8px 0 0, control 24px; count bên trái, pagination bên phải; không thêm metric.",
+    "rule": "Footer 40px, padding 8px 0 0, pagination buttons24×24/icons16/gap4; Page Size24px/hug; count bên trái, pagination bên phải; không thêm metric.",
     "implementation": "EXISTING",
     "notes": "",
     "source": "src/modules/playground-page.js"

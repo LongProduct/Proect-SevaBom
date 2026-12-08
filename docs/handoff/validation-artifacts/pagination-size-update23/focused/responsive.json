@@ -1,0 +1,1640 @@
+[
+  {
+    "width": 1440,
+    "size": {
+      "x": 1099,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 1150.5,
+      "cy": 672,
+      "right": 1202,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 1177,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 1185,
+          "cy": 672,
+          "right": 1193,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 1194,
+      "h": 40,
+      "cx": 605,
+      "cy": 668,
+      "right": 1202,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 931,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 943,
+        "cy": 672,
+        "right": 955,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 935,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 943,
+            "cy": 672,
+            "right": 951,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 959,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 971,
+        "cy": 672,
+        "right": 983,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 963,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 971,
+            "cy": 672,
+            "right": 979,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 987,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 999,
+        "cy": 672,
+        "right": 1011,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 1015,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1027,
+        "cy": 672,
+        "right": 1039,
+        "bottom": 684,
+        "label": "Trang 2",
+        "text": "2",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 1043,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1055,
+        "cy": 672,
+        "right": 1067,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 1047,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 1055,
+            "cy": 672,
+            "right": 1063,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 1071,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1083,
+        "cy": 672,
+        "right": 1095,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 1075,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 1083,
+            "cy": 672,
+            "right": 1091,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "size": {
+      "x": 1099,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 1150.5,
+      "cy": 672,
+      "right": 1202,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 1177,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 1185,
+          "cy": 672,
+          "right": 1193,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 1194,
+      "h": 40,
+      "cx": 605,
+      "cy": 668,
+      "right": 1202,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 959,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 971,
+        "cy": 672,
+        "right": 983,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 963,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 971,
+            "cy": 672,
+            "right": 979,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 987,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 999,
+        "cy": 672,
+        "right": 1011,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 991,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 999,
+            "cy": 672,
+            "right": 1007,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 1015,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1027,
+        "cy": 672,
+        "right": 1039,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 1043,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1055,
+        "cy": 672,
+        "right": 1067,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 1047,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 1055,
+            "cy": 672,
+            "right": 1063,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 1071,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1083,
+        "cy": 672,
+        "right": 1095,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 1075,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 1083,
+            "cy": 672,
+            "right": 1091,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "size": {
+      "x": 1099,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 1150.5,
+      "cy": 672,
+      "right": 1202,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 1177,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 1185,
+          "cy": 672,
+          "right": 1193,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 1194,
+      "h": 40,
+      "cx": 605,
+      "cy": 668,
+      "right": 1202,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 959,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 971,
+        "cy": 672,
+        "right": 983,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 963,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 971,
+            "cy": 672,
+            "right": 979,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 987,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 999,
+        "cy": 672,
+        "right": 1011,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 991,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 999,
+            "cy": 672,
+            "right": 1007,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 1015,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1027,
+        "cy": 672,
+        "right": 1039,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 1043,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1055,
+        "cy": 672,
+        "right": 1067,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 1047,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 1055,
+            "cy": 672,
+            "right": 1063,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 1071,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 1083,
+        "cy": 672,
+        "right": 1095,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 1075,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 1083,
+            "cy": 672,
+            "right": 1091,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 800,
+    "size": {
+      "x": 459,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 510.5,
+      "cy": 672,
+      "right": 562,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 537,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 545,
+          "cy": 672,
+          "right": 553,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 554,
+      "h": 40,
+      "cx": 285,
+      "cy": 668,
+      "right": 562,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 291,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 303,
+        "cy": 672,
+        "right": 315,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 295,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 303,
+            "cy": 672,
+            "right": 311,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 319,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 331,
+        "cy": 672,
+        "right": 343,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 323,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 331,
+            "cy": 672,
+            "right": 339,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 347,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 359,
+        "cy": 672,
+        "right": 371,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 375,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 387,
+        "cy": 672,
+        "right": 399,
+        "bottom": 684,
+        "label": "Trang 2",
+        "text": "2",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 403,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 415,
+        "cy": 672,
+        "right": 427,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 407,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 415,
+            "cy": 672,
+            "right": 423,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 431,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 443,
+        "cy": 672,
+        "right": 455,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 435,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 443,
+            "cy": 672,
+            "right": 451,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 800,
+    "size": {
+      "x": 459,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 510.5,
+      "cy": 672,
+      "right": 562,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 537,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 545,
+          "cy": 672,
+          "right": 553,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 554,
+      "h": 40,
+      "cx": 285,
+      "cy": 668,
+      "right": 562,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 319,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 331,
+        "cy": 672,
+        "right": 343,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 323,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 331,
+            "cy": 672,
+            "right": 339,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 347,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 359,
+        "cy": 672,
+        "right": 371,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 351,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 359,
+            "cy": 672,
+            "right": 367,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 375,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 387,
+        "cy": 672,
+        "right": 399,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 403,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 415,
+        "cy": 672,
+        "right": 427,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 407,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 415,
+            "cy": 672,
+            "right": 423,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 431,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 443,
+        "cy": 672,
+        "right": 455,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 435,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 443,
+            "cy": 672,
+            "right": 451,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 800,
+    "size": {
+      "x": 459,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 510.5,
+      "cy": 672,
+      "right": 562,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 537,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 545,
+          "cy": 672,
+          "right": 553,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 554,
+      "h": 40,
+      "cx": 285,
+      "cy": 668,
+      "right": 562,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 319,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 331,
+        "cy": 672,
+        "right": 343,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 323,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 331,
+            "cy": 672,
+            "right": 339,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 347,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 359,
+        "cy": 672,
+        "right": 371,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 351,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 359,
+            "cy": 672,
+            "right": 367,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 375,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 387,
+        "cy": 672,
+        "right": 399,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 403,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 415,
+        "cy": 672,
+        "right": 427,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 407,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 415,
+            "cy": 672,
+            "right": 423,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 431,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 443,
+        "cy": 672,
+        "right": 455,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 435,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 443,
+            "cy": 672,
+            "right": 451,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "size": {
+      "x": 184,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 235.5,
+      "cy": 672,
+      "right": 287,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 262,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 270,
+          "cy": 672,
+          "right": 278,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 144,
+      "h": 40,
+      "cx": 80,
+      "cy": 668,
+      "right": 152,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 16,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 28,
+        "cy": 672,
+        "right": 40,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 20,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 28,
+            "cy": 672,
+            "right": 36,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 44,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 56,
+        "cy": 672,
+        "right": 68,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 48,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 56,
+            "cy": 672,
+            "right": 64,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 72,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 84,
+        "cy": 672,
+        "right": 96,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 100,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 112,
+        "cy": 672,
+        "right": 124,
+        "bottom": 684,
+        "label": "Trang 2",
+        "text": "2",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 128,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 140,
+        "cy": 672,
+        "right": 152,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 132,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 140,
+            "cy": 672,
+            "right": 148,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 156,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 168,
+        "cy": 672,
+        "right": 180,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 160,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 168,
+            "cy": 672,
+            "right": 176,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "size": {
+      "x": 156,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 207.5,
+      "cy": 672,
+      "right": 259,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 234,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 242,
+          "cy": 672,
+          "right": 250,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 144,
+      "h": 40,
+      "cx": 80,
+      "cy": 668,
+      "right": 152,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 16,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 28,
+        "cy": 672,
+        "right": 40,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 20,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 28,
+            "cy": 672,
+            "right": 36,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 44,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 56,
+        "cy": 672,
+        "right": 68,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 48,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 56,
+            "cy": 672,
+            "right": 64,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 72,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 84,
+        "cy": 672,
+        "right": 96,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 100,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 112,
+        "cy": 672,
+        "right": 124,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 104,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 112,
+            "cy": 672,
+            "right": 120,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 128,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 140,
+        "cy": 672,
+        "right": 152,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 132,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 140,
+            "cy": 672,
+            "right": 148,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "size": {
+      "x": 156,
+      "y": 660,
+      "w": 103,
+      "h": 24,
+      "cx": 207.5,
+      "cy": 672,
+      "right": 259,
+      "bottom": 684,
+      "widthStyle": "103px",
+      "flex": "0 0 auto",
+      "icons": [
+        {
+          "x": 234,
+          "y": 664,
+          "w": 16,
+          "h": 16,
+          "cx": 242,
+          "cy": 672,
+          "right": 250,
+          "bottom": 680
+        }
+      ]
+    },
+    "footer": {
+      "x": 8,
+      "y": 648,
+      "w": 144,
+      "h": 40,
+      "cx": 80,
+      "cy": 668,
+      "right": 152,
+      "bottom": 688,
+      "padding": "8px 0px 0px"
+    },
+    "gap": "4px",
+    "navGap": "4px",
+    "buttons": [
+      {
+        "x": 16,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 28,
+        "cy": 672,
+        "right": 40,
+        "bottom": 684,
+        "label": "Trang đầu",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 20,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 28,
+            "cy": 672,
+            "right": 36,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 44,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 56,
+        "cy": 672,
+        "right": 68,
+        "bottom": 684,
+        "label": "Trang trước",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 48,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 56,
+            "cy": 672,
+            "right": 64,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 72,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 84,
+        "cy": 672,
+        "right": 96,
+        "bottom": 684,
+        "label": "Trang 1",
+        "text": "1",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": []
+      },
+      {
+        "x": 100,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 112,
+        "cy": 672,
+        "right": 124,
+        "bottom": 684,
+        "label": "Trang sau",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 104,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 112,
+            "cy": 672,
+            "right": 120,
+            "bottom": 680
+          }
+        ]
+      },
+      {
+        "x": 128,
+        "y": 660,
+        "w": 24,
+        "h": 24,
+        "cx": 140,
+        "cy": 672,
+        "right": 152,
+        "bottom": 684,
+        "label": "Trang cuối",
+        "text": "",
+        "minW": "24px",
+        "maxW": "24px",
+        "minH": "24px",
+        "maxH": "24px",
+        "flex": "0 0 24px",
+        "icons": [
+          {
+            "x": 132,
+            "y": 664,
+            "w": 16,
+            "h": 16,
+            "cx": 140,
+            "cy": 672,
+            "right": 148,
+            "bottom": 680
+          }
+        ]
+      }
+    ]
+  }
+]

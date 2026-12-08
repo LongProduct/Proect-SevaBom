@@ -1,0 +1,160 @@
+{
+  "toolbar": {
+    "w": 1194,
+    "h": 32,
+    "x": 8,
+    "y": 8,
+    "padding": "0px",
+    "gap": "8px",
+    "label": "Bộ lọc00 giá trịMặc địnhNgày tạoTất cả trạng tháiMớiĐang xử lýHoàn thànhĐã huỷNhápĐang tiếp nhậnĐang thực hiệnTrả hàng",
+    "aria": "Công cụ bảng",
+    "title": ""
+  },
+  "left": [
+    {
+      "id": "filter",
+      "w": 79.453125,
+      "h": 32,
+      "x": 8,
+      "y": 8,
+      "padding": "0px 8px",
+      "gap": "6px",
+      "label": "Bộ lọc0",
+      "aria": "Bộ lọc",
+      "title": "Bộ lọc"
+    },
+    {
+      "id": "sort",
+      "w": 32,
+      "h": 32,
+      "x": 95.453125,
+      "y": 8,
+      "padding": "0px",
+      "gap": "6px",
+      "label": "",
+      "aria": "Sắp xếp",
+      "title": "Sắp xếp"
+    },
+    {
+      "id": "group",
+      "w": 32,
+      "h": 32,
+      "x": 135.453125,
+      "y": 8,
+      "padding": "0px",
+      "gap": "6px",
+      "label": "",
+      "aria": "Nhóm dữ liệu",
+      "title": "Nhóm dữ liệu"
+    },
+    {
+      "id": "query-divider",
+      "w": 1,
+      "h": 24,
+      "x": 175.453125,
+      "y": 12,
+      "padding": "0px",
+      "gap": "normal",
+      "label": "",
+      "aria": null,
+      "title": ""
+    },
+    {
+      "id": "search",
+      "w": 320,
+      "h": 32,
+      "x": 184.453125,
+      "y": 8,
+      "padding": "0px 8px",
+      "gap": "6px",
+      "label": "0 giá trị",
+      "aria": null,
+      "title": ""
+    }
+  ],
+  "right": [
+    {
+      "w": 0,
+      "h": 32,
+      "x": 902.953125,
+      "y": 8,
+      "padding": "0px",
+      "gap": "8px",
+      "label": "",
+      "aria": null,
+      "title": ""
+    },
+    {
+      "id": "columns",
+      "w": 32,
+      "h": 32,
+      "x": 910.953125,
+      "y": 8,
+      "padding": "0px",
+      "gap": "6px",
+      "label": "",
+      "aria": "Quản lý cột",
+      "title": "Quản lý cột"
+    },
+    {
+      "id": "views",
+      "w": 122.046875,
+      "h": 32,
+      "x": 950.953125,
+      "y": 8,
+      "padding": "0px 8px",
+      "gap": "6px",
+      "label": "Mặc định",
+      "aria": "Chế độ xem: Mặc định",
+      "title": "Chế độ xem: Mặc định"
+    },
+    {
+      "id": "actions-divider",
+      "w": 1,
+      "h": 24,
+      "x": 1081,
+      "y": 12,
+      "padding": "0px",
+      "gap": "normal",
+      "label": "",
+      "aria": null,
+      "title": ""
+    },
+    {
+      "id": "refresh-data",
+      "w": 32,
+      "h": 32,
+      "x": 1090,
+      "y": 8,
+      "padding": "0px",
+      "gap": "6px",
+      "label": "",
+      "aria": "Làm mới dữ liệu",
+      "title": "Làm mới dữ liệu"
+    },
+    {
+      "id": "export-data",
+      "w": 32,
+      "h": 32,
+      "x": 1130,
+      "y": 8,
+      "padding": "0px",
+      "gap": "6px",
+      "label": "",
+      "aria": "Xuất dữ liệu",
+      "title": "Xuất dữ liệu"
+    },
+    {
+      "id": "more-tools",
+      "w": 32,
+      "h": 32,
+      "x": 1170,
+      "y": 8,
+      "padding": "0px",
+      "gap": "6px",
+      "label": "",
+      "aria": "Công cụ khác",
+      "title": "Công cụ khác"
+    }
+  ]
+}

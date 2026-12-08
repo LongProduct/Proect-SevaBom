@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07T09:53:06.496Z",
+  "date": "2026-12-08T02:12:58.586Z",
   "results": [
     {
       "name": "Navigation / index / search / full catalog",
@@ -27,6 +27,10 @@
     },
     {
       "name": "35 individual cell renderer demos mount",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline Pagination uses24x24 controls/icons16/gap4 and Page Size24px/hug",
       "status": "PASS"
     },
     {

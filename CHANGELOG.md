@@ -1,5 +1,19 @@
 # Changelog
 
+## Shared Toolbar icons — Update25, 2026-12-08
+
+- Official Material Symbols Rounded mapping for all Shared Master Table Toolbar tools and search/dropdown controls, via the existing Shared Icon component.
+- Fixed16px / FILL0 / weight400 / grade0 / opticalSize20 / currentColor; existing32px controls, layout, labels, counts, tooltips, states and handlers retained.
+- Local official subset extended70→74 glyphs; existing generic aliases, Sidebar/menu/Row Action mappings and font version retained.
+- Shared Components, UI Specification and both HTML Handoffs updated. [Report](docs/reports/TOOLBAR_ICON_UPDATE_25_20261208.md).
+
+## App Launcher simplification — Update24, 2026-12-08
+
+- Application items show only their existing icon and centered Title, max2 lines/ellipsis and8px gap, with compact intrinsic height.
+- Description stays in registry data for Search and full hover Tooltip; implementation status is retained in Tooltip.
+- Existing icon assets/colors, names/groups,4-column grid, access/navigation, header/search/footer and mounted page state are preserved.
+- UI Specification and both HTML Handoffs updated. [Report](docs/reports/APP_LAUNCHER_UPDATE_24_20261208.md).
+
 ## Shared Table Search — Update 21, 2026-12-07
 
 - Search shows only matching records, on all pages, together (AND) with Column and Advanced Filters. It no longer only highlights; the "Lọc kết quả" option and the Previous / Next buttons are removed.

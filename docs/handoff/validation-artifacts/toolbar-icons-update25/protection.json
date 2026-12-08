@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "source_changes_limited_to_toolbar_and_additive_registry": true,
+    "all_non_icon_toolbar_code_exactly_unchanged": true,
+    "all_old_aliases_unchanged": true,
+    "sidebar_registry_unchanged": true,
+    "all_old_glyph_codepoints_unchanged": true,
+    "official_font_version_unchanged": true,
+    "shared_icon_implementation_unchanged": true,
+    "all_other_assets_unchanged": true
+  },
+  "sourceChanges": [
+    "src/shared-data-page.js",
+    "src/shared-icon-registry.json"
+  ],
+  "oldGlyphs": 70,
+  "newGlyphs": 74,
+  "bytes": 93444
+}

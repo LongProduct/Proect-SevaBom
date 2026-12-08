@@ -1,0 +1,58 @@
+FAIL Default primary All hides secondary without reserved height; 60 Bag IDs remain Expected values to be strictly equal:
+
+2 !== 1
+
+FAIL Independent primary configurations: 3 waiting tabs, 11 running tabs, and all 12 valid combinations Expected values to be strictly equal:
++ actual - expected
+
++ '60 / 60 bản ghi'
+- '5 / 60 bản ghi'
+
+FAIL Switching primary resets secondary to All; clicking current primary preserves current substatus Expected values to be strictly equal:
++ actual - expected
+
++ 'Chờ điều phối'
+- ''
+
+PASS Every other primary hides secondary, clears its state, and has demo data
+FAIL Primary/secondary reset pagination and prune checkbox selection outside new dataset locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Trang 2', exact: true })[22m
+
+FAIL Production Scope applies before primary/secondary; draft does not change result Expected values to be strictly equal:
++ actual - expected
+
++ '60 / 60 bản ghi'
+- '0 / 60 bản ghi'
+
+FAIL Advanced filter, search, sorting/grouping combine without clearing tab state locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#filter')[22m
+[2m    - locator resolved to <button id="filter" title="Bộ lọc" aria-label="Bộ lọc" aria-pressed="false" data-popup-trigger="" aria-expanded="false" aria-haspopup="dialog" class="filter sevago-tool" data-toolbar-tool="filter">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+FAIL Nested tab state, table configuration and single DOM instance survive module roundtrip Expected values to be strictly equal:
+
+2 !== 1
+
+FAIL Secondary row has symmetric padding and 48px height with 32px controls; keyboard and tablet horizontal scrolling Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   0
+-   36
+  ]
+
+PASS No JavaScript errors

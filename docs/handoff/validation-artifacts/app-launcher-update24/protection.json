@@ -1,0 +1,14 @@
+{
+  "changes": [
+    "src/shell.css",
+    "src/shell.js"
+  ],
+  "checks": {
+    "only_shell_presentation_sources_changed": true,
+    "all_js_outside_renderer_unchanged": true,
+    "catalog_and_descriptions_unchanged": true,
+    "launcher_header_search_footer_styles_unchanged": true,
+    "all_existing_assets_unchanged": true
+  },
+  "assetFiles": 87
+}

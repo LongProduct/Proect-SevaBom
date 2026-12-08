@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-08T01:40:54.369Z",
+  "url": "http://127.0.0.1:6424",
+  "results": [
+    {
+      "name": "Placement: Table Features → Summary Row; no new primary tab / page; showSummary OFF by default everywhere",
+      "status": "PASS"
+    },
+    {
+      "name": "UI standard: under the body, above Pagination; 36px; #E4EEEC; 600; aligned per column; no checkbox / STT / actions; only selected columns aggregate (Number + Currency)",
+      "status": "PASS"
+    },
+    {
+      "name": "Sticky Bottom while scrolling vertically; last record never hidden; keyboard focus stays above it",
+      "status": "PASS"
+    },
+    {
+      "name": "Horizontal scroll, Column Pinning, Resize, Reorder and Visibility keep every Summary cell on its column",
+      "status": "PASS"
+    },
+    {
+      "name": "Filter and Search: the Summary follows the filtered and search-filtered record set",
+      "status": "PASS"
+    },
+    {
+      "name": "Pagination and Summary Scope: All Filtered is not the page total; Current Page follows the page; All Records ignores filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Group By keeps the Summary on the whole scope; optional group subtotals are inert 36px rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo Controls: Show OFF leaves no space; Sticky; Label; Summary Columns; SUM / COUNT / AVG / MIN / MAX / Custom; Scope",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty and Loading states keep a readable Summary Row above the state message",
+      "status": "PASS"
+    },
+    {
+      "name": "Row selection, range, copy and keyboard unchanged: Summary cells are never selected or copied",
+      "status": "PASS"
+    },
+    {
+      "name": "Page Configuration: summary columns alone never render; Manual Refresh recomputes; server-side uses the source aggregate, never the loaded page as the total",
+      "status": "PASS"
+    },
+    {
+      "name": "Wide table with column virtualization: the Summary uses the same windowed tracks",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

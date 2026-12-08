@@ -8,6 +8,34 @@ directly in Chrome/Edge. All runtime, fonts, photos, icons, source excerpts and
 screenshots needed by the portal are embedded. No server/npm/Production API is needed.
 Print / Save PDF prints the selected section; use browser print settings for paper size.
 
+## Update25 — Toolbar Icon Assets, 2026-12-08
+
+Shared Toolbar tools use the exact Material Symbols Rounded mapping through Shared
+Icon,16px / FILL0 / weight400 / grade0 / opticalSize20 / currentColor. The official
+local subset adds4 glyphs; controls/layout/states/tooltips/counts and interactions stay
+unchanged. Existing Sidebar/menu/Row Action aliases remain unchanged.
+[Evidence](validation-artifacts/toolbar-icons-update25/) /
+[Report](../reports/TOOLBAR_ICON_UPDATE_25_20261208.md).
+
+## Update24 — App Launcher simplification, 2026-12-08
+
+Application tiles show only the unchanged Icon and centered Title (max2 lines with
+ellipsis), gap8px, intrinsic compact item height. Description stays in registry data,
+Search and full native Tooltip. The4-column grid, grouping, access/navigation, header,
+Search input and footer are preserved. Both handoffs embed the current shared source.
+[Evidence](validation-artifacts/app-launcher-update24/) /
+[Report](../reports/APP_LAUNCHER_UPDATE_24_20261208.md).
+
+## Update23 — Pagination Button Size, 2026-12-08
+
+Both HTML handoffs use shared24×24px nonshrinking pagination buttons, centered16px
+icons/labels,4px gaps and a24px Page Size control with intrinsic/hug width. Footer40px,
+padding8px 0 0, radii/colors/states and pagination callbacks remain unchanged. Measured
+snapshots now capture the outer Page Size control and individual button/icon geometry.
+
+[Evidence](validation-artifacts/pagination-size-update23/) /
+[Implementation report](../reports/PAGINATION_SIZE_UPDATE_23_20261208.md).
+
 ## Update 21 — Shared Table Search, 2026-12-07
 
 Search filters records on all pages; pasted lists append and are managed from the chip.

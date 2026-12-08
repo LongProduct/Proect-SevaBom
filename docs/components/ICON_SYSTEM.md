@@ -12,7 +12,7 @@ avatars and actual scannable barcode/QR graphics are separate visual assets.
 - Color defaults to `currentColor`, inherited from the parent control.
 - Sizes: Small 16, Default 20, Medium 24, Large 32, Extra Large 48px.
 - Sidebar icons, including chevrons/collapse, are 20px. Sidebar stays 214/56px;
-  level 1 rows remain 44px and level 2 rows 40px.
+  all Shared Sidebar navigation items remain40px (Update22).
 - One application-level script/font registration. Self-hosted official WOFF2
   subset is embedded in each standalone build; there is no runtime Google URL.
 - [Google developer documentation](https://developers.google.com/fonts/docs/material_symbols),
@@ -90,3 +90,33 @@ Lucide dependency remain for their current consumers.
 is a review artifact. Broad replacement has not been performed. Review each
 control's accessible label, measured geometry, disabled/focus/selected behavior,
 iframe ownership and table copy semantics before replacing its old icon.
+
+## Toolbar icon mapping — Update25, 2026-12-08
+
+Shared Master Table Toolbar uses `SEVAGO_ICON.create` and Toolbar-specific registry
+aliases (`toolbarFilter`, `toolbarSort`, etc.). Existing generic aliases and Sidebar /
+Row Action / menu mappings remain unchanged. All icons are Material Symbols Rounded,
+16×16px, FILL0 / weight400 / grade0 / opticalSize20 / currentColor. The existing32px
+buttons, labels/tooltips/counts, Left/Right grouping, ordering, gaps/padding, states
+and callbacks are retained. No extra text label is added.
+
+| Function | Official Material Symbol |
+| --- | --- |
+| Bộ lọc | `filter_alt` |
+| Sắp xếp | `sort_by_alpha` |
+| Nhóm dữ liệu | `list_alt` |
+| Quản lý cột | `settings` |
+| Chế độ xem | `settings_applications` |
+| Tìm kiếm | `search` |
+| Làm mới dữ liệu | `refresh` |
+| Xuất dữ liệu | `download` |
+| Công cụ khác / Search settings | `more_horiz` |
+| Dropdown / search-value chip | `keyboard_arrow_down` |
+| Xóa tìm kiếm | `close` |
+
+The official local WOFF2 subset is74 glyphs (the prior70 plus4 missing glyphs), with
+Apache-2.0 and pinned provenance retained. Runtime needs no Google connection. Shared
+Toolbar consumers (Component and all configured business pages) use the same mapping;
+the isolated legacy debug bootstrap is not a Shared Toolbar consumer. Generic dropdown
+menus/row icons keep their earlier aliases through the existing generic icon callback.
+[Fresh verification](../reports/TOOLBAR_ICON_UPDATE_25_20261208.md).

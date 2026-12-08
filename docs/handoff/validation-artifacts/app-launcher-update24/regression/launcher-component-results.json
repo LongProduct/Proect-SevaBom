@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-08T01:52:25.442Z",
+  "results": [
+    {
+      "name": "Component owns the existing Playground: canonical route, header, single sidebar menu and same five Tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved Views migrated non-destructively to Component identity and legacy keys retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Figma drawer: full viewport, 604px, 4 columns, fixed header/footer, correct asset geometry and unchanged catalog plus Component",
+      "status": "PASS"
+    },
+    {
+      "name": "Launcher Search: name/description, accent-insensitive, no results, clear, navigation and inert backdrop",
+      "status": "PASS"
+    },
+    {
+      "name": "Recruitment contains no Master Table Demo; roundtrip preserves the one Playground instance, data, filters and selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared Figma icons match header and launcher across every mapped app; all remain inside 32px header slot",
+      "status": "PASS"
+    },
+    {
+      "name": "Manufacturing before/after: same routes/sidebar, four page schemas, tabs, records, row geometry and data",
+      "status": "PASS"
+    },
+    {
+      "name": "Direct URL, old Demo URL redirect, Back/Forward, reload and responsive drawer",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

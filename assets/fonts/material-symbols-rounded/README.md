@@ -3,8 +3,8 @@
 Official Google font, not the legacy Material Icons font. Apache-2.0 license is
 retained in `LICENSE` and also embedded in both standalone HTML distributions.
 
-- Font: `material-symbols-rounded.woff2`, 88,752 bytes, 70 symbols.
-- SHA-256: `b93c6263dc2eb4571e27ee3aefe58bcc774c8440f17b53d48cf0025967441170`.
+- Font: `material-symbols-rounded.woff2`, 93,444 bytes, 74 symbols.
+- SHA-256: `2fb004bd5193cd449c11ac06098e63dc12e5bb83b97283bc2e15a0d4e60d5202`.
 - [Official documentation](https://developers.google.com/fonts/docs/material_symbols).
 - [Official variable-font repository](https://github.com/google/material-design-icons/tree/master/variablefont).
 - `manifest.json` retains exact Google Fonts CSS/WOFF2 URLs, pinned upstream
@@ -23,3 +23,7 @@ To add a glyph: update `src/shared-icon-registry.json`, explicitly run
 `python3 scripts/update-material-symbols.py` with network access, review manifest
 and license, then `python3 build.py`. Build validates checksum, Sidebar aliases
 and exact registry/subset agreement; it never downloads or updates the font.
+
+Update25 adds four official glyphs for Toolbar-only aliases: `sort_by_alpha`,
+`list_alt`, `settings_applications`, `keyboard_arrow_down`. Existing generic/Sidebar
+aliases and glyph codepoints are unchanged. Full provenance is in the updated manifest.

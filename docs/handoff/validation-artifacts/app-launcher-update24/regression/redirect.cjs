@@ -1,0 +1,1 @@
+const fs=require('fs'),path=require('path'),write=fs.writeFileSync;fs.writeFileSync=function(file,...args){if(typeof file==='string'&&path.resolve(file).startsWith(path.join(process.cwd(),'tests')+path.sep))file=path.join(process.env.SEVAGO_RESULT_DIR,path.basename(file));return write.call(this,file,...args)};

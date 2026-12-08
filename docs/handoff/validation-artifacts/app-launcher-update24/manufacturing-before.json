@@ -1,0 +1,1557 @@
+{
+  "bags": {
+    "header": "Thực thi sản xuất",
+    "nav": [
+      [
+        "bags",
+        "Danh sách bag"
+      ],
+      [
+        "bag-weighing",
+        "Danh sách Cân Bag"
+      ],
+      [
+        "print-rejections",
+        "Quản lý từ chối In"
+      ],
+      [
+        "returns",
+        "Quản lý đổi trả"
+      ],
+      [
+        "solder-requests",
+        "Quản lý yêu cầu cấp Solder"
+      ],
+      [
+        "machine-status",
+        "Quản lý trạng thái máy móc"
+      ],
+      [
+        "stone-book",
+        "Đá sổ"
+      ],
+      [
+        "temporary-transfer",
+        "Điều chuyển tạm"
+      ],
+      [
+        "factory-layout",
+        "Layout Nhà máy"
+      ],
+      [
+        "factory-layout-2",
+        "Layout Nhà máy 2"
+      ],
+      [
+        "configuration",
+        "Cấu hình"
+      ],
+      [
+        "worker-teams",
+        "Quản lý Worker Team"
+      ],
+      [
+        "workers",
+        "Quản lý công nhân"
+      ],
+      [
+        "reasons",
+        "Quản lý lý do"
+      ],
+      [
+        "mc-owners",
+        "Quản lý MC phụ trách"
+      ],
+      [
+        "scales",
+        "Quản lý cân"
+      ],
+      [
+        "out-qc-kcs",
+        "Xác nhận OUT QC KCS"
+      ],
+      [
+        "mc-weighing",
+        "Cân MC"
+      ]
+    ],
+    "title": "Danh sách bag",
+    "tabs": [],
+    "columns": [
+      "",
+      "Mã bag",
+      "Ưu tiên",
+      "TT hiện tại",
+      "TT thực thi",
+      "Module điều phối",
+      "Công đoạn hiện tại",
+      "Người được điều phối",
+      "Người giữ bag",
+      "Order group",
+      "Order Type",
+      "Unit",
+      "Line Wax / Line SX",
+      "Mã Order",
+      "Mã KH",
+      "Mã MPS",
+      "Mã Casting Order",
+      "Mã sản phẩm",
+      "Mã thiết kế",
+      "SL dự kiến",
+      "SL thực tế",
+      "TL IN",
+      "TL metal",
+      "TL đá",
+      "Loại NL",
+      "Hàm lượng vàng",
+      "Tuổi NL",
+      "Màu NL",
+      "OUT",
+      "Carot",
+      "Vụn phế phẩm",
+      "TL vụn",
+      "TL bụi",
+      "Dẻ đúc casting (CAS)",
+      "Dẻ đúc HTJ (FCS)",
+      "Dẻ 24K (24K)",
+      "TL Vụn HTJ (HPS)",
+      "TL Vụn đúc (DCS)",
+      "TL Vụn trứng cá (SHS)",
+      "TL Vụn findings (DFS)",
+      "TL Vụn REJ (RFS)",
+      "TL Bụi HTJ (HPD)",
+      "TL Bụi móc máy (DCD)",
+      "TL Bụi sprue (SPD)",
+      "TL Vụn sản xuất (PPS)",
+      "Tổng OUT",
+      "Hàm lượng",
+      "SL còn lại",
+      "Ngày bắt đầu dự kiến",
+      "Ngày đồng bộ dự kiến",
+      "Ngày hoàn thành dự kiến",
+      "Số lý do Pause",
+      "Thời gian Pause",
+      "Số lý do Pending chủ quan",
+      "Thời gian Pending chủ quan",
+      "Số lý do Pending khách quan",
+      "Thời gian Pending khách quan",
+      "Thao tác"
+    ],
+    "rows": [
+      "1BAG-00001Bình thườngChờ sản xuấtChờ điều phốiĐúcKiểm tra phôiNANguyễn Văn AnLNLê Hoàng NamOG-2026-001Sales OrderCáiLine 01MO-2026-00001KH-0001MPS-2026-0001CAS-2026-0001SP-AU-00001GY11RG00000001A00A000000000000012307,56,60,9AU99,9924KY00000000000000000099,99301-11-2026 08:0002-11-2026 12:0003-11-2026 17:0000 giây00 giây00 giây",
+      "2BAG-00002CaoĐang sản xuấtChờ điều phốiChế tácChế tác bề mặtTBTrần Thị BìnhPMPhạm Ngọc MaiOG-2026-002Group Purchase OrderĐôiLine 01MO-2026-00002KH-0002MPS-2026-0002CAS-2026-0002SP-AU-00002GY11RG00000002A00A00000000000001241108,81,2AU7518KW0,040,050,070,010,030,040,050,070,010,030,040,050,070,010,030,040,050,0775302-11-2026 08:0003-11-2026 12:0004-11-2026 17:001120 giây1300 giây1180 giây",
+      "3BAG-00003KhẩnChờ sản xuấtĐã điều phốiGắn đáGắn đáLNLê Hoàng NamVQVõ Minh QuânOG-2026-003Sales OrderCáiLine 01MO-2026-00003KH-0003MPS-2026-0003CAS-2026-0003SP-AU-00003GY11RG00000003A00A0000000000000125212,5111,5AU58,514KR0,080,10,130,030,050,080,10,130,030,050,080,10,130,030,050,080,10,1358,5303-11-2026 08:0004-11-2026 12:0005-11-2026 17:002240 giây00 giây2360 giây",
+      "4BAG-00004ThấpChờ sản xuấtChờ điều phốiHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmPMPhạm Ngọc MaiĐLĐặng Thị LanOG-2026-001Group Purchase OrderĐôiLine 02MO-2026-00004KH-0004MPS-2026-0004CAS-2026-0004SP-AU-00004GY11RG00000004A00A000000000000012631513,21,8AU99,9924KY0,120,160,20,040,080,120,160,20,040,080,120,160,20,040,080,120,160,299,99304-11-2026 08:0005-11-2026 12:0006-11-2026 17:0000 giây1300 giây3540 giây",
+      "5BAG-00005Bình thườngChờ sản xuấtĐã điều phốiĐúcKiểm tra phôiVQVõ Minh QuânNANguyễn Văn AnOG-2026-002Sales OrderCáiLine 02MO-2026-00005KH-0005MPS-2026-0005CAS-2026-0005SP-AU-00005GY11RG00000005A00A0000000000000127417,515,42,1AU7518KW0,160,210,260,050,10,160,210,260,050,10,160,210,260,050,10,160,210,2675305-11-2026 08:0006-11-2026 12:0007-11-2026 17:001120 giây00 giây00 giây",
+      "6BAG-00006CaoChờ sản xuấtChờ điều phốiChế tácChế tác bề mặtĐLĐặng Thị LanTBTrần Thị BìnhOG-2026-003Group Purchase OrderĐôiLine 02MO-2026-00006KH-0006MPS-2026-0006CAS-2026-0006SP-AU-00006GY11RG00000006A00A000000000000012852017,62,4AU58,514KR0,20,260,330,070,130,20,260,330,070,130,20,260,330,070,130,20,260,3358,5306-11-2026 08:0007-11-2026 12:0008-11-2026 17:002240 giây1300 giây1180 giây",
+      "7BAG-00007KhẩnĐang sản xuấtĐã điều phốiGắn đáGắn đáNANguyễn Văn AnLNLê Hoàng NamOG-2026-001Sales OrderCáiLine 01MO-2026-00007KH-0007MPS-2026-0007CAS-2026-0007SP-AU-00007GY11RG00000007A00A0000000000000129622,519,82,7AU99,9924KY0,230,310,390,080,160,230,310,390,080,160,230,310,390,080,160,230,310,3999,99307-11-2026 08:0008-11-2026 12:0009-11-2026 17:0000 giây00 giây2360 giây",
+      "8BAG-00008ThấpĐang sản xuấtChờ SETUPHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmTBTrần Thị BìnhPMPhạm Ngọc MaiOG-2026-002Group Purchase OrderĐôiLine 01MO-2026-00008KH-0008MPS-2026-0008CAS-2026-0008SP-AU-00008GY11RG00000008A00A00000000000001210725223AU7518KW00000000000000000075308-11-2026 08:0009-11-2026 12:0010-11-2026 17:001120 giây1300 giây3540 giây",
+      "9BAG-00009Bình thườngĐang sản xuấtĐang SETUPĐúcKiểm tra phôiLNLê Hoàng NamVQVõ Minh QuânOG-2026-003Sales OrderCáiLine 01MO-2026-00009KH-0001MPS-2026-0009CAS-2026-0009SP-AU-00009GY11RG00000009A00A00000000000001211827,524,23,3AU58,514KR0,040,050,070,010,030,040,050,070,010,030,040,050,070,010,030,040,050,0758,5309-11-2026 08:0010-11-2026 12:0011-11-2026 17:002240 giây00 giây00 giây",
+      "10BAG-00010CaoĐang sản xuấtChờ ONChế tácChế tác bề mặtPMPhạm Ngọc MaiĐLĐặng Thị LanOG-2026-001Group Purchase OrderĐôiLine 02MO-2026-00010KH-0002MPS-2026-0010CAS-2026-0010SP-AU-00010GY11RG00000010A00A0000000000000121293026,43,6AU99,9924KY0,080,10,130,030,050,080,10,130,030,050,080,10,130,030,050,080,10,1399,99310-11-2026 08:0011-11-2026 12:0012-11-2026 17:0000 giây1300 giây1180 giây",
+      "11BAG-00011KhẩnChờ kiểm traChưa thực hiệnGắn đáGắn đáVQVõ Minh QuânNANguyễn Văn AnOG-2026-002Sales OrderCáiLine 02MO-2026-00011KH-0003MPS-2026-0011CAS-2026-0011SP-AU-00011GY11RG00000011A00A000000000000012131032,528,63,9AU7518KW0,120,160,20,040,080,120,160,20,040,080,120,160,20,040,080,120,160,275311-11-2026 08:0012-11-2026 12:0013-11-2026 17:001120 giây00 giây2360 giây",
+      "12BAG-00012ThấpChờ sản xuấtĐã điều phốiHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmĐLĐặng Thị LanTBTrần Thị BìnhOG-2026-003Group Purchase OrderĐôiLine 02MO-2026-00012KH-0004MPS-2026-0012CAS-2026-0012SP-AU-00012GY11RG00000012A00A00000000000001214113530,84,2AU58,514KR0,160,210,260,050,10,160,210,260,050,10,160,210,260,050,10,160,210,2658,5312-11-2026 08:0013-11-2026 12:0014-11-2026 17:002240 giây1300 giây3540 giây",
+      "13BAG-00013Bình thườngĐang sản xuấtĐang ONĐúcKiểm tra phôiNANguyễn Văn AnLNLê Hoàng NamOG-2026-001Sales OrderCáiLine 01MO-2026-00013KH-0005MPS-2026-0001CAS-2026-0013SP-AU-00013GY11RG00000013A00A000000000000012151237,5334,5AU99,9924KY0,20,260,330,070,130,20,260,330,070,130,20,260,330,070,130,20,260,3399,99313-11-2026 08:0014-11-2026 12:0015-11-2026 17:0000 giây00 giây00 giây",
+      "14BAG-00014CaoHoàn thành sản xuấtHoàn thànhChế tácChế tác bề mặtTBTrần Thị BìnhPMPhạm Ngọc MaiOG-2026-002Group Purchase OrderĐôiLine 01MO-2026-00014KH-0006MPS-2026-0002CAS-2026-0014SP-AU-00014GY11RG00000014A00A00000000000001216164035,24,8AU7518KW0,230,310,390,080,160,230,310,390,080,160,230,310,390,080,160,230,310,3975014-11-2026 08:0015-11-2026 12:0016-11-2026 17:001120 giây1300 giây1180 giây",
+      "15BAG-00015KhẩnChờ hủyChưa thực hiệnGắn đáGắn đáLNLê Hoàng NamVQVõ Minh QuânOG-2026-003Sales OrderCáiLine 01MO-2026-00015KH-0007MPS-2026-0003CAS-2026-0015SP-AU-00015GY11RG00000015A00A000000000000012171442,537,45,1AU58,514KR00000000000000000058,5315-11-2026 08:0016-11-2026 12:0017-11-2026 17:002240 giây00 giây2360 giây",
+      "16BAG-00016ThấpĐã hủyĐã hủyHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmPMPhạm Ngọc MaiĐLĐặng Thị LanOG-2026-001Group Purchase OrderĐôiLine 02MO-2026-00016KH-0008MPS-2026-0004CAS-2026-0001SP-AU-00016GY11RG00000016A00A00000000000001218154539,65,4AU99,9924KY0,040,050,070,010,030,040,050,070,010,030,040,050,070,010,030,040,050,0799,99316-11-2026 08:0017-11-2026 12:0018-11-2026 17:0000 giây1300 giây3540 giây",
+      "17BAG-00017Bình thườngChờ cấp nguyên vật liệuChưa thực hiệnĐúcKiểm tra phôiVQVõ Minh QuânNANguyễn Văn AnOG-2026-002Sales OrderCáiLine 02MO-2026-00017KH-0001MPS-2026-0005CAS-2026-0002SP-AU-00017GY11RG00000017A00A000000000000012191647,541,85,7AU7518KW0,080,10,130,030,050,080,10,130,030,050,080,10,130,030,050,080,10,1375317-11-2026 08:0018-11-2026 12:0019-11-2026 17:001120 giây00 giây00 giây",
+      "18BAG-00018CaoChờ nhập khoChưa thực hiệnChế tácChế tác bề mặtĐLĐặng Thị LanTBTrần Thị BìnhOG-2026-003Group Purchase OrderĐôiLine 02MO-2026-00018KH-0002MPS-2026-0006CAS-2026-0003SP-AU-00018GY11RG00000018A00A000000000000012201750446AU58,514KR0,120,160,20,040,080,120,160,20,040,080,120,160,20,040,080,120,160,258,5318-11-2026 08:0019-11-2026 12:0020-11-2026 17:002240 giây1300 giây1180 giây",
+      "19BAG-00019KhẩnThiếu nguyên liệuChưa thực hiệnGắn đáGắn đáNANguyễn Văn AnLNLê Hoàng NamOG-2026-001Sales OrderCáiLine 01MO-2026-00019KH-0003MPS-2026-0007CAS-2026-0004SP-AU-00019GY11RG00000019A00A000000000000012307,56,60,9AU99,9924KY0,160,210,260,050,10,160,210,260,050,10,160,210,260,050,10,160,210,2699,99319-11-2026 08:0020-11-2026 12:0021-11-2026 17:0000 giây00 giây2360 giây",
+      "20BAG-00020ThấpĐánh giá kỹ thuậtChưa thực hiệnHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmTBTrần Thị BìnhPMPhạm Ngọc MaiOG-2026-002Group Purchase OrderĐôiLine 01MO-2026-00020KH-0004MPS-2026-0008CAS-2026-0005SP-AU-00020GY11RG00000020A00A00000000000001243108,81,2AU7518KW0,20,260,330,070,130,20,260,330,070,130,20,260,330,070,130,20,260,3375120-11-2026 08:0021-11-2026 12:0022-11-2026 17:001120 giây1300 giây3540 giây",
+      "21BAG-00021Bình thườngChờ lên kế hoạchChưa thực hiệnĐúcKiểm tra phôiLNLê Hoàng NamVQVõ Minh QuânOG-2026-003Sales OrderCáiLine 01MO-2026-00021KH-0005MPS-2026-0009CAS-2026-0006SP-AU-00021GY11RG00000021A00A0000000000000125012,5111,5AU58,514KR0,230,310,390,080,160,230,310,390,080,160,230,310,390,080,160,230,310,3958,5501-11-2026 08:0002-11-2026 12:0003-11-2026 17:002240 giây00 giây00 giây",
+      "22BAG-00022CaoChờ kiểm traChưa thực hiệnChế tácChế tác bề mặtPMPhạm Ngọc MaiĐLĐặng Thị LanOG-2026-001Group Purchase OrderĐôiLine 02MO-2026-00022KH-0006MPS-2026-0010CAS-2026-0007SP-AU-00022GY11RG00000022A00A000000000000012631513,21,8AU99,9924KY00000000000000000099,99302-11-2026 08:0003-11-2026 12:0004-11-2026 17:0000 giây1300 giây1180 giây",
+      "23BAG-00023KhẩnChờ sản xuấtChờ điều phốiGắn đáGắn đáVQVõ Minh QuânNANguyễn Văn AnOG-2026-002Sales OrderCáiLine 02MO-2026-00023KH-0007MPS-2026-0011CAS-2026-0008SP-AU-00023GY11RG00000023A00A0000000000000127117,515,42,1AU7518KW0,040,050,070,010,030,040,050,070,010,030,040,050,070,010,030,040,050,0775603-11-2026 08:0004-11-2026 12:0005-11-2026 17:001120 giây00 giây2360 giây",
+      "24BAG-00024ThấpĐang sản xuấtChờ OUTHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmĐLĐặng Thị LanTBTrần Thị BìnhOG-2026-003Group Purchase OrderĐôiLine 02MO-2026-00024KH-0008MPS-2026-0012CAS-2026-0009SP-AU-00024GY11RG00000024A00A000000000000012872017,62,4AU58,514KR0,080,10,130,030,050,080,10,130,030,050,080,10,130,030,050,080,10,1358,5104-11-2026 08:0005-11-2026 12:0006-11-2026 17:002240 giây1300 giây3540 giây",
+      "25BAG-00025Bình thườngHoàn thành sản xuấtHoàn thànhĐúcKiểm tra phôiNANguyễn Văn AnLNLê Hoàng NamOG-2026-001Sales OrderCáiLine 01MO-2026-00025KH-0001MPS-2026-0001CAS-2026-0010SP-AU-00025GY11RG00000025A00A0000000000000129922,519,82,7AU99,9924KY0,120,160,20,040,080,120,160,20,040,080,120,160,20,040,080,120,160,299,99005-11-2026 08:0006-11-2026 12:0007-11-2026 17:0000 giây00 giây00 giây",
+      "26BAG-00026CaoChờ hủyChưa thực hiệnChế tácChế tác bề mặtTBTrần Thị BìnhPMPhạm Ngọc MaiOG-2026-002Group Purchase OrderĐôiLine 01MO-2026-00026KH-0002MPS-2026-0002CAS-2026-0011SP-AU-00026GY11RG00000026A00A00000000000001210525223AU7518KW0,160,210,260,050,10,160,210,260,050,10,160,210,260,050,10,160,210,2675506-11-2026 08:0007-11-2026 12:0008-11-2026 17:001120 giây1300 giây1180 giây",
+      "27BAG-00027KhẩnĐã hủyĐã hủyGắn đáGắn đáLNLê Hoàng NamVQVõ Minh QuânOG-2026-003Sales OrderCáiLine 01MO-2026-00027KH-0003MPS-2026-0003CAS-2026-0012SP-AU-00027GY11RG00000027A00A00000000000001211427,524,23,3AU58,514KR0,20,260,330,070,130,20,260,330,070,130,20,260,330,070,130,20,260,3358,5707-11-2026 08:0008-11-2026 12:0009-11-2026 17:002240 giây00 giây2360 giây",
+      "28BAG-00028ThấpChờ cấp nguyên vật liệuChưa thực hiệnHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmPMPhạm Ngọc MaiĐLĐặng Thị LanOG-2026-001Group Purchase OrderĐôiLine 02MO-2026-00028KH-0004MPS-2026-0004CAS-2026-0013SP-AU-00028GY11RG00000028A00A0000000000000121233026,43,6AU99,9924KY0,230,310,390,080,160,230,310,390,080,160,230,310,390,080,160,230,310,3999,99908-11-2026 08:0009-11-2026 12:0010-11-2026 17:0000 giây1300 giây3540 giây",
+      "29BAG-00029Bình thườngChờ nhập khoChưa thực hiệnĐúcKiểm tra phôiVQVõ Minh QuânNANguyễn Văn AnOG-2026-002Sales OrderCáiLine 02MO-2026-00029KH-0005MPS-2026-0005CAS-2026-0014SP-AU-00029GY11RG00000029A00A00000000000001213232,528,63,9AU7518KW000000000000000000751109-11-2026 08:0010-11-2026 12:0011-11-2026 17:001120 giây00 giây00 giây",
+      "30BAG-00030CaoThiếu nguyên liệuChưa thực hiệnChế tácChế tác bề mặtĐLĐặng Thị LanTBTrần Thị BìnhOG-2026-003Group Purchase OrderĐôiLine 02MO-2026-00030KH-0006MPS-2026-0006CAS-2026-0015SP-AU-00030GY11RG00000030A00A0000000000000121413530,84,2AU58,514KR0,040,050,070,010,030,040,050,070,010,030,040,050,070,010,030,040,050,0758,51310-11-2026 08:0011-11-2026 12:0012-11-2026 17:002240 giây1300 giây1180 giây",
+      "31BAG-00031KhẩnĐánh giá kỹ thuậtChưa thực hiệnGắn đáGắn đáNANguyễn Văn AnLNLê Hoàng NamOG-2026-001Sales OrderCáiLine 01MO-2026-00031KH-0007MPS-2026-0007CAS-2026-0001SP-AU-00031GY11RG00000031A00A00000000000001215037,5334,5AU99,9924KY0,080,10,130,030,050,080,10,130,030,050,080,10,130,030,050,080,10,1399,991511-11-2026 08:0012-11-2026 12:0013-11-2026 17:0000 giây00 giây2360 giây",
+      "32BAG-00032ThấpChờ lên kế hoạchChưa thực hiệnHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmTBTrần Thị BìnhPMPhạm Ngọc MaiOG-2026-002Group Purchase OrderĐôiLine 01MO-2026-00032KH-0008MPS-2026-0008CAS-2026-0002SP-AU-00032GY11RG00000032A00A00000000000001216154035,24,8AU7518KW0,120,160,20,040,080,120,160,20,040,080,120,160,20,040,080,120,160,275112-11-2026 08:0013-11-2026 12:0014-11-2026 17:001120 giây1300 giây3540 giây",
+      "33BAG-00033Bình thườngChờ kiểm traChưa thực hiệnĐúcKiểm tra phôiLNLê Hoàng NamVQVõ Minh QuânOG-2026-003Sales OrderCáiLine 01MO-2026-00033KH-0001MPS-2026-0009CAS-2026-0003SP-AU-00033GY11RG00000033A00A000000000000012171542,537,45,1AU58,514KR0,160,210,260,050,10,160,210,260,050,10,160,210,260,050,10,160,210,2658,5213-11-2026 08:0014-11-2026 12:0015-11-2026 17:002240 giây00 giây00 giây",
+      "34BAG-00034CaoChờ sản xuấtĐã điều phốiChế tácChế tác bề mặtPMPhạm Ngọc MaiĐLĐặng Thị LanOG-2026-001Group Purchase OrderĐôiLine 02MO-2026-00034KH-0002MPS-2026-0010CAS-2026-0004SP-AU-00034GY11RG00000034A00A00000000000001218154539,65,4AU99,9924KY0,20,260,330,070,130,20,260,330,070,130,20,260,330,070,130,20,260,3399,99314-11-2026 08:0015-11-2026 12:0016-11-2026 17:0000 giây1300 giây1180 giây",
+      "35BAG-00035KhẩnĐang sản xuấtĐã OUTGắn đáGắn đáVQVõ Minh QuânNANguyễn Văn AnOG-2026-002Sales OrderCáiLine 02MO-2026-00035KH-0003MPS-2026-0011CAS-2026-0005SP-AU-00035GY11RG00000035A00A000000000000012191547,541,85,7AU7518KW0,230,310,390,080,160,230,310,390,080,160,230,310,390,080,160,230,310,3975415-11-2026 08:0016-11-2026 12:0017-11-2026 17:001120 giây00 giây2360 giây",
+      "36BAG-00036ThấpHoàn thành sản xuấtHoàn thànhHoàn thiệnĐánh bóng và kiểm tra chất lượng thành phẩmĐLĐặng Thị LanTBTrần Thị BìnhOG-2026-003Group Purchase OrderĐôiLine 02MO-2026-00036KH-0004MPS-2026-0012CAS-2026-0006SP-AU-00036GY11RG00000036A00A000000000000012202050446AU58,514KR00000000000000000058,5016-11-2026 08:0017-11-2026 12:0018-11-2026 17:002240 giây1300 giây3540 giây",
+      "37BAG-00037Bình thườngChờ hủyChưa thực hiệnĐúcKiểm tra phôiNANguyễn Văn AnLNLê Hoàng NamOG-2026-001Sales OrderCáiLine 01MO-2026-00037KH-0005MPS-2026-0001CAS-2026-0007SP-AU-00037GY11RG00000037A00A000000000000012307,56,60,9AU99,9924KY0,040,050,070,010,030,040,050,070,010,030,040,050,070,010,030,040,050,0799,99317-11-2026 08:0018-11-2026 12:0019-11-2026 17:0000 giây00 giây00 giây"
+    ],
+    "heights": [
+      36
+    ],
+    "snapshot": {
+      "scope": {
+        "applied": {},
+        "draft": {},
+        "open": false
+      },
+      "status": "",
+      "secondaryStatus": "",
+      "ready": true,
+      "records": 60,
+      "table": {
+        "mode": "erp",
+        "records": 60,
+        "filtered": 60,
+        "selected": [],
+        "config": {
+          "columns": [
+            {
+              "key": "code",
+              "width": 150,
+              "hidden": false,
+              "pinned": true
+            },
+            {
+              "key": "priority",
+              "width": 108,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "status",
+              "width": 104,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "execution",
+              "width": 107,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "currentModule",
+              "width": 149,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "operation",
+              "width": 159,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "assignedTo",
+              "width": 177,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "holder",
+              "width": 127,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "orderGroup",
+              "width": 118,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "orderType",
+              "width": 108,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "unit",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "productionLine",
+              "width": 157,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "orderCode",
+              "width": 96,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "customerCode",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "mpsCode",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "castingOrderCode",
+              "width": 151,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "productCode",
+              "width": 122,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "designCode",
+              "width": 108,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "plannedQuantity",
+              "width": 103,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "actualQuantity",
+              "width": 102,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "inputWeight",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "metalWeight",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "stoneWeight",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "materialType",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "goldContent",
+              "width": 142,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "materialAge",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "materialColor",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "outWeight",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "carotWeight",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "scrapWeight",
+              "width": 133,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "fragmentWeight",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "dustWeight",
+              "width": 95,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "castingScrapCAS",
+              "width": 180,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "castingScrapFCS",
+              "width": 156,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "scrap24K",
+              "width": 127,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "fragmentHPS",
+              "width": 156,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "fragmentDCS",
+              "width": 156,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "fragmentSHS",
+              "width": 187,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "fragmentDFS",
+              "width": 183,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "fragmentRFS",
+              "width": 154,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "dustHPD",
+              "width": 152,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "dustDCD",
+              "width": 188,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "dustSPD",
+              "width": 163,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "productionScrapPPS",
+              "width": 186,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "totalOutWeight",
+              "width": 104,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "lossContent",
+              "width": 109,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "remainingQuantity",
+              "width": 101,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "plannedStart",
+              "width": 180,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "plannedSync",
+              "width": 184,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "plannedEnd",
+              "width": 204,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "pauseReasons",
+              "width": 135,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "pauseDuration",
+              "width": 143,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "pendingInternalReasons",
+              "width": 215,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "pendingInternalDuration",
+              "width": 222,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "pendingExternalReasons",
+              "width": 231,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "pendingExternalDuration",
+              "width": 238,
+              "hidden": false,
+              "pinned": false
+            }
+          ],
+          "filters": [],
+          "logic": "and",
+          "sorts": [],
+          "groups": [],
+          "rules": [],
+          "status": "",
+          "statusChip": "",
+          "tab": 0,
+          "date": "",
+          "aggregate": "tongSL",
+          "scope": "filtered",
+          "filterGroups": []
+        },
+        "selectedColumns": [],
+        "columnAnchor": null,
+        "viewId": "default",
+        "viewName": "Mặc định",
+        "virtualization": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 56
+        },
+        "summary": {
+          "enabled": false,
+          "showSummary": false
+        },
+        "refresh": {
+          "state": "idle",
+          "lastUpdated": "2026-12-08T01:50:30.632Z",
+          "error": null
+        },
+        "page": 1,
+        "size": 50,
+        "hits": 0,
+        "search": {
+          "mode": "single",
+          "match": "contains",
+          "values": [],
+          "filterResults": true,
+          "canUndo": false,
+          "field": "all",
+          "sourceComplete": true,
+          "scope": "filtered-source",
+          "matchedValues": 0,
+          "hiddenValues": 0,
+          "unmatchedValues": 0,
+          "unverifiedValues": 0,
+          "matchedCells": 0,
+          "matchedRecords": 0,
+          "terms": []
+        },
+        "role": "admin",
+        "rendered": 37,
+        "focus": null,
+        "query": "",
+        "range": null,
+        "scroll": {
+          "top": 0,
+          "left": 0
+        }
+      }
+    }
+  },
+  "bag-weighing": {
+    "header": "Thực thi sản xuất",
+    "nav": [
+      [
+        "bags",
+        "Danh sách bag"
+      ],
+      [
+        "bag-weighing",
+        "Danh sách Cân Bag"
+      ],
+      [
+        "print-rejections",
+        "Quản lý từ chối In"
+      ],
+      [
+        "returns",
+        "Quản lý đổi trả"
+      ],
+      [
+        "solder-requests",
+        "Quản lý yêu cầu cấp Solder"
+      ],
+      [
+        "machine-status",
+        "Quản lý trạng thái máy móc"
+      ],
+      [
+        "stone-book",
+        "Đá sổ"
+      ],
+      [
+        "temporary-transfer",
+        "Điều chuyển tạm"
+      ],
+      [
+        "factory-layout",
+        "Layout Nhà máy"
+      ],
+      [
+        "factory-layout-2",
+        "Layout Nhà máy 2"
+      ],
+      [
+        "configuration",
+        "Cấu hình"
+      ],
+      [
+        "worker-teams",
+        "Quản lý Worker Team"
+      ],
+      [
+        "workers",
+        "Quản lý công nhân"
+      ],
+      [
+        "reasons",
+        "Quản lý lý do"
+      ],
+      [
+        "mc-owners",
+        "Quản lý MC phụ trách"
+      ],
+      [
+        "scales",
+        "Quản lý cân"
+      ],
+      [
+        "out-qc-kcs",
+        "Xác nhận OUT QC KCS"
+      ],
+      [
+        "mc-weighing",
+        "Cân MC"
+      ]
+    ],
+    "title": "Danh sách Cân Bag",
+    "tabs": [
+      "Chờ Out",
+      "Đã điều phối"
+    ],
+    "columns": [
+      "",
+      "Mã Bag",
+      "Mã Item",
+      "Công nhân",
+      "Workcenter",
+      "Line",
+      "Unit/Site",
+      "Số lượng",
+      "Trọng lượng",
+      "Trạng thái",
+      "Thao tác"
+    ],
+    "rows": [
+      "1DEMO-CB-00002DEMO-ITEM-0002TNTrần Hoàng NamWC-02Line 02Unit/Site 262.2625Chờ Out",
+      "2DEMO-CB-00003DEMO-ITEM-0003LTLê Thị Thanh TrúcWC-03Line 03Unit/Site 372.4Chờ Out",
+      "3DEMO-CB-00005DEMO-ITEM-0005HPHoàng Nguyễn Thiên Long – Tổ hoàn thiện sản phẩmWC-01Line 05Unit/Site 292.675Chờ Out",
+      "4DEMO-CB-00006DEMO-ITEM-0006NANguyễn Minh AnhWC-02Line 01Unit/Site 3102.8125Chờ Out",
+      "5DEMO-CB-00008DEMO-ITEM-0008LTLê Thị Thanh TrúcWC-04 – Hoàn thiện và kiểm tra chất lượng sản phẩmLine 03Unit/Site 2123.0875Chờ Out",
+      "6DEMO-CB-00009DEMO-ITEM-0009PBPhạm Quốc BảoWC-01Line 04Unit/Site – Khu sản xuất công nghệ cao và hoàn thiện sản phẩm133.225Chờ Out",
+      "7DEMO-CB-00011DEMO-ITEM-0011NANguyễn Minh AnhWC-03Line 01Unit/Site 2153.5Chờ Out",
+      "8DEMO-CB-00012DEMO-ITEM-0012TNTrần Hoàng NamWC-04Line 02Unit/Site 3163.6375Chờ Out",
+      "9DEMO-CB-00014DEMO-ITEM-0002PBPhạm Quốc BảoWC-02Line 04Unit/Site 2183.9125Chờ Out",
+      "10DEMO-CB-00015DEMO-ITEM-0003HPHoàng Nguyễn Thiên Long – Tổ hoàn thiện sản phẩmWC-04 – Hoàn thiện và kiểm tra chất lượng sản phẩmLine 05Unit/Site 3194.05Chờ Out",
+      "11DEMO-CB-00017DEMO-ITEM-0005TNTrần Hoàng NamWC-01Line 02Unit/Site – Khu sản xuất công nghệ cao và hoàn thiện sản phẩm214.325Chờ Out",
+      "12DEMO-CB-00018DEMO-ITEM-0006LTLê Thị Thanh TrúcWC-02Line 03Unit/Site 3224.4625Chờ Out",
+      "13DEMO-CB-00020DEMO-ITEM-0008HPHoàng Nguyễn Thiên Long – Tổ hoàn thiện sản phẩmWC-04Line 05Unit/Site 2244.7375Chờ Out",
+      "14DEMO-CB-00021DEMO-ITEM-0009NANguyễn Minh AnhWC-01Line 01Unit/Site 3254.875Chờ Out",
+      "15DEMO-CB-00023DEMO-ITEM-0011LTLê Thị Thanh TrúcWC-03Line 03Unit/Site 2275.15Chờ Out",
+      "16DEMO-CB-00024DEMO-ITEM-0012PBPhạm Quốc BảoWC-04Line 04Unit/Site 3285.2875Chờ Out",
+      "17DEMO-CB-00026DEMO-ITEM-0002NANguyễn Minh AnhWC-02Line 01Unit/Site 265.5625Chờ Out",
+      "18DEMO-CB-00027DEMO-ITEM-0003TNTrần Hoàng NamWC-03Line 02Unit/Site 375.7Chờ Out",
+      "19DEMO-CB-00029DEMO-ITEM-0005PBPhạm Quốc BảoWC-04 – Hoàn thiện và kiểm tra chất lượng sản phẩmLine 04Unit/Site 295.975Chờ Out",
+      "20DEMO-CB-00030DEMO-ITEM-0006HPHoàng Nguyễn Thiên Long – Tổ hoàn thiện sản phẩmWC-02Line 05Unit/Site 3106.1125Chờ Out",
+      "21DEMO-CB-00032DEMO-ITEM-0008TNTrần Hoàng NamWC-04Line 02Unit/Site 2126.3875Chờ Out",
+      "22DEMO-CB-00033DEMO-ITEM-0009LTLê Thị Thanh TrúcWC-01Line 03Unit/Site – Khu sản xuất công nghệ cao và hoàn thiện sản phẩm136.525Chờ Out",
+      "23DEMO-CB-00035DEMO-ITEM-0011HPHoàng Nguyễn Thiên Long – Tổ hoàn thiện sản phẩmWC-03Line 05Unit/Site 2156.8Chờ Out",
+      "24DEMO-CB-00036DEMO-ITEM-0012NANguyễn Minh AnhWC-04 – Hoàn thiện và kiểm tra chất lượng sản phẩmLine 01Unit/Site 3166.9375Chờ Out",
+      "25DEMO-CB-00038DEMO-ITEM-0002LTLê Thị Thanh TrúcWC-02Line 03Unit/Site 2187.2125Chờ Out",
+      "26DEMO-CB-00039DEMO-ITEM-0003PBPhạm Quốc BảoWC-03Line 04Unit/Site 3197.35Chờ Out",
+      "27DEMO-CB-00041DEMO-ITEM-0005NANguyễn Minh AnhWC-01Line 01Unit/Site – Khu sản xuất công nghệ cao và hoàn thiện sản phẩm217.625Chờ Out",
+      "28DEMO-CB-00042DEMO-ITEM-0006TNTrần Hoàng NamWC-02Line 02Unit/Site 3227.7625Chờ Out",
+      "29DEMO-CB-00044DEMO-ITEM-0008PBPhạm Quốc BảoWC-04Line 04Unit/Site 2248.0375Chờ Out",
+      "30DEMO-CB-00045DEMO-ITEM-0009HPHoàng Nguyễn Thiên Long – Tổ hoàn thiện sản phẩmWC-01Line 05Unit/Site 3258.175Chờ Out",
+      "31DEMO-CB-00047DEMO-ITEM-0011TNTrần Hoàng NamWC-03Line 02Unit/Site 2278.45Chờ Out",
+      "32DEMO-CB-00048DEMO-ITEM-0012LTLê Thị Thanh TrúcWC-04Line 03Unit/Site 3288.5875Chờ Out",
+      "33DEMO-CB-00050DEMO-ITEM-0002HPHoàng Nguyễn Thiên Long – Tổ hoàn thiện sản phẩmWC-04 – Hoàn thiện và kiểm tra chất lượng sản phẩmLine 05Unit/Site 268.8625Chờ Out",
+      "34DEMO-CB-00051DEMO-ITEM-0003NANguyễn Minh AnhWC-03Line 01Unit/Site 379Chờ Out",
+      "35DEMO-CB-00053DEMO-ITEM-0005LTLê Thị Thanh TrúcWC-01Line 03Unit/Site 299.275Chờ Out",
+      "36DEMO-CB-00054DEMO-ITEM-0006PBPhạm Quốc BảoWC-02Line 04Unit/Site 3109.4125Chờ Out",
+      "37DEMO-CB-00056DEMO-ITEM-0008NANguyễn Minh AnhWC-04Line 01Unit/Site 2129.6875Chờ Out"
+    ],
+    "heights": [
+      36
+    ],
+    "snapshot": {
+      "ready": true,
+      "status": "Chờ Out",
+      "records": 60,
+      "table": {
+        "mode": "erp",
+        "records": 40,
+        "filtered": 40,
+        "selected": [],
+        "config": {
+          "columns": [
+            {
+              "key": "code",
+              "width": 160,
+              "hidden": false,
+              "pinned": true
+            },
+            {
+              "key": "item",
+              "width": 170,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "worker",
+              "width": 210,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "workcenter",
+              "width": 190,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "line",
+              "width": 150,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "site",
+              "width": 210,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "quantity",
+              "width": 120,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "weight",
+              "width": 140,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "status",
+              "width": 160,
+              "hidden": false,
+              "pinned": false
+            }
+          ],
+          "filters": [],
+          "logic": "and",
+          "sorts": [],
+          "groups": [],
+          "rules": [],
+          "status": "",
+          "statusChip": "",
+          "tab": 0,
+          "date": "",
+          "aggregate": "tongSL",
+          "scope": "filtered",
+          "filterGroups": []
+        },
+        "selectedColumns": [],
+        "columnAnchor": null,
+        "viewId": "default",
+        "viewName": "Mặc định",
+        "virtualization": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 9
+        },
+        "summary": {
+          "enabled": false,
+          "showSummary": false
+        },
+        "refresh": {
+          "state": "idle",
+          "lastUpdated": "2026-12-08T01:50:30.786Z",
+          "error": null
+        },
+        "page": 1,
+        "size": 50,
+        "hits": 0,
+        "search": {
+          "mode": "single",
+          "match": "contains",
+          "values": [],
+          "filterResults": true,
+          "canUndo": false,
+          "field": "all",
+          "sourceComplete": true,
+          "scope": "filtered-source",
+          "matchedValues": 0,
+          "hiddenValues": 0,
+          "unmatchedValues": 0,
+          "unverifiedValues": 0,
+          "matchedCells": 0,
+          "matchedRecords": 0,
+          "terms": []
+        },
+        "role": "admin",
+        "rendered": 37,
+        "focus": null,
+        "query": "",
+        "range": null,
+        "scroll": {
+          "top": 0,
+          "left": 0
+        }
+      }
+    }
+  },
+  "print-rejections": {
+    "header": "Thực thi sản xuất",
+    "nav": [
+      [
+        "bags",
+        "Danh sách bag"
+      ],
+      [
+        "bag-weighing",
+        "Danh sách Cân Bag"
+      ],
+      [
+        "print-rejections",
+        "Quản lý từ chối In"
+      ],
+      [
+        "returns",
+        "Quản lý đổi trả"
+      ],
+      [
+        "solder-requests",
+        "Quản lý yêu cầu cấp Solder"
+      ],
+      [
+        "machine-status",
+        "Quản lý trạng thái máy móc"
+      ],
+      [
+        "stone-book",
+        "Đá sổ"
+      ],
+      [
+        "temporary-transfer",
+        "Điều chuyển tạm"
+      ],
+      [
+        "factory-layout",
+        "Layout Nhà máy"
+      ],
+      [
+        "factory-layout-2",
+        "Layout Nhà máy 2"
+      ],
+      [
+        "configuration",
+        "Cấu hình"
+      ],
+      [
+        "worker-teams",
+        "Quản lý Worker Team"
+      ],
+      [
+        "workers",
+        "Quản lý công nhân"
+      ],
+      [
+        "reasons",
+        "Quản lý lý do"
+      ],
+      [
+        "mc-owners",
+        "Quản lý MC phụ trách"
+      ],
+      [
+        "scales",
+        "Quản lý cân"
+      ],
+      [
+        "out-qc-kcs",
+        "Xác nhận OUT QC KCS"
+      ],
+      [
+        "mc-weighing",
+        "Cân MC"
+      ]
+    ],
+    "title": "Quản lý từ chối In",
+    "tabs": [
+      "Đang chờ xử lý",
+      "Đã duyệt",
+      "Đã từ chối"
+    ],
+    "columns": [
+      "",
+      "Công nhân",
+      "Seat",
+      "WC",
+      "Line",
+      "Xưởng",
+      "Site",
+      "Mã PO",
+      "Mã Bag",
+      "Trọng lượng trước IN",
+      "Số lượng",
+      "Chiều dài",
+      "Lý do từ chối Bag",
+      "Ngày gửi",
+      "Trạng thái",
+      "Lý do từ chối xác nhận",
+      "Ngày phản hồi",
+      "Công đoạn",
+      "Mã sản phẩm",
+      "Thao tác"
+    ],
+    "rows": [
+      "1000101—SITE-1/X-1/L-1/WC-1SITE-1/X-1/L-1SITE-1/X-1SITE-1DEMO-PO-00001DEMO-TCIN-000010Bề mặt chưa đạt yêu cầu kiểm tra trước IN.01-11-2026 08:00Đang chờ xử lý——Hoàn thiện bề mặt – kiểm tra chất lượng trước công đoạn INDEMO-SP-00001",
+      "2000102S-02SITE-2/X-1/L-1/WC-1SITE-2/X-1/L-1SITE-2/X-1SITE-2DEMO-PO-00002DEMO-TCIN-0000213.138726.132Sai thông tin trên phiếu chuyển công đoạn.02-11-2026 08:01Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00002",
+      "3000103S-03SITE-1/X-2/L-1/WC-1SITE-1/X-2/L-1SITE-1/X-2SITE-1DEMO-PO-00003DEMO-TCIN-0000314.152437.139Cần kiểm tra lại số lượng và đối chiếu chứng từ bàn giao trước khi xác nhận.03-11-2026 08:02Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00003",
+      "4000104S-04SITE-2/X-2/L-1/WC-1SITE-2/X-2/L-1SITE-2/X-2SITE-2DEMO-PO-00004DEMO-TCIN-0000415.166148.146Thông tin kiểm tra:\nBề mặt có vết xước nhỏ.\nĐề nghị kiểm tra lại tại công đoạn hoàn thiện.04-11-2026 08:03Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00004",
+      "5000105S-05SITE-1/X-1/L-2/WC-1SITE-1/X-1/L-2SITE-1/X-1SITE-1DEMO-PO-00005DEMO-TCIN-0000516.179859.153Bề mặt chưa đạt yêu cầu kiểm tra trước IN.05-11-2026 08:04Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00005",
+      "6000106S-06SITE-2/X-1/L-2/WC-1SITE-2/X-1/L-2SITE-2/X-1SITE-2DEMO-PO-00006DEMO-TCIN-0000617.1935610.160Sai thông tin trên phiếu chuyển công đoạn.06-11-2026 08:05Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00006",
+      "7000107S-07SITE-1/X-2/L-2/WC-1SITE-1/X-2/L-2SITE-1/X-2SITE-1DEMO-PO-00007DEMO-TCIN-0000718.2072711.167Cần kiểm tra lại số lượng và đối chiếu chứng từ bàn giao trước khi xác nhận.07-11-2026 08:06Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00007",
+      "8000108S-08SITE-2/X-2/L-2/WC-1SITE-2/X-2/L-2SITE-2/X-2SITE-2DEMO-PO-00008DEMO-TCIN-0000819.2209812.174Thông tin kiểm tra:\nBề mặt có vết xước nhỏ.\nĐề nghị kiểm tra lại tại công đoạn hoàn thiện.08-11-2026 08:07Đang chờ xử lý——Hoàn thiện bề mặt – kiểm tra chất lượng trước công đoạn INDEMO-SP-00008",
+      "9000109S-09SITE-1/X-1/L-3/WC-1SITE-1/X-1/L-3SITE-1/X-1SITE-1DEMO-PO-00009DEMO-TCIN-0000920.23469Bề mặt chưa đạt yêu cầu kiểm tra trước IN.09-11-2026 08:08Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00009",
+      "10000110—SITE-2/X-1/L-3/WC-1SITE-2/X-1/L-3SITE-2/X-1SITE-2DEMO-PO-00010DEMO-TCIN-0001021.24831014.188Sai thông tin trên phiếu chuyển công đoạn.10-11-2026 08:09Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00010",
+      "11000111S-11SITE-1/X-2/L-3/WC-1SITE-1/X-2/L-3SITE-1/X-2SITE-1DEMO-PO-00011DEMO-TCIN-0001122.26201115.195Cần kiểm tra lại số lượng và đối chiếu chứng từ bàn giao trước khi xác nhận.11-11-2026 08:10Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00011",
+      "12000112S-12SITE-2/X-2/L-3/WC-1SITE-2/X-2/L-3SITE-2/X-2SITE-2DEMO-PO-00012DEMO-TCIN-0001223.2757016.202Thông tin kiểm tra:\nBề mặt có vết xước nhỏ.\nĐề nghị kiểm tra lại tại công đoạn hoàn thiện.12-11-2026 08:11Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00012",
+      "13000113S-13SITE-1/X-1/L-1/WC-2SITE-1/X-1/L-1SITE-1/X-1SITE-1DEMO-PO-00013DEMO-TCIN-0001324.2894135.209Bề mặt chưa đạt yêu cầu kiểm tra trước IN.13-11-2026 08:12Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00013",
+      "14000114S-14SITE-2/X-1/L-1/WC-2SITE-2/X-1/L-1SITE-2/X-1SITE-2DEMO-PO-00014DEMO-TCIN-00014146.216Sai thông tin trên phiếu chuyển công đoạn.14-11-2026 08:13Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00014",
+      "15000115S-15SITE-1/X-2/L-1/WC-2SITE-1/X-2/L-1SITE-1/X-2SITE-1DEMO-PO-00015DEMO-TCIN-0001526.3168157.223Cần kiểm tra lại số lượng và đối chiếu chứng từ bàn giao trước khi xác nhận.15-11-2026 08:14Đang chờ xử lý——Hoàn thiện bề mặt – kiểm tra chất lượng trước công đoạn INDEMO-SP-00015",
+      "16000116S-16SITE-2/X-2/L-1/WC-2SITE-2/X-2/L-1SITE-2/X-2SITE-2DEMO-PO-00001DEMO-TCIN-0001627.3305168.230Thông tin kiểm tra:\nBề mặt có vết xước nhỏ.\nĐề nghị kiểm tra lại tại công đoạn hoàn thiện.16-11-2026 08:15Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00016",
+      "17000101S-17SITE-1/X-1/L-2/WC-2SITE-1/X-1/L-2SITE-1/X-1SITE-1DEMO-PO-00002DEMO-TCIN-0001728.344217Bề mặt chưa đạt yêu cầu kiểm tra trước IN.17-11-2026 08:16Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00017",
+      "18000102S-18SITE-2/X-1/L-2/WC-2SITE-2/X-1/L-2SITE-2/X-1SITE-2DEMO-PO-00003DEMO-TCIN-0001829.35791810.244Sai thông tin trên phiếu chuyển công đoạn.18-11-2026 08:17Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00018",
+      "19000103—SITE-1/X-2/L-2/WC-2SITE-1/X-2/L-2SITE-1/X-2SITE-1DEMO-PO-00004DEMO-TCIN-0001912.37161911.251Cần kiểm tra lại số lượng và đối chiếu chứng từ bàn giao trước khi xác nhận.19-11-2026 08:18Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00019",
+      "20000104S-20SITE-2/X-2/L-2/WC-2SITE-2/X-2/L-2SITE-2/X-2SITE-2DEMO-PO-00005DEMO-TCIN-0002013.38532012.258Thông tin kiểm tra:\nBề mặt có vết xước nhỏ.\nĐề nghị kiểm tra lại tại công đoạn hoàn thiện.20-11-2026 08:19Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00001",
+      "21000105S-21SITE-1/X-1/L-3/WC-2SITE-1/X-1/L-3SITE-1/X-1SITE-1DEMO-PO-00006DEMO-TCIN-0002114.39902113.265Bề mặt chưa đạt yêu cầu kiểm tra trước IN.01-11-2026 08:20Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00002",
+      "22000106S-22SITE-2/X-1/L-3/WC-2SITE-2/X-1/L-3SITE-2/X-1SITE-2DEMO-PO-00007DEMO-TCIN-0002215.41272214.272Sai thông tin trên phiếu chuyển công đoạn.02-11-2026 08:21Đang chờ xử lý——Hoàn thiện bề mặt – kiểm tra chất lượng trước công đoạn INDEMO-SP-00003",
+      "23000107S-23SITE-1/X-2/L-3/WC-2SITE-1/X-2/L-3SITE-1/X-2SITE-1DEMO-PO-00008DEMO-TCIN-0002316.4264015.279Cần kiểm tra lại số lượng và đối chiếu chứng từ bàn giao trước khi xác nhận.03-11-2026 08:22Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00004",
+      "24000108S-24SITE-2/X-2/L-3/WC-2SITE-2/X-2/L-3SITE-2/X-2SITE-2DEMO-PO-00009DEMO-TCIN-0002417.44012416.286Thông tin kiểm tra:\nBề mặt có vết xước nhỏ.\nĐề nghị kiểm tra lại tại công đoạn hoàn thiện.04-11-2026 08:23Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00005",
+      "25000109S-01SITE-1/X-1/L-1/WC-3SITE-1/X-1/L-1SITE-1/X-1SITE-1DEMO-PO-00010DEMO-TCIN-0002518.453825Bề mặt chưa đạt yêu cầu kiểm tra trước IN.05-11-2026 08:24Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00006",
+      "26000110S-02SITE-2/X-1/L-1/WC-3SITE-2/X-1/L-1SITE-2/X-1SITE-2DEMO-PO-00011DEMO-TCIN-0002619.467516.300Sai thông tin trên phiếu chuyển công đoạn.06-11-2026 08:25Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00007",
+      "27000111S-03SITE-1/X-2/L-1/WC-3SITE-1/X-2/L-1SITE-1/X-2SITE-1DEMO-PO-00012DEMO-TCIN-0002727.307Cần kiểm tra lại số lượng và đối chiếu chứng từ bàn giao trước khi xác nhận.07-11-2026 08:26Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00008",
+      "28000112—SITE-2/X-2/L-1/WC-3SITE-2/X-2/L-1SITE-2/X-2SITE-2DEMO-PO-00013DEMO-TCIN-0002821.494938.314Thông tin kiểm tra:\nBề mặt có vết xước nhỏ.\nĐề nghị kiểm tra lại tại công đoạn hoàn thiện.08-11-2026 08:27Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00009",
+      "29000113S-05SITE-1/X-1/L-2/WC-3SITE-1/X-1/L-2SITE-1/X-1SITE-1DEMO-PO-00014DEMO-TCIN-0002922.508649.321Bề mặt chưa đạt yêu cầu kiểm tra trước IN.09-11-2026 08:28Đang chờ xử lý——Hoàn thiện bề mặt – kiểm tra chất lượng trước công đoạn INDEMO-SP-00010",
+      "30000114S-06SITE-2/X-1/L-2/WC-3SITE-2/X-1/L-2SITE-2/X-1SITE-2DEMO-PO-00015DEMO-TCIN-0003023.5223510.328Sai thông tin trên phiếu chuyển công đoạn.10-11-2026 08:29Đang chờ xử lý——Kiểm tra trước INDEMO-SP-00011"
+    ],
+    "heights": [
+      36
+    ],
+    "snapshot": {
+      "ready": true,
+      "status": "Đang chờ xử lý",
+      "records": 60,
+      "statusCounts": {
+        "Đang chờ xử lý": 30,
+        "Đã duyệt": 20,
+        "Đã từ chối": 10
+      },
+      "table": {
+        "mode": "erp",
+        "records": 30,
+        "filtered": 30,
+        "selected": [],
+        "config": {
+          "columns": [
+            {
+              "key": "worker",
+              "width": 140,
+              "hidden": false,
+              "pinned": true
+            },
+            {
+              "key": "seat",
+              "width": 90,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "wc",
+              "width": 130,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "line",
+              "width": 120,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "workshop",
+              "width": 140,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "site",
+              "width": 120,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "po",
+              "width": 160,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "bag",
+              "width": 175,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "weight",
+              "width": 190,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "quantity",
+              "width": 110,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "length",
+              "width": 130,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "reason",
+              "width": 300,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "sentAt",
+              "width": 180,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "status",
+              "width": 175,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "responseReason",
+              "width": 300,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "respondedAt",
+              "width": 180,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "operation",
+              "width": 200,
+              "hidden": false,
+              "pinned": false
+            },
+            {
+              "key": "product",
+              "width": 175,
+              "hidden": false,
+              "pinned": false
+            }
+          ],
+          "filters": [],
+          "logic": "and",
+          "sorts": [],
+          "groups": [],
+          "rules": [],
+          "status": "",
+          "statusChip": "",
+          "tab": 0,
+          "date": "",
+          "aggregate": "tongSL",
+          "scope": "filtered",
+          "filterGroups": []
+        },
+        "selectedColumns": [],
+        "columnAnchor": null,
+        "viewId": "default",
+        "viewName": "Mặc định",
+        "virtualization": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 18
+        },
+        "summary": {
+          "enabled": false,
+          "showSummary": false
+        },
+        "refresh": {
+          "state": "idle",
+          "lastUpdated": "2026-12-08T01:50:30.845Z",
+          "error": null
+        },
+        "page": 1,
+        "size": 50,
+        "hits": 0,
+        "search": {
+          "mode": "single",
+          "match": "contains",
+          "values": [],
+          "filterResults": true,
+          "canUndo": false,
+          "field": "all",
+          "sourceComplete": true,
+          "scope": "filtered-source",
+          "matchedValues": 0,
+          "hiddenValues": 0,
+          "unmatchedValues": 0,
+          "unverifiedValues": 0,
+          "matchedCells": 0,
+          "matchedRecords": 0,
+          "terms": []
+        },
+        "role": "admin",
+        "rendered": 30,
+        "focus": null,
+        "query": "",
+        "range": null,
+        "scroll": {
+          "top": 0,
+          "left": 0
+        }
+      }
+    }
+  },
+  "returns": {
+    "header": "Thực thi sản xuất",
+    "nav": [
+      [
+        "bags",
+        "Danh sách bag"
+      ],
+      [
+        "bag-weighing",
+        "Danh sách Cân Bag"
+      ],
+      [
+        "print-rejections",
+        "Quản lý từ chối In"
+      ],
+      [
+        "returns",
+        "Quản lý đổi trả"
+      ],
+      [
+        "solder-requests",
+        "Quản lý yêu cầu cấp Solder"
+      ],
+      [
+        "machine-status",
+        "Quản lý trạng thái máy móc"
+      ],
+      [
+        "stone-book",
+        "Đá sổ"
+      ],
+      [
+        "temporary-transfer",
+        "Điều chuyển tạm"
+      ],
+      [
+        "factory-layout",
+        "Layout Nhà máy"
+      ],
+      [
+        "factory-layout-2",
+        "Layout Nhà máy 2"
+      ],
+      [
+        "configuration",
+        "Cấu hình"
+      ],
+      [
+        "worker-teams",
+        "Quản lý Worker Team"
+      ],
+      [
+        "workers",
+        "Quản lý công nhân"
+      ],
+      [
+        "reasons",
+        "Quản lý lý do"
+      ],
+      [
+        "mc-owners",
+        "Quản lý MC phụ trách"
+      ],
+      [
+        "scales",
+        "Quản lý cân"
+      ],
+      [
+        "out-qc-kcs",
+        "Xác nhận OUT QC KCS"
+      ],
+      [
+        "mc-weighing",
+        "Cân MC"
+      ]
+    ],
+    "title": "Quản lý đổi trả",
+    "tabs": [
+      "Đổi trả đá",
+      "Đổi trả finding",
+      "Tất cả (60)",
+      "Chờ xử lý (9)",
+      "Chờ cấp (9)",
+      "Đã cấp (9)",
+      "Thiếu nguyên liệu (9)",
+      "Đang sản xuất (8)",
+      "Hoàn thành (8)",
+      "Đã hủy (8)"
+    ],
+    "columns": [
+      "",
+      "Mã phiếu",
+      "Trạng thái cấp",
+      "Seat",
+      "WC",
+      "Công đoạn khai báo",
+      "Line",
+      "Xưởng",
+      "Site",
+      "Mã MO",
+      "Mã Item",
+      "Loại nguyên liệu",
+      "Hàm lượng",
+      "Màu nguyên liệu",
+      "Công đoạn cần cấp",
+      "Tổng số mã đá cần đổi",
+      "Tổng số viên cần đổi",
+      "Người khai báo",
+      "Ngày khai báo",
+      "Thao tác"
+    ],
+    "rows": [
+      "1DEMO-DTDA-00001Chờ xử lý—SITE-1/X-1/L-1/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-1SITE-1/X-1SITE-1DEMO-MO-00001000DA-00001Đá tổng hợp demo0.585TrắngGắn đá – kiểm tra và đối chiếu chứng từ cấp nguyên liệu00NDNhân sự Demo 0101-11-2026 08:00",
+      "2DEMO-DTDA-00002Chờ cấpSEAT-02SITE-2/X-1/L-1/WC-2Gắn đáSITE-2/X-1/L-1SITE-2/X-1SITE-2DEMO-MO-00002000DA-00002Đá màu demo0.750Vàng nhạtHoàn thiện bề mặt227NDNhân sự Demo 0202-11-2026 09:01",
+      "3DEMO-DTDA-00003Đã cấpSEAT-03SITE-1/X-2/L-1/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-1SITE-1/X-2SITE-1DEMO-MO-00003000DA-00003Đá trắng demo0.999XanhKiểm tra chất lượng trước bàn giao344NDNhân sự Demo 0303-11-2026 10:02",
+      "4DEMO-DTDA-00004Thiếu nguyên liệuSEAT-04SITE-2/X-2/L-1/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-1SITE-2/X-2SITE-2DEMO-MO-00004000DA-00004Đá tổng hợp demoKhông áp dụngHồngChuẩn bị nguyên liệu461NDNhân sự Demo 0404-11-2026 11:03",
+      "5DEMO-DTDA-00005Đang sản xuấtSEAT-05SITE-1/X-1/L-2/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-2SITE-1/X-1SITE-1DEMO-MO-00005000DA-00005Đá màu demo0.585TrắngGắn đá578NDNhân sự Demo 0505-11-2026 12:04",
+      "6DEMO-DTDA-00006Hoàn thànhSEAT-06SITE-2/X-1/L-2/WC-2Gắn đáSITE-2/X-1/L-2SITE-2/X-1SITE-2DEMO-MO-00006000DA-00006Đá trắng demo0.750Vàng nhạtHoàn thiện bề mặt695NDNhân sự Demo 0606-11-2026 13:05",
+      "7DEMO-DTDA-00007Đã hủySEAT-07SITE-1/X-2/L-2/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-2SITE-1/X-2SITE-1DEMO-MO-00007000DA-00007Đá tổng hợp demo0.999XanhKiểm tra chất lượng trước bàn giao1112NDNhân sự Demo 0707-11-2026 14:06",
+      "8DEMO-DTDA-00008Chờ xử lýSEAT-08SITE-2/X-2/L-2/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-2SITE-2/X-2SITE-2DEMO-MO-00008000DA-00008Đá màu demoKhông áp dụngHồngChuẩn bị nguyên liệu2129NDNhân sự Demo 0808-11-2026 15:07",
+      "9DEMO-DTDA-00009Chờ cấpSEAT-09SITE-1/X-1/L-3/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-3SITE-1/X-1SITE-1DEMO-MO-00009000DA-00009Đá trắng demo0.585TrắngGắn đá3146NDNhân sự Demo 0909-11-2026 16:08",
+      "10DEMO-DTDA-00010Đã cấpSEAT-10SITE-2/X-1/L-3/WC-2Gắn đáSITE-2/X-1/L-3SITE-2/X-1SITE-2DEMO-MO-00010000DA-00010Đá tổng hợp demo0.750Vàng nhạtHoàn thiện bề mặt – kiểm tra và đối chiếu chứng từ cấp nguyên liệu4163NDNhân sự Demo 1010-11-2026 08:09",
+      "11DEMO-DTDA-00011Thiếu nguyên liệuSEAT-11SITE-1/X-2/L-3/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-3SITE-1/X-2SITE-1DEMO-MO-00011000DA-00011Đá màu demo0.999XanhKiểm tra chất lượng trước bàn giao5180NDNhân sự Demo 1111-11-2026 09:10",
+      "12DEMO-DTDA-00012Đang sản xuấtSEAT-12SITE-2/X-2/L-3/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-3SITE-2/X-2SITE-2DEMO-MO-00012000DA-00012Đá trắng demoKhông áp dụngHồngChuẩn bị nguyên liệu0197NDNhân sự Demo 1212-11-2026 10:11",
+      "13DEMO-DTDA-00013Hoàn thànhSEAT-13SITE-1/X-1/L-1/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-1SITE-1/X-1SITE-1DEMO-MO-00013000DA-00013Đá tổng hợp demo0.585TrắngGắn đá1214NDNhân sự Demo 0113-11-2026 11:12",
+      "14DEMO-DTDA-00014Đã hủySEAT-14SITE-2/X-1/L-1/WC-2Gắn đáSITE-2/X-1/L-1SITE-2/X-1SITE-2DEMO-MO-00014000DA-00014Đá màu demo0.750Vàng nhạtHoàn thiện bề mặt20NDNhân sự Demo 0214-11-2026 12:13",
+      "15DEMO-DTDA-00015Chờ xử lýSEAT-15SITE-1/X-2/L-1/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-1SITE-1/X-2SITE-1DEMO-MO-00015000DA-00015Đá trắng demo0.999XanhKiểm tra chất lượng trước bàn giao3248NDNhân sự Demo 0315-11-2026 13:14",
+      "16DEMO-DTDA-00016Chờ cấpSEAT-16SITE-2/X-2/L-1/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-1SITE-2/X-2SITE-2DEMO-MO-00001000DA-00016Đá tổng hợp demoKhông áp dụngHồngChuẩn bị nguyên liệu4265NDNhân sự Demo 0416-11-2026 14:15",
+      "17DEMO-DTDA-00017Đã cấpSEAT-17SITE-1/X-1/L-2/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-2SITE-1/X-1SITE-1DEMO-MO-00002000DA-00017Đá màu demo0.585TrắngGắn đá5282NDNhân sự Demo 0517-11-2026 15:16",
+      "18DEMO-DTDA-00018Thiếu nguyên liệu—SITE-2/X-1/L-2/WC-2Gắn đáSITE-2/X-1/L-2SITE-2/X-1SITE-2DEMO-MO-00003000DA-00018Đá trắng demo0.750Vàng nhạtHoàn thiện bề mặt6299NDNhân sự Demo 0618-11-2026 16:17",
+      "19DEMO-DTDA-00019Đang sản xuấtSEAT-19SITE-1/X-2/L-2/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-2SITE-1/X-2SITE-1DEMO-MO-00004000DA-00019Đá tổng hợp demo0.999XanhKiểm tra chất lượng trước bàn giao – kiểm tra và đối chiếu chứng từ cấp nguyên liệu1316NDNhân sự Demo 0719-11-2026 08:18",
+      "20DEMO-DTDA-00020Hoàn thànhSEAT-20SITE-2/X-2/L-2/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-2SITE-2/X-2SITE-2DEMO-MO-00005000DA-00020Đá màu demoKhông áp dụngHồngChuẩn bị nguyên liệu2333NDNhân sự Demo 0820-11-2026 09:19",
+      "21DEMO-DTDA-00021Đã hủySEAT-01SITE-1/X-1/L-3/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-3SITE-1/X-1SITE-1DEMO-MO-00006000DA-00021Đá trắng demo0.585TrắngGắn đá3350NDNhân sự Demo 0921-11-2026 10:20",
+      "22DEMO-DTDA-00022Chờ xử lýSEAT-02SITE-2/X-1/L-3/WC-2Gắn đáSITE-2/X-1/L-3SITE-2/X-1SITE-2DEMO-MO-00007000DA-00022Đá tổng hợp demo0.750Vàng nhạtHoàn thiện bề mặt4367NDNhân sự Demo 1022-11-2026 11:21",
+      "23DEMO-DTDA-00023Chờ cấpSEAT-03SITE-1/X-2/L-3/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-3SITE-1/X-2SITE-1DEMO-MO-00008000DA-00023Đá màu demo0.999XanhKiểm tra chất lượng trước bàn giao0384NDNhân sự Demo 1123-11-2026 12:22",
+      "24DEMO-DTDA-00024Đã cấpSEAT-04SITE-2/X-2/L-3/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-3SITE-2/X-2SITE-2DEMO-MO-00009000DA-00001Đá trắng demoKhông áp dụngHồngChuẩn bị nguyên liệu6401NDNhân sự Demo 1224-11-2026 13:23",
+      "25DEMO-DTDA-00025Thiếu nguyên liệuSEAT-05SITE-1/X-1/L-1/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-1SITE-1/X-1SITE-1DEMO-MO-00010000DA-00002Đá tổng hợp demo0.585TrắngGắn đá1418NDNhân sự Demo 0125-11-2026 14:24",
+      "26DEMO-DTDA-00026Đang sản xuấtSEAT-06SITE-2/X-1/L-1/WC-2Gắn đáSITE-2/X-1/L-1SITE-2/X-1SITE-2DEMO-MO-00011000DA-00003Đá màu demo0.750Vàng nhạtHoàn thiện bề mặt2435NDNhân sự Demo 0226-11-2026 15:25",
+      "27DEMO-DTDA-00027Hoàn thànhSEAT-07SITE-1/X-2/L-1/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-1SITE-1/X-2SITE-1DEMO-MO-00012000DA-00004Đá trắng demo0.999XanhKiểm tra chất lượng trước bàn giao30NDNhân sự Demo 0327-11-2026 16:26",
+      "28DEMO-DTDA-00028Đã hủySEAT-08SITE-2/X-2/L-1/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-1SITE-2/X-2SITE-2DEMO-MO-00013000DA-00005Đá tổng hợp demoKhông áp dụngHồngChuẩn bị nguyên liệu – kiểm tra và đối chiếu chứng từ cấp nguyên liệu4469NDNhân sự Demo 0428-11-2026 08:27",
+      "29DEMO-DTDA-00029Chờ xử lýSEAT-09SITE-1/X-1/L-2/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-2SITE-1/X-1SITE-1DEMO-MO-00014000DA-00006Đá màu demo0.585TrắngGắn đá5486NDNhân sự Demo 0501-11-2026 09:28",
+      "30DEMO-DTDA-00030Chờ cấpSEAT-10SITE-2/X-1/L-2/WC-2Gắn đáSITE-2/X-1/L-2SITE-2/X-1SITE-2DEMO-MO-00015000DA-00007Đá trắng demo0.750Vàng nhạtHoàn thiện bề mặt6503NDNhân sự Demo 0602-11-2026 10:29",
+      "31DEMO-DTDA-00031Đã cấpSEAT-11SITE-1/X-2/L-2/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-2SITE-1/X-2SITE-1DEMO-MO-00001000DA-00008Đá tổng hợp demo0.999XanhKiểm tra chất lượng trước bàn giao1520NDNhân sự Demo 0703-11-2026 11:30",
+      "32DEMO-DTDA-00032Thiếu nguyên liệuSEAT-12SITE-2/X-2/L-2/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-2SITE-2/X-2SITE-2DEMO-MO-00002000DA-00009Đá màu demoKhông áp dụngHồngChuẩn bị nguyên liệu2537NDNhân sự Demo 0804-11-2026 12:31",
+      "33DEMO-DTDA-00033Đang sản xuấtSEAT-13SITE-1/X-1/L-3/WC-1Chuẩn bị nguyên liệuSITE-1/X-1/L-3SITE-1/X-1SITE-1DEMO-MO-00003000DA-00010Đá trắng demo0.585TrắngGắn đá3554NDNhân sự Demo 0905-11-2026 13:32",
+      "34DEMO-DTDA-00034Hoàn thànhSEAT-14SITE-2/X-1/L-3/WC-2Gắn đáSITE-2/X-1/L-3SITE-2/X-1SITE-2DEMO-MO-00004000DA-00011Đá tổng hợp demo0.750Vàng nhạtHoàn thiện bề mặt0571NDNhân sự Demo 1006-11-2026 14:33",
+      "35DEMO-DTDA-00035Đã hủy—SITE-1/X-2/L-3/WC-3Hoàn thiện bề mặtSITE-1/X-2/L-3SITE-1/X-2SITE-1DEMO-MO-00005000DA-00012Đá màu demo0.999XanhKiểm tra chất lượng trước bàn giao5588NDNhân sự Demo 1107-11-2026 15:34",
+      "36DEMO-DTDA-00036Chờ xử lýSEAT-16SITE-2/X-2/L-3/WC-4Kiểm tra chất lượng trước bàn giaoSITE-2/X-2/L-3SITE-2/X-2SITE-2DEMO-MO-00006000DA-00013Đá trắng demoKhông áp dụngHồngChuẩn bị nguyên liệu6605NDNhân sự Demo 1208-11-2026 16:35"
+    ],
+    "heights": [
+      36
+    ],
+    "snapshot": {
+      "primary": "stone",
+      "ready": true,
+      "sources": {
+        "stone": {
+          "records": 60,
+          "status": "",
+          "counts": {
+            "": 60,
+            "Chờ xử lý": 9,
+            "Chờ cấp": 9,
+            "Đã cấp": 9,
+            "Thiếu nguyên liệu": 9,
+            "Đang sản xuất": 8,
+            "Hoàn thành": 8,
+            "Đã hủy": 8
+          },
+          "ready": true,
+          "table": {
+            "mode": "erp",
+            "records": 60,
+            "filtered": 60,
+            "selected": [],
+            "config": {
+              "columns": [
+                {
+                  "key": "code",
+                  "width": 175,
+                  "hidden": false,
+                  "pinned": true
+                },
+                {
+                  "key": "status",
+                  "width": 175,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "seat",
+                  "width": 90,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "wc",
+                  "width": 160,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "declaredOperation",
+                  "width": 210,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "line",
+                  "width": 130,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "workshop",
+                  "width": 130,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "site",
+                  "width": 110,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "mo",
+                  "width": 175,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "item",
+                  "width": 190,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "materialType",
+                  "width": 170,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "purity",
+                  "width": 130,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "materialColor",
+                  "width": 160,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "requiredOperation",
+                  "width": 210,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "codeCount",
+                  "width": 210,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "pieceCount",
+                  "width": 210,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "declarant",
+                  "width": 210,
+                  "hidden": false,
+                  "pinned": false
+                },
+                {
+                  "key": "declaredAt",
+                  "width": 180,
+                  "hidden": false,
+                  "pinned": false
+                }
+              ],
+              "filters": [],
+              "logic": "and",
+              "sorts": [],
+              "groups": [],
+              "rules": [],
+              "status": "",
+              "statusChip": "",
+              "tab": 0,
+              "date": "",
+              "aggregate": "tongSL",
+              "scope": "filtered",
+              "filterGroups": []
+            },
+            "selectedColumns": [],
+            "columnAnchor": null,
+            "viewId": "default",
+            "viewName": "Mặc định",
+            "virtualization": {
+              "rows": true,
+              "columns": false,
+              "renderedColumns": 18
+            },
+            "summary": {
+              "enabled": false,
+              "showSummary": false
+            },
+            "refresh": {
+              "state": "idle",
+              "lastUpdated": "2026-12-08T01:50:30.914Z",
+              "error": null
+            },
+            "page": 1,
+            "size": 50,
+            "hits": 0,
+            "search": {
+              "mode": "single",
+              "match": "contains",
+              "values": [],
+              "filterResults": true,
+              "canUndo": false,
+              "field": "all",
+              "sourceComplete": true,
+              "scope": "filtered-source",
+              "matchedValues": 0,
+              "hiddenValues": 0,
+              "unmatchedValues": 0,
+              "unverifiedValues": 0,
+              "matchedCells": 0,
+              "matchedRecords": 0,
+              "terms": []
+            },
+            "role": "admin",
+            "rendered": 36,
+            "focus": null,
+            "query": "",
+            "range": null,
+            "scroll": {
+              "top": 0,
+              "left": 0
+            }
+          }
+        },
+        "finding": {
+          "records": 60,
+          "status": "",
+          "counts": {
+            "": 60,
+            "Chờ xử lý": 9,
+            "Chờ cấp": 9,
+            "Đã cấp": 9,
+            "Thiếu nguyên liệu": 9,
+            "Đang sản xuất": 8,
+            "Hoàn thành": 8,
+            "Đã hủy": 8
+          },
+          "ready": false
+        }
+      }
+    }
+  }
+}

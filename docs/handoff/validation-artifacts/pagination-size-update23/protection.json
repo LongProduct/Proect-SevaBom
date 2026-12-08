@@ -1,0 +1,10 @@
+{
+  "changes": [
+    "src/grid.css"
+  ],
+  "checks": {
+    "only_grid_css_source_changed": true,
+    "renderer_and_callbacks_unchanged": true,
+    "footer_declaration_unchanged": true
+  }
+}

@@ -390,7 +390,8 @@ sizing uses the extra 8px of height without changing stored configuration.
 | Height / min-height | 40px, `box-sizing: border-box` (was 48px) |
 | Padding | `8px 0 0` (Update 14; 8px on all sides in Update 12). No horizontal padding |
 | Width | 100% of Table Content |
-| Pagination area, page buttons, Page Size | 24px high; button width 28px and Page Size width 100px unchanged |
+| Pagination area / buttons | 24px high; First / Previous / numbered / Next / Last buttons24×24px, nonshrinking; icons16px and gaps4px (Update23) |
+| Page Size | 24px outer control, hug content width, chevron16px; existing options and padding retained (Update23) |
 | Alignment | One line, vertically centered in the 32px content area: Record Count at the left table edge, Pagination at the right table edge |
 
 Typography, colors, borders, radius, gaps, Page Size options, Record / Range Count, row
@@ -535,3 +536,61 @@ Copy, Search, Filter and Export use the record value. [Verification](../reports/
 | No Search Results | "Không tìm thấy dữ liệu" with "Xóa tìm kiếm"; filters are kept |
 
 [Behavior and API](../components/SHARED_COMPONENTS.md#shared-table-search--update-21-2026-12-07), [verification](../reports/TABLE_SEARCH_UPDATE_21_20261207.md).
+
+## Shared Table Pagination — Update23, 2026-12-08
+
+All `.pagination button` controls (First, Previous, page numbers, Next, Last) use fixed
+24×24px border-box, min/max width and height24px, flex `0 0 24px`, with centered labels
+and16px icons. Navigation and pagination groups use4px gaps. Page Size is24px outer
+height, nonshrinking, intrinsic/hug width (no fixed100px), with16px chevron. Its native
+select retains22px inner height inside the existing1px borders and the current padding.
+
+Footer remains40px with `8px 0 0` padding. Radius, font, colors, hover/active/disabled/
+focus styling, page windows/ellipsis, option labels, page reset and all data behavior
+are unchanged. Narrow footers retain horizontal scrolling; controls do not compress.
+No per-page CSS or renderer override. [Fresh evidence](../reports/PAGINATION_SIZE_UPDATE_23_20261208.md).
+
+## App Launcher application item — Update24, 2026-12-08
+
+Only the existing Application Icon and Title are visible. Icon-to-Title gap8px;
+Title centered, up to2 lines with CSS ellipsis (full name remains in the DOM/tooltip).
+The caption contains no subtitle/description node and reserves no space for one.
+Items hug their icon/title/padding; the existing4-column grid aligns icon and Title
+starts consistently, with normal shared row sizing for mixed one/two-line titles.
+Existing fonts, icon artwork/slots, colors/radii, grid/group order, drawer header/search/
+footer, access rules, navigation, animation and state retention are unchanged.
+
+Description remains registry metadata for the unchanged name/description Search and
+full hover tooltip, alongside the existing implementation status. The App Launcher
+Header subtitle remains visible. No new UI/permission model or business action.
+[Verification](../reports/APP_LAUNCHER_UPDATE_24_20261208.md).
+
+## Toolbar icon mapping — Update25, 2026-12-08
+
+Shared Master Table Toolbar uses `SEVAGO_ICON.create` and Toolbar-specific registry
+aliases (`toolbarFilter`, `toolbarSort`, etc.). Existing generic aliases and Sidebar /
+Row Action / menu mappings remain unchanged. All icons are Material Symbols Rounded,
+16×16px, FILL0 / weight400 / grade0 / opticalSize20 / currentColor. The existing32px
+buttons, labels/tooltips/counts, Left/Right grouping, ordering, gaps/padding, states
+and callbacks are retained. No extra text label is added.
+
+| Function | Official Material Symbol |
+| --- | --- |
+| Bộ lọc | `filter_alt` |
+| Sắp xếp | `sort_by_alpha` |
+| Nhóm dữ liệu | `list_alt` |
+| Quản lý cột | `settings` |
+| Chế độ xem | `settings_applications` |
+| Tìm kiếm | `search` |
+| Làm mới dữ liệu | `refresh` |
+| Xuất dữ liệu | `download` |
+| Công cụ khác / Search settings | `more_horiz` |
+| Dropdown / search-value chip | `keyboard_arrow_down` |
+| Xóa tìm kiếm | `close` |
+
+The official local WOFF2 subset is74 glyphs (the prior70 plus4 missing glyphs), with
+Apache-2.0 and pinned provenance retained. Runtime needs no Google connection. Shared
+Toolbar consumers (Component and all configured business pages) use the same mapping;
+the isolated legacy debug bootstrap is not a Shared Toolbar consumer. Generic dropdown
+menus/row icons keep their earlier aliases through the existing generic icon callback.
+[Fresh verification](../reports/TOOLBAR_ICON_UPDATE_25_20261208.md).

@@ -1,0 +1,8 @@
+PASS Master Table Demo: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px
+PASS Bags: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px
+PASS Bag Weighing: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px
+PASS Print Rejections: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px
+PASS Returns: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px
+PASS Legacy grid: footer 40px, padding 8px 0 0, controls 24px, centred, full width, no gap at 1440 / 800 / 390px
+PASS Pagination, page size, record count and range count keep working; footer height never changes
+PASS Classic scrollbars at 390px: the footer still scrolls to Page Size without clipping the 24px controls

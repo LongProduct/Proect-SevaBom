@@ -524,3 +524,13 @@ Evidence: `tests/shared-loading-update19.cjs`; [report](../reports/TABLE_LOADING
 | Production multi-value search API | NOT AVAILABLE |
 
 Evidence: `tests/shared-search-update21.cjs`; [report](../reports/TABLE_SEARCH_UPDATE_21_20261207.md). Supersedes the highlight-only rules of SEARCH-MULTI.
+
+## Update23 — Shared Pagination dimensions, 2026-12-08
+
+- [x] First/Previous/page-number/Next/Last fixed24×24px, flex-shrink0, min/max24.
+- [x] Icons16px; button and group gaps4px; labels/icons centered both axes.
+- [x] Page Size outer24px, hug width, existing50/100/Show All options.
+- [x] Footer40px / padding8px 0 0, colors/radii/states and engine callbacks preserved.
+- [x] Responsive/overflow, disabled/empty/active, navigation/search/filter and offline handoffs.
+
+[Fresh results and limitations](../reports/PAGINATION_SIZE_UPDATE_23_20261208.md).

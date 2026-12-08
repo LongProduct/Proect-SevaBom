@@ -74,7 +74,18 @@
     "visibilityOff": "visibility_off",
     "checkCircle": "check_circle",
     "error": "error",
-    "tagLabel": "label"
+    "tagLabel": "label",
+    "toolbarFilter": "filter_alt",
+    "toolbarSort": "sort_by_alpha",
+    "toolbarGroup": "list_alt",
+    "toolbarColumns": "settings",
+    "toolbarViews": "settings_applications",
+    "toolbarSearch": "search",
+    "toolbarRefresh": "refresh",
+    "toolbarExport": "download",
+    "toolbarMore": "more_horiz",
+    "toolbarDropdown": "keyboard_arrow_down",
+    "toolbarClear": "close"
   },
   "sidebar": {
     "bags": "bag",

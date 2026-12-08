@@ -1,0 +1,4 @@
+{"suite": "shared-icons", "exit": 0, "passed": 12, "failures": []}
+{"suite": "shared-search-update21", "exit": 0, "passed": 14, "failures": []}
+{"suite": "shared-table-export-update16", "exit": 0, "passed": 9, "failures": []}
+{"suite": "shared-header-toolbar-update13", "exit": 0, "passed": 8, "failures": []}

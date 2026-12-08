@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-08T01:55:32.266Z",
+  "results": [
+    {
+      "name": "True manual pointer resize and selected columns persist",
+      "status": "PASS"
+    },
+    {
+      "name": "Header drag reorder updates config order",
+      "status": "PASS"
+    },
+    {
+      "name": "Shift header selection, keyboard range and full-value copy",
+      "status": "PASS"
+    },
+    {
+      "name": "Preview actual width / bounded height / source row 36px",
+      "status": "PASS"
+    },
+    {
+      "name": "Conditional rule manager real typed draft and apply",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved View namespace is documentation-only",
+      "status": "PASS"
+    },
+    {
+      "name": "Refresh error retains source and retry success",
+      "status": "PASS"
+    },
+    {
+      "name": "Virtualized stress uses real logical data and bounded DOM",
+      "status": "PASS"
+    },
+    {
+      "name": "Grouped Header mounts actual 24px adapter",
+      "status": "PASS"
+    },
+    {
+      "name": "Real XLSX export utility downloads only demo data",
+      "status": "PASS"
+    },
+    {
+      "name": "Barcode generated from raw code with real SVG",
+      "status": "PASS"
+    },
+    {
+      "name": "Real shell demo: Launcher search, sidebar collapse and memory-only storage",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript errors",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

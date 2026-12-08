@@ -2,14 +2,32 @@
   "family": "Material Symbols Rounded",
   "style": "Rounded",
   "license": "Apache-2.0",
-  "downloadedAt": "2026-12-03T07:59:09.694599+00:00",
-  "cssSource": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded%3Aopsz%2Cwght%2CFILL%2CGRAD%4020..24%2C100..700%2C0..1%2C-50..200&icon_names=account_tree%2Cadd%2Capps%2Cassignment_return%2Cattach_file%2Cbar_chart%2Cbarcode%2Ccalendar_today%2Ccall%2Ccheck%2Ccheck_circle%2Cchevron_left%2Cchevron_right%2Cclose%2Ccontent_copy%2Cdelete%2Cdescription%2Cdiamond%2Cdownload%2Cedit%2Cerror%2Cexpand_less%2Cexpand_more%2Cfactory%2Cfilter_alt%2Cfirst_page%2Cfullscreen%2Cfullscreen_exit%2Cgrid_view%2Chelp%2Cimage%2Cinfo%2Cinventory_2%2Ckeep%2Ckeyboard_double_arrow_left%2Clabel%2Clast_page%2Clink%2Clocation_on%2Clock%2Cmail%2Cmore_horiz%2Cnotifications%2Copen_in_new%2Cperson%2Cprecision_manufacturing%2Cprint%2Cprint_disabled%2Crefresh%2Crotate_right%2Csave%2Cscale%2Cschedule%2Csearch%2Csettings%2Cshopping_bag%2Csort%2Cstar%2Cswap_horiz%2Ctable_rows%2Ctag%2Ctitle%2Cupload%2Cview_column%2Cview_quilt%2Cvisibility%2Cvisibility_off%2Cwarning%2Czoom_in%2Czoom_out&display=block",
-  "fontSource": "https://fonts.gstatic.com/l/font?kit=sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190FjzaqkNCeEVJ4mebX2zMbW66NAXElqylpJ5iBehz2u99FsIlVnSjLmwUWNsPYuYPwGQOs6XO4aROBCehyY_C0d4MAVCYFYOUSMOlezlDQ4LLUAASjftHz6-mPznmdRg_S3yCkUdic9t2cfHVV3yFNwg-9X-&skey=70ddea8fe54d532e&v=v390",
+  "downloadedAt": "2026-12-08T02:04:15.116092+00:00",
+  "cssSource": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded%3Aopsz%2Cwght%2CFILL%2CGRAD%4020..24%2C100..700%2C0..1%2C-50..200&icon_names=account_tree%2Cadd%2Capps%2Cassignment_return%2Cattach_file%2Cbar_chart%2Cbarcode%2Ccalendar_today%2Ccall%2Ccheck%2Ccheck_circle%2Cchevron_left%2Cchevron_right%2Cclose%2Ccontent_copy%2Cdelete%2Cdescription%2Cdiamond%2Cdownload%2Cedit%2Cerror%2Cexpand_less%2Cexpand_more%2Cfactory%2Cfilter_alt%2Cfirst_page%2Cfullscreen%2Cfullscreen_exit%2Cgrid_view%2Chelp%2Cimage%2Cinfo%2Cinventory_2%2Ckeep%2Ckeyboard_arrow_down%2Ckeyboard_double_arrow_left%2Clabel%2Clast_page%2Clink%2Clist_alt%2Clocation_on%2Clock%2Cmail%2Cmore_horiz%2Cnotifications%2Copen_in_new%2Cperson%2Cprecision_manufacturing%2Cprint%2Cprint_disabled%2Crefresh%2Crotate_right%2Csave%2Cscale%2Cschedule%2Csearch%2Csettings%2Csettings_applications%2Cshopping_bag%2Csort%2Csort_by_alpha%2Cstar%2Cswap_horiz%2Ctable_rows%2Ctag%2Ctitle%2Cupload%2Cview_column%2Cview_quilt%2Cvisibility%2Cvisibility_off%2Cwarning%2Czoom_in%2Czoom_out&display=block",
+  "fontSource": "https://fonts.gstatic.com/l/font?kit=sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190FjzaqkNCeEVJ4mebX2zMbW66NAXElqylpJ5iBehz2u99FsIlVnOjLmwUWNMPYqYPwGQOm6-OFYxHozq5TCCvNR7M1U591455ynovAkkMgxCu9NjQ2d6z3sdBf-BmufF5Y6jllsnRpM3qlqinh71vXcZx9zEmV8gbg&skey=70ddea8fe54d532e&v=v390",
   "upstreamCommit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
   "codepointsSource": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.codepoints",
   "licenseSource": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/LICENSE",
-  "sha256": "b93c6263dc2eb4571e27ee3aefe58bcc774c8440f17b53d48cf0025967441170",
-  "bytes": 88752,
+  "sha256": "2fb004bd5193cd449c11ac06098e63dc12e5bb83b97283bc2e15a0d4e60d5202",
+  "bytes": 93444,
+  "requestedAxes": {
+    "FILL": [
+      0,
+      1
+    ],
+    "wght": [
+      100,
+      700
+    ],
+    "GRAD": [
+      -50,
+      200
+    ],
+    "opsz": [
+      20,
+      24
+    ]
+  },
   "axes": {
     "FILL": [
       0,
@@ -63,10 +81,12 @@
     "info": "e88e",
     "inventory_2": "e1a1",
     "keep": "f027",
+    "keyboard_arrow_down": "e313",
     "keyboard_double_arrow_left": "eac3",
     "label": "e893",
     "last_page": "e5dd",
     "link": "e250",
+    "list_alt": "e0ee",
     "location_on": "f1db",
     "lock": "e899",
     "mail": "e159",
@@ -84,8 +104,10 @@
     "schedule": "efd6",
     "search": "ef7a",
     "settings": "e8b8",
+    "settings_applications": "e8b9",
     "shopping_bag": "f1cc",
     "sort": "e164",
+    "sort_by_alpha": "e053",
     "star": "f09a",
     "swap_horiz": "e8d4",
     "table_rows": "f101",
@@ -99,23 +121,5 @@
     "warning": "f083",
     "zoom_in": "e8ff",
     "zoom_out": "e900"
-  },
-  "requestedAxes": {
-    "FILL": [
-      0,
-      1
-    ],
-    "wght": [
-      100,
-      700
-    ],
-    "GRAD": [
-      -50,
-      200
-    ],
-    "opsz": [
-      20,
-      24
-    ]
   }
 }

@@ -1,0 +1,15 @@
+PASS Search UI: 320 × 32px, 13px text, 16px icons, 8px padding, radius 6px; container focus; no layout shift
+PASS Danh sách bag: paste 5 → 5, +5 → 10, duplicates → 10, delete one → 9, delete selected, undo, unknown, clear all
+PASS Popover: select all / none, delete one from the list down to one exact value, replace, paste while open, long list scrolls inside
+PASS Input in list mode: single paste and Enter append, Backspace opens the list; one pasted value + another becomes a list; phrases and edits stay native
+PASS Exact OR keeps leading zeros; a prefix or a longer code never matches; Excel trailing newline, tabs, quotes, duplicates
+PASS More menu: contains, exact, multiple values, scope; options keep the search
+PASS Configured Search Fields: listed as scope, searched when hidden, other columns ignored
+PASS AND with Column / Advanced Filter; a filtered value is not "không khớp"; clear keeps filters, sort, group, columns and view
+PASS All pages are searched; first page after every change; record count, pagination and Export follow
+PASS No Search Results State: only for the search, and its button keeps the filters
+PASS Paste never changes records; copied table cells can be pasted into Search
+PASS Demo scenario buttons; scenario change resets the search; narrow widths keep one 32px row
+PASS Same component on Bag Weighing, Print Rejections and Returns
+PASS No JavaScript errors
+14 PASS / 0 FAIL

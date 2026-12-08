@@ -1,0 +1,52 @@
+[
+  {
+    "state": "default",
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgb(255, 255, 255)",
+    "border": "1px solid rgb(228, 230, 230)",
+    "borderRadius": "6px",
+    "outline": "rgb(0, 0, 0) none 3px",
+    "opacity": "1"
+  },
+  {
+    "state": "hover",
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgb(255, 255, 255)",
+    "border": "1px solid rgb(228, 230, 230)",
+    "borderRadius": "6px",
+    "outline": "rgb(0, 0, 0) none 3px",
+    "opacity": "1"
+  },
+  {
+    "state": "active",
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(255, 255, 255)",
+    "background": "rgb(7, 85, 75)",
+    "border": "1px solid rgb(7, 85, 75)",
+    "borderRadius": "6px",
+    "outline": "rgb(255, 255, 255) none 3px",
+    "opacity": "1"
+  },
+  {
+    "state": "disabled",
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgb(255, 255, 255)",
+    "border": "1px solid rgb(228, 230, 230)",
+    "borderRadius": "6px",
+    "outline": "rgb(0, 0, 0) none 3px",
+    "opacity": "0.45"
+  },
+  {
+    "state": "focus",
+    "font": "12px / 20px Inter, Arial, sans-serif",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgb(255, 255, 255)",
+    "border": "1px solid rgb(228, 230, 230)",
+    "borderRadius": "6px",
+    "outline": "rgb(60, 149, 137) solid 2px",
+    "opacity": "1"
+  }
+]

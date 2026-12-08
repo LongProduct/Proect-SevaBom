@@ -1,0 +1,32 @@
+[
+  {
+    "suite": "shared-footer-update12",
+    "exit": 0,
+    "passed": 8,
+    "failures": []
+  },
+  {
+    "suite": "master-table-playground",
+    "exit": 0,
+    "passed": 9,
+    "failures": []
+  },
+  {
+    "suite": "bag-nested-tabs",
+    "exit": 0,
+    "passed": 10,
+    "failures": []
+  },
+  {
+    "suite": "summary-row",
+    "exit": 0,
+    "passed": 12,
+    "failures": []
+  },
+  {
+    "suite": "shared-search-update21",
+    "exit": 0,
+    "passed": 14,
+    "failures": []
+  }
+]

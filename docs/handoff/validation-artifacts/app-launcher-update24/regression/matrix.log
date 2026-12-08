@@ -1,0 +1,3 @@
+{"suite": "launcher-drawer", "exit": 0, "passed": 6, "failures": []}
+{"suite": "launcher-component", "exit": 0, "passed": 9, "failures": []}
+{"suite": "shared-icons", "exit": 0, "passed": 12, "failures": []}

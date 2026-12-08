@@ -1,0 +1,12 @@
+PASS True manual pointer resize and selected columns persist
+PASS Header drag reorder updates config order
+PASS Shift header selection, keyboard range and full-value copy
+PASS Preview actual width / bounded height / source row 36px
+PASS Conditional rule manager real typed draft and apply
+PASS Saved View namespace is documentation-only
+PASS Refresh error retains source and retry success
+PASS Virtualized stress uses real logical data and bounded DOM
+PASS Grouped Header mounts actual 24px adapter
+PASS Real XLSX export utility downloads only demo data
+PASS Barcode generated from raw code with real SVG
+PASS Real shell demo: Launcher search, sidebar collapse and memory-only storage

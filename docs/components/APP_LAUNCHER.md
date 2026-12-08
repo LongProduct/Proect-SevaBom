@@ -1,6 +1,6 @@
 # App Launcher and Application Icons
 
-Updated: 2026-12-01. Scope: GLOBAL_SHARED + Component MODULE_ONLY.
+Updated: 2026-12-08 (Update24). Scope: GLOBAL_SHARED — App Launcher.
 Reference: [Menu list](https://www.figma.com/design/kVKzO1iNWcx05ilnUSRKJU/Seva-Design-System--Company-?node-id=30175-32309).
 
 ## Ownership
@@ -21,7 +21,12 @@ backdrop, focus/inertness, slide animations and Escape/outside close behavior re
 Header/footer stay fixed; only the body scrolls. Header padding 16px, body padding
 12px 16px 16px, group gap 16px, title-to-grid gap 12px. Four equal grid columns with
 12px gap; tiles use 16px 10px padding and an 8px icon-to-caption gap. Header/footer
-are white; body uses the Figma canvas background. Long existing app names wrap.
+are white; body uses the Figma canvas background. Application tiles show only the
+existing icon and Title, centered, with8px gap. Titles wrap to at most2 lines with
+ellipsis; tile/row heights hug the remaining content without a reserved description row.
+Descriptions remain unchanged in registry data and appear in the full native tooltip,
+together with the name and existing implementation status. The launcher Header subtitle
+is a separate element and stays unchanged.
 Search remains accent-insensitive and matches name/description; empty results use
 the existing status message. Footer count derives from registry size.
 

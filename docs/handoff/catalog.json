@@ -178,8 +178,8 @@
       "kind": "component",
       "measure": "launcherTile",
       "source": "src/shell.css",
-      "rule": "60px art; gap 8px; long labels wrap",
-      "anatomy": "Artwork → name → description → active state"
+      "rule": "60px existing art; gap8px; centered Title max2 lines/ellipsis; compact intrinsic height; Description only in Search/tooltip",
+      "anatomy": "Artwork → name → active state; Description retained in registry/tooltip"
     },
     {
       "id": "CMP-toolbar",
@@ -188,8 +188,8 @@
       "kind": "component",
       "measure": "toolbar",
       "source": "src/grid.css",
-      "rule": "32px; margin 0 0 8px; Table Content padding 8px; gap 8px; icons 16px; dividers 24px; fixed 320px search; Right Group căn sát mép phải Table",
-      "anatomy": "Left Group: Filter → Sort → Group → Divider → Search · flexible space · Right Group: Columns → Saved Views → Divider → Refresh → Export → More"
+      "rule": "32px; margin 0 0 8px; Table Content padding 8px; gap 8px; Material Symbols Rounded16px FILL0/wght400/GRAD0/opsz20/currentColor; dividers24px; fixed320px search; Right Group căn sát mép phải Table",
+      "anatomy": "Left Group: Filter → Sort → Group → Divider → Search · flexible space · Right Group: Columns → Saved Views → Divider → Refresh → Export → More; icons: filter_alt / sort_by_alpha / list_alt / settings / settings_applications / search / refresh / download / more_horiz; dropdown keyboard_arrow_down / clear close"
     },
     {
       "id": "CMP-footer",
@@ -438,7 +438,7 @@
       "kind": "component",
       "measure": "pagination",
       "source": "src/grid.js",
-      "rule": "Control height 24px; 50/100/Show All; query thay đổi quay về page 1",
+      "rule": "24×24px fixed/nonshrinking buttons; centered labels/icons16px; gap4px; Footer40px padding8px 0 0; 50/100/Show All; query returns page1",
       "anatomy": "First/Previous → pages → Next/Last → page size"
     },
     {
@@ -448,7 +448,7 @@
       "kind": "component",
       "measure": "pageSize",
       "source": "src/grid.js",
-      "rule": "50 default; 100; all; virtualization giữ 36px",
+      "rule": "24px outer height, hug content width, chevron16px; 50 default /100/all; virtualization keeps36px rows",
       "anatomy": "Select → current value → option list"
     },
     {
@@ -2024,8 +2024,8 @@
       "lines": 3
     },
     "CHANGELOG.md": {
-      "hash": "aa3c28579be7870150a58c228961ec6800a9eeb87b6bf817764fd470e05c74c0",
-      "lines": 134
+      "hash": "d97a0ee464f0c4cc1c232af6cd49fd94ece149c8a57603a46409ae28d2629011",
+      "lines": 148
     },
     "asset-manifest.js": {
       "hash": "5a144d76c7a7fd6a0e1ea0a169c75b7e7188702b88d6cb8fd6227b513010ee52",
@@ -2052,7 +2052,7 @@
       "lines": 8
     },
     "tests/shared-sidebar-v31-size.cjs": {
-      "hash": "5953c92cc34599075f79f0c0cef619661fd84e89500c52d638b182e569432a75",
+      "hash": "a5e3eb4c5e09a0e2e1c3fa781295b3e3a594bf5c0f502d11bec1f103ffb57ce9",
       "lines": 25
     },
     "tests/grid-smoke.cjs": {
@@ -2096,8 +2096,12 @@
       "lines": 23
     },
     "tests/shared-icons.cjs": {
-      "hash": "94f135359b16f71c955979867d059460892fe07dbb88c20edfeeb729e29f900e",
+      "hash": "8ce95b3ebe2da9fd6a8c4fce0a22fa22cef437f2d3fa9972e76c4fb49edd7f08",
       "lines": 47
+    },
+    "tests/shared-toolbar-icons-update25.cjs": {
+      "hash": "dc23596d594b35fc429b7c1bf7db0ea1cb49da4df8944312780350d2df62c10e",
+      "lines": 17
     },
     "tests/shared-tag-ellipsis-update18.cjs": {
       "hash": "e25f13a8f57753141305d31e94c72f16ab6d62a72e58d1c5b5eb8de60eaf86f3",
@@ -2138,6 +2142,10 @@
     "tests/bag-weighing.cjs": {
       "hash": "2ec92d4b4e0f5dd97479bc5d399ae81b2b3ef778d61d59b7c2ac376b126bb890",
       "lines": 10
+    },
+    "tests/shared-app-launcher-update24.cjs": {
+      "hash": "e568a1da2f84ba160cb8ad905f1c966b75a9b675cbb527d27858bdc7c34573b6",
+      "lines": 17
     },
     "tests/shared-toolbar-v06.cjs": {
       "hash": "84ed9198199fa4ef56d0ee0772dd92eeb3f51919542d530f94a133ac3deb51e1",
@@ -2279,12 +2287,16 @@
       "hash": "3c34bd2783dde9943712907aab66f274da6ce2f82af09bd33bf36b56d10f3e96",
       "lines": 114
     },
+    "tests/shared-sidebar-update22.cjs": {
+      "hash": "8b8bf2b68d96da5f150672a6a9fe51e744e549d9b5c6b584359ee4b93588288f",
+      "lines": 16
+    },
     "tests/factory-supervisor-anchor-data.ts": {
       "hash": "ca537e4ed84aaf7cab5bfd24b42b2e54176d0220464a439a498f24fa1dccde5b",
       "lines": 75
     },
     "tests/launcher-component.cjs": {
-      "hash": "57d1ce11e69271469bb3ead1cfd7e01f9b7af973f56f652a4ee8ccb0406ff8cd",
+      "hash": "d6f4e049c2bc800393b9091394005e57440bbe53dd6b7359a5c37f1da46fff6a",
       "lines": 19
     },
     "tests/barcode-preview.cjs": {
@@ -2319,6 +2331,10 @@
       "hash": "5820fbf7fd57aa27dae7decd010461e151c575bb7e43da5ecffbde9282490f82",
       "lines": 16
     },
+    "tests/shared-pagination-update23.cjs": {
+      "hash": "6d65f9c6c4b0029e87c3dee06ed8a33148c1433ecf2e6361e941a533701236f6",
+      "lines": 15
+    },
     "tests/shared-row-actions-update15.cjs": {
       "hash": "2134faa6eec5e0123d8a5bb359b5a79d494c15e07537cfdf34356ba9194996fe",
       "lines": 71
@@ -2340,20 +2356,20 @@
       "lines": 275
     },
     "docs/master-table/MASTER_TABLE_CHECKLIST.md": {
-      "hash": "1afd99d82bfd4fea49f1181d20a96de830faadaf4d621a32f4d461b569541526",
-      "lines": 526
+      "hash": "4eb7ec2b2e5c0172f1e20ac4820eea5e3378bfd895f6c4c111ea0e4ec3523019",
+      "lines": 536
     },
     "docs/components/ICON_SYSTEM.md": {
-      "hash": "abcfd7e80c11978d0e533c0265e8a9e50357099a64b139b81b3c4bd55982c223",
-      "lines": 92
+      "hash": "a5022c927333bc7657dcb88a129c52168db3930984fc145f003d32b8e9d7753f",
+      "lines": 122
     },
     "docs/components/SHARED_COMPONENTS.md": {
-      "hash": "1c93c076f4bc4ff7d8e912f280b0cbbae03239b3346772f7d9884ac6101795f8",
-      "lines": 1058
+      "hash": "562b56d1e8a7903b9f714f90dd8960b07b9802bc0a485d7df1a5b52834aa106d",
+      "lines": 1097
     },
     "docs/components/APP_LAUNCHER.md": {
-      "hash": "86d1b803900ff698698864cf02a36dac46521205aee5e8888d3f950ac7c04ee5",
-      "lines": 52
+      "hash": "0a012364474dc6998971c1fb91b644c5b2c0310ca02f3569281a8f61170e3743",
+      "lines": 57
     },
     "docs/templates/PAGE_REDESIGN_TEMPLATE.md": {
       "hash": "b5af9501f039bdc159e7f15cab9f996682c1476a758b160dbf8dd9766c29575c",
@@ -2435,6 +2451,10 @@
       "hash": "57411b15e1a679bb16dffe1e5b01f8fd06a5dcfd5b736b2f596264388bd65ed6",
       "lines": 69
     },
+    "docs/reports/APP_LAUNCHER_UPDATE_24_20261208.md": {
+      "hash": "2861b2acffd2ba1d596d3ff11acc2e4c91e5090b2bc91f979410eada48022c89",
+      "lines": 77
+    },
     "docs/reports/COLUMN_FILTER_UPDATE_17_20261207.md": {
       "hash": "af365ff465b5b8bb3105cee9688d251d2ee019fb9b345d50dde9822cb4acef82",
       "lines": 50
@@ -2483,6 +2503,10 @@
       "hash": "662e7f02a088b98b0eab373c0dc7860367bd830f37a2d863178cafdc3e5bcfa1",
       "lines": 91
     },
+    "docs/reports/PAGINATION_SIZE_UPDATE_23_20261208.md": {
+      "hash": "aac38f3eaa07c3726d80f31d1ddcd11f13767ab3caa7889dd03501031ddd39fd",
+      "lines": 73
+    },
     "docs/reports/FACTORY_WORKSTATION_FUNCTIONAL_REPORT.md": {
       "hash": "5fa5d47e48d2d14eadc532639f04c5f69e857f357ddcd2021f765ecd96f5b7b6",
       "lines": 91
@@ -2527,6 +2551,10 @@
       "hash": "c78ddfe818487405d72fa9e1bfe5292921064bdd49f1318da048f2a7ca4e3263",
       "lines": 90
     },
+    "docs/reports/SIDEBAR_NAVIGATION_UPDATE_22_20261207.md": {
+      "hash": "b5dc664091f8ed9e659a5e2ce289d83f311d2f465ed2551e84a58437506254cd",
+      "lines": 66
+    },
     "docs/reports/TABLE_SEARCH_UPDATE_21_20261207.md": {
       "hash": "3b4c841a474e8bfabca0e199a60ac065b987191d699725a32f6af94170d2f562",
       "lines": 43
@@ -2544,8 +2572,8 @@
       "lines": 108
     },
     "docs/standards/UI_SPECIFICATIONS.md": {
-      "hash": "4155bc3b8df9316472c4f146ae5b5cc2fa5719649931fcc4889936ec6f96da0d",
-      "lines": 537
+      "hash": "ce89bab9391aef3136a545240fb67eb7b06b3ac3382db7a6409e5cc1a0b0ff38",
+      "lines": 596
     },
     "docs/standards/DEVELOPMENT_CONTRACT.md": {
       "hash": "a64efc59898201d69bdf5b0c2b9b08e11f9df2e3b40548714530dbc048b7988e",
@@ -2556,8 +2584,8 @@
       "lines": 124
     },
     "docs/standards/MASTER_LAYOUT.md": {
-      "hash": "4b69d9be7bc0c8d01f172c48f88300a85278deef4d4cea6047416408b96cacd1",
-      "lines": 414
+      "hash": "d24550eace6f04eb752fe912d2bc36722a2daa809cf0c2f57fc562bb6d19e676",
+      "lines": 415
     },
     "scripts/update-material-symbols.py": {
       "hash": "df9fa594c36b4e96b8b8db3e9e8d303b3da464ad571ed44bbfa89714a7b78cdf",
@@ -2604,23 +2632,23 @@
       "lines": 24
     },
     "assets/fonts/material-symbols-rounded/README.md": {
-      "hash": "1bae03a512767758af67986bf7d5b8cebfbcba47d8ae3776624802157c3e41d8",
-      "lines": 25
+      "hash": "c025b4cd7578e6ff0bbcfbe5ef99a29258c5d7d56233bda10ccc14680f099dbb",
+      "lines": 29
     },
     "src/shell.js": {
-      "hash": "d7a17e2a4626d4ac921124872e7ca364e411b54b50891fc66f057704bc80990d",
+      "hash": "0b6f713de45c875776d54f5655fdd4074a94c53b14335f50eca3631d455a279a",
       "lines": 135
     },
     "src/shared-data-page.js": {
-      "hash": "221733de45404fc7d4f9b3c4d7b79486c9d15bcb627ea51699192261920c6e21",
-      "lines": 187
+      "hash": "49e6e86e4f86db96ed34a4906ec1da6ac8305c2308572315284ac2c78fc72bca",
+      "lines": 188
     },
     "src/shared-data-page.css": {
       "hash": "88bbccadc9b43cc1675fe673d76f319d132861640905ff31ea9efce4fcf83aaa",
       "lines": 43
     },
     "src/grid.css": {
-      "hash": "1d8706c58a0e8b7d4e860eb1de9cfd2d479f54c42039bcb0af82cbc344f7914b",
+      "hash": "b33bf36754f5e35ffc36cf402d661a576ff2eefdc32d0947bc5d7ca35712470e",
       "lines": 265
     },
     "src/shared-person.js": {
@@ -2644,7 +2672,7 @@
       "lines": 8
     },
     "src/shell.css": {
-      "hash": "5c1442fef15b10ffa92c7fb20b4eedce787a51aa86a8a5e9ebf9592174fc6436",
+      "hash": "ca2df54cf7d1d312653555934448432e0d697aaa87bc080fed32ef87895f332e",
       "lines": 93
     },
     "src/shared-modal-portal.js": {

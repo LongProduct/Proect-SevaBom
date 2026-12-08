@@ -1,0 +1,87 @@
+[
+  {
+    "query": "Chấm công",
+    "ids": [
+      "attendance"
+    ]
+  },
+  {
+    "query": "cham cong",
+    "ids": [
+      "attendance"
+    ]
+  },
+  {
+    "query": "Tiền lương",
+    "ids": [
+      "payroll"
+    ]
+  },
+  {
+    "query": "tien luong",
+    "ids": [
+      "payroll"
+    ]
+  },
+  {
+    "query": "Cuộc họp",
+    "ids": [
+      "booking"
+    ]
+  },
+  {
+    "query": "cuoc hop",
+    "ids": [
+      "booking"
+    ]
+  },
+  {
+    "query": "nhan su",
+    "ids": [
+      "recruitment",
+      "people"
+    ]
+  },
+  {
+    "query": "quan ly component",
+    "ids": [
+      "component"
+    ]
+  },
+  {
+    "query": "NO-SUCH-APPLICATION",
+    "ids": []
+  },
+  {
+    "query": "",
+    "ids": [
+      "recruitment",
+      "people",
+      "attendance",
+      "payroll",
+      "project",
+      "request",
+      "workflow",
+      "process",
+      "message",
+      "training",
+      "form",
+      "inside",
+      "booking",
+      "manufacturing",
+      "planning",
+      "quality",
+      "bom",
+      "manufacturing-execution",
+      "purchase",
+      "warehouse",
+      "sales",
+      "logistics",
+      "finance",
+      "accounting",
+      "data",
+      "system",
+      "component"
+    ]
+  }
+]
