@@ -1,0 +1,22 @@
+[
+  {
+    "name": "shared-column-filter-update17",
+    "exit": 0
+  },
+  {
+    "name": "shared-column-structure-update28",
+    "exit": 0
+  },
+  {
+    "name": "column-selection",
+    "exit": 0
+  },
+  {
+    "name": "grid-adapter",
+    "exit": 0
+  },
+  {
+    "name": "adaptive-width",
+    "exit": 0
+  }
+]

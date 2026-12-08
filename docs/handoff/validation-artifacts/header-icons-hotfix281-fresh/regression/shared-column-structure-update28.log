@@ -1,0 +1,21 @@
+PASS HOTFIX27.1:default Master Table Demo is Flat/36px;Cell Type categories never become Header groups
+PASS Real business schema groups are preserved on Bags;all other Shared Table pages use matching structures
+PASS Schema categories with columnGroups:false stay Flat,including hidden columns at their original positions
+PASS Create Group uses shared Column Structure;real semantic23+36=59 Header,colspan and rowspan2;no table rebuild
+PASS Rename changes one shared group label/ID;Table Header and panel update together
+PASS Add hidden column preserves hidden state and structure;only visible children contribute colspan/width
+PASS Move column to another group preserves all other relative order and leaves no fragmented former group
+PASS Remove child and Ungroup preserve every column/visibility/data;remaining groups remain valid
+PASS Group collapse affects only panel;group visibility/partial state updates Header59↔36 without losing group members
+PASS Width resize/auto-fit and partial pin use live visible child tracks with no sticky overlap or lost Group State
+PASS Native whole-group and child drag update both structure and order;Column State has no UI-only groups
+PASS Column Context Menu opens the same group editor;no separate state/renderer
+PASS Query/filter/sort/row-grouping/selection/focus remain independent while group names/membership change
+PASS Saved Views persist group names/members/order/visibility/pin/width across apply and new instance;Reset restores schema defaults
+PASS Required schema group and locked columns survive rename/ungroup/transfer attempts and Saved View reconciliation
+PASS Schema default groups reset after explicit Ungroup;legacy Views without structure restore genuine schema groups
+PASS Legacy fragmented order reconciles into one shared structure;hidden members keep membership and panel order matches Table
+PASS Virtual56-column/1200-row table retains59px sticky Header,23/36 tracks,real rowspan and aligned windowed cells
+PASS Responsive group editor and menus remain within390/768/1024/1440 viewport;ESC/outside clean up without backdrop
+PASS No data/schema mutation,no extra Table Engine,uncaught JS errors or external business API calls
+PASS Real390px app:280px portal keeps labels/Footer usable,creates groups and closes across module navigation;resize promotes the same panel

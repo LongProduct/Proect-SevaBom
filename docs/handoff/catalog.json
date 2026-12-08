@@ -2217,7 +2217,7 @@
       "lines": 20
     },
     "tests/shared-page-header-actions-update29.cjs": {
-      "hash": "ddcd3a09265c6e711ae8a9611e3ee32e22f1dd4cd363a5d89c0961275872fdbb",
+      "hash": "63861d6a637bb57e55b8357f3bb6d71371d090356f8ae960bb1d7afa01071a21",
       "lines": 24
     },
     "tests/build_report.py": {
@@ -2515,6 +2515,10 @@
     "docs/reports/APP_LAUNCHER_UPDATE_24_20261208.md": {
       "hash": "2861b2acffd2ba1d596d3ff11acc2e4c91e5090b2bc91f979410eada48022c89",
       "lines": 77
+    },
+    "docs/reports/COLUMN_HEADER_ICON_HOTFIX28_1_20261208.md": {
+      "hash": "5a86584b42c60412cbbdb09817b94b0608d69c07dc9224f2a8fbfb1c0a84be92",
+      "lines": 45
     },
     "docs/reports/COLUMN_FILTER_UPDATE_17_20261207.md": {
       "hash": "af365ff465b5b8bb3105cee9688d251d2ee019fb9b345d50dde9822cb4acef82",

@@ -12,6 +12,7 @@ Print / Save PDF prints the selected section; use browser print settings for pap
 
 Label, Pin, Filter, Sort and Dropdown share one centered row in 36px and 59px headers.
 [Evidence](validation-artifacts/header-icons-hotfix281/).
+[Fresh71-check verification](../reports/COLUMN_HEADER_ICON_HOTFIX28_1_20261208.md).
 
 ## HOTFIX27.1 / UPDATE28 — Shared Column Structure
 

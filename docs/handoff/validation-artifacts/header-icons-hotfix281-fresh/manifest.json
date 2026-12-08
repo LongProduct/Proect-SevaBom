@@ -1,0 +1,86 @@
+{
+  "build.log": {
+    "bytes": 42,
+    "sha256": "3041d6e67f68c4b2e5963f9b8408a37c39d903fe0efbbed3a8aaf9ea923db434"
+  },
+  "handoff-build.log": {
+    "bytes": 216,
+    "sha256": "8be2599c507a659782fcc5342a2e78096d09d8e14df6b1bd500443adfa9d3eda"
+  },
+  "header/bags.png": {
+    "bytes": 258990,
+    "sha256": "cb99bc73e6cd4526970e451bb0fca2a7d42a444555dcff822c309feea5832c34"
+  },
+  "header/multi-level-all-icons.png": {
+    "bytes": 102679,
+    "sha256": "1dbfa23a0e17017ec9ab4912da1a6f019a3450ab508f8aa320d6bf8c642c3ded"
+  },
+  "header/single-level-all-icons.png": {
+    "bytes": 103121,
+    "sha256": "dcc7b60321fabea4740f01a0d382f1d3e9fa73987d7767998fbc174f79ab368b"
+  },
+  "header/virtual-all-icons.png": {
+    "bytes": 100523,
+    "sha256": "e80b011a32ac7e6de7ddbe26830a413bff8ddb9875e41dc2f4b518187b271d67"
+  },
+  "header-results.json": {
+    "bytes": 1033,
+    "sha256": "cd795b7d52246267dcc70f157b6f28dc8f613efec4332c7ca63a016c0aa5db6d"
+  },
+  "header.log": {
+    "bytes": 623,
+    "sha256": "e3ecded54d1ed5423815715c555ec3aed426ce51ad9c0dea347875f7ff9b0b1d"
+  },
+  "offline/master.png": {
+    "bytes": 219793,
+    "sha256": "4472a3a2562ec0b4faee31bede0e16dc121cb861b139009c09ce58e22504a9fc"
+  },
+  "offline/results.json": {
+    "bytes": 2430,
+    "sha256": "8116220c48bd068b6b154c3a31ef39579877d350dc909ec023aaee61cc213b4d"
+  },
+  "offline/visual.png": {
+    "bytes": 219082,
+    "sha256": "eba962d77394c7a36afa2b22c68d54499b41db1c936bad282c572a8f51b833f8"
+  },
+  "offline-check.cjs": {
+    "bytes": 2819,
+    "sha256": "0aa92d52a465f87b8ff11818dd8698e0dd8a20b83ab64e70bd54d423117f4af3"
+  },
+  "offline.log": {
+    "bytes": 156,
+    "sha256": "782409edf157378c0c1a9f29ca96d5074da075521cd005540ad7501ee782cf9f"
+  },
+  "protection.json": {
+    "bytes": 157,
+    "sha256": "5afb3230e37e879bd6b00eace530c732c9cb07d23c5aea7ead333023d12b375b"
+  },
+  "regression/adaptive-width.log": {
+    "bytes": 737,
+    "sha256": "c4b68b77a598a3c9459c6d7a89ef599ad345e5bb3b4e522d88cb088cbfb36416"
+  },
+  "regression/column-selection.log": {
+    "bytes": 1300,
+    "sha256": "2a08090db5925f7b14660c9adb5fec7b93369779e768f6feed0de38bd98d9add"
+  },
+  "regression/grid-adapter.log": {
+    "bytes": 376,
+    "sha256": "6ac651e4b008ad4e2ba6423b95501e4439bdf10fb93e72994bb8c22ad6479f83"
+  },
+  "regression/matrix.json": {
+    "bytes": 300,
+    "sha256": "368f193fbf8cddff18910f8c3dc41b6aad9cf4ac5e308f582e64aa4ef7295bc0"
+  },
+  "regression/shared-column-filter-update17.log": {
+    "bytes": 1306,
+    "sha256": "1ee058a5cc7b3d1f8cb33aa29a3a03c45d1daa23a5ef6135e70bc40b7fbda88b"
+  },
+  "regression/shared-column-structure-update28.log": {
+    "bytes": 2331,
+    "sha256": "b979cfa43e6e27ec13a6c5c452a118910ef1b83aebf394daa813893e8cf78459"
+  },
+  "verification-summary.json": {
+    "bytes": 90,
+    "sha256": "804245d8e2d434cedbdfdf5c67465ce0ca7ce61fc3533552069f79516588203f"
+  }
+}

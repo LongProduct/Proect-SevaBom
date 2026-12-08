@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T04:51:26.165Z",
+  "at": "2026-12-08T08:14:16.263Z",
   "results": [
     {
       "name": "No icon by default, on hover, on a selected column or while the filter is open; only an applied filter shows one Primary icon; no layout shift",

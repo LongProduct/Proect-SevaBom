@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-08T08:15:06.133Z",
+  "results": [
+    {
+      "name": "Visual Handoff offline:59px rowspan,centered Pin/Filter/Sort/Dropdown4px",
+      "status": "PASS",
+      "measure": {
+        "th": {
+          "height": 59,
+          "center": 77.5,
+          "left": 54,
+          "right": 243.0625
+        },
+        "title": {
+          "height": 18,
+          "center": 77,
+          "left": 63,
+          "right": 158.328125
+        },
+        "row": {
+          "height": 24,
+          "center": 77,
+          "left": 162.328125,
+          "right": 233.0625
+        },
+        "icons": [
+          {
+            "height": 12,
+            "center": 77,
+            "left": 162.328125,
+            "right": 174.328125
+          },
+          {
+            "height": 14,
+            "center": 77,
+            "left": 178.328125,
+            "right": 192.328125
+          },
+          {
+            "height": 18,
+            "center": 77,
+            "left": 196.328125,
+            "right": 209.0625
+          },
+          {
+            "height": 24,
+            "center": 77,
+            "left": 213.0625,
+            "right": 233.0625
+          }
+        ],
+        "gap": "4px",
+        "wrap": "nowrap",
+        "span": 2
+      }
+    },
+    {
+      "name": "Master Handoff offline:59px rowspan,centered Pin/Filter/Sort/Dropdown4px",
+      "status": "PASS",
+      "measure": {
+        "th": {
+          "height": 59,
+          "center": 77.5,
+          "left": 54,
+          "right": 204
+        },
+        "title": {
+          "height": 18,
+          "center": 77,
+          "left": 63,
+          "right": 119.265625
+        },
+        "row": {
+          "height": 24,
+          "center": 77,
+          "left": 123.265625,
+          "right": 194
+        },
+        "icons": [
+          {
+            "height": 12,
+            "center": 77,
+            "left": 123.265625,
+            "right": 135.265625
+          },
+          {
+            "height": 14,
+            "center": 77,
+            "left": 139.265625,
+            "right": 153.265625
+          },
+          {
+            "height": 18,
+            "center": 77,
+            "left": 157.265625,
+            "right": 170
+          },
+          {
+            "height": 24,
+            "center": 77,
+            "left": 174,
+            "right": 194
+          }
+        ],
+        "gap": "4px",
+        "wrap": "nowrap",
+        "span": 2
+      }
+    }
+  ]
+}
