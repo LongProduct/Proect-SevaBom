@@ -1,0 +1,8 @@
+{
+  "before": 6442458,
+  "after": 5451209,
+  "beforeGzip": 3837212,
+  "afterGzip": 3083446,
+  "beforeSha256": "ccdc517e350f01a2481121b88a40a00eec94dc5d952c5fe98612ac0f08adeb41",
+  "afterSha256": "0ba651c2a4f3ac851b8f63f276fdfb769d11d171800df11235e82d9f2f6dec8e"
+}

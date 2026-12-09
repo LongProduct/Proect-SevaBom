@@ -1,0 +1,11 @@
+PASS Fitting cell only focuses and highlights the row without selecting checkboxes
+PASS 2–3 lines retain line breaks and expand down at actual cell width without changing layout
+PASS 30-line content caps height; internal wheel scroll preserves direction, table scroll and active row
+PASS Bottom cell expands upward and constrained viewport chooses larger side
+PASS Tags, references and renderer badges preserve full typed content and +N is expanded
+PASS 72px width wraps unbroken strings, retains full copy and preserves row height
+PASS Window/container/manual resize repositions the same preview; pin/scroll closes only when source leaves body
+PASS Pinned preview stays aligned during horizontal scroll; hidden/removed source closes safely
+PASS Range/column selection, keyboard movement, outside click and Escape close preview without row actions
+PASS Shared maxHeight option and virtualized source retain exact width and close on source removal
+PASS 50-column virtualization keeps the overlay on its logical source and closes it when occluded

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T02:17:14.385Z",
+  "at": "2026-12-09T07:11:06.806Z",
   "results": [
     {
       "name": "Exact official mapping, Rounded16px/FILL0/wght400/GRAD0/opsz20/currentColor, decorative glyphs on every Shared Toolbar page",
@@ -30,7 +30,7 @@
       "status": "PASS"
     },
     {
-      "name": "Offline Master HTML Handoff uses the same local74-glyph font and exact Toolbar mapping",
+      "name": "Offline Master HTML Handoff uses the same official local font subset and exact Toolbar mapping",
       "status": "PASS"
     },
     {

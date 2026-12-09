@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-09T08:52:23.603Z",
+  "results": [
+    {
+      "name": "Single,multiple and files envelope retain original order and stable indexes",
+      "status": "PASS"
+    },
+    {
+      "name": "Image/PDF/Sheet/Word/Presentation/Video/Audio/Archive/CAD/Other classification",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsafe schemes and untrusted HTML data URLs are never rendered or fetched",
+      "status": "PASS"
+    },
+    {
+      "name": "Thumbnail is explicit for Attachment;Image/MultipleImages reuse their image source",
+      "status": "PASS"
+    },
+    {
+      "name": "Permissions combine restrictively;envelope and per-file denial cannot be overridden",
+      "status": "PASS"
+    },
+    {
+      "name": "Loading/error/unknown size and malformed entries remain explicit",
+      "status": "PASS"
+    },
+    {
+      "name": "Filename-only values stay metadata;no invented source or generated fake download",
+      "status": "PASS"
+    }
+  ]
+}

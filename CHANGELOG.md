@@ -1,5 +1,12 @@
 # Changelog
 
+## Attachment Cell System — UPDATE 33, 2026-12-09
+
+- Shared `SEVAGO_ATTACHMENTS` adapter for Attachment, Image and Multiple Images: mixed file kinds, 26px lazy thumbnails, 16px file icons, adaptive `+N` by real cell width.
+- 320px Attachment List with File Search, Download and Download All by permission; Image/PDF/Video Preview reuse the shared modals. Office and CAD/3D: download only.
+- Empty, Loading, Broken Image, Unsupported and no-permission states. Cells stay read-only at 36px.
+- Component demo Cell Types → Attachment. [Report](docs/reports/ATTACHMENT_CELL_UPDATE_33_20261209.md).
+
 ## Page Header height, 2026-12-08
 
 - Shared Page Header is 48px with padding `8px 0` again on every page. UPDATE 29 had set 56px; its action rules stay.
@@ -187,3 +194,25 @@ selection, native header reorder and independent dropdown/resize interactions.
 - Move original Button nodes into shared Bottom End/4px menu on responsive layouts; retain permission/visibility/disabled state and callbacks.
 - Component demos0/1/2/3/5/Responsive; no new production business actions or Table tool movement.
 - Keep existing Button/Material Symbols and Floating Popover; synchronize specifications and generated Handoffs.
+
+## 2026-12-09 — UPDATE30 Shared Number Format System
+
+- Reuse Number/Currency/Formula renderers with one codec/formatter,14 schema-driven presets, comma/dot, trailing zero and explicit units/percent conventions.
+- Preserve raw data; exact decimal-string comparisons/tokens; raw Clipboard and formatted Preview/Search/Filter labels/Summary.
+- Extend existing XLSX writer with numeric cells/styles and precision-safe text fallback; no new export engine.
+- Map only verified count fields; unverified weight/purity/dimension precision remains unchanged.
+- Add Component Number Format fixtures/Playground, specifications, feature checks and generated Component Handoff.
+
+
+## 2026-12-09 — UPDATE31: Full Project Performance Audit & Optimization
+
+- Profiled actual Stress Test and implemented MES/Factory routes with Chrome CDP;
+  preserved the uncommitted UPDATE30 state in a separate checkpoint.
+- Batched adaptive-tag geometry reads, shared column geometry within each render,
+  and indexed selection/compute-owned visible IDs without limiting source/Clipboard.
+- Added explicit Grid teardown, observer/timer/RAF/global-event cleanup and guards
+  against DOM writes from disposed asynchronous Refresh/Summary operations.
+- Deduplicated approved Inter/portrait payload in the generated iframe template;
+  preserved assets, offline support, all UI and one shared engine.
+- Added reproducible benchmark/lifecycle/integrity probes and generated
+  `SEVAGO_PERFORMANCE_REPORT.html` with raw evidence and known limits. No deploy.

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T10:14:12.566Z",
+  "at": "2026-12-09T09:17:15.227Z",
   "browser": "Chrome via Playwright",
   "results": [
     {
@@ -21,16 +21,18 @@
     },
     {
       "name": "Pin middle column, scroll and resize: sticky offsets aligned",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.scrollIntoViewIfNeeded: Timeout 29996.109ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for element to be stable\n      - element is not visible\n    - retrying scroll into view action\n    - waiting 20ms\n    2 × waiting for element to be stable\n      - element is not visible\n    - retrying scroll into view action\n      - waiting 100ms\n    58 × waiting for element to be stable\n       - element is not visible\n     - retrying scroll into view action\n       - waiting 500ms\n"
     },
     {
       "name": "Freeze range and unfreeze all work",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "locator.scrollIntoViewIfNeeded: Timeout 29997.174000000003ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for element to be stable\n      - element is not visible\n    - retrying scroll into view action\n    - waiting 20ms\n    2 × waiting for element to be stable\n      - element is not visible\n    - retrying scroll into view action\n      - waiting 100ms\n    58 × waiting for element to be stable\n       - element is not visible\n     - retrying scroll into view action\n       - waiting 500ms\n"
     },
     {
       "name": "Hide/show columns and reset width",
       "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Đặt lại cấu hình View', exact: true })\n"
+      "detail": "locator.scrollIntoViewIfNeeded: Timeout 29996.88900000001ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for element to be stable\n      - element is not visible\n    - retrying scroll into view action\n    - waiting 20ms\n    2 × waiting for element to be stable\n      - element is not visible\n    - retrying scroll into view action\n      - waiting 100ms\n    57 × waiting for element to be stable\n       - element is not visible\n     - retrying scroll into view action\n       - waiting 500ms\n"
     },
     {
       "name": "Cell range selection has no native text selection; copy TSV",
@@ -48,7 +50,7 @@
     {
       "name": "Search across pages highlights and navigates without filtering data",
       "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n24 !== 60\n"
+      "detail": "Expected values to be strictly equal:\n\n1 !== 1200\n"
     },
     {
       "name": "Search by column and Enter / Shift+Enter",
@@ -110,7 +112,7 @@
     {
       "name": "Desktop/tablet: one-line toolbar, no viewport overflow, 36px rows",
       "status": "FAIL",
-      "detail": "{\"width\":390,\"bar\":{\"client\":282,\"scroll\":319,\"ys\":[226,226,226,226,226,226,226]}}"
+      "detail": "{\"width\":390,\"bar\":{\"client\":286,\"scroll\":319,\"ys\":[224,224,224,224,224,224,224]}}"
     },
     {
       "name": "No JavaScript errors through all interactions",

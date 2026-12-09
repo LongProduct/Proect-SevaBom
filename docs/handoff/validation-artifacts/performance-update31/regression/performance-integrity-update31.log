@@ -1,0 +1,4 @@
+PASS Same approved Inter and portrait reused in iframe;no unresolved asset placeholders
+PASS Suspend removes observed targets/resume restores;permanent destroy is idempotent and cancels pending Refresh DOM work
+PASS All10,000 records remain available for Clipboard despite row and column windowing
+PASS No Console JavaScript errors

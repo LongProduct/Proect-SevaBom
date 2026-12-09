@@ -1,0 +1,14 @@
+PASS Real Component Number Format scenario renders all14 presets and10 cases through the shared renderer
+PASS Playground changes actual Column Configuration,unit/position,separator,precision and explicit ratio;no new Table instance
+PASS Right alignment/tabular numbers/36px;zero/null/empty/invalid remain distinct;unverified precision remains max2
+PASS Sort compares raw decimal strings including >IEEE754;null/empty last;render precision does not affect order
+PASS Advanced numeric comparisons,exact equality and Column Filter values use raw not rounded text
+PASS Search finds raw and formatted values;numeric scoped multiline paste preserves comma grouping
+PASS Clipboard carries complete raw numeric values and text identifiers,without units or rounded precision
+PASS Conditional Formatting uses raw threshold,no implicit negative/loss color
+PASS Summary aggregates full raw decimal strings;format uses same precision/unit,not formatted input
+PASS Smart Cell Preview retains full formatted value and full raw copy;body row still36px
+PASS XLSX numeric cells/raw fraction/number masks,percentage conventions and text precision fallback
+PASS Saved View retains Column Configuration formats after reload;source records never change
+PASS Actual MES pages retain unverified weight precision/unit and receive only verified count metadata
+PASS No uncaught JavaScript errors

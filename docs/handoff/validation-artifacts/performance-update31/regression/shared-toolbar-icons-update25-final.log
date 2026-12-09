@@ -1,0 +1,9 @@
+PASS Exact official mapping, Rounded16px/FILL0/wght400/GRAD0/opsz20/currentColor, decorative glyphs on every Shared Toolbar page
+PASS Before/after Left/Right order, labels, tooltips,32px buttons, padding/gaps and positions are identical
+PASS Default/hover/focus/active/count indicators retain geometry and colors; glyph color follows its parent
+PASS Search clear and multi-value Dropdown keep their callbacks and new icons after render/refresh
+PASS Existing Sidebar glyphs remain pixel-identical; generic aliases and Row/Menu icon mapping stay unchanged
+PASS Disabled/busy Refresh keeps32px geometry, inherited color and callback completion
+PASS Responsive1440/1024/768/390 preserves32px controls,16px symbols and tool access without wrapping
+PASS Offline Master HTML Handoff uses the same official local font subset and exact Toolbar mapping
+PASS No uncaught JavaScript errors

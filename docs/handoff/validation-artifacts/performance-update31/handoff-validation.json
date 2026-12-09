@@ -1,0 +1,49 @@
+{
+ "at": "2026-12-09T07:06:37.297Z",
+ "results": [
+  {
+   "name": "Embedded application is byte-identical to index.html",
+   "status": "PASS"
+  },
+  {
+   "name": "Every Component and feature demo finds its real target",
+   "status": "PASS"
+  },
+  {
+   "name": "Every page has description, source, acceptance and a demo; features have flow, rules and edge cases",
+   "status": "PASS"
+  },
+  {
+   "name": "The demo is the real table: sort, multi-value search, filter and column panel work by hand",
+   "status": "PASS"
+  },
+  {
+   "name": "Function ID in the Checklist opens its page and runs its demo",
+   "status": "PASS"
+  },
+  {
+   "name": "Checklist filters by group and Priority; ticks survive a reload; reset clears them",
+   "status": "PASS"
+  },
+  {
+   "name": "Sidebar search, live re-measure, viewport, large and hidden demo",
+   "status": "PASS"
+  },
+  {
+   "name": "Correct / incorrect pictures, roadmap, shortcuts and gaps pages render",
+   "status": "PASS"
+  },
+  {
+   "name": "Business module stays out of scope: the Launcher returns to Component",
+   "status": "PASS"
+  },
+  {
+   "name": "Documentation has no sideways page scroll at 1280 / 860 / 390",
+   "status": "PASS"
+  },
+  {
+   "name": "Offline: no network request, no uncaught error",
+   "status": "PASS"
+  }
+ ]
+}

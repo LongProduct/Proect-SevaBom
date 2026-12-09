@@ -73,7 +73,7 @@ are embedded invalid data, requiring no network. See assets/playground/README.md
 | Broken Image fallback | PARTIAL | Image thumbnails retain their prior limitation. Person portraits now recover to the shared initials/silhouette fallback. |
 | Formula / Lookup | PARTIAL | Display provided values, not a calculation/resolution engine. |
 | Reference | PARTIAL | Existing linked-value rendering and full-value preview; no new linked-object resolver. |
-| Attachments | PARTIAL | Viewer/download uses existing fixture metadata fields; independent aliases are supplied. Not a real file backend. |
+| Attachments | EXISTING (Update 33) | Shared Attachment adapter: mixed kinds, adaptive +N, 320px list, preview/download by permission, error states. Office/CAD preview is P2. |
 | Icon / Hierarchy | MISSING | Inline icons exist inside other renderers, no standalone generic/hierarchy renderer. |
 | Disabled row Action | EXISTING (Update 15) | Shared Row Actions support a per-record disabled rule and reason; see Table Features → Row Actions. The Button cell renderer itself is unchanged. |
 | Custom renderer API | EXISTING | Used by business modules; no new demo renderer or imported Bag-specific renderer. |
@@ -273,3 +273,18 @@ shared Toolbar export. Files contain demo data only.
 
 Short and long Tags in Multi-select, Group, Priority, Label and Status columns. Thu nhỏ (72px),
 slider and Mở rộng (360px) resize these columns together; manual column resize works as usual.
+
+
+## UPDATE31 — Performance evidence
+
+Run `tests/performance-update31.cjs before|after` against the preserved baseline and
+current build using `SEVAGO_TEST_URL`. Same Chrome/headless/1728×1000, CPU1×, three
+trials of actual Stress Test 60/1,200/10,000/50-column/grouped-pinned scenarios; no
+feature flag override. Wide stress adds 10,000×56 through the same public Table API.
+CDP CPU/timeline/heap/DOM evidence, separate lifecycle and full module navigation
+probes live in `docs/handoff/validation-artifacts/performance-update31/`.
+
+FPS is scripted rAF throughput, not hardware FPS; report medians, long tasks and
+latency limits honestly. Mounted pages intentionally persist; GC counter plateaus
+and disposed callback tests are checked separately from transient per-scenario heap.
+No Row/Column virtualization thresholds or dataset sizes were reduced by UPDATE31.

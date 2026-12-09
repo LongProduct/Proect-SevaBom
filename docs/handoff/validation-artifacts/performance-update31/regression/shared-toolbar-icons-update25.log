@@ -1,0 +1,27 @@
+PASS Exact official mapping, Rounded16px/FILL0/wght400/GRAD0/opsz20/currentColor, decorative glyphs on every Shared Toolbar page
+FAIL Before/after Left/Right order, labels, tooltips,32px buttons, padding/gaps and positions are identical page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:6429/#/apps/component/master-table-demo
+Call log:
+[2m  - navigating to "http://127.0.0.1:6429/#/apps/component/master-table-demo", waiting until "load"[22m
+
+FAIL Default/hover/focus/active/count indicators retain geometry and colors; glyph color follows its parent page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:6429/#/apps/component/master-table-demo
+Call log:
+[2m  - navigating to "http://127.0.0.1:6429/#/apps/component/master-table-demo", waiting until "load"[22m
+
+PASS Search clear and multi-value Dropdown keep their callbacks and new icons after render/refresh
+FAIL Existing Sidebar glyphs remain pixel-identical; generic aliases and Row/Menu icon mapping stay unchanged page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:6429/#/apps/manufacturing-execution/workers
+Call log:
+[2m  - navigating to "http://127.0.0.1:6429/#/apps/manufacturing-execution/workers", waiting until "load"[22m
+
+FAIL Disabled/busy Refresh keeps32px geometry, inherited color and callback completion page.evaluate: ReferenceError: SEVAGO_UI is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:237)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FAIL Responsive1440/1024/768/390 preserves32px controls,16px symbols and tool access without wrapping The expression evaluated to a falsy value:
+
+  assert(await f.locator('.sevago-dropdown-menu').isVisible())
+
+FAIL Offline Master HTML Handoff uses the same local74-glyph font and exact Toolbar mapping Expected values to be strictly equal:
+
+75 !== 74
+
+PASS No uncaught JavaScript errors

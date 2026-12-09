@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-09T07:09:33.227Z",
+  "results": [
+    {
+      "name": "Same approved Inter and portrait reused in iframe;no unresolved asset placeholders",
+      "status": "PASS"
+    },
+    {
+      "name": "Suspend removes observed targets/resume restores;permanent destroy is idempotent and cancels pending Refresh DOM work",
+      "status": "PASS"
+    },
+    {
+      "name": "All10,000 records remain available for Clipboard despite row and column windowing",
+      "status": "PASS"
+    },
+    {
+      "name": "No Console JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

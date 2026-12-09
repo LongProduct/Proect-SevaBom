@@ -1,0 +1,44 @@
+Measured 66 components
+{
+ "file": "/Users/longho04157/Documents/Project SEVA BOM/docs/handoff/SEVAGO_COMPONENT_HANDOFF.html",
+ "mb": 5.4,
+ "components": 66,
+ "features": 92,
+ "P0": 34,
+ "P1": 33,
+ "P2": 25,
+ "component_priority": {
+  "P0": 35,
+  "P1": 25,
+  "P2": 6
+ },
+ "limited": [
+  "A-05",
+  "A-06",
+  "D-11",
+  "D-16",
+  "D-17",
+  "QRY-02",
+  "VIEW-101",
+  "ADV-03",
+  "ADV-04",
+  "ADV-05",
+  "CELL-image",
+  "CELL-images",
+  "CELL-attachment",
+  "CELL-barcode",
+  "CELL-formula",
+  "CELL-lookup",
+  "CELL-relation",
+  "CELL-oneway",
+  "CELL-twoway",
+  "CELL-signature",
+  "CELL-flow",
+  "CELL-button",
+  "CELL-qrcode"
+ ],
+ "missing": 6,
+ "diffs": 7,
+ "accept": 360,
+ "audited": 318
+}

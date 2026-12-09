@@ -1,0 +1,10 @@
+PASS Draft validation, cell-only background, typed number input and unchanged renderer colors
+PASS Row scope covers pinned, body, utility and actions; first matching rule wins across scopes
+PASS Edit, delete, clear-all, smart palette and cancel/outside dismissal remain draft-only
+PASS Text, date/range/overdue, select membership and Boolean use typed operators without touching filters
+PASS Selection/hover wins then restores formatting; preview remains white and rows 36px
+PASS Rules survive filter/sort/group/search, virtual scroll and layout-only reset
+PASS Saved Views restore stable rule IDs and legacy colors; page/user/schema migration stays isolated
+PASS Desktop rule rows stay horizontal, palette selected state, scroll body and bounded responsive popover
+PASS Column virtualization retains row rules evaluated on off-DOM fields and stable IDs
+PASS Shared formatting entry reaches Bag weighing despite the legacy business-tool whitelist

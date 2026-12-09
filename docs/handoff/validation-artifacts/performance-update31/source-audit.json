@@ -1,0 +1,109 @@
+{
+  "trackedFiles": 1158,
+  "sourceFiles": 146,
+  "sourceBytes": 8464447,
+  "assetFiles": 87,
+  "assetBytes": 2768647,
+  "exactDuplicateAssetGroups": [
+    [
+      "assets/29978-21815-5e7f6.svg",
+      "assets/29978-21837-d29bb.svg",
+      "assets/29978-21907-d29bb.svg"
+    ],
+    [
+      "assets/29978-21821-816b3.svg",
+      "assets/29978-21821-896d4.svg"
+    ],
+    [
+      "assets/launcher/169a6.svg",
+      "assets/launcher/v2/169a6.svg"
+    ],
+    [
+      "assets/launcher/4e85c.svg",
+      "assets/launcher/v2/4e85c.svg"
+    ]
+  ],
+  "largestSourceAssets": [
+    {
+      "path": "src/modules/factory-monitor-2-bundle.html",
+      "bytes": 2990436
+    },
+    {
+      "path": "src/vendor/bwip-js-min.js",
+      "bytes": 993022
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/assets/images/worker_avatar_technician_1796056577518.jpg",
+      "bytes": 665472
+    },
+    {
+      "path": "assets/playground/avatar-technician.jpg",
+      "bytes": 665472
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/assets/images/worker_avatar_craftsman_1796056576924.jpg",
+      "bytes": 650890
+    },
+    {
+      "path": "assets/playground/avatar-craftsman.jpg",
+      "bytes": 650890
+    },
+    {
+      "path": "src/modules/factory-monitor-2-reference/l2.png",
+      "bytes": 438177
+    },
+    {
+      "path": "assets/29978-21815-936bd.png",
+      "bytes": 392346
+    },
+    {
+      "path": "assets/InterVariable.woff2",
+      "bytes": 352240
+    },
+    {
+      "path": "src/grid.js",
+      "bytes": 226485
+    },
+    {
+      "path": "src/modules/factory-monitor-2-reference/l1.png",
+      "bytes": 220670
+    },
+    {
+      "path": "assets/29978-21861-1bd11.png",
+      "bytes": 217318
+    },
+    {
+      "path": "src/modules/factory-monitor-2-reference/g.png",
+      "bytes": 202865
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/data/actualFloorPlans.generated.ts",
+      "bytes": 182472
+    },
+    {
+      "path": "src/modules/factory-monitor-2/package-lock.json",
+      "bytes": 146005
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/components/FactoryCanvas2D.tsx",
+      "bytes": 95642
+    },
+    {
+      "path": "assets/fonts/material-symbols-rounded/material-symbols-rounded.woff2",
+      "bytes": 94116
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/data/mockFactoryData.ts",
+      "bytes": 82461
+    },
+    {
+      "path": "src/modules/factory-monitor-2/src/App.tsx",
+      "bytes": 81481
+    },
+    {
+      "path": "assets/playground/landscape.jpg",
+      "bytes": 76575
+    }
+  ],
+  "policy": "Inventory only; no source,asset,dependency,documentation or tests deleted."
+}

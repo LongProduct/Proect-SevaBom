@@ -1,0 +1,6 @@
+PASS First column defaults to centered row numbers; header checkbox stays visible
+PASS Hover replaces only its row number; leave restores number without layout shift
+PASS Selected rows keep checked checkbox; unselected rows return to their number
+PASS Shift selection and header unchecked/checked/indeterminate all remain functional
+PASS Row numbers follow pagination, sort, filtering and search navigation
+PASS Sticky width and 36px height remain stable with virtual scrolling

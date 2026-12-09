@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-09T07:19:26.905Z",
+  "rows": [
+    {
+      "width": 1440,
+      "title": "SEVAGO Performance Report · UPDATE31",
+      "scrollWidth": 1440,
+      "tables": 10
+    },
+    {
+      "width": 768,
+      "title": "SEVAGO Performance Report · UPDATE31",
+      "scrollWidth": 768,
+      "tables": 10
+    },
+    {
+      "width": 390,
+      "title": "SEVAGO Performance Report · UPDATE31",
+      "scrollWidth": 390,
+      "tables": 10
+    },
+    {
+      "width": 320,
+      "title": "SEVAGO Performance Report · UPDATE31",
+      "scrollWidth": 320,
+      "tables": 10
+    }
+  ],
+  "errors": [],
+  "offline": true
+}

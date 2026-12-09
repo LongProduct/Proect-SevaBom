@@ -1,0 +1,378 @@
+[
+  {
+    "name": "grid-ui-refinements",
+    "exit": 0,
+    "seconds": 8.9,
+    "passed": 16,
+    "failed": 0,
+    "legacy": true,
+    "log": "grid-ui-refinements.log"
+  },
+  {
+    "name": "module-business-regression",
+    "exit": 0,
+    "seconds": 5.5,
+    "passed": 6,
+    "failed": 0,
+    "legacy": true,
+    "log": "module-business-regression.log"
+  },
+  {
+    "name": "grid-adapter",
+    "exit": 0,
+    "seconds": 2.4,
+    "passed": 5,
+    "failed": 0,
+    "legacy": true,
+    "log": "grid-adapter.log"
+  },
+  {
+    "name": "master-layout-api",
+    "exit": 0,
+    "seconds": 1.8,
+    "passed": 9,
+    "failed": 0,
+    "legacy": true,
+    "log": "master-layout-api.log"
+  },
+  {
+    "name": "master-table-v12",
+    "exit": 0,
+    "seconds": 11.8,
+    "passed": 15,
+    "failed": 0,
+    "legacy": true,
+    "log": "master-table-v12-final.log",
+    "rerun": true
+  },
+  {
+    "name": "adaptive-width",
+    "exit": 0,
+    "seconds": 5.0,
+    "passed": 9,
+    "failed": 0,
+    "legacy": true,
+    "log": "adaptive-width.log"
+  },
+  {
+    "name": "smart-cell-preview",
+    "exit": 0,
+    "seconds": 13.2,
+    "passed": 11,
+    "failed": 0,
+    "legacy": true,
+    "log": "smart-cell-preview.log"
+  },
+  {
+    "name": "conditional-formatting",
+    "exit": 0,
+    "seconds": 18.1,
+    "passed": 10,
+    "failed": 0,
+    "legacy": true,
+    "log": "conditional-formatting.log"
+  },
+  {
+    "name": "grid-row-numbers",
+    "exit": 0,
+    "seconds": 2.6,
+    "passed": 6,
+    "failed": 0,
+    "legacy": true,
+    "log": "grid-row-numbers.log"
+  },
+  {
+    "name": "module-shell",
+    "exit": 0,
+    "seconds": 25.8,
+    "passed": 15,
+    "failed": 0,
+    "legacy": true,
+    "log": "module-shell-final.log",
+    "rerun": true
+  },
+  {
+    "name": "manufacturing-execution",
+    "exit": 1,
+    "seconds": 3.0,
+    "passed": 3,
+    "failed": 5,
+    "legacy": true,
+    "log": "manufacturing-execution.log",
+    "knownBaselineFailures": true,
+    "note": "Same5 failures in exact checkpoint: old60px logo,pre-V3 sidebar selectors/widths,old18-page inventory and scroll expectations. Source unchanged. Current18-route probe and current Sidebar/Launcher suites pass."
+  },
+  {
+    "name": "launcher-drawer",
+    "exit": 0,
+    "seconds": 5.8,
+    "passed": 6,
+    "failed": 0,
+    "legacy": true,
+    "log": "launcher-drawer.log"
+  },
+  {
+    "name": "column-selection",
+    "exit": 0,
+    "seconds": 7.8,
+    "passed": 15,
+    "failed": 0,
+    "legacy": false,
+    "log": "column-selection.log"
+  },
+  {
+    "name": "adaptive-multi-tags",
+    "exit": 0,
+    "seconds": 6.3,
+    "passed": 8,
+    "failed": 0,
+    "legacy": false,
+    "log": "adaptive-multi-tags.log"
+  },
+  {
+    "name": "shared-number-format-update30",
+    "exit": 0,
+    "seconds": 4.8,
+    "passed": 14,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-number-format-update30.log"
+  },
+  {
+    "name": "summary-row",
+    "exit": 0,
+    "seconds": 15.3,
+    "passed": 12,
+    "failed": 0,
+    "legacy": false,
+    "log": "summary-row.log"
+  },
+  {
+    "name": "shared-column-filter-update17",
+    "exit": 0,
+    "seconds": 42.2,
+    "passed": 12,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-column-filter-update17.log"
+  },
+  {
+    "name": "shared-search-update21",
+    "exit": 0,
+    "seconds": 39.6,
+    "passed": 14,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-search-update21.log"
+  },
+  {
+    "name": "multi-value-search",
+    "exit": 0,
+    "seconds": 11.8,
+    "passed": 8,
+    "failed": 0,
+    "legacy": false,
+    "log": "multi-value-search.log"
+  },
+  {
+    "name": "shared-table-export-update16",
+    "exit": 0,
+    "seconds": 23.7,
+    "passed": 9,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-table-export-update16.log"
+  },
+  {
+    "name": "shared-column-management-update27",
+    "exit": 0,
+    "seconds": 24.9,
+    "passed": 17,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-column-management-update27.log"
+  },
+  {
+    "name": "shared-column-structure-update28",
+    "exit": 0,
+    "seconds": 20.2,
+    "passed": 21,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-column-structure-update28.log"
+  },
+  {
+    "name": "shared-header-icons-hotfix281",
+    "exit": 0,
+    "seconds": 6.6,
+    "passed": 7,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-header-icons-hotfix281.log"
+  },
+  {
+    "name": "shared-toolbar-popover-hotfix272",
+    "exit": 0,
+    "seconds": 68.6,
+    "passed": 12,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-toolbar-popover-hotfix272.log"
+  },
+  {
+    "name": "shared-page-header-actions-update29",
+    "exit": 0,
+    "seconds": 29.8,
+    "passed": 12,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-page-header-actions-update29.log"
+  },
+  {
+    "name": "shared-toolbar-icons-update25",
+    "exit": 0,
+    "seconds": 10.5,
+    "passed": 9,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-toolbar-icons-update25-final.log",
+    "rerun": true
+  },
+  {
+    "name": "shared-icons",
+    "exit": 0,
+    "seconds": 3.0,
+    "passed": 12,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-icons.log"
+  },
+  {
+    "name": "shared-loading-update19",
+    "exit": 0,
+    "seconds": 12.1,
+    "passed": 7,
+    "failed": 0,
+    "legacy": false,
+    "log": "shared-loading-update19.log"
+  },
+  {
+    "name": "fixed-image-modal",
+    "exit": 0,
+    "seconds": 4.0,
+    "passed": 4,
+    "failed": 0,
+    "legacy": false,
+    "log": "fixed-image-modal.log"
+  },
+  {
+    "name": "master-table-playground",
+    "exit": 0,
+    "seconds": 18.6,
+    "passed": 9,
+    "failed": 0,
+    "legacy": false,
+    "log": "master-table-playground.log"
+  },
+  {
+    "name": "bags-page",
+    "exit": 0,
+    "seconds": 240.0,
+    "passed": 16,
+    "failed": 0,
+    "legacy": false,
+    "log": "bags-page-final.log",
+    "rerun": true
+  },
+  {
+    "name": "bag-fields",
+    "exit": 0,
+    "seconds": 121.4,
+    "passed": 7,
+    "failed": 0,
+    "legacy": false,
+    "log": "bag-fields-final.log",
+    "rerun": true
+  },
+  {
+    "name": "bag-weighing",
+    "exit": 0,
+    "seconds": 1.2,
+    "passed": 4,
+    "failed": 0,
+    "legacy": false,
+    "log": "bag-weighing-final.log",
+    "rerun": true
+  },
+  {
+    "name": "returns-page",
+    "exit": 0,
+    "seconds": 2.5,
+    "passed": 3,
+    "failed": 0,
+    "legacy": false,
+    "log": "returns-page-final.log",
+    "rerun": true
+  },
+  {
+    "name": "performance-integrity-update31",
+    "exit": 0,
+    "seconds": 2.5,
+    "passed": 4,
+    "failed": 0,
+    "legacy": false,
+    "log": "performance-integrity-update31.log"
+  },
+  {
+    "name": "shared-pagination-update23",
+    "passed": 7,
+    "failed": 0,
+    "exit": 0,
+    "log": "shared-pagination-update23.log",
+    "beforeURL": "http://127.0.0.1:6451"
+  },
+  {
+    "name": "shared-sidebar-update22",
+    "passed": 6,
+    "failed": 0,
+    "exit": 0,
+    "log": "shared-sidebar-update22.log",
+    "beforeURL": "http://127.0.0.1:6451"
+  },
+  {
+    "name": "shared-app-launcher-update24",
+    "passed": 8,
+    "failed": 0,
+    "exit": 0,
+    "log": "shared-app-launcher-update24-final.log",
+    "beforeURL": "http://127.0.0.1:6451"
+  },
+  {
+    "name": "number-format-unit",
+    "passed": 9,
+    "failed": 0,
+    "exit": 0,
+    "log": "number-format-unit.log"
+  },
+  {
+    "name": "handoff-component",
+    "passed": 11,
+    "failed": 0,
+    "exit": 0,
+    "log": "handoff-component.log"
+  },
+  {
+    "name": "number-format-offline",
+    "passed": 3,
+    "failed": 0,
+    "exit": 0,
+    "log": "number-format-offline.log"
+  },
+  {
+    "name": "visual-protection",
+    "passed": 1,
+    "failed": 0,
+    "exit": 0,
+    "log": "visual-protection.log"
+  }
+]

@@ -1,0 +1,1672 @@
+{
+  "at": "2026-12-09T07:00:58.047Z",
+  "browser": "158.0.8127.108",
+  "environment": {
+    "viewport": "1728x1000",
+    "headless": true,
+    "cpuThrottle": 1,
+    "trials": 3
+  },
+  "note": "FPS from timed rAF scroll, not compositor/hardware FPS; memory includes mounted application documents; timings include normal local scheduling. No before/after feature overrides.",
+  "results": [
+    {
+      "trial": 0,
+      "scenario": "60",
+      "initialMs": 476,
+      "scenarioMs": 371,
+      "all": {
+        "syncMs": 17.800000000745058,
+        "settledMs": 33.100000001490116
+      },
+      "scroll": {
+        "fps": 49.9417346428753,
+        "p95FrameMs": 29.900000002235174,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.2999999970197678,
+          "settledMs": 16.099999997764826
+        },
+        "clipboard": {
+          "syncMs": 1.199999999254942,
+          "settledMs": 32.099999997764826
+        },
+        "pagination": {
+          "syncMs": 22.5,
+          "settledMs": 33.19999999925494
+        },
+        "all": {
+          "syncMs": 16.400000002235174,
+          "settledMs": 32.69999999925494
+        },
+        "resize": {
+          "syncMs": 20.5,
+          "settledMs": 31.100000001490116
+        },
+        "reorder": {
+          "syncMs": 18.699999999254942,
+          "settledMs": 28.699999999254942
+        },
+        "columnGroup": {
+          "syncMs": 21,
+          "settledMs": 32.100000001490116
+        },
+        "search": {
+          "syncMs": 53.400000002235174,
+          "settledMs": 58.20000000298023
+        },
+        "clear": {
+          "syncMs": 36.399999998509884,
+          "settledMs": 41.100000001490116
+        },
+        "filter": {
+          "syncMs": 14.099999997764826,
+          "settledMs": 31.300000000745058
+        },
+        "sort": {
+          "syncMs": 22.5,
+          "settledMs": 34
+        },
+        "rowGroup": {
+          "syncMs": 17,
+          "settledMs": 32.899999998509884
+        },
+        "conditional": {
+          "syncMs": 19,
+          "settledMs": 28.800000000745058
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 17337516,
+      "longTasks": {
+        "count": 5,
+        "totalMs": 722,
+        "maxMs": 352
+      }
+    },
+    {
+      "trial": 0,
+      "scenario": "1200",
+      "initialMs": 476,
+      "scenarioMs": 204.09999999776483,
+      "all": {
+        "syncMs": 16.399999998509884,
+        "settledMs": 31.800000000745058
+      },
+      "scroll": {
+        "fps": 44.8542237727386,
+        "p95FrameMs": 27.599999997764826,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.199999999254942,
+          "settledMs": 15.099999997764826
+        },
+        "clipboard": {
+          "syncMs": 1.3999999985098839,
+          "settledMs": 25.5
+        },
+        "pagination": {
+          "syncMs": 33.80000000074506,
+          "settledMs": 38.19999999925494
+        },
+        "all": {
+          "syncMs": 17,
+          "settledMs": 26
+        },
+        "resize": {
+          "syncMs": 20.299999997019768,
+          "settledMs": 32.599999997764826
+        },
+        "reorder": {
+          "syncMs": 18.800000000745058,
+          "settledMs": 31.400000002235174
+        },
+        "columnGroup": {
+          "syncMs": 20.199999999254942,
+          "settledMs": 28.5
+        },
+        "search": {
+          "syncMs": 59.70000000298023,
+          "settledMs": 64.40000000223517
+        },
+        "clear": {
+          "syncMs": 38.5,
+          "settledMs": 43.69999999925494
+        },
+        "filter": {
+          "syncMs": 19.600000001490116,
+          "settledMs": 24.699999999254942
+        },
+        "sort": {
+          "syncMs": 24.899999998509884,
+          "settledMs": 35.69999999925494
+        },
+        "rowGroup": {
+          "syncMs": 25.5,
+          "settledMs": 30.599999997764826
+        },
+        "conditional": {
+          "syncMs": 21.300000000745058,
+          "settledMs": 31.5
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 47185808,
+      "longTasks": {
+        "count": 2,
+        "totalMs": 244,
+        "maxMs": 185
+      }
+    },
+    {
+      "trial": 0,
+      "scenario": "10000",
+      "initialMs": 476,
+      "scenarioMs": 514.8000000007451,
+      "all": {
+        "syncMs": 19.099999997764826,
+        "settledMs": 29.899999998509884
+      },
+      "scroll": {
+        "fps": 41.71494785631518,
+        "p95FrameMs": 28.099999997764826,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 21.199999999254942,
+          "settledMs": 22.699999999254942
+        },
+        "clipboard": {
+          "syncMs": 22.699999999254942,
+          "settledMs": 35.600000001490116
+        },
+        "pagination": {
+          "syncMs": 36.899999998509884,
+          "settledMs": 41.69999999925494
+        },
+        "all": {
+          "syncMs": 20.100000001490116,
+          "settledMs": 24.600000001490116
+        },
+        "resize": {
+          "syncMs": 24.5,
+          "settledMs": 29.899999998509884
+        },
+        "reorder": {
+          "syncMs": 23.600000001490116,
+          "settledMs": 31.699999999254942
+        },
+        "columnGroup": {
+          "syncMs": 23.199999999254942,
+          "settledMs": 31.300000000745058
+        },
+        "search": {
+          "syncMs": 106.09999999776483,
+          "settledMs": 111.39999999850988
+        },
+        "clear": {
+          "syncMs": 41.599999997764826,
+          "settledMs": 46.30000000074506
+        },
+        "filter": {
+          "syncMs": 34.29999999701977,
+          "settledMs": 39
+        },
+        "sort": {
+          "syncMs": 52.19999999925494,
+          "settledMs": 56.80000000074506
+        },
+        "rowGroup": {
+          "syncMs": 37.5,
+          "settledMs": 42.600000001490116
+        },
+        "conditional": {
+          "syncMs": 25.700000002980232,
+          "settledMs": 31.300000000745058
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 191297968,
+      "longTasks": {
+        "count": 6,
+        "totalMs": 853,
+        "maxMs": 496
+      }
+    },
+    {
+      "trial": 0,
+      "scenario": "50",
+      "initialMs": 476,
+      "scenarioMs": 232.5,
+      "all": {
+        "syncMs": 19.100000001490116,
+        "settledMs": 24.100000001490116
+      },
+      "scroll": {
+        "fps": 31.52695554700091,
+        "p95FrameMs": 38.099999997764826,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.3999999985098839,
+          "settledMs": 15.899999998509884
+        },
+        "clipboard": {
+          "syncMs": 1.6000000014901161,
+          "settledMs": 34.899999998509884
+        },
+        "pagination": {
+          "syncMs": 145.80000000074506,
+          "settledMs": 164.90000000223517
+        },
+        "all": {
+          "syncMs": 68.60000000149012,
+          "settledMs": 76.10000000149012
+        },
+        "resize": {
+          "syncMs": 29,
+          "settledMs": 35
+        },
+        "reorder": {
+          "syncMs": 27.599999997764826,
+          "settledMs": 33.19999999925494
+        },
+        "columnGroup": {
+          "syncMs": 26,
+          "settledMs": 36.69999999925494
+        },
+        "search": {
+          "syncMs": 103.39999999850988,
+          "settledMs": 111.30000000074506
+        },
+        "clear": {
+          "syncMs": 42.19999999925494,
+          "settledMs": 47.100000001490116
+        },
+        "filter": {
+          "syncMs": 79,
+          "settledMs": 95.5
+        },
+        "sort": {
+          "syncMs": 24.599999997764826,
+          "settledMs": 29.599999997764826
+        },
+        "rowGroup": {
+          "syncMs": 27.800000000745058,
+          "settledMs": 33.400000002235174
+        },
+        "conditional": {
+          "syncMs": 21.600000001490116,
+          "settledMs": 36.19999999925494
+        }
+      },
+      "dom": {
+        "elements": 2669,
+        "rows": 36,
+        "cells": 396,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": true,
+          "renderedColumns": 11
+        }
+      },
+      "heapBytes": 50356644,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 838,
+        "maxMs": 199
+      }
+    },
+    {
+      "trial": 0,
+      "scenario": "grouped-pinned",
+      "initialMs": 476,
+      "scenarioMs": 246,
+      "all": {
+        "syncMs": 20.199999999254942,
+        "settledMs": 31.199999999254942
+      },
+      "scroll": {
+        "fps": 30.092283001233675,
+        "p95FrameMs": 39.099999997764826,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.3999999985098839,
+          "settledMs": 12.199999999254942
+        },
+        "clipboard": {
+          "syncMs": 1.699999999254942,
+          "settledMs": 28.899999998509884
+        },
+        "pagination": {
+          "syncMs": 149.5,
+          "settledMs": 168.20000000298023
+        },
+        "all": {
+          "syncMs": 64,
+          "settledMs": 71.40000000223517
+        },
+        "resize": {
+          "syncMs": 27.800000000745058,
+          "settledMs": 37.900000002235174
+        },
+        "reorder": {
+          "syncMs": 32.30000000074506,
+          "settledMs": 39
+        },
+        "columnGroup": {
+          "syncMs": 25.800000000745058,
+          "settledMs": 32.400000002235174
+        },
+        "search": {
+          "syncMs": 107,
+          "settledMs": 117.80000000074506
+        },
+        "clear": {
+          "syncMs": 44.899999998509884,
+          "settledMs": 50.29999999701977
+        },
+        "filter": {
+          "syncMs": 80.39999999850988,
+          "settledMs": 96
+        },
+        "sort": {
+          "syncMs": 24,
+          "settledMs": 32.900000002235174
+        },
+        "rowGroup": {
+          "syncMs": 26.699999999254942,
+          "settledMs": 32.399999998509884
+        },
+        "conditional": {
+          "syncMs": 21.599999997764826,
+          "settledMs": 26.5
+        }
+      },
+      "dom": {
+        "elements": 2447,
+        "rows": 36,
+        "cells": 360,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": true,
+          "renderedColumns": 10
+        }
+      },
+      "heapBytes": 30209000,
+      "longTasks": {
+        "count": 6,
+        "totalMs": 758,
+        "maxMs": 215
+      }
+    },
+    {
+      "trial": 1,
+      "scenario": "60",
+      "initialMs": 441,
+      "scenarioMs": 347.9000000022352,
+      "all": {
+        "syncMs": 17.899999998509884,
+        "settledMs": 32.79999999701977
+      },
+      "scroll": {
+        "fps": 52.50568811616695,
+        "p95FrameMs": 24.699999999254942,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1,
+          "settledMs": 18.699999999254942
+        },
+        "clipboard": {
+          "syncMs": 0.8999999985098839,
+          "settledMs": 32.600000001490116
+        },
+        "pagination": {
+          "syncMs": 22.399999998509884,
+          "settledMs": 31.599999997764826
+        },
+        "all": {
+          "syncMs": 17.800000000745058,
+          "settledMs": 33.100000001490116
+        },
+        "resize": {
+          "syncMs": 20.800000000745058,
+          "settledMs": 31.800000000745058
+        },
+        "reorder": {
+          "syncMs": 18.5,
+          "settledMs": 28.699999999254942
+        },
+        "columnGroup": {
+          "syncMs": 20.900000002235174,
+          "settledMs": 33.5
+        },
+        "search": {
+          "syncMs": 53.69999999925494,
+          "settledMs": 58.5
+        },
+        "clear": {
+          "syncMs": 35.899999998509884,
+          "settledMs": 40.30000000074506
+        },
+        "filter": {
+          "syncMs": 14.399999998509884,
+          "settledMs": 27.199999999254942
+        },
+        "sort": {
+          "syncMs": 19.199999999254942,
+          "settledMs": 28.100000001490116
+        },
+        "rowGroup": {
+          "syncMs": 17.5,
+          "settledMs": 24.5
+        },
+        "conditional": {
+          "syncMs": 25.300000000745058,
+          "settledMs": 35.69999999925494
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 12880220,
+      "longTasks": {
+        "count": 5,
+        "totalMs": 672,
+        "maxMs": 328
+      }
+    },
+    {
+      "trial": 1,
+      "scenario": "1200",
+      "initialMs": 441,
+      "scenarioMs": 178.30000000074506,
+      "all": {
+        "syncMs": 17.299999997019768,
+        "settledMs": 34.099999997764826
+      },
+      "scroll": {
+        "fps": 44.60745440131825,
+        "p95FrameMs": 27.699999999254942,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 0.8000000007450581,
+          "settledMs": 17.5
+        },
+        "clipboard": {
+          "syncMs": 1,
+          "settledMs": 28
+        },
+        "pagination": {
+          "syncMs": 32.099999997764826,
+          "settledMs": 36.29999999701977
+        },
+        "all": {
+          "syncMs": 16,
+          "settledMs": 30.899999998509884
+        },
+        "resize": {
+          "syncMs": 21.199999999254942,
+          "settledMs": 32.099999997764826
+        },
+        "reorder": {
+          "syncMs": 18.299999997019768,
+          "settledMs": 31.399999998509884
+        },
+        "columnGroup": {
+          "syncMs": 20.200000002980232,
+          "settledMs": 30.900000002235174
+        },
+        "search": {
+          "syncMs": 58.099999997764826,
+          "settledMs": 62.599999997764826
+        },
+        "clear": {
+          "syncMs": 35.400000002235174,
+          "settledMs": 39.69999999925494
+        },
+        "filter": {
+          "syncMs": 20,
+          "settledMs": 29.399999998509884
+        },
+        "sort": {
+          "syncMs": 21.800000000745058,
+          "settledMs": 36.30000000074506
+        },
+        "rowGroup": {
+          "syncMs": 24.199999999254942,
+          "settledMs": 33
+        },
+        "conditional": {
+          "syncMs": 18.600000001490116,
+          "settledMs": 30.900000002235174
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 36507420,
+      "longTasks": {
+        "count": 2,
+        "totalMs": 226,
+        "maxMs": 168
+      }
+    },
+    {
+      "trial": 1,
+      "scenario": "10000",
+      "initialMs": 441,
+      "scenarioMs": 493.30000000074506,
+      "all": {
+        "syncMs": 19.299999997019768,
+        "settledMs": 31.699999999254942
+      },
+      "scroll": {
+        "fps": 39.787798408488065,
+        "p95FrameMs": 27.599999997764826,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 29.5,
+          "settledMs": 31.800000000745058
+        },
+        "clipboard": {
+          "syncMs": 31.5,
+          "settledMs": 57.5
+        },
+        "pagination": {
+          "syncMs": 42.5,
+          "settledMs": 47.69999999925494
+        },
+        "all": {
+          "syncMs": 22.199999999254942,
+          "settledMs": 32.100000001490116
+        },
+        "resize": {
+          "syncMs": 26.600000001490116,
+          "settledMs": 31.600000001490116
+        },
+        "reorder": {
+          "syncMs": 26.100000001490116,
+          "settledMs": 31
+        },
+        "columnGroup": {
+          "syncMs": 26.399999998509884,
+          "settledMs": 31.300000000745058
+        },
+        "search": {
+          "syncMs": 113.60000000149012,
+          "settledMs": 124.69999999925494
+        },
+        "clear": {
+          "syncMs": 46.399999998509884,
+          "settledMs": 51.899999998509884
+        },
+        "filter": {
+          "syncMs": 36.5,
+          "settledMs": 46.899999998509884
+        },
+        "sort": {
+          "syncMs": 56.100000001490116,
+          "settledMs": 61.100000001490116
+        },
+        "rowGroup": {
+          "syncMs": 42.099999997764826,
+          "settledMs": 47.69999999925494
+        },
+        "conditional": {
+          "syncMs": 24.699999999254942,
+          "settledMs": 35.79999999701977
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 207351876,
+      "longTasks": {
+        "count": 6,
+        "totalMs": 839,
+        "maxMs": 471
+      }
+    },
+    {
+      "trial": 1,
+      "scenario": "50",
+      "initialMs": 441,
+      "scenarioMs": 234.09999999776483,
+      "all": {
+        "syncMs": 19.700000002980232,
+        "settledMs": 33.70000000298023
+      },
+      "scroll": {
+        "fps": 31.10634915147991,
+        "p95FrameMs": 37.69999999925494,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.300000000745058,
+          "settledMs": 10.699999999254942
+        },
+        "clipboard": {
+          "syncMs": 1.6000000014901161,
+          "settledMs": 34.80000000074506
+        },
+        "pagination": {
+          "syncMs": 157.39999999850988,
+          "settledMs": 175.19999999925494
+        },
+        "all": {
+          "syncMs": 63.899999998509884,
+          "settledMs": 75.80000000074506
+        },
+        "resize": {
+          "syncMs": 26.5,
+          "settledMs": 35.100000001490116
+        },
+        "reorder": {
+          "syncMs": 27.600000001490116,
+          "settledMs": 33.600000001490116
+        },
+        "columnGroup": {
+          "syncMs": 25.899999998509884,
+          "settledMs": 31.899999998509884
+        },
+        "search": {
+          "syncMs": 103.69999999925494,
+          "settledMs": 109.30000000074506
+        },
+        "clear": {
+          "syncMs": 44.600000001490116,
+          "settledMs": 49.600000001490116
+        },
+        "filter": {
+          "syncMs": 76.89999999850988,
+          "settledMs": 91.19999999925494
+        },
+        "sort": {
+          "syncMs": 25,
+          "settledMs": 35.100000001490116
+        },
+        "rowGroup": {
+          "syncMs": 27.300000000745058,
+          "settledMs": 33.400000002235174
+        },
+        "conditional": {
+          "syncMs": 23.400000002235174,
+          "settledMs": 28.600000001490116
+        }
+      },
+      "dom": {
+        "elements": 2669,
+        "rows": 36,
+        "cells": 396,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": true,
+          "renderedColumns": 11
+        }
+      },
+      "heapBytes": 33184612,
+      "longTasks": {
+        "count": 7,
+        "totalMs": 817,
+        "maxMs": 205
+      }
+    },
+    {
+      "trial": 1,
+      "scenario": "grouped-pinned",
+      "initialMs": 441,
+      "scenarioMs": 231.09999999776483,
+      "all": {
+        "syncMs": 21.599999997764826,
+        "settledMs": 26.899999998509884
+      },
+      "scroll": {
+        "fps": 29.504327301315907,
+        "p95FrameMs": 40.900000002235174,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.3999999985098839,
+          "settledMs": 19.5
+        },
+        "clipboard": {
+          "syncMs": 1.5999999977648258,
+          "settledMs": 31.5
+        },
+        "pagination": {
+          "syncMs": 181.09999999776483,
+          "settledMs": 202.89999999850988
+        },
+        "all": {
+          "syncMs": 72.80000000074506,
+          "settledMs": 86.19999999925494
+        },
+        "resize": {
+          "syncMs": 30.599999997764826,
+          "settledMs": 42.79999999701977
+        },
+        "reorder": {
+          "syncMs": 31.800000000745058,
+          "settledMs": 39.100000001490116
+        },
+        "columnGroup": {
+          "syncMs": 26.399999998509884,
+          "settledMs": 33.100000001490116
+        },
+        "search": {
+          "syncMs": 109.69999999925494,
+          "settledMs": 115.30000000074506
+        },
+        "clear": {
+          "syncMs": 48.600000001490116,
+          "settledMs": 54.30000000074506
+        },
+        "filter": {
+          "syncMs": 87.40000000223517,
+          "settledMs": 105.10000000149012
+        },
+        "sort": {
+          "syncMs": 24.5,
+          "settledMs": 35.69999999925494
+        },
+        "rowGroup": {
+          "syncMs": 27.599999997764826,
+          "settledMs": 33.399999998509884
+        },
+        "conditional": {
+          "syncMs": 25.100000001490116,
+          "settledMs": 30.800000000745058
+        }
+      },
+      "dom": {
+        "elements": 2447,
+        "rows": 36,
+        "cells": 360,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": true,
+          "renderedColumns": 10
+        }
+      },
+      "heapBytes": 51119784,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 914,
+        "maxMs": 206
+      }
+    },
+    {
+      "trial": 2,
+      "scenario": "60",
+      "initialMs": 455,
+      "scenarioMs": 402.79999999701977,
+      "all": {
+        "syncMs": 18,
+        "settledMs": 32.900000002235174
+      },
+      "scroll": {
+        "fps": 51.07542137229111,
+        "p95FrameMs": 26.599999997764826,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.199999999254942,
+          "settledMs": 18.199999999254942
+        },
+        "clipboard": {
+          "syncMs": 0.6999999992549419,
+          "settledMs": 28.299999997019768
+        },
+        "pagination": {
+          "syncMs": 21.700000002980232,
+          "settledMs": 32.80000000074506
+        },
+        "all": {
+          "syncMs": 15.800000000745058,
+          "settledMs": 32.69999999925494
+        },
+        "resize": {
+          "syncMs": 21,
+          "settledMs": 32.899999998509884
+        },
+        "reorder": {
+          "syncMs": 19,
+          "settledMs": 32.5
+        },
+        "columnGroup": {
+          "syncMs": 20.900000002235174,
+          "settledMs": 30.900000002235174
+        },
+        "search": {
+          "syncMs": 54.100000001490116,
+          "settledMs": 58.900000002235174
+        },
+        "clear": {
+          "syncMs": 35.19999999925494,
+          "settledMs": 39.80000000074506
+        },
+        "filter": {
+          "syncMs": 13.700000002980232,
+          "settledMs": 27.5
+        },
+        "sort": {
+          "syncMs": 18.699999999254942,
+          "settledMs": 30.299999997019768
+        },
+        "rowGroup": {
+          "syncMs": 17.5,
+          "settledMs": 24.699999999254942
+        },
+        "conditional": {
+          "syncMs": 21.899999998509884,
+          "settledMs": 37.19999999925494
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 37031340,
+      "longTasks": {
+        "count": 5,
+        "totalMs": 729,
+        "maxMs": 375
+      }
+    },
+    {
+      "trial": 2,
+      "scenario": "1200",
+      "initialMs": 455,
+      "scenarioMs": 192.60000000149012,
+      "all": {
+        "syncMs": 16.5,
+        "settledMs": 28.299999997019768
+      },
+      "scroll": {
+        "fps": 43.964632895283316,
+        "p95FrameMs": 27.800000000745058,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 0.8000000007450581,
+          "settledMs": 2.400000002235174
+        },
+        "clipboard": {
+          "syncMs": 1.199999999254942,
+          "settledMs": 32.19999999925494
+        },
+        "pagination": {
+          "syncMs": 33,
+          "settledMs": 37.29999999701977
+        },
+        "all": {
+          "syncMs": 17,
+          "settledMs": 24.399999998509884
+        },
+        "resize": {
+          "syncMs": 20.099999997764826,
+          "settledMs": 34.30000000074506
+        },
+        "reorder": {
+          "syncMs": 17.900000002235174,
+          "settledMs": 28
+        },
+        "columnGroup": {
+          "syncMs": 19,
+          "settledMs": 34.5
+        },
+        "search": {
+          "syncMs": 57.69999999925494,
+          "settledMs": 62.19999999925494
+        },
+        "clear": {
+          "syncMs": 40.400000002235174,
+          "settledMs": 45.400000002235174
+        },
+        "filter": {
+          "syncMs": 19.300000000745058,
+          "settledMs": 23.700000002980232
+        },
+        "sort": {
+          "syncMs": 22.300000000745058,
+          "settledMs": 41.30000000074506
+        },
+        "rowGroup": {
+          "syncMs": 24.200000002980232,
+          "settledMs": 29.200000002980232
+        },
+        "conditional": {
+          "syncMs": 38.30000000074506,
+          "settledMs": 43.80000000074506
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 49967372,
+      "longTasks": {
+        "count": 2,
+        "totalMs": 231,
+        "maxMs": 174
+      }
+    },
+    {
+      "trial": 2,
+      "scenario": "10000",
+      "initialMs": 455,
+      "scenarioMs": 457.3999999985099,
+      "all": {
+        "syncMs": 19.400000002235174,
+        "settledMs": 33
+      },
+      "scroll": {
+        "fps": 42.148644218669794,
+        "p95FrameMs": 27.600000001490116,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 22.300000000745058,
+          "settledMs": 23.800000000745058
+        },
+        "clipboard": {
+          "syncMs": 22.599999997764826,
+          "settledMs": 51.399999998509884
+        },
+        "pagination": {
+          "syncMs": 36.599999997764826,
+          "settledMs": 40.899999998509884
+        },
+        "all": {
+          "syncMs": 20,
+          "settledMs": 24.300000000745058
+        },
+        "resize": {
+          "syncMs": 24.600000001490116,
+          "settledMs": 31.300000000745058
+        },
+        "reorder": {
+          "syncMs": 21.400000002235174,
+          "settledMs": 34
+        },
+        "columnGroup": {
+          "syncMs": 23.300000000745058,
+          "settledMs": 32.69999999925494
+        },
+        "search": {
+          "syncMs": 111.89999999850988,
+          "settledMs": 117.59999999776483
+        },
+        "clear": {
+          "syncMs": 51.099999997764826,
+          "settledMs": 60.19999999925494
+        },
+        "filter": {
+          "syncMs": 35.19999999925494,
+          "settledMs": 40.80000000074506
+        },
+        "sort": {
+          "syncMs": 61.600000001490116,
+          "settledMs": 66.70000000298023
+        },
+        "rowGroup": {
+          "syncMs": 39,
+          "settledMs": 44.399999998509884
+        },
+        "conditional": {
+          "syncMs": 24.600000001490116,
+          "settledMs": 30.300000000745058
+        }
+      },
+      "dom": {
+        "elements": 2075,
+        "rows": 36,
+        "cells": 288,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": false,
+          "renderedColumns": 8
+        }
+      },
+      "heapBytes": 181924716,
+      "longTasks": {
+        "count": 7,
+        "totalMs": 863,
+        "maxMs": 441
+      }
+    },
+    {
+      "trial": 2,
+      "scenario": "50",
+      "initialMs": 455,
+      "scenarioMs": 244.39999999850988,
+      "all": {
+        "syncMs": 20,
+        "settledMs": 25.399999998509884
+      },
+      "scroll": {
+        "fps": 29.421379535796014,
+        "p95FrameMs": 38.600000001490116,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.300000000745058,
+          "settledMs": 9.800000000745058
+        },
+        "clipboard": {
+          "syncMs": 1.7999999970197678,
+          "settledMs": 31
+        },
+        "pagination": {
+          "syncMs": 158.89999999850988,
+          "settledMs": 177.5
+        },
+        "all": {
+          "syncMs": 62.900000002235174,
+          "settledMs": 69.69999999925494
+        },
+        "resize": {
+          "syncMs": 28.700000002980232,
+          "settledMs": 34.70000000298023
+        },
+        "reorder": {
+          "syncMs": 29.299999997019768,
+          "settledMs": 35.19999999925494
+        },
+        "columnGroup": {
+          "syncMs": 28.600000001490116,
+          "settledMs": 34.399999998509884
+        },
+        "search": {
+          "syncMs": 120.10000000149012,
+          "settledMs": 125.60000000149012
+        },
+        "clear": {
+          "syncMs": 43,
+          "settledMs": 48.29999999701977
+        },
+        "filter": {
+          "syncMs": 82.80000000074506,
+          "settledMs": 101.19999999925494
+        },
+        "sort": {
+          "syncMs": 24.800000000745058,
+          "settledMs": 29.600000001490116
+        },
+        "rowGroup": {
+          "syncMs": 28.400000002235174,
+          "settledMs": 34.30000000074506
+        },
+        "conditional": {
+          "syncMs": 22.399999998509884,
+          "settledMs": 32.099999997764826
+        }
+      },
+      "dom": {
+        "elements": 2669,
+        "rows": 36,
+        "cells": 396,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": true,
+          "renderedColumns": 11
+        }
+      },
+      "heapBytes": 52928976,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 890,
+        "maxMs": 215
+      }
+    },
+    {
+      "trial": 2,
+      "scenario": "grouped-pinned",
+      "initialMs": 455,
+      "scenarioMs": 235.10000000149012,
+      "all": {
+        "syncMs": 21,
+        "settledMs": 26.599999997764826
+      },
+      "scroll": {
+        "fps": 28.947283779858115,
+        "p95FrameMs": 41.099999997764826,
+        "frames": 90
+      },
+      "interactions": {
+        "selection": {
+          "syncMs": 1.4000000022351742,
+          "settledMs": 12.100000001490116
+        },
+        "clipboard": {
+          "syncMs": 1.5,
+          "settledMs": 33.30000000074506
+        },
+        "pagination": {
+          "syncMs": 163,
+          "settledMs": 182.59999999776483
+        },
+        "all": {
+          "syncMs": 70.89999999850988,
+          "settledMs": 83.80000000074506
+        },
+        "resize": {
+          "syncMs": 30.099999997764826,
+          "settledMs": 39.79999999701977
+        },
+        "reorder": {
+          "syncMs": 30.300000000745058,
+          "settledMs": 36.69999999925494
+        },
+        "columnGroup": {
+          "syncMs": 25.900000002235174,
+          "settledMs": 32.20000000298023
+        },
+        "search": {
+          "syncMs": 104.39999999850988,
+          "settledMs": 109.79999999701977
+        },
+        "clear": {
+          "syncMs": 43.30000000074506,
+          "settledMs": 48.099999997764826
+        },
+        "filter": {
+          "syncMs": 81,
+          "settledMs": 96.69999999925494
+        },
+        "sort": {
+          "syncMs": 23,
+          "settledMs": 33
+        },
+        "rowGroup": {
+          "syncMs": 26.5,
+          "settledMs": 32
+        },
+        "conditional": {
+          "syncMs": 21.899999998509884,
+          "settledMs": 26.899999998509884
+        }
+      },
+      "dom": {
+        "elements": 2447,
+        "rows": 36,
+        "cells": 360,
+        "heights": [
+          36
+        ],
+        "state": {
+          "rows": true,
+          "columns": true,
+          "renderedColumns": 10
+        }
+      },
+      "heapBytes": 33011340,
+      "longTasks": {
+        "count": 6,
+        "totalMs": 783,
+        "maxMs": 214
+      }
+    }
+  ],
+  "navigation": [
+    114,
+    164,
+    154,
+    134,
+    156,
+    134,
+    152,
+    132,
+    152,
+    133,
+    152,
+    134
+  ],
+  "memoryBefore": {
+    "dom": {
+      "documents": 17,
+      "nodes": 4394,
+      "jsEventListeners": 157
+    },
+    "metrics": {
+      "metrics": [
+        {
+          "name": "Timestamp",
+          "value": 17772.720966
+        },
+        {
+          "name": "AudioHandlers",
+          "value": 0
+        },
+        {
+          "name": "AudioWorkletProcessors",
+          "value": 0
+        },
+        {
+          "name": "Documents",
+          "value": 17
+        },
+        {
+          "name": "Frames",
+          "value": 17
+        },
+        {
+          "name": "JSEventListeners",
+          "value": 157
+        },
+        {
+          "name": "LayoutObjects",
+          "value": 3082
+        },
+        {
+          "name": "MediaKeySessions",
+          "value": 0
+        },
+        {
+          "name": "MediaKeys",
+          "value": 0
+        },
+        {
+          "name": "Nodes",
+          "value": 4394
+        },
+        {
+          "name": "Resources",
+          "value": 21
+        },
+        {
+          "name": "ContextLifecycleStateObservers",
+          "value": 24
+        },
+        {
+          "name": "V8PerContextDatas",
+          "value": 5
+        },
+        {
+          "name": "WorkerGlobalScopes",
+          "value": 0
+        },
+        {
+          "name": "UACSSResources",
+          "value": 1
+        },
+        {
+          "name": "RTCPeerConnections",
+          "value": 0
+        },
+        {
+          "name": "ResourceFetchers",
+          "value": 17
+        },
+        {
+          "name": "AdSubframes",
+          "value": 0
+        },
+        {
+          "name": "DetachedScriptStates",
+          "value": 0
+        },
+        {
+          "name": "ArrayBufferContents",
+          "value": 2
+        },
+        {
+          "name": "LayoutCount",
+          "value": 44560
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 45317
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 3.975625
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 7.156101
+        },
+        {
+          "name": "DevToolsCommandDuration",
+          "value": 1.54059
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 2.349851
+        },
+        {
+          "name": "V8CompileDuration",
+          "value": 0.015791
+        },
+        {
+          "name": "TaskDuration",
+          "value": 18.019905
+        },
+        {
+          "name": "TaskOtherDuration",
+          "value": 2.981947
+        },
+        {
+          "name": "ThreadTime",
+          "value": 18.000365
+        },
+        {
+          "name": "ProcessTime",
+          "value": 63.333657
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 27495304
+        },
+        {
+          "name": "JSHeapTotalSize",
+          "value": 28884992
+        },
+        {
+          "name": "FirstMeaningfulPaint",
+          "value": 17753.958327
+        },
+        {
+          "name": "DomContentLoaded",
+          "value": 17754.040535
+        },
+        {
+          "name": "NavigationStart",
+          "value": 17753.883865
+        }
+      ]
+    }
+  },
+  "memoryAfter": {
+    "dom": {
+      "documents": 19,
+      "nodes": 15342,
+      "jsEventListeners": 380
+    },
+    "metrics": {
+      "metrics": [
+        {
+          "name": "Timestamp",
+          "value": 17774.468021
+        },
+        {
+          "name": "AudioHandlers",
+          "value": 0
+        },
+        {
+          "name": "AudioWorkletProcessors",
+          "value": 0
+        },
+        {
+          "name": "Documents",
+          "value": 19
+        },
+        {
+          "name": "Frames",
+          "value": 19
+        },
+        {
+          "name": "JSEventListeners",
+          "value": 380
+        },
+        {
+          "name": "LayoutObjects",
+          "value": 7905
+        },
+        {
+          "name": "MediaKeySessions",
+          "value": 0
+        },
+        {
+          "name": "MediaKeys",
+          "value": 0
+        },
+        {
+          "name": "Nodes",
+          "value": 15342
+        },
+        {
+          "name": "Resources",
+          "value": 22
+        },
+        {
+          "name": "ContextLifecycleStateObservers",
+          "value": 68
+        },
+        {
+          "name": "V8PerContextDatas",
+          "value": 7
+        },
+        {
+          "name": "WorkerGlobalScopes",
+          "value": 0
+        },
+        {
+          "name": "UACSSResources",
+          "value": 1
+        },
+        {
+          "name": "RTCPeerConnections",
+          "value": 0
+        },
+        {
+          "name": "ResourceFetchers",
+          "value": 19
+        },
+        {
+          "name": "AdSubframes",
+          "value": 0
+        },
+        {
+          "name": "DetachedScriptStates",
+          "value": 0
+        },
+        {
+          "name": "ArrayBufferContents",
+          "value": 2
+        },
+        {
+          "name": "LayoutCount",
+          "value": 45449
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 46360
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 4.265173
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 7.478634
+        },
+        {
+          "name": "DevToolsCommandDuration",
+          "value": 1.54947
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 2.576928
+        },
+        {
+          "name": "V8CompileDuration",
+          "value": 0.015791
+        },
+        {
+          "name": "TaskDuration",
+          "value": 19.178549
+        },
+        {
+          "name": "TaskOtherDuration",
+          "value": 3.292553
+        },
+        {
+          "name": "ThreadTime",
+          "value": 19.156156
+        },
+        {
+          "name": "ProcessTime",
+          "value": 64.840002
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 28407872
+        },
+        {
+          "name": "JSHeapTotalSize",
+          "value": 29409280
+        },
+        {
+          "name": "FirstMeaningfulPaint",
+          "value": 17753.958327
+        },
+        {
+          "name": "DomContentLoaded",
+          "value": 17754.040535
+        },
+        {
+          "name": "NavigationStart",
+          "value": 17753.883865
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "network": [
+    {
+      "url": "http://127.0.0.1:6451/?perf31=0",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:6451/?perf31=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:6451/?perf31=2",
+      "status": 200
+    }
+  ]
+}

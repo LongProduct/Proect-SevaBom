@@ -32,7 +32,7 @@ await test('UI standard: under the body, above Pagination; 36px; #E4EEEC; 600; a
  assert.equal(g.foot.find(f=>f.key==='_select').text,'');assert.equal(g.foot.find(f=>f.key==='_actions').text,'');assert.equal(await frame.locator('#summary-rows input,#summary-rows button').count(),0);
  const s=await summary(),rs=await rows();assert.equal(s.scope,'filtered');assert.equal(s.count,rs.length);assert.deepEqual(Object.keys(s.columns).sort(),['c_currency','c_number','large']);
  for(const k of ['c_number','c_currency','large'])close(s.values[k],agg(rs,k,'sum'),k);
- assert.equal(g.foot.find(f=>f.key==='decimal').text,'','unselected Number column is not summed');assert.match(g.foot.find(f=>f.key==='c_currency').text,/₫/,'currency format');const lg=g.foot.find(f=>f.key==='large');assert(lg.title.startsWith(agg(rs,'large','sum').toLocaleString('vi-VN',{maximumFractionDigits:2})+' ₫ · Tổng '),'full value in the tooltip: '+lg.title);assert.match(g.foot.find(f=>f.key==='demoCode').text,/Tổng · Sau lọc/);
+ assert.equal(g.foot.find(f=>f.key==='decimal').text,'','unselected Number column is not summed');assert.match(g.foot.find(f=>f.key==='c_currency').text,/₫/,'currency format');const lg=g.foot.find(f=>f.key==='large');assert(lg.title.startsWith(agg(rs,'large','sum').toLocaleString('en-US',{maximumFractionDigits:2})+' ₫ · Tổng '),'full value in the tooltip: '+lg.title);assert.match(g.foot.find(f=>f.key==='demoCode').text,/Tổng · Sau lọc/);
  await scrollTo('end');g=await geo();assert(g.foot[1].top>=g.lastRow-0.5,'after the last record');assert(g.foot.at(-1).bottom<=g.footer+0.5,'above Pagination');
 });
 await test('Sticky Bottom while scrolling vertically; last record never hidden; keyboard focus stays above it',async()=>{
@@ -65,7 +65,7 @@ await test('Group By keeps the Summary on the whole scope; optional group subtot
  await call("api.setSummary(arg)",{showSummary:true,groupSubtotals:true,columns:{large:'sum'}});await page.waitForTimeout(80);
  const sub=await frame.evaluate(async()=>{const s=document.querySelector('#table-scroll'),seen=new Map();for(let top=0;top<=s.scrollHeight;top+=300){s.scrollTop=top;s.dispatchEvent(new Event('scroll'));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));for(const r of document.querySelectorAll('tr.group-summary-row'))seen.set(r.dataset.groupSummary,{h:r.getBoundingClientRect().height,label:r.textContent,v:r.querySelector('[data-summary-key="large"]').textContent.trim()});}s.scrollTop=0;return [...seen.values()];});
  const groups=[...new Set(all.map(r=>r.ttOrder))];assert.equal(sub.length,groups.length);assert(sub.every(x=>Math.round(x.h)===36));
- for(const g of groups){const row=sub.find(x=>x.label.includes(': '+g));assert(row,g);assert.equal(row.v.replace(/\s*₫$/,''),agg(all.filter(r=>r.ttOrder===g),'large','sum').toLocaleString('vi-VN',{maximumFractionDigits:2}),g);}
+ for(const g of groups){const row=sub.find(x=>x.label.includes(': '+g));assert(row,g);assert.equal(row.v.replace(/\s*₫$/,''),agg(all.filter(r=>r.ttOrder===g),'large','sum').toLocaleString('en-US',{maximumFractionDigits:2}),g);}
  const before=await call('return api.snapshot()');await frame.locator('tr.group-summary-row td[data-summary-key="large"]').first().click();const after=await call('return api.snapshot()');assert.deepEqual([after.selected,after.focus],[before.selected,before.focus]);
 });
 await test('Demo Controls: Show OFF leaves no space; Sticky; Label; Summary Columns; SUM / COUNT / AVG / MIN / MAX / Custom; Scope',async()=>{
@@ -101,7 +101,7 @@ await test('Page Configuration: summary columns alone never render; Manual Refre
   provided.api.setSummary({showSummary:true,scope:'page',columns:{qty:'sum'}});const pageScope=provided.api.getSummary();provided.destroy();c.remove();return {off,a,b,text,calls,request:_calls[0],pageScope};});
  assert.deepEqual(out.off,{api:{enabled:false,showSummary:false},tfoot:false},'showSummary defaults to false');
  assert.equal(out.a.state,'unavailable');assert.equal(out.a.values.qty,null,'no total from the 50 loaded of 10,000');
- assert.equal(out.b.state,'ready');assert.equal(out.b.values.qty,50005000);assert.equal(out.b.count,10000);assert.match(out.text,/50\.005\.000/);assert.equal(out.request.scope,'filtered');assert.equal(out.calls,2,'refresh asks the source again');assert.equal(out.pageScope.values.qty,1275);
+ assert.equal(out.b.state,'ready');assert.equal(out.b.values.qty,50005000);assert.equal(out.b.count,10000);assert.match(out.text,/50,005,000/);assert.equal(out.request.scope,'filtered');assert.equal(out.calls,2,'refresh asks the source again');assert.equal(out.pageScope.values.qty,1275);
 });
 await test('Wide table with column virtualization: the Summary uses the same windowed tracks',async()=>{
  const g=await page.evaluate(async()=>{const c=document.createElement('section');c.style.cssText='position:fixed;z-index:200;top:40px;left:40px;width:1200px;height:600px;background:white';document.body.append(c);

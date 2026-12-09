@@ -1,0 +1,8 @@
+PASS 0, 1, 3, 10, 25 tags, mixed languages/lengths, long first tag at 72/180/350/900px
+PASS Boundary-width sweep uses the maximum complete prefix with the actual +N badge reserved
+PASS Real pointer resize reveals more tags continuously; count stays correct without refresh
+PASS Auto Fit and Reset update tags immediately; adaptive fill responds to real container width
+PASS Overflow badge opens typed same-width scrollable preview; all-fit cell opens none
+PASS Copy preserves all source tags, not badge or truncated display
+PASS Pinned, column selection, conditional formatting, hide/show and Saved Views retain adaptation
+PASS Sidebar and browser resize, then virtualized scroll recycle tag cells safely

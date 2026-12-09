@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T10:51:19.128Z",
+  "at": "2026-12-09T07:07:39.436Z",
   "results": [
     {
       "phase": "A",
@@ -68,7 +68,7 @@
     },
     {
       "phase": "E",
-      "name": "Native column drag survives horizontal window changes and keeps unrelated selected IDs",
+      "name": "Native column drag survives horizontal window changes within its schema group and keeps unrelated selected IDs",
       "status": "PASS"
     },
     {

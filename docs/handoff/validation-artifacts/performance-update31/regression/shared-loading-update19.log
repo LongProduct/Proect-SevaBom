@@ -1,0 +1,7 @@
+PASS Initial Loading: 40px / 4px round spinner, colors, 1.2s linear rotation, 13px text, 8px gap, centered in the table body; page chrome unchanged
+PASS Group header band and Summary Row stay visible; 1024 / 768px and short tables stay centered
+PASS Refreshing keeps rows, selection and scroll; only the Refresh icon spins; scrolling meanwhile is respected
+PASS A table without records shows the Loading State while it loads; failure and retry keep working
+PASS Every Master Table page uses the same spinner before its table is ready, at the table body center, and removes it
+PASS Reduced motion stops the rotation but keeps the message
+PASS No uncaught JavaScript errors

@@ -1,0 +1,7 @@
+PASS Every Master Table page + legacy: buttons24x24/icons16/gaps4/hug Page Size and unchanged Footer40 padding8/0/0
+PASS Default/hover/active/disabled/focus styles match before; all dimensions and label centering stay fixed
+PASS First/Previous/number/Next/Last/ellipsis, Page Size50/100/Show All, search/filter counts and retained state
+PASS Empty source retains disabled endpoints and stable24px current page; Page Size width follows content intrinsically
+PASS Responsive1440/800/390 and tight containers: no button shrink/wrap, Footer scrolls to Page Size
+PASS Master Table HTML Handoff works offline with the same24px controls and Footer40
+PASS No uncaught JavaScript errors

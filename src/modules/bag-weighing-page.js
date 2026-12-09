@@ -8,7 +8,7 @@ window.SEVAGO_BAG_WEIGHING_PAGE=Object.freeze({create({section,state,data}){
   {key:'workcenter',label:'Workcenter',type:'text',width:190},
   {key:'line',label:'Line',type:'text',width:150},
   {key:'site',label:'Unit/Site',type:'text',width:210},
-  {key:'quantity',label:'Số lượng',type:'number',width:120},
+  {key:'quantity',label:'Số lượng',type:'number',width:120,numberFormat:{preset:'INTEGER'}},
   {key:'weight',label:'Trọng lượng',type:'number',width:140},
   {key:'status',label:'Trạng thái',type:'select',width:160}
  ];

@@ -67,3 +67,5 @@ Shared generic UI icons: [Material Symbols Rounded contract](components/ICON_SYS
 
 Shared layout updates 2026-12-07: [Compact Toolbar 06](reports/MASTER_TABLE_TOOLBAR_UPDATE_06_20261207.md),
 [Page Header 07/08](reports/SHARED_PAGE_HEADER_UPDATE_07_08_20261207.md).
+
+- [UPDATE31 Performance Audit & Optimization](../SEVAGO_PERFORMANCE_REPORT.html): fresh before/after benchmarks, profiler evidence, lifecycle and regression results.

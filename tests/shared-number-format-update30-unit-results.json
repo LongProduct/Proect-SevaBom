@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-09T07:13:14.936Z",
+  "results": [
+    {
+      "name": "All14 presets with fixed or explicit catalog/range precision",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact decimal rounding,4 trailing zeros and no mutation/scientific notation",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero,negative zero,null,missing,empty,invalid and nonnumeric types never coerce to zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Precision range/catalog/percentage require explicit valid schema configuration",
+      "status": "PASS"
+    },
+    {
+      "name": "Separators,trailing-zero flag and inherited unit/position;no unit conversion",
+      "status": "PASS"
+    },
+    {
+      "name": "Percent points vs ratio are explicit;Excel never gets display-scaled raw values",
+      "status": "PASS"
+    },
+    {
+      "name": "Raw compare/tokens preserve decimal-string precision beyond IEEE754",
+      "status": "PASS"
+    },
+    {
+      "name": "Raw aggregation retains existing Number arithmetic;decimal-string SUM/MIN/MAX stay exact",
+      "status": "PASS"
+    },
+    {
+      "name": "Excel typed number mask preserves raw fraction;high-precision/underflow falls back to original text",
+      "status": "PASS"
+    }
+  ]
+}

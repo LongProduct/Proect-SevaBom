@@ -1286,3 +1286,103 @@ business buttons are displayed; no new production workflow.
 Component→Master Table Demo→Layout Test exposes Actions0/1/2/3/5/Responsive, alongside
 existing Scope variants. Demo actions are explicitly labelled, run real demo handlers
 and never modify production records.
+
+## UPDATE30 — Shared Number Format System
+
+`SEVAGO_NUMBER` is the single parser/formatter/number-mask registry, loaded once.
+Existing Number/Currency/Formula/Summary renderers and the XLSX writer reuse it.
+
+```js
+{key:'mass', type:'number', numberFormat:{preset:'WEIGHT',unit:'g'}}
+{key:'amount', type:'currency', numberFormat:{preset:'CURRENCY_USD'}}
+{key:'purity', type:'number', numberFormat:{preset:'PURITY',decimalPlaces:4}}
+{key:'price', type:'number', numberFormat:{preset:'UNIT_PRICE_VND',decimalPlaces:2}}
+{key:'ratio', type:'number', numberFormat:{preset:'PERCENTAGE',percentageScale:'ratio'}}
+// Same metadata can be supplied in config.columns and survives Saved Views.
+```
+
+API: `parse`, `resolve`, `details`, `format`, `compare`, `token`, `parseDisplay`,
+`aggregate`, `excel`, `presets`. `details` distinguishes valid/zero, null, empty,
+missing, invalid and invalid-config; numeric null/empty never coerce to0. Compare
+uses raw coefficient/scale; no calculation uses displayed strings. Native Number
+aggregates retain existing arithmetic; decimal-string SUM/MIN/MAX are exact and
+AVG retains20 extra fractional digits before formatting.
+
+Presets: INTEGER0; WEIGHT/PURE_GOLD/WEIGHT_LOSS/WEIGHT_RECOVERY/CARAT4; PURITY2–4;
+KARAT by catalog; LOSS_RATE4; PERCENTAGE2; UNIT_PRICE_VND0–4; CURRENCY_VND0;
+CURRENCY_USD2; DIMENSION2–4. Range/catalog presets require explicit decimalPlaces.
+Fixed preset precision is validated; choose a custom format to test another precision.
+
+Configuration: `preset`, `decimalPlaces` (custom0–20), `thousandsSeparator` (`,` or
+empty), `trailingZero` boolean, `unit`, `unitPosition` before/after. Decimal dot is
+the standard. Percent presets require `percentageScale:'ratio'|'percent'` explicitly.
+No unit conversion/inference from labels; units only come from Schema/explicit preset.
+New preset formatting pads zeros. Unverified existing fields keep max2/no padding,
+with the required comma/dot separators. Number/currency remain right aligned,
+tabular,36px/ellipsis; currency keeps its existing small-unit typography.
+
+Sort/Filter/Conditional/Summary use raw values; numeric Filter labels keep raw tooltips.
+Search accepts raw/canonical/formatted variants. Numeric-scoped multiline paste
+supports grouped numbers; All-fields identifier paste retains existing delimiters.
+Clipboard stays full raw; Smart Preview uses the same renderer. Auto-fit measures
+formatted numeric width without changing stored data or width bounds.
+
+XLSX: typed numeric cells + custom masks for representable numeric values; text IDs
+remain inline strings. Ratio% uses the original fractional value; percent-point%
+uses a literal unit. Excel precision/underflow exceptions use raw text fallback.
+No business precision editor is introduced. Component→Cell Types→Number Format
+provides14 presets,10 raw states and a real Column Configuration Playground.
+[Audit/mapping/testing](../reports/NUMBER_FORMAT_SYSTEM_UPDATE30_20261209.md).
+
+
+## UPDATE31 — Performance / lifecycle contract (2026-12-09)
+
+The same Shared Grid retains 36px rows and all existing state/data APIs. Column
+geometry is reused only within one synchronous render/width/selection pass; no
+geometry survives a configuration or viewport change. Adaptive tags batch natural
+chip/style/badge reads before visibility writes. Selection uses ID index Maps and
+compute-owned visible IDs; Clipboard/export continue to read the complete source.
+
+`table.api.destroy()` is a permanent, idempotent teardown. `SEVAGO_GRID_HOST.destroy()`
+calls it after composed adapters clean up. Suspend disconnects the grid ResizeObserver,
+cancels transient timers/RAF and closes overlays; resume reconnects observation while
+retaining mounted state. Permanent destroy additionally aborts document/window event
+handlers and removes root registration. Pending Refresh/Summary completions cannot
+write DOM after permanent disposal. No production request is cancelled or changed.
+
+The generated iframe template reuses the original Inter source and portrait from
+the application CSS/DOM; assets and licenses stay intact and standalone/offline still
+work. Full audit, raw benchmarks and limitations: [Performance Report](../../SEVAGO_PERFORMANCE_REPORT.html).
+
+## UPDATE33 — Attachment Cell System
+
+`SEVAGO_ATTACHMENTS` (`src/shared-attachments.js/.css`) is the single value adapter for
+`attachment`, `image` and `images`. The Grid stays the renderer owner; Image and Multiple
+Images remain separate cell types. Shared Floating Popover, Shared Image Preview Modal and
+the Shared Modal Portal are reused; no new renderer or engine.
+
+```js
+{key:'files', type:'attachment'}
+// value: string | file | file[] | {files:[...], status?, permissions?}
+// file: {id, name, url, mimeType, size, thumbnailUrl, previewUrl, status:'loading'|'error',
+//        permissions:{view, preview, download}}
+```
+
+- Kinds: image, pdf, sheet, document, presentation, video, audio, archive, cad, other.
+  Image shows a 26×26 lazy thumbnail; other kinds show a 16px icon and the file name
+  (one file) or extension chip (several). Gap 4px, row 36px, original order kept.
+- Adaptive `+N` uses the cell's real width after every resize; it never hides a file
+  that fits.
+- Cell or `+N` opens a 320px Attachment List (no backdrop, internal scroll, File Search,
+  Download All) with icon/thumbnail, name, size, Preview and Download per permission.
+- Preview: Image reuses the Shared Image Modal; PDF and Video open in the shared
+  full-viewport modal (video loads only on click and starts paused). Office and CAD/3D are
+  recognised and downloadable; their preview is P2 and shown as unavailable.
+- States: Empty `—`, Loading, Broken Image, Unsupported, no permission. Permissions combine
+  restrictively (envelope + file + page policy) and are re-checked on every action.
+- Safe URLs only (http/https/blob and typed data:). A filename with no source stays metadata;
+  no fake download. Clipboard copies permitted full file names only.
+- Read-only: no Upload, Delete or Edit inside the cell.
+- Demo: Component → Master Table Demo → Cell Types → Attachment (15 cases, width slider
+  72–640px, real PDF/XLSX/DOCX/WEBM/WAV/ZIP/STL fixtures in `assets/attachments/`).
+- Tests: `tests/shared-attachments-update33.cjs`, `tests/shared-attachments-update33-unit.cjs`.

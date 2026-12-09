@@ -1,0 +1,16 @@
+PASS Header contains no data-type icons; dropdown is hidden by default
+PASS Only hovered header reveals its dropdown; title start and column widths stay unchanged
+PASS Header menu remains keyboard-accessible, including Pin and Sort
+PASS Single cell and active row use selection blue; other rows retain hover
+PASS Horizontal and vertical drag: blue range, active anchor, no text selection/preview
+PASS Cmd/Ctrl+C copies entire TSV range without an extra copied border
+PASS Copy preserves selection; new focus and Escape work normally
+PASS Click on a fitting cell does not open expanded preview
+PASS Click truncated text expands inline, wraps full content and preserves geometry
+PASS Esc, outside click and selecting another cell close expanded preview
+PASS Copy from truncated cells includes full original values, never ellipsis
+PASS Double-click and Enter retain Record Detail behavior on truncated cells
+PASS Dragging from button-based cells selects range without opening actions
+PASS Expanded preview fits table and viewport at right/bottom edges on tablet
+PASS Visible preview follows scroll/manual resize; pinned cells still align
+PASS All rows/header remain 36px; no inline editor or JavaScript errors

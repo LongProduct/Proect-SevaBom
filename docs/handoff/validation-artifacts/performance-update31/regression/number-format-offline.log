@@ -1,0 +1,3 @@
+PASS Offline Component Handoff embeds the final Number System and14 preset fixtures,36px rows
+PASS Offline Playground changes actual numeric cells;ratio convention and raw Clipboard remain correct
+PASS Offline XLSX uses numeric cells with masks;no network or JavaScript errors

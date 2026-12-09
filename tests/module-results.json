@@ -1,76 +1,62 @@
 {
-  "at": "2026-12-03T10:35:42.937Z",
+  "at": "2026-12-09T07:08:07.506Z",
   "browser": "Chrome / Playwright",
   "results": [
     {
-      "name": "Original page visual geometry and DOM preserved",
-      "status": "FAIL",
-      "detail": "page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:103)\n    at Array.map (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:62)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      "name": "Original shell geometry and DOM retained; shared table spacing follows Update 03",
+      "status": "PASS"
     },
     {
       "name": "Launcher: 7 groups, 4 columns, exact local assets, real count and active app",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n8 !== 7\n"
+      "status": "PASS"
     },
     {
       "name": "Launcher close methods and guide do not clear existing grid selection/search",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('td[data-row=order-1][data-key=maKH]')\n"
+      "status": "PASS"
     },
     {
       "name": "Independent pending modules: header/sidebar/content, no grid business data",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#apps')\n    - locator resolved to <button id=\"apps\" class=\"icon-button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" aria-label=\"Ứng dụng SEVAGO\" aria-controls=\"sevago-app-launcher\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h2 id=\"sevago-launcher-title\">Ứng dụng SEVAGO</h2> from <dialog open=\"\" tabindex=\"-1\" id=\"sevago-app-launcher\" class=\"sevago-launcher sl-opening\" aria-labelledby=\"sevago-launcher-title\">…</dialog> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h2 id=\"sevago-launcher-title\">Ứng dụng SEVAGO</h2> from <dialog open=\"\" tabindex=\"-1\" id=\"sevago-app-launcher\" class=\"sevago-launcher sl-opening\" aria-labelledby=\"sevago-launcher-title\">…</dialog> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <h2 id=\"sevago-launcher-title\">Ứng dụng SEVAGO</h2> from <dialog open=\"\" tabindex=\"-1\" id=\"sevago-app-launcher\" class=\"sevago-launcher sl-opening\" aria-labelledby=\"sevago-launcher-title\">…</dialog> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
       "name": "Search keyword, hit position, pagination and scroll survive module switch",
-      "status": "FAIL",
-      "detail": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#search')\n"
+      "status": "PASS"
     },
     {
       "name": "Filter, multi-sort, group/collapse config survive without mutating records",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#filter')\n"
+      "status": "PASS"
     },
     {
       "name": "Widths, pins, hidden columns, reorder, selection toolbar and both scroll axes persist",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#columns')\n"
+      "status": "PASS"
     },
     {
       "name": "Range selection, full TSV copy and footer count survive roundtrip",
-      "status": "FAIL",
-      "detail": "locator.boundingBox: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('td[data-row=order-1][data-key=maKH]')\n"
+      "status": "PASS"
     },
     {
       "name": "Back / Forward and direct hash routes switch without reloading",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'component'\n- 'recruitment'\n"
+      "status": "PASS"
     },
     {
       "name": "Record Detail legacy routing, module return, Back and action bar preserved",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-open-record=order-2]').first()\n"
+      "status": "PASS"
     },
     {
       "name": "Show All virtualization and module isolation after viewport changes",
-      "status": "FAIL",
-      "detail": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#page-size')\n"
+      "status": "PASS"
     },
     {
       "name": "Extend registry without editing current module; catalog count updates",
-      "status": "FAIL",
-      "detail": "The expression evaluated to a falsy value:\n\n  assert((await page.locator('.sl-total').innerText()).startsWith('27 '))\n"
+      "status": "PASS"
     },
     {
       "name": "Tablet launcher fits viewport and uses 4 columns with scroll",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#apps')\n    - locator resolved to <button id=\"apps\" class=\"icon-button\" aria-expanded=\"true\" aria-haspopup=\"dialog\" aria-label=\"Ứng dụng SEVAGO\" aria-controls=\"sevago-app-launcher\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h2 id=\"sevago-launcher-title\">Ứng dụng SEVAGO</h2> from <dialog open=\"\" tabindex=\"-1\" id=\"sevago-app-launcher\" class=\"sevago-launcher sl-opening\" aria-labelledby=\"sevago-launcher-title\">…</dialog> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h2 id=\"sevago-launcher-title\">Ứng dụng SEVAGO</h2> from <dialog open=\"\" tabindex=\"-1\" id=\"sevago-app-launcher\" class=\"sevago-launcher sl-opening\" aria-labelledby=\"sevago-launcher-title\">…</dialog> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <h2 id=\"sevago-launcher-title\">Ứng dụng SEVAGO</h2> from <dialog open=\"\" tabindex=\"-1\" id=\"sevago-app-launcher\" class=\"sevago-launcher sl-opening\" aria-labelledby=\"sevago-launcher-title\">…</dialog> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+      "status": "PASS"
     },
     {
       "name": "Standalone HTML works offline from file:// with embedded launcher assets",
-      "status": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\n27 !== 26\n"
+      "status": "PASS"
     },
     {
       "name": "No JavaScript errors",

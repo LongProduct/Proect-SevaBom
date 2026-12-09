@@ -1,0 +1,4 @@
+PASS schema, tabs, toolbar, footer, row geometry
+PASS selection, disabled guards, search, status, Show All
+PASS empty filtering, independent data, mounted state preservation
+PASS tablet, no JS errors

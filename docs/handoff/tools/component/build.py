@@ -28,7 +28,7 @@ raw=parse('features.txt','deps');features=[entry(x,'feature') for x in raw]
 # 35 real renderers. type: (priority, cách hiển thị, giới hạn)
 CELLS={
 'text':('P0','Một dòng, rút gọn bằng …. Cột khóa chính là link mở chi tiết.',''),'longtext':('P0','Một dòng trong ô; xem đủ, giữ xuống dòng trong Preview.',''),
-'number':('P0','Căn phải, tối đa 2 số thập phân; giá trị gốc giữ đủ độ chính xác.','PARTIAL: chưa cấu hình được số thập phân theo cột.'),'currency':('P1','Căn phải, định dạng vi-VN, hậu tố ₫.','PARTIAL: chỉ có ₫, chưa hỗ trợ nhiều loại tiền.'),
+'number':('P0','Shared Number Format: dấu phẩy hàng nghìn, dấu chấm thập phân;14 preset/precision/unit theo Column Configuration, trailing zero, raw value độc lập.',''),'currency':('P0','Cùng formatter với Number; CURRENCY_VND0 và CURRENCY_USD2 khi khai báo rõ trong Schema; XLSX numeric cells/number masks.',''),
 'select':('P0','Một nhãn màu: đỏ, xanh lá, xanh dương hoặc xám theo nội dung.',''),'multiselect':('P1','Nhiều nhãn, phần không vừa gộp thành +N.',''),
 'person':('P1','Avatar + [MSNV] - Họ và tên.',''),'group':('P2','Icon nhóm và nhãn xanh.',''),'date':('P0','Icon lịch và ngày dd-mm-yyyy.',''),'datetime':('P1','Icon đồng hồ và dd-mm-yyyy hh:mm.',''),
 'checkbox':('P0','Ô Có / Không chỉ xem.',''),'image':('P1','Một ảnh 28px, bấm để xem lớn.','PARTIAL: ảnh lỗi trong ô chưa có hình thay thế.'),
@@ -48,7 +48,7 @@ for t,en,vi in types:
         f=f'Tìm cột "{vi} · {en}" trong Cell Types ;; So dòng có dữ liệu với dòng rỗng ;; Copy ô',r='Chỉ xem, dòng 36px ;; null, undefined, chuỗi rỗng hiển thị — ;; Copy lấy giá trị gốc',e='Giá trị rỗng: mở Cell Types → Empty / Null ;; Cột hẹp 72px ;; Giá trị rất dài',
         a='Hiển thị đúng mô tả ;; Ô rỗng là — ;; Số 0 và false không bị coi là rỗng',x=f'spot t:td[data-key={key}]',**({'g':limit} if limit else {})),'feature'))
 
-missing=[('Percentage Cell','Có Progress kèm %, chưa có ô phần trăm riêng.','P2'),('Time Cell','Chưa có renderer giờ riêng.','P2'),('Duration Cell','Chưa có renderer thời lượng.','P2'),('Multiple Users Cell','Ô Person chỉ hiển thị một người.','P2'),('Icon Cell','Chưa có ô icon tổng quát.','P2'),('Hierarchy Cell','Chưa có ô phân cấp.','P2'),('Tìm kiếm và phân trang từ server','Chưa có Production API; bảng xử lý trên dữ liệu đã tải.','P0')]
+missing=[('Time Cell','Chưa có renderer giờ riêng.','P2'),('Duration Cell','Chưa có renderer thời lượng.','P2'),('Multiple Users Cell','Ô Person chỉ hiển thị một người.','P2'),('Icon Cell','Chưa có ô icon tổng quát.','P2'),('Hierarchy Cell','Chưa có ô phân cấp.','P2'),('Tìm kiếm và phân trang từ server','Chưa có Production API; bảng xử lý trên dữ liệu đã tải.','P0')]
 
 # ---- consistency
 ids=[x['id'] for x in components+features];assert len(ids)==len(set(ids)),[i for i in ids if ids.count(i)>1]

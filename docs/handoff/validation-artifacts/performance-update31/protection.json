@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-09T14:13:52.071944",
+  "checkpoint": "/tmp/sevago-performance31-20261209-134903",
+  "changedRuntimeFiles": [
+    "build.py",
+    "index.html",
+    "src/grid-host.js",
+    "src/grid.js"
+  ],
+  "deletedProtectedFiles": [],
+  "preexistingUpdate30SourcePreservedExceptAuthorizedGridBuildChanges": true,
+  "cssTokensSchemasDataPermissionsRoutesMachineWorkstationAssetsAndBackupsUnchanged": true,
+  "baselineIsExactCheckpointIndex": true,
+  "noCommitPushDeploy": true
+}

@@ -1,0 +1,3 @@
+PASS stone 20 columns, eight status counts/scopes, shared Person, exact identifiers, read-only geometry
+PASS five business filter fields, filtering, independent finding schema/data/state, secondary state restoration
+PASS mounted instances, Bag isolation, desktop/tablet, no JS errors

@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-09T07:13:57.443Z",
+  "rows": [
+    {
+      "phase": "before",
+      "route": "component/master-table-demo",
+      "geometry": {
+        "font": "Inter, Arial, sans-serif",
+        "sidebar": 214
+      },
+      "grid": {
+        "rows": [
+          36
+        ],
+        "header": 36,
+        "toolbar": 32,
+        "font": "Inter, Arial, sans-serif",
+        "padding": "0px 9px"
+      }
+    },
+    {
+      "phase": "before",
+      "route": "manufacturing-execution/bags",
+      "geometry": {
+        "font": "Inter, Arial, sans-serif",
+        "sidebar": 0
+      },
+      "grid": {
+        "rows": [
+          36
+        ],
+        "header": 59,
+        "toolbar": 32,
+        "font": "Inter, Arial, sans-serif",
+        "padding": "0px 9px"
+      }
+    },
+    {
+      "phase": "after",
+      "route": "component/master-table-demo",
+      "geometry": {
+        "font": "Inter, Arial, sans-serif",
+        "sidebar": 214
+      },
+      "grid": {
+        "rows": [
+          36
+        ],
+        "header": 36,
+        "toolbar": 32,
+        "font": "Inter, Arial, sans-serif",
+        "padding": "0px 9px"
+      }
+    },
+    {
+      "phase": "after",
+      "route": "manufacturing-execution/bags",
+      "geometry": {
+        "font": "Inter, Arial, sans-serif",
+        "sidebar": 0
+      },
+      "grid": {
+        "rows": [
+          36
+        ],
+        "header": 59,
+        "toolbar": 32,
+        "font": "Inter, Arial, sans-serif",
+        "padding": "0px 9px"
+      }
+    }
+  ]
+}

@@ -519,3 +519,11 @@ e Thiếu mã, tên hoặc ảnh ;; Ảnh lỗi ;; Dữ liệu chuỗi cũ
 a Copy ra đủ mã và tên ;; Lọc, sắp xếp, nhóm theo cùng nhãn
 x spot t:td[data-key=c_person]
 k PERSON-*,SC-stress-mixed
+
+@FMT-30|Bảng · Cell Types|Number Format Playground|P0|cells/number-format|CORE-02
+d Kiểm tra14 preset Number Format trên cùng Table Engine và dữ liệu Demo tách biệt.
+f Cell Types → Number Format ;; Chọn Preset/Precision/Unit ;; So Raw Value và Formatted Value ;; Copy ô hoặc xuất Excel
+r Precision biến thiên phải khai báo cụ thể ;; Preset cố định giữ đúng chuẩn ;; Không cấp quyền đổi precision nghiệp vụ ;; Sort/Filter/Conditional/Summary sử dụng raw numeric value
+e Null khác Zero ;; Invalid không đổi thành0 ;; Percentage ratio/percent ;; Cột hẹp/Preview ;; Decimal string vượt IEEE754 và giới hạn Excel
+a Row36px ;; Không K/M/B/scientific notation ;; XLSX numeric cells có number masks khi Excel biểu diễn chính xác được ;; ID dạng text giữ leading zero
+x spot a:[data-testid=number-format-playground] ;; spot t:td[data-key=nf_CURRENCY_USD] .numeric

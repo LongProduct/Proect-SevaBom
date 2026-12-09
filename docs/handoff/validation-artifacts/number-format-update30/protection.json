@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-09T13:40:23.921040",
+  "checkpoint": "/tmp/sevago-number30-20261209-131037",
+  "trackedSourceChanges": [
+    "src/grid.css",
+    "src/grid.js",
+    "src/modules/bag-weighing-page.js",
+    "src/modules/bags-data.js",
+    "src/modules/bags-export.js",
+    "src/modules/playground-data.js",
+    "src/modules/playground-page.js",
+    "src/modules/print-rejections-page.js",
+    "src/modules/returns-page.js",
+    "src/shared-data-page.css",
+    "src/shared-number-format.js"
+  ],
+  "unexpectedTrackedSourceChanges": [],
+  "mesPageSourcesEqualAfterRemovingOnlyNumberFormatMetadata": true,
+  "businessRecordsAndFormulasUntouched": true,
+  "trackedMachineWorkstationNavigationHeaderSidebarAssetsUntouched": true,
+  "noCommitPushDeploy": true,
+  "scopeNote": "Ignored node_modules/dist excluded;checkpoint contains tracked and non-ignored untracked files."
+}

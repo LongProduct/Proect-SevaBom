@@ -700,3 +700,17 @@ Table Toolbar/selection/row action placement is unchanged.
 | Dropdown | On hover, focus or open menu; takes no space otherwise |
 
 When a very narrow column cannot hold every icon, the Dropdown stays visible and the Pin side is clipped.
+
+## UPDATE30 — Numeric presentation
+
+Default number punctuation is comma grouping / decimal dot; no K/M/B/scientific UI.
+Precision/trailing zero/unit/position come from Column Configuration, validated by
+[Shared Number Format](../components/SHARED_COMPONENTS.md#update30--shared-number-format-system).
+Presets use fixed/catalog precision; no blanket4-decimal conversion. Unverified
+business fields retain previous max2/no-padding behavior; the report lists them.
+Right alignment, Inter tabular numbers,36px rows, ellipsis, full raw copy and existing
+Preview are retained. No automatic negative/loss color. Currency keeps small unit
+styling before/after the numeric part. Zero, null, empty and invalid are distinct.
+All controls for experimenting with precision/units are Component-only; no business
+Page receives a new precision action. XLSX stores numeric raw values + number masks,
+with documented text fallback for Excel precision limits.

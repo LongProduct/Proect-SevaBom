@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T03:43:37.135Z",
+  "at": "2026-12-09T07:06:35.708Z",
   "results": [
     {
       "phase": "E",
@@ -9,12 +9,14 @@
     {
       "phase": "E",
       "name": "Virtualized keyboard range copies non-DOM cells; selected-column reorder/resize remains independent",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "The expression evaluated to a falsy value:\n\n  assert((await f.locator('#record-summary').innerText()).includes('2.450 ô'))\n"
     },
     {
       "phase": "E",
-      "name": "Native column drag survives horizontal window changes and keeps unrelated selected IDs",
-      "status": "PASS"
+      "name": "Native column drag survives horizontal window changes within its schema group and keeps unrelated selected IDs",
+      "status": "FAIL",
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'f49'\n- ]\n"
     },
     {
       "phase": "E",

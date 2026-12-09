@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-09T06:35:36.744Z",
+  "rule": "Only presentation metadata; no inference from labels",
+  "bag": [
+    {
+      "page": "Danh sách bag",
+      "key": "plannedQuantity",
+      "label": "SL dự kiến",
+      "type": "number",
+      "numberFormat": {
+        "preset": "INTEGER"
+      },
+      "status": "verified-count"
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "actualQuantity",
+      "label": "SL thực tế",
+      "type": "number",
+      "numberFormat": {
+        "preset": "INTEGER"
+      },
+      "status": "verified-count"
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "inputWeight",
+      "label": "TL IN",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "metalWeight",
+      "label": "TL metal",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "stoneWeight",
+      "label": "TL đá",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "goldContent",
+      "label": "Hàm lượng vàng",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "outWeight",
+      "label": "OUT",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "carotWeight",
+      "label": "Carot",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "scrapWeight",
+      "label": "Vụn phế phẩm",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "fragmentWeight",
+      "label": "TL vụn",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "dustWeight",
+      "label": "TL bụi",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "castingScrapCAS",
+      "label": "Dẻ đúc casting (CAS)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "castingScrapFCS",
+      "label": "Dẻ đúc HTJ (FCS)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "scrap24K",
+      "label": "Dẻ 24K (24K)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "fragmentHPS",
+      "label": "TL Vụn HTJ (HPS)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "fragmentDCS",
+      "label": "TL Vụn đúc (DCS)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "fragmentSHS",
+      "label": "TL Vụn trứng cá (SHS)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "fragmentDFS",
+      "label": "TL Vụn findings (DFS)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "fragmentRFS",
+      "label": "TL Vụn REJ (RFS)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "dustHPD",
+      "label": "TL Bụi HTJ (HPD)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "dustDCD",
+      "label": "TL Bụi móc máy (DCD)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "dustSPD",
+      "label": "TL Bụi sprue (SPD)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "productionScrapPPS",
+      "label": "TL Vụn sản xuất (PPS)",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "totalOutWeight",
+      "label": "Tổng OUT",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "lossContent",
+      "label": "Hàm lượng",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "remainingQuantity",
+      "label": "SL còn lại",
+      "type": "number",
+      "numberFormat": {
+        "preset": "INTEGER"
+      },
+      "status": "verified-count"
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "pauseReasons",
+      "label": "Số lý do Pause",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "pendingInternalReasons",
+      "label": "Số lý do Pending chủ quan",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    },
+    {
+      "page": "Danh sách bag",
+      "key": "pendingExternalReasons",
+      "label": "Số lý do Pending khách quan",
+      "type": "number",
+      "numberFormat": null,
+      "status": "unverified-unit-or-precision",
+      "fallback": {
+        "decimalPlaces": 2,
+        "trailingZero": false,
+        "unit": ""
+      }
+    }
+  ],
+  "verifiedOther": [
+    {
+      "page": "Legacy ERP",
+      "key": "tongSL",
+      "preset": "INTEGER"
+    },
+    {
+      "page": "Cân Bag",
+      "key": "quantity",
+      "preset": "INTEGER"
+    },
+    {
+      "page": "Từ chối IN",
+      "key": "quantity",
+      "preset": "INTEGER"
+    },
+    {
+      "page": "Đổi trả finding/stone",
+      "keys": [
+        "codeCount",
+        "pieceCount"
+      ],
+      "preset": "INTEGER"
+    }
+  ],
+  "unverifiedOther": [
+    {
+      "page": "Cân Bag",
+      "key": "weight"
+    },
+    {
+      "page": "Từ chối IN",
+      "keys": [
+        "weight",
+        "length"
+      ]
+    },
+    {
+      "page": "Đổi trả",
+      "key": "purity",
+      "type": "text",
+      "reason": "Includes Không áp dụng; do not change type"
+    }
+  ]
+}

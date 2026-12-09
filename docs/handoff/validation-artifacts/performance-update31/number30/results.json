@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-09T07:04:31.975Z",
+  "results": [
+    {
+      "name": "Real Component Number Format scenario renders all14 presets and10 cases through the shared renderer",
+      "status": "PASS"
+    },
+    {
+      "name": "Playground changes actual Column Configuration,unit/position,separator,precision and explicit ratio;no new Table instance",
+      "status": "PASS"
+    },
+    {
+      "name": "Right alignment/tabular numbers/36px;zero/null/empty/invalid remain distinct;unverified precision remains max2",
+      "status": "PASS"
+    },
+    {
+      "name": "Sort compares raw decimal strings including >IEEE754;null/empty last;render precision does not affect order",
+      "status": "PASS"
+    },
+    {
+      "name": "Advanced numeric comparisons,exact equality and Column Filter values use raw not rounded text",
+      "status": "PASS"
+    },
+    {
+      "name": "Search finds raw and formatted values;numeric scoped multiline paste preserves comma grouping",
+      "status": "PASS"
+    },
+    {
+      "name": "Clipboard carries complete raw numeric values and text identifiers,without units or rounded precision",
+      "status": "PASS"
+    },
+    {
+      "name": "Conditional Formatting uses raw threshold,no implicit negative/loss color",
+      "status": "PASS"
+    },
+    {
+      "name": "Summary aggregates full raw decimal strings;format uses same precision/unit,not formatted input",
+      "status": "PASS"
+    },
+    {
+      "name": "Smart Cell Preview retains full formatted value and full raw copy;body row still36px",
+      "status": "PASS"
+    },
+    {
+      "name": "XLSX numeric cells/raw fraction/number masks,percentage conventions and text precision fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved View retains Column Configuration formats after reload;source records never change",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual MES pages retain unverified weight precision/unit and receive only verified count metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,7 @@
+PASS Single-level 36px: default / hover / pinned / all icons, one centered row, gap 4px, dropdown last
+PASS Multi-level 59px: default / hover / pinned / all icons, one centered row, gap 4px, dropdown last
+PASS Virtual multi-level 59px: default / hover / pinned / all icons, one centered row, gap 4px, dropdown last
+PASS 72px column with every icon: no wrap or shrink, dropdown stays fully visible and opens the same menu
+PASS Keyboard reaches the dropdown; auto-fit leaves room for label and icons
+PASS Danh sách bag: Mã bag label, pin and dropdown are centered in 59px; rows stay 36px
+PASS No uncaught JavaScript errors

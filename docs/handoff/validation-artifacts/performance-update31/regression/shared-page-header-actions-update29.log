@@ -1,0 +1,12 @@
+PASS Component Demo0/1/2/3/5 Actions: exact count,Secondary→Primary→Overflow,max2 direct/max1 Primary,Header48
+PASS Overflow Bottom End/4px,32x32 trigger,16px Rounded icon,viewport bounds and no layout shift
+PASS Retoggle/outside/Escape,including clicks inside isolated Table iframe; keyboard navigation
+PASS All Header variants at1440/1024/768/390:48px,no wrap/overlap/overflow,Primary preserved when it fits
+PASS Live width allocation:Secondary moves into Overflow first,Primary kept;no label cropping;all-overflow only at extreme width
+PASS Original button identity/native handlers/listeners execute once from Overflow;no cloned business buttons
+PASS Permission/visibility hide completely;disabled persists in Overflow;loading/empty creates no group
+PASS Priority configuration picks one Primary and highest-priority Secondary;multiple Primary inputs do not duplicate styling
+PASS No-Primary configuration,1 Secondary direct;dedup/add/remove and native state work without invented actions
+PASS Configured visibility callback respects caller permissions without role hardcoding
+PASS Five real shared pages:Header48/Title16/controls32/Material icons;business disabled guards and Toolbar tools retained
+PASS Overflow closes on page/module navigation;destroy removes portal/listeners;no JavaScript errors

@@ -1,0 +1,84 @@
+FAIL Default 60 authorized Bags, 56 verified fields, 36px read-only rows and original footer Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'Mã Demo',
++   'Văn bản · Text',
++   'Ghi chú dài · Long Text',
++   'Số lượng · Number',
++   'Giá trị · Currency',
++   'Trạng thái · Single Select',
++   'Nhiều nhãn · Multi Select',
++   'Người phụ trách · Person',
++   'Nhóm phụ trách · Group',
++   'Ngày · Date',
++   'Ngày giờ · DateTime',
++   'Đã duyệt · Checkbox',
++   'Ảnh · Image',
++   'Nhiều ảnh · Multiple Images',
++   'Tệp đính kèm · Attachment',
++   'Website · URL',
++  
+FAIL Scope drafts do not update header/data/pagination before Apply; descendants disabled locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Trang 2', exact: true })[22m
+
+FAIL Four-level cascading choices and stopping at Site / Workshop / Line / Workcenter locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-scope-field="workshop"]')[22m
+[2m    - locator resolved to <button disabled type="button" aria-haspopup="dialog" class="bag-scope-select" data-scope-field="workshop">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiti
+FAIL Reset edits only draft; X, outside and Escape cancel; dropdown search and permissions locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-scope-reset]')[22m
+
+PASS Every business status has matching data, tabs scroll on one line
+FAIL Advanced Order group / Order Type filters combine with scope, sort and group locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#filter')[22m
+[2m    - locator resolved to <button id="filter" title="Bộ lọc" aria-label="Bộ lọc" aria-pressed="false" data-popup-trigger="" aria-expanded="false" aria-haspopup="dialog" class="filter sevago-tool" data-toolbar-tool="filter">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retr
+FAIL Search navigates across pages, highlights and reports empty results without changing source locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#search')[22m
+[2m    - locator resolved to <input id="search" type="text" autocomplete="off" spellcheck="false" aria-label="Tìm trong bảng" placeholder="Tìm kiếm dữ liệu Demo..."/>[22m
+[2m    - fill("BAG-00060")[22m
+[2m  - attempting fill action[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m    - waiti
+FAIL Cell and range copy, no native text selection, exact footer count and Escape locator.boundingBox: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('td[data-row=bag-1][data-key=code]')[22m
+
+FAIL Checkbox/STT, indeterminate, Select All, Bag-only action bar and scope pruning locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-select-row=bag-1]')[22m
+
+FAIL Resize, Auto-fit, hide/show, pin/sticky alignment and full-height drop feedback locator.click: Target page, context or browser has been closed
+Call log:
+[2m  - waiting for locator('#columns')[22m
+[2m    - locator resolved to <button id="columns" title="Quản lý cột" aria-pressed="false" data-popup-trigger="" aria-expanded="false" aria-haspopup="dialog" aria-label="Quản lý cột" data-toolbar-tool="columns" class="btn sevago-tool sevago-icon-tool">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m 
+node:internal/process/promises:332
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+    at test (/Users/longho04157/Documents/Project SEVA BOM/tests/bags-page.cjs:3:535)
+    at async /Users/longho04157/Documents/Project SEVA BOM/tests/bags-page.cjs:14:1 {
+  log: []
+}
+
+Node.js v26.0.0

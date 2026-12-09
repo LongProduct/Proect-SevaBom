@@ -582,3 +582,13 @@ r Fill 0, Weight 400, Grade 0, màu currentColor ;; Gọi bằng tên trong regi
 a Offline vẫn hiện đủ icon ;; Icon trang trí có aria-hidden
 g PARTIAL: Pin, Filter, Dropdown trên header cột, icon phân trang và icon trong ô vẫn là SVG nét cũ.
 x spot t:.toolbar
+
+@NUM-30|D. Number Format|Shared Number Format System|P0|cells/number-format|src/shared-number-format.js, src/grid.js
+d Một formatter cho Number/Currency/Formula/Summary/Export; raw value độc lập; không thay công thức hay dữ liệu nguồn.
+n Column Configuration → Raw Value → Formatter → Numeric Cell / Preview / XLSX
+m Playground=a:[data-testid=number-format-playground] ;; Number Cell=t:td[data-key=nf_WEIGHT] .numeric
+v 14 preset ;; Precision cố định hoặc theo range/catalog đã khai báo ;; Zero / Null / Empty / Invalid ;; Rất nhỏ / rất lớn
+r Dấu phẩy hàng nghìn, dấu chấm thập phân ;; Trailing zero theo precision ;; Căn phải, tabular numbers, row36px ;; Không suy đoán unit/precision từ tên cột ;; Percentage cần ratio/percent rõ ràng
+e Precision sai hiện lỗi cấu hình ;; Số ngoài15 chữ số chính xác của Excel xuất text để giữ raw ;; Trường nghiệp vụ chưa xác minh giữ max2 cũ, chỉ đổi separator
+a Mọi preset chạy qua một renderer ;; Không scientific notation trên UI ;; Raw không bị làm tròn hoặc sửa ;; Clipboard giữ đủ raw value
+x spot a:[data-testid=number-format-playground] ;; spot t:td[data-key=nf_WEIGHT] .numeric

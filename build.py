@@ -23,22 +23,25 @@ html=f'''<!doctype html>
 </div></section></main></div>
 <div id="selection-toolbar" class="floating-selection" role="toolbar" aria-label="Thao tác bản ghi đã chọn" hidden><span id="selection-count"></span><button id="copy-codes" class="btn"><span data-icon="copy"></span>Copy mã</button><button id="planned-order" class="primary"><span data-icon="plus"></span>Tạo Planned Order</button><button id="clear-selection" aria-label="Bỏ chọn tất cả" title="Bỏ chọn tất cả"><span data-icon="close"></span></button></div>
 <dialog id="main-dialog" aria-label="Chi tiết thao tác"></dialog><div class="toast" id="toast" role="status" hidden></div><script>__JS__</script></body></html>'''
-css=(root/'backups/figma-v1/styles.css').read_text()+'\n'+(root/'src/grid.css').read_text()+'\n'+(root/'src/shared-column-management.css').read_text()+'\n'+(root/'src/shell.css').read_text()+'\n'+(root/'src/shared-data-page.css').read_text()+'\n'+(root/'src/modules/bags.css').read_text()+'\n'+(root/'src/modules/factory-monitor.css').read_text()+'\n'+(root/'src/modules/factory-monitor-2.css').read_text()+'\n'+(root/'src/shared-image-preview.css').read_text()+'\n'+(root/'src/shared-modal-portal.css').read_text()+'\n'+(root/'src/shared-barcode-preview.css').read_text()
+css=(root/'backups/figma-v1/styles.css').read_text()+'\n'+(root/'src/grid.css').read_text()+'\n'+(root/'src/shared-column-management.css').read_text()+'\n'+(root/'src/shell.css').read_text()+'\n'+(root/'src/shared-data-page.css').read_text()+'\n'+(root/'src/modules/bags.css').read_text()+'\n'+(root/'src/modules/factory-monitor.css').read_text()+'\n'+(root/'src/modules/factory-monitor-2.css').read_text()+'\n'+(root/'src/shared-image-preview.css').read_text()+'\n'+(root/'src/shared-modal-portal.css').read_text()+'\n'+(root/'src/shared-barcode-preview.css').read_text()+'\n'+(root/'src/shared-attachments.css').read_text()
 assets={}
 for p in (root/'assets').rglob('*'):
  if p.suffix in ['.svg','.png','.jpg','.woff2']:
   mime='font/woff2' if p.suffix=='.woff2' else mimetypes.guess_type(p)[0]
   assets[str(p.relative_to(root))]='data:'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode()
 grid_template=html.split('<script>__JS__</script>')[0]+'</body></html>'
-grid_template=grid_template.replace('__CSS__',css.replace("url('assets/InterVariable.woff2')","url('"+assets['assets/InterVariable.woff2']+"')"))
+# The iframe reuses the exact original Inter source and user portrait from the
+# application DOM. Avoid embedding these two large approved assets twice.
+grid_template=grid_template.replace('__CSS__',css.replace("url('assets/InterVariable.woff2') format('woff2')",'__SEVAGO_SHARED_INTER_SOURCE__'))
+grid_template=grid_template.replace('src="assets/29978-21815-936bd.png"','src="__SEVAGO_SHARED_USER_PORTRAIT__"')
 for key,url in assets.items():grid_template=grid_template.replace('src="'+key+'"','src="'+url+'"')
 # Keep the engine source intact; the page adapter owns the root bootstrap.
 grid_source=(root/'src/grid.js').read_text()
 bootstrap='createTableInstance();\n})();'
 assert grid_source.count(bootstrap)==1, 'Grid bootstrap changed; review page initialization.'
 grid_source=grid_source.replace(bootstrap, '})();')
-js="const PRODUCT="+repr(assets['assets/29978-21861-1bd11.png'])+";\nconst AVATAR="+repr(assets['assets/29978-21861-11360.png'])+";\n"+(root/'src/shared-person.js').read_text()+'\n'+(root/'src/shared-loading.js').read_text()+'\n'+(root/'src/shared-floating-popover.js').read_text()+'\n'+(root/'src/shared-column-management.js').read_text()+'\n'+grid_source
-js+='\nconst SEVAGO_GRID_TEMPLATE='+json.dumps(grid_template)+';\n'+(root/'src/grid-host.js').read_text()+'\n'+(root/'src/vendor/bwip-js-min.js').read_text()+'\n'+(root/'src/shared-modal-portal.js').read_text()+'\n'+(root/'src/shared-image-preview.js').read_text()+'\n'+(root/'src/shared-barcode-preview.js').read_text()+'\n';
+js="const PRODUCT="+repr(assets['assets/29978-21861-1bd11.png'])+";\nconst AVATAR="+repr(assets['assets/29978-21861-11360.png'])+";\n"+(root/'src/shared-attachments.js').read_text()+'\n'+(root/'src/shared-number-format.js').read_text()+'\n'+(root/'src/shared-person.js').read_text()+'\n'+(root/'src/shared-loading.js').read_text()+'\n'+(root/'src/shared-floating-popover.js').read_text()+'\n'+(root/'src/shared-column-management.js').read_text()+'\n'+grid_source
+js+='\nconst SEVAGO_GRID_TEMPLATE='+json.dumps(grid_template)+'''.replace('__SEVAGO_SHARED_INTER_SOURCE__',Array.from(document.styleSheets[0].cssRules).find(rule=>rule.type===CSSRule.FONT_FACE_RULE&&rule.style.fontFamily.replace(/[\"']/g,'')==='Inter').style.src).replace('__SEVAGO_SHARED_USER_PORTRAIT__',document.querySelector('#user img').getAttribute('src'));\n'''+(root/'src/grid-host.js').read_text()+'\n'+(root/'src/vendor/bwip-js-min.js').read_text()+'\n'+(root/'src/shared-modal-portal.js').read_text()+'\n'+(root/'src/shared-image-preview.js').read_text()+'\n'+(root/'src/shared-barcode-preview.js').read_text()+'\n';
 # Shared generic icons: one official self-hosted Rounded subset, offline in both artifacts.
 icon_registry=json.loads((root/'src/shared-icon-registry.json').read_text())
 icon_manifest=json.loads((root/'assets/fonts/material-symbols-rounded/manifest.json').read_text())
@@ -50,6 +53,10 @@ assert all(key not in icon_manifest['glyphs'] or key==name for key,name in icon_
 js+='\n/* Material Symbols Rounded — Google, Apache-2.0. Full redistribution license:\n'+(root/'assets/fonts/material-symbols-rounded/LICENSE').read_text().replace('*/','* /')+'\n*/\n'
 js+='\nconst SEVAGO_ICON_DATA='+json.dumps({**icon_registry,'glyphs':icon_manifest['glyphs']})+';\nconst SEVAGO_ICON_FONT_URL='+json.dumps(assets[str(icon_font.relative_to(root))])+';\n'+(root/'src/shared-icon.js').read_text()+'\n'
 js+='\nconst SHELL_ASSETS='+json.dumps({('v2-'+p.stem if p.parent.name=='v2' else p.stem):assets[str(p.relative_to(root))] for p in (root/'assets/launcher').rglob('*.svg')})+';\n'+(root/'src/application-icons.js').read_text()+'\n'+(root/'src/shared-header.js').read_text()+'\n'+(root/'src/shared-page-actions.js').read_text()+'\n'+(root/'src/shared-data-page.js').read_text()+'\n'+(root/'src/shared-sidebar.js').read_text()+'\n'
+# Small real Attachment Demo fixtures; full file payload is used only by explicit actions.
+attachment_mimes={'.pdf':'application/pdf','.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','.webm':'video/webm','.wav':'audio/wav','.zip':'application/zip','.stl':'model/stl','.bin':'application/octet-stream'}
+attachment_demo={p.name:{'url':'data:'+attachment_mimes[p.suffix]+';base64,'+base64.b64encode(p.read_bytes()).decode(),'size':p.stat().st_size,'mimeType':attachment_mimes[p.suffix]} for p in (root/'assets/attachments').iterdir() if p.suffix in attachment_mimes}
+js+='\nconst SEVAGO_ATTACHMENT_DEMO_ASSETS='+json.dumps(attachment_demo)+';\n'
 # Factory Monitor 2 bundle is served as a static file (src/modules/factory-monitor-2-bundle.html).
 # Not embedded in the standalone HTML; the page requires HTTP server mode.
 js+='\n'.join((root/p).read_text() for p in ['src/modules/bags-data.js','src/modules/bags-scope.js','src/modules/bags-export.js','src/modules/bags-page.js','src/modules/bag-weighing-page.js','src/modules/print-rejections-page.js','src/modules/returns-page.js','src/modules/factory-monitor-data.js','src/modules/factory-monitor-page.js','src/modules/factory-monitor-2-data.js','src/modules/factory-monitor-2-page.js','src/modules/manufacturing-execution.js'])+'\nconst SEVAGO_PLAYGROUND_IMAGES='+json.dumps([assets['assets/playground/'+name+'.jpg'] for name in ['square','landscape','portrait']])+';\nconst SEVAGO_PLAYGROUND_AVATARS='+json.dumps([assets['assets/playground/avatar-'+name+'.jpg'] for name in ['craftsman','technician']])+';\n'+(root/'src/modules/playground-data.js').read_text()+'\n'+(root/'src/modules/playground-page.js').read_text()+'\n'+(root/'src/shell.js').read_text()

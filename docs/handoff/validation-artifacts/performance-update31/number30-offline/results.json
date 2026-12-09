@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-09T07:06:42.450Z",
+  "results": [
+    {
+      "name": "Offline Component Handoff embeds the final Number System and14 preset fixtures,36px rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline Playground changes actual numeric cells;ratio convention and raw Clipboard remain correct",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline XLSX uses numeric cells with masks;no network or JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

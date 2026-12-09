@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-03T10:46:14.088Z",
-  "url": "http://127.0.0.1:6230",
+  "at": "2026-12-09T07:06:53.871Z",
+  "url": "http://127.0.0.1:6452",
   "results": [
     {
       "name": "One application font and registry: canonical names/aliases validated, defaults Rounded 0/400/0/20",
@@ -23,7 +23,7 @@
       "pass": true
     },
     {
-      "name": "Sidebar uses registry, 20px icons and unchanged 214/56px, 44/40px rows and full labels",
+      "name": "Sidebar uses registry, 20px icons and unchanged 214/56px, 40px navigation rows and full labels",
       "pass": true
     },
     {

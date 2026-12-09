@@ -1,0 +1,9 @@
+PASS Playground: 1/12/100/1000 clipboard values, fixed search height, OR and distinct metrics
+PASS Popover manages values and metrics; results are always filtered; clear restores all rows
+PASS Identifier exactness/leading zeroes, duplicate cells/records, delimiters, overlaps and phrases
+PASS Enter / Shift+Enter visit matches from all pages; filter/sort/group and clear preserve ordinary filters
+PASS Native Master Table copy/paste and 1000-code performance across all loaded pages
+PASS Manual refresh invalidates cached search matches without clearing the query
+PASS Partial-source safety reports unknown instead of nonexistent
+PASS Existing demo export scope consumes multi-search matches only
+[{"scenario":"Playground 60 rows / 50 columns","values":12,"ms":107,"cells":12},{"scenario":"Playground 60 rows / 50 columns","values":100,"ms":311,"cells":60},{"scenario":"Playground 60 rows / 50 columns","values":1000,"ms":324,"cells":60},{"scenario":"1202 rows / code column","values":1,"ms":7},{"scenario":"1202 rows / code column","values":12,"ms":12},{"scenario":"1202 rows / code column","values":100,"ms":18},{"scenario":"1202 rows / code column","values":1000,"ms":25}]

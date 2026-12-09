@@ -48,3 +48,9 @@
 .sevago-page-action-menu .popover-content>button:is(:disabled,[aria-disabled=true]){opacity:.45;cursor:not-allowed}
 .sevago-page-action-menu .popover-content>button[data-header-measuring]{width:max-content;padding:6px 12px;font:500 14px/18px Inter,Arial,sans-serif}
 .sevago-page-action-menu .popover-content>button.btn[data-header-measuring]{border:1px solid transparent}
+
+/* UPDATE30: Component-only format controls. No business page editing affordance. */
+.pg-number-format{max-height:180px;overflow:auto;align-items:center}
+.pg-number-format>strong,.pg-number-format>span{flex-basis:100%}
+.pg-number-format input:not([type=checkbox]),.pg-number-format select{height:32px;max-width:180px;min-width:70px;border:1px solid #d6dbdd;border-radius:4px;padding:4px 8px;font:13px/20px Inter,Arial,sans-serif}
+.pg-number-format [data-number-precision]{width:75px}.pg-number-format [data-number-unit]{width:80px}.pg-number-format output{font-variant-numeric:tabular-nums;color:#07554b;overflow-wrap:anywhere}

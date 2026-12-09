@@ -1,0 +1,14 @@
+[
+  {
+    "scenario": "visual-demo",
+    "sameDimensions": true,
+    "differentPixels": 0,
+    "pixelIdentical": true
+  },
+  {
+    "scenario": "visual-bags",
+    "sameDimensions": true,
+    "differentPixels": 0,
+    "pixelIdentical": true
+  }
+]

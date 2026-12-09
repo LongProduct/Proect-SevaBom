@@ -1,0 +1,13 @@
+PASS Placement: Table Features → Summary Row; no new primary tab / page; showSummary OFF by default everywhere
+PASS UI standard: under the body, above Pagination; 36px; #E4EEEC; 600; aligned per column; no checkbox / STT / actions; only selected columns aggregate (Number + Currency)
+PASS Sticky Bottom while scrolling vertically; last record never hidden; keyboard focus stays above it
+PASS Horizontal scroll, Column Pinning, Resize, Reorder and Visibility keep every Summary cell on its column
+PASS Filter and Search: the Summary follows the filtered and search-filtered record set
+PASS Pagination and Summary Scope: All Filtered is not the page total; Current Page follows the page; All Records ignores filters
+PASS Group By keeps the Summary on the whole scope; optional group subtotals are inert 36px rows
+PASS Demo Controls: Show OFF leaves no space; Sticky; Label; Summary Columns; SUM / COUNT / AVG / MIN / MAX / Custom; Scope
+PASS Empty and Loading states keep a readable Summary Row above the state message
+PASS Row selection, range, copy and keyboard unchanged: Summary cells are never selected or copied
+PASS Page Configuration: summary columns alone never render; Manual Refresh recomputes; server-side uses the source aggregate, never the loaded page as the total
+PASS Wide table with column virtualization: the Summary uses the same windowed tracks
+{"passed":12,"failed":0,"errors":[]}

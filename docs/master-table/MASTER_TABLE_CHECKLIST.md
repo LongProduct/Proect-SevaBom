@@ -118,8 +118,8 @@ is retained across five primary scenario groups. No engine/renderer change.
 Newly recorded gaps (not implemented in this scope): standalone Percentage, Time,
 Duration, Multiple Users, Icon, Hierarchy and per-row Disabled Action renderers.
 Partial findings: 2-decimal numeric display, static avatar image, Multiple Images
-`+-1`/`+0` counter, broken-image fallback, invalid value normalization, fixture-based
-attachment viewer and formula/lookup display without calculation. Full details and
+`+-1`/`+0` counter (fixed by Update 33 adaptive `+N`), broken-image fallback, invalid value normalization, attachment viewer (replaced by
+the Update 33 Attachment Cell System) and formula/lookup display without calculation. Full details and
 manual regression cases are in the Playground document. Search is a find/highlight
 feature, so no-hit state must not be confused with filter-empty state.
 
@@ -603,3 +603,32 @@ Fresh evidence: `tests/shared-toolbar-popover-hotfix272.cjs` and
 
 Verification: `tests/shared-page-header-actions-update29.cjs`;
 [report](../reports/PAGE_HEADER_ACTION_SYSTEM_UPDATE29_20261208.md).
+
+## UPDATE30 — Number Format
+
+- [x] One shared Number/Currency formatter,14 presets, explicit range/catalog/percent conventions.
+- [x] Comma/dot, trailing zeros, right/tabular,36px/ellipsis/Preview, no abbreviations.
+- [x] Raw/format separation; zero/null/empty/invalid; precise decimal-string comparisons.
+- [x] Sort,Column/Advanced Filter,Search/Paste,Clipboard,Conditional,Summary use raw.
+- [x] Existing XLSX writer supports numeric cells/masks; IDs/text and precision fallback retained.
+- [x] Component Number Format/Playground; no new business precision permissions.
+- [x] Verified count mapping only; unknown weight/unit/precision recorded and preserved.
+- [x] Build/regression/offline Component Handoff checked with fresh evidence.
+
+[Report and limitations](../reports/NUMBER_FORMAT_SYSTEM_UPDATE30_20261209.md).
+
+
+## UPDATE31 — Performance verification (2026-12-09)
+
+- Existing row/column virtualization verified with View All,10,000 records and56
+  fields; no data cap or feature flag workaround. Copy still emits10,000 full rows.
+- Batched tag measurement,per-render column geometry and ID-based selection indexes.
+- Suspend/resume observer lifecycle and idempotent permanent Grid teardown; pending
+  Refresh/Summary cannot paint a disposed instance.
+- Same approved Inter/portrait reused in iframe; no asset/library removal.
+- Three-trial before/after timings,CDP profiles,GC/DOM counters,42-suite regression
+  matrix and exact screenshot/geometry comparisons in
+  [UPDATE31 report](../../SEVAGO_PERFORMANCE_REPORT.html).
+- 392 checks PASS;5 legacy MES inventory assertions fail identically in the exact
+  checkpoint and After. They remain visible in the report;no historical all-green
+  claim. No new failure in the tested current features.

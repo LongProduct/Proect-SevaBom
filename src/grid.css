@@ -286,3 +286,7 @@ body:has(main.detail-open) .floating-selection{display:none!important}
 .popover[data-toolbar-popover]:not(.column-manager):not(.advanced-filter):not(.rule-manager){display:flex;flex-direction:column;overflow:hidden}
 .popover[data-toolbar-popover]>.popover-head{flex:none}
 .popover[data-toolbar-popover]:not(.column-manager)>.popover-content{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+
+/* UPDATE30: numeric presentation only; retain the existing36px/ellipsis/preview surface. */
+#data-table .numeric{text-align:right;font-variant-numeric:tabular-nums}
+.currency small[data-unit-position=before]{margin-left:0;margin-right:4px}

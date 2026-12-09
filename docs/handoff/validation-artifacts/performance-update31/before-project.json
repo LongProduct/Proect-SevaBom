@@ -1,0 +1,409 @@
+{
+  "at": "2026-12-09T07:14:44.003Z",
+  "routes": [
+    {
+      "cycle": 0,
+      "id": "bags",
+      "ms": 126,
+      "mountedFrames": 2,
+      "activeSection": true
+    },
+    {
+      "cycle": 0,
+      "id": "bag-weighing",
+      "ms": 134,
+      "mountedFrames": 3,
+      "activeSection": true
+    },
+    {
+      "cycle": 0,
+      "id": "print-rejections",
+      "ms": 127,
+      "mountedFrames": 4,
+      "activeSection": true
+    },
+    {
+      "cycle": 0,
+      "id": "returns",
+      "ms": 128,
+      "mountedFrames": 5,
+      "activeSection": true
+    },
+    {
+      "cycle": 0,
+      "id": "factory-layout",
+      "ms": 150,
+      "mountedFrames": 5,
+      "activeSection": true
+    },
+    {
+      "cycle": 0,
+      "id": "factory-layout-2",
+      "ms": 1618,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 1,
+      "id": "bags",
+      "ms": 178,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 1,
+      "id": "bag-weighing",
+      "ms": 136,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 1,
+      "id": "print-rejections",
+      "ms": 156,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 1,
+      "id": "returns",
+      "ms": 147,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 1,
+      "id": "factory-layout",
+      "ms": 132,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 1,
+      "id": "factory-layout-2",
+      "ms": 128,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 2,
+      "id": "bags",
+      "ms": 179,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 2,
+      "id": "bag-weighing",
+      "ms": 140,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 2,
+      "id": "print-rejections",
+      "ms": 139,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 2,
+      "id": "returns",
+      "ms": 150,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 2,
+      "id": "factory-layout",
+      "ms": 127,
+      "mountedFrames": 6,
+      "activeSection": true
+    },
+    {
+      "cycle": 2,
+      "id": "factory-layout-2",
+      "ms": 130,
+      "mountedFrames": 6,
+      "activeSection": true
+    }
+  ],
+  "counters": {
+    "documents": 22,
+    "nodes": 45531,
+    "jsEventListeners": 1278
+  },
+  "metrics": {
+    "metrics": [
+      {
+        "name": "Timestamp",
+        "value": 18600.366247
+      },
+      {
+        "name": "AudioHandlers",
+        "value": 0
+      },
+      {
+        "name": "AudioWorkletProcessors",
+        "value": 0
+      },
+      {
+        "name": "Documents",
+        "value": 22
+      },
+      {
+        "name": "Frames",
+        "value": 22
+      },
+      {
+        "name": "JSEventListeners",
+        "value": 1278
+      },
+      {
+        "name": "LayoutObjects",
+        "value": 23243
+      },
+      {
+        "name": "MediaKeySessions",
+        "value": 0
+      },
+      {
+        "name": "MediaKeys",
+        "value": 0
+      },
+      {
+        "name": "Nodes",
+        "value": 45531
+      },
+      {
+        "name": "Resources",
+        "value": 39
+      },
+      {
+        "name": "ContextLifecycleStateObservers",
+        "value": 82
+      },
+      {
+        "name": "V8PerContextDatas",
+        "value": 15
+      },
+      {
+        "name": "WorkerGlobalScopes",
+        "value": 0
+      },
+      {
+        "name": "UACSSResources",
+        "value": 0
+      },
+      {
+        "name": "RTCPeerConnections",
+        "value": 0
+      },
+      {
+        "name": "ResourceFetchers",
+        "value": 22
+      },
+      {
+        "name": "AdSubframes",
+        "value": 0
+      },
+      {
+        "name": "DetachedScriptStates",
+        "value": 0
+      },
+      {
+        "name": "ArrayBufferContents",
+        "value": 2
+      },
+      {
+        "name": "LayoutCount",
+        "value": 441
+      },
+      {
+        "name": "RecalcStyleCount",
+        "value": 615
+      },
+      {
+        "name": "LayoutDuration",
+        "value": 0.506718
+      },
+      {
+        "name": "RecalcStyleDuration",
+        "value": 0.542481
+      },
+      {
+        "name": "DevToolsCommandDuration",
+        "value": 0.124516
+      },
+      {
+        "name": "ScriptDuration",
+        "value": 0.906939
+      },
+      {
+        "name": "V8CompileDuration",
+        "value": 0.015365
+      },
+      {
+        "name": "TaskDuration",
+        "value": 3.123711
+      },
+      {
+        "name": "TaskOtherDuration",
+        "value": 1.027692
+      },
+      {
+        "name": "ThreadTime",
+        "value": 3.018338
+      },
+      {
+        "name": "ProcessTime",
+        "value": 4.506133
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 23021532
+      },
+      {
+        "name": "JSHeapTotalSize",
+        "value": 23904256
+      },
+      {
+        "name": "FirstMeaningfulPaint",
+        "value": 18596.368338
+      },
+      {
+        "name": "DomContentLoaded",
+        "value": 18595.634608
+      },
+      {
+        "name": "NavigationStart",
+        "value": 18595.45478
+      }
+    ]
+  },
+  "errors": [],
+  "consoleErrors": [
+    {
+      "message": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "location": {
+        "url": "http://127.0.0.1:6451/favicon.ico",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "requestFailures": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:6451/",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:6451/81f6095d-b60c-4453-b6ee-480e06103e9b",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:6451/a1f7ab5a-1c95-4855-b547-5858881e3c89",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:6451/f8430c5e-513e-4764-98d9-5eba62d860e9",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:6451/6c31e1b1-81dc-4b59-ab73-091133c917a6",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:6451/d6a199de-c33a-454e-b914-4fb09f238fbc",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:6451/src/modules/factory-monitor-2-bundle.html",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwgknk-6nFg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2",
+      "status": 200
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:6451/",
+      "status": 200,
+      "encodedBytes": 6442647
+    },
+    {
+      "url": "http://127.0.0.1:6451/favicon.ico",
+      "status": 404,
+      "encodedBytes": 653
+    },
+    {
+      "url": "http://127.0.0.1:6451/src/modules/factory-monitor-2-bundle.html",
+      "status": 200,
+      "encodedBytes": 2990625
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap",
+      "status": 200,
+      "encodedBytes": 1460
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwgknk-6nFg.woff2",
+      "status": 200,
+      "encodedBytes": 5899
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+      "status": 200,
+      "encodedBytes": 31369
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "status": 200,
+      "encodedBytes": 27301
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+      "status": 200,
+      "encodedBytes": 11623
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2",
+      "status": 200,
+      "encodedBytes": 31341
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2",
+      "status": 200,
+      "encodedBytes": 62590
+    }
+  ],
+  "note": "3 cycles through all implemented MES pages including both factory canvases;first mount vs mounted reactivation. Wait baseline120ms/firstFactory2 1600ms included;not isolated render times."
+}

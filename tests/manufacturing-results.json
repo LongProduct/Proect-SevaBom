@@ -1,13 +1,15 @@
 {
-  "at": "2026-11-30T04:56:33.940Z",
+  "at": "2026-12-09T07:07:31.776Z",
   "results": [
     {
       "name": "Launcher manufacturing group, embedded Figma logo, default bags route",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n'84' !== '60'\n"
     },
     {
       "name": "12 exact ordered top-level menus and 6 configuration children",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'Danh sách bag',\n-   'Danh sách Cân Bag',\n-   'Quản lý từ chối In',\n-   'Quản lý đổi trả',\n-   'Quản lý yêu cầu cấp Solder',\n-   'Quản lý trạng thái máy móc',\n-   'Đá sổ',\n-   'Điều chuyển tạm',\n-   'Layout Nhà máy',\n-   'Cấu hình',\n-   'Cân MC',\n-   'Báo cáo'\n- ]\n"
     },
     {
       "name": "Every page has independent route/container and active state; remaining pages are placeholders",
@@ -15,7 +17,8 @@
     },
     {
       "name": "Configuration/reports expand and collapse; collapse sidebar and restore independently",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n'true' !== 'false'\n"
     },
     {
       "name": "Current module data, table identity, query, selection, and scroll fully preserved",
@@ -27,11 +30,13 @@
     },
     {
       "name": "Shared-table preparation uses separate contexts, existing engine unchanged",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    default: 'bags',\n+   pages: 19\n-   pages: 18\n  }\n"
     },
     {
       "name": "Tablet/sidebar scroll/footer, Figma header geometry and zero JS errors",
-      "status": "PASS"
+      "status": "FAIL",
+      "detail": "The expression evaluated to a falsy value:\n\n  assert(await aside.locator('.ss-list').evaluate(x=>x.scrollHeight>x.clientHeight))\n"
     }
   ],
   "errors": []

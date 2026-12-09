@@ -1,0 +1,8 @@
+PASS All27 tiles show only existing Icon+Title; metadata/search data/assets/groups/names unchanged and items shrink
+PASS Description-only Vietnamese search works with/without accents; exact result order, empty state and clear match before
+PASS Long titles clamp to2 lines with full DOM/Tooltip labels; mixed single/two-line titles align in the same grid
+PASS Drawer Header/Search/Footer and their fixed positions remain unchanged while compact body scrolls
+PASS Tile click/keyboard navigation, Escape/outside, current state and mounted page/query/selection survive roundtrip
+PASS Responsive320/390/768/1440:4 columns,60px icon slots,8px gap, centered <=2-line titles and no overflow
+PASS Master HTML Handoff runs offline with Icon+Title-only tiles and Description search/tooltip
+PASS No uncaught JavaScript errors

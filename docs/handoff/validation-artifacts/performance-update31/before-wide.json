@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-09T06:57:21.315Z",
+  "columns": 56,
+  "records": 10000,
+  "rows": [
+    {
+      "trial": 0,
+      "mountMs": 535.4000000022352,
+      "allMs": 89.19999999925494,
+      "fps": 29.653059207296725,
+      "p95FrameMs": 51.19999999925494,
+      "dom": 2960,
+      "rows": 40,
+      "cells": 560,
+      "virtualization": {
+        "rows": true,
+        "columns": true,
+        "renderedColumns": 14
+      },
+      "sourceRows": 10000,
+      "rowHeights": [
+        36
+      ]
+    },
+    {
+      "trial": 1,
+      "mountMs": 630,
+      "allMs": 91.29999999701977,
+      "fps": 30.46200710780166,
+      "p95FrameMs": 49.900000002235174,
+      "dom": 2960,
+      "rows": 40,
+      "cells": 560,
+      "virtualization": {
+        "rows": true,
+        "columns": true,
+        "renderedColumns": 14
+      },
+      "sourceRows": 10000,
+      "rowHeights": [
+        36
+      ]
+    },
+    {
+      "trial": 2,
+      "mountMs": 592.5,
+      "allMs": 92.39999999850988,
+      "fps": 29.408881482200464,
+      "p95FrameMs": 52.69999999925494,
+      "dom": 2960,
+      "rows": 40,
+      "cells": 560,
+      "virtualization": {
+        "rows": true,
+        "columns": true,
+        "renderedColumns": 14
+      },
+      "sourceRows": 10000,
+      "rowHeights": [
+        36
+      ]
+    }
+  ],
+  "errors": []
+}
