@@ -1,7 +1,7 @@
 {
   "results": [
     {
-      "name": "One shared table, five primary tabs, 50 schema columns / 35 renderer types",
+      "name": "One shared table, five primary tabs, 69 schema columns / 35 renderer types",
       "status": "PASS"
     },
     {
@@ -45,28 +45,28 @@
   "benchmarks": [
     {
       "scenario": "60",
-      "elapsedMs": 436,
+      "elapsedMs": 441,
       "records": 60,
       "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "1200",
-      "elapsedMs": 371,
+      "elapsedMs": 382,
       "records": 1200,
       "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "10000",
-      "elapsedMs": 680,
+      "elapsedMs": 666,
       "records": 10000,
       "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "50",
-      "elapsedMs": 392,
+      "elapsedMs": 382,
       "records": 1200,
       "renderedRows": 36,
       "renderedColumns": 10
@@ -80,14 +80,14 @@
     },
     {
       "scenario": "mixed",
-      "elapsedMs": 343,
+      "elapsedMs": 329,
       "records": 60,
       "renderedRows": 36,
       "renderedColumns": 8
     },
     {
       "scenario": "grouped-pinned",
-      "elapsedMs": 474,
+      "elapsedMs": 463,
       "records": 1200,
       "renderedRows": 36,
       "renderedColumns": 10

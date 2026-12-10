@@ -1032,7 +1032,7 @@ Exports by template or business document stay page actions in the Page Header.
 No page configuration is needed. Column menu → Lọc theo [Tên cột] opens it; image, images, button
 and `filterable: false` columns open the Advanced Filter instead. The popover reads and writes
 `config.filters` / `filterGroups` / `logic`, so Saved Views, counts, pagination and Export follow.
-Programmatic filters may use `in` / `notin` with an array for every list type; `''` means empty,
+Non-date programmatic filters may use `in` / `notin` with an array; `''` means empty,
 dates compare by day and numbers by value.
 
 ## Shared Tag / Badge — Update 18
@@ -1386,3 +1386,77 @@ the Shared Modal Portal are reused; no new renderer or engine.
 - Demo: Component → Master Table Demo → Cell Types → Attachment (15 cases, width slider
   72–640px, real PDF/XLSX/DOCX/WEBM/WAV/ZIP/STL fixtures in `assets/attachments/`).
 - Tests: `tests/shared-attachments-update33.cjs`, `tests/shared-attachments-update33-unit.cjs`.
+
+## Date & DateTime Filter — UPDATE34
+
+`src/shared-date-filter.js` supplies the shared date condition model, calendar picker
+and typed matcher used by the existing `src/grid.js` engine. Its scoped CSS lives in
+`src/shared-date-filter.css`; it adds no table engine or per-page filter implementation.
+
+```js
+SEVAGO_UI.createTable(slot, {
+  // Existing options…
+  dateFilter: {timeZone: 'Asia/Ho_Chi_Minh'},
+  schema: [{key: 'due', label: 'Ngày hoàn thành', type: 'datetime', width: 180,
+            dateFilter: {timeZone: 'Asia/Ho_Chi_Minh'}}]
+});
+// Same shape in config.filters or a filterGroups condition:
+{field: 'due', op: 'eq', value: '2026-12-10'}
+{field: 'due', op: 'between', value: ['2026-12-01', '2026-12-10']}
+{field: 'due', op: 'eq', datePreset: 'past-7', value: ''}
+```
+
+- Eight operator IDs: `eq`, `before`, `after`, `gte`, `lte`, `between`, `empty`, `notempty`.
+- Preset IDs: `exact`, `today`, `yesterday`, `tomorrow`, `this-week`, `last-week`,
+  `next-week`, `this-month`, `last-month`, `next-month`, `past-7`, `next-7`, `past-30`,
+  `next-30`. Non-exact presets store their ID, never resolved dates.
+- Column timezone overrides table timezone; default/fallback is `Asia/Ho_Chi_Minh`.
+  Date-only and offset-free datetime are business dates/wall time. Offset-bearing
+  datetime is converted into the business date before comparing. No source mutation.
+- Before/After exclude the selected day/range; From/To and Between include boundaries.
+  Relative weeks are Monday–Sunday. Rolling windows include today.
+- One existing condition is edited at its original path, including inside a group.
+  Multiple conditions on a column open Advanced Filter to retain their boolean structure.
+  New Column conditions narrow an existing OR expression through the existing group model.
+- Previous persisted date `in`/`notin`/`neq` conditions remain executable and visible as
+  a preserved-condition note, with no second mode or checkbox editor. Selecting a new
+  operator explicitly replaces them. Single-value `in` can normalize to equivalent `eq`.
+- Draft Reset/Cancel/Apply, filter count, header indicators, Saved Views and table records
+  all use the original config and evaluator. Other types keep their checkbox filter.
+- Calendar280, Column320, Advanced516px; controls32, gap8, icons16, offset4. Picker uses
+  the existing floating surface and is destroyed with its parent (suspend/destroy included).
+
+Demo: Component → Master Table Demo → Table Features → Date Filter.
+[Fresh verification and limitations](../reports/DATE_FILTER_UPDATE_34_20261210.md).
+
+## UPDATE36 - Schema-mapped Priority Tags
+
+Use the existing `type:'select'`; do not add a dedicated Priority renderer or infer
+priority from field/option labels. Mapping belongs to the Column Schema:
+
+```js
+{key:'priority', label:'Ưu tiên', type:'select', width:120,
+ options:[{value:'HIGH',label:'Cao'}, {value:'MEDIUM',label:'Trung bình'},
+          {value:'LOW',label:'Thấp'}],
+ tag:{colorMap:{HIGH:'red', MEDIUM:'amber', LOW:'green'}}}
+```
+
+Keys are exact stored values/IDs; supported tones are `red`, `amber`, `green`, with
+Neutral for absent/invalid entries. Zero IDs are not empty. Null/empty render a plain
+dash. For existing string-valued schemas, map those strings explicitly; no raw-value
+migration is required. `options` provides labels, while comparisons/copy keep raw values.
+
+One `schemaTag` helper and the existing `.cell-chip` render Cell/Preview, Column Filter
+and Advanced Filter choices. Priority-specific semantic color variables are scoped to
+`[data-schema-tag]`; legacy red/green/neutral classes are not redefined. The Advanced
+Filter retains its real `.f-value` Select/event/draft API and mounts a colored choice
+list through the existing Shared Floating Popover only when opened. Multi-selection,
+keyboard, nested Escape, portal/outside and destroy cleanup are supported.
+
+Current opt-ins: Component Demo and Bags Priority. Bags Status/Execution still use
+their previous renderer. Existing Bags values `Bình thường` and `Khẩn` have no mapping
+to the three requested levels and therefore render Neutral; they are not silently
+reclassified or renamed.
+
+[UI palette](../standards/UI_SPECIFICATIONS.md#update36---priority-cell-color-system),
+[implementation and scoped tests](../reports/PRIORITY_CELL_UPDATE36_20261210.md).

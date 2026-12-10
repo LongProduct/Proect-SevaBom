@@ -1,0 +1,616 @@
+{
+  "demo": {
+    "c_select": [
+      {
+        "label": "Mới",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đang xử lý",
+        "bg": "rgb(239, 248, 255)",
+        "color": "rgb(23, 92, 211)",
+        "border": "rgb(209, 233, 255)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Hoàn thành",
+        "bg": "rgb(236, 253, 243)",
+        "color": "rgb(2, 122, 72)",
+        "border": "rgb(209, 250, 223)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đã huỷ",
+        "bg": "rgb(254, 243, 242)",
+        "color": "rgb(180, 35, 24)",
+        "border": "rgb(254, 228, 226)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Mới",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đang xử lý",
+        "bg": "rgb(239, 248, 255)",
+        "color": "rgb(23, 92, 211)",
+        "border": "rgb(209, 233, 255)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Hoàn thành",
+        "bg": "rgb(236, 253, 243)",
+        "color": "rgb(2, 122, 72)",
+        "border": "rgb(209, 250, 223)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đã huỷ",
+        "bg": "rgb(254, 243, 242)",
+        "color": "rgb(180, 35, 24)",
+        "border": "rgb(254, 228, 226)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      null,
+      null,
+      {
+        "label": "Hoàn thành",
+        "bg": "rgb(236, 253, 243)",
+        "color": "rgb(2, 122, 72)",
+        "border": "rgb(209, 250, 223)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đã huỷ",
+        "bg": "rgb(254, 243, 242)",
+        "color": "rgb(180, 35, 24)",
+        "border": "rgb(254, 228, 226)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      }
+    ],
+    "singleTag": [
+      {
+        "label": "Nhãn 0",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Nhãn 1",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Nhãn 2",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Nhãn 3",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Nhãn 4",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Nhãn 0",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Nhãn 1",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Nhãn 2",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      null,
+      null,
+      {
+        "label": "Nhãn 0",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Nhãn 1",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      }
+    ],
+    "priority": [
+      {
+        "label": "Cao",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Trung bình",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Thấp",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Cao",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Trung bình",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Thấp",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Cao",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Trung bình",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      null,
+      null,
+      {
+        "label": "Trung bình",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Thấp",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      }
+    ]
+  },
+  "bags": {
+    "status": [
+      {
+        "label": "Chờ sản xuất",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đang sản xuất",
+        "bg": "rgb(239, 248, 255)",
+        "color": "rgb(23, 92, 211)",
+        "border": "rgb(209, 233, 255)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ sản xuất",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ sản xuất",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ sản xuất",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ sản xuất",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đang sản xuất",
+        "bg": "rgb(239, 248, 255)",
+        "color": "rgb(23, 92, 211)",
+        "border": "rgb(209, 233, 255)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đang sản xuất",
+        "bg": "rgb(239, 248, 255)",
+        "color": "rgb(23, 92, 211)",
+        "border": "rgb(209, 233, 255)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đang sản xuất",
+        "bg": "rgb(239, 248, 255)",
+        "color": "rgb(23, 92, 211)",
+        "border": "rgb(209, 233, 255)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đang sản xuất",
+        "bg": "rgb(239, 248, 255)",
+        "color": "rgb(23, 92, 211)",
+        "border": "rgb(209, 233, 255)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ kiểm tra",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ sản xuất",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      }
+    ],
+    "execution": [
+      {
+        "label": "Chờ điều phối",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ điều phối",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đã điều phối",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ điều phối",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đã điều phối",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ điều phối",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đã điều phối",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ SETUP",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đang SETUP",
+        "bg": "rgb(239, 248, 255)",
+        "color": "rgb(23, 92, 211)",
+        "border": "rgb(209, 233, 255)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chờ ON",
+        "bg": "rgb(255, 250, 235)",
+        "color": "rgb(147, 55, 13)",
+        "border": "rgb(254, 223, 137)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Chưa thực hiện",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      },
+      {
+        "label": "Đã điều phối",
+        "bg": "rgb(243, 243, 246)",
+        "color": "rgb(76, 77, 77)",
+        "border": "rgb(228, 230, 230)",
+        "height": "24px",
+        "padding": "2px 7px",
+        "radius": "4px",
+        "font": "12px",
+        "line": "18px"
+      }
+    ]
+  }
+}

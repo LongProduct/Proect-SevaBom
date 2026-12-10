@@ -632,3 +632,28 @@ Verification: `tests/shared-page-header-actions-update29.cjs`;
 - 392 checks PASS;5 legacy MES inventory assertions fail identically in the exact
   checkpoint and After. They remain visible in the report;no historical all-green
   claim. No new failure in the tested current features.
+
+## UPDATE34 — Date & DateTime Filter
+
+- [x] Date/DateTime/CreatedTime/ModifiedTime use one condition UI, no checkbox/search/bulk date values.
+- [x] Exact, strict before/after, inclusive from/to/range, empty/notempty and13 relative presets.
+- [x] Whole business days, explicit offsets, naive business wall time, null and invalid values.
+- [x] Shared Calendar280 / Column320 / Advanced516, controls32 / icons16 / gap8 / offset4.
+- [x] Draft Reset/Cancel/Apply, invalid-range gate, calendar keyboard/cleanup and responsive flip.
+- [x] Nested leaf sync, OR preservation, dynamic Saved Views/reload and day-change resume.
+- [x] Checkbox filters for other types retained; persisted legacy date lists kept executable.
+- [x] Component Date Filter Demo and Danh sách bag integration; raw records/scope unchanged.
+
+[Fresh scoped tests](../reports/DATE_FILTER_UPDATE_34_20261210.md). No full-project audit or
+HTML handoff export was required for this update.
+
+## UPDATE36 - Priority Tag colors
+
+- [x] HIGH/Red, MEDIUM/Amber, LOW/Green through schema Value/ID mapping.
+- [x] Empty/Null plain dash; unknown/invalid color mapping Neutral; zero ID valid.
+- [x]24px Tag geometry,36px rows, hug/shrink/ellipsis and full-label Preview.
+- [x] Same mapping in Column/Advanced Filter, including keyboard/multiple values/Portal.
+- [x] Raw Sort/Filter/Copy and Saved Views unchanged; no Cell/Row semantic fill.
+- [x] Demo All levels and Bags shared opt-in; baseline Status/Single Select styles preserved.
+
+[Fresh scoped verification](../reports/PRIORITY_CELL_UPDATE36_20261210.md).

@@ -135,16 +135,18 @@ and no header divider. Escape/outside dismiss the draft; nested field-picker Esc
 closes that picker first. The existing applied Filter Engine/AND-OR semantics remain
 unchanged. No AI/natural-language input or toolbar/layout changes are introduced.
 
-Desktop width adapts to content structure: 640px empty, 680px one condition, 700px
-multiple root terms and 720px with groups, capped to the actual table-root viewport.
+UPDATE34 sets Advanced Filter width to 516px in every draft state, capped to the
+actual viewport. Column Date Filter is 320px and its shared calendar is 280px.
 Root padding is 16px horizontally, controls 32px, row gaps 8px. The popover anchors
 below Filter, left-aligned where possible, clamps to edges and flips above if needed.
 Only Body scrolls; Header and Footer stay visible. Resize repositions the same draft.
 
-A desktop condition is one row: optional connector (32px) → field (184px) → operator
-(112px) → value (remaining space) → neutral 16px X in a 28px hit area. Long labels and
+A desktop condition is one row: optional connector (24px) → field (128px, 140px
+without connector) → operator (112px) → value (remaining space) → neutral 16px X
+in a 28px hit area. Date conditions put preset/date controls on a second internal
+line, preserving readable 32px controls within the 516px surface. Long labels and
 values use ellipsis/title tooltips. Select/input/radius/type/color are the shared
-controls. Number/date bounds share the value region; typed Boolean/select/membership
+controls. Number bounds share the value region; typed Boolean/select/membership
 controls remain in use. In constrained roots widths reduce; below 480px only, the row
 wraps internally to keep inputs usable. No table data row height changes.
 
@@ -485,10 +487,10 @@ when More is shown. Action buttons do not change cell, range, column or row sele
 | Access | Column menu (dropdown or right click) → Lọc theo [Tên cột] |
 | Active icon | 14px, filled Primary #07554B, 4px after the label, only while an applied condition uses the column. Never in default, hover, selected-column or open-popover state. An indicator, not a button |
 | Layout | The icon sits inside the existing title box: column width, label start, pin, sort and dropdown do not move. A label without enough room is shortened with an ellipsis |
-| Popover | 320px: Xóa bộ lọc khỏi cột, value search, Chọn tất cả / Bỏ chọn tất cả, checked / total, values 28px with record count, Hủy / Áp dụng |
+| Non-date Popover | 320px: Xóa bộ lọc khỏi cột, value search, Chọn tất cả / Bỏ chọn tất cả, checked / total, values 28px with record count, Hủy / Áp dụng |
 | Value search | Narrows the list only; checked values outside the result stay checked. "Chọn N kết quả" adds the listed values |
 | Counts | Records that pass tab, scope and all other filters; the search box is not included |
-| Advanced Filter | Value lists ("Thuộc một trong" / "Không thuộc") for text, number and date too, including "(Trống)"; a click toggles one value |
+| Advanced Filter | Value lists ("Thuộc một trong" / "Không thuộc") for text and number, including "(Trống)"; a click toggles one value |
 
 [Verification and rules](../reports/COLUMN_FILTER_UPDATE_17_20261207.md).
 
@@ -714,3 +716,58 @@ styling before/after the numeric part. Zero, null, empty and invalid are distinc
 All controls for experimenting with precision/units are Component-only; no business
 Page receives a new precision action. XLSX stores numeric raw values + number masks,
 with documented text fallback for Excel precision limits.
+
+## Date & DateTime Filter — UPDATE34, 2026-12-10
+
+Date, DateTime, Created Time and Modified Time use a single Date Condition Filter
+in both Column Filter and Advanced Filter. No date checkbox/value search/bulk selectors.
+Operators: Là, Trước ngày, Sau ngày, Từ ngày, Đến ngày, Từ ngày – Đến ngày,
+Trống, Không trống. Exact values use the shared date control; range uses two controls;
+relative presets have no date inputs; empty operators have no value controls.
+
+Column320 / Advanced516 / Calendar280px, viewport-capped. Controls32px, gap8px,
+new calendar icons Material Symbols Rounded16px, shared floating offset4px, no backdrop.
+Only the body scrolls. Calendar mouse/month/keyboard selection uses the same draft;
+Escape closes the calendar before its parent. Invalid or inverted ranges disable Apply.
+Reset changes the draft, Cancel/Escape/outside discard it; Apply commits to shared config.
+
+Day ranges include both ends. Explicit timestamp offsets are interpreted in business
+timezone; offset-free timestamps are business wall time. Date-only values never shift.
+Default timezone is Asia/Ho_Chi_Minh; page/schema configuration may override it.
+Weeks run Monday–Sunday. Rolling7/30-day windows include today and6/29 adjacent days.
+Relative presets remain dynamic in Saved Views and re-evaluate on compute, restored
+views, page resume or window focus after the business day changes. No background polling.
+See [shared configuration](../components/SHARED_COMPONENTS.md#date--datetime-filter--update34).
+
+## UPDATE36 - Priority Cell Color System
+
+Priority is an opt-in presentation of the existing Single Select/Shared Tag.
+Column Schema `tag.colorMap` maps stored values/IDs to `red`, `amber`, `green`
+(or Neutral fallback). Labels never determine a mapped column's color.
+
+| Priority | Background | Text | Border |
+| --- | --- | --- | --- |
+| HIGH | #FEECEC | #B42318 | #FECACA |
+| MEDIUM | #FFF7E0 | #946200 | #F7D98B |
+| LOW | #E8F5EC | #16794A | #B7DFC4 |
+| Unmapped | Existing Neutral Tag | Existing Neutral Tag | Existing Neutral Tag |
+| Empty / Null | Transparent | #98A2B3, plain dash | None |
+
+Colors are component-scoped semantic variables on schema-mapped Tags. Existing
+Status/other Single Select palettes remain unchanged. Tag geometry stays24px,
+padding2px7px, radius4px,12px/18px typography; hug content with max-width100%,
+ellipsis and full-label Smart Cell Preview. Data rows stay36px. No semantic Cell/Row fill.
+
+Column Filter uses the same colored Tag beside its existing checkbox/count.
+Advanced Filter discrete-value operators use the same tags in the selected-value
+preview and a lazy Shared Floating Popover list. The native Select remains the
+authoritative draft value and accessible input; multi-selection supports the existing
+raw value array. Free-text and Empty/Not Empty operators keep their original controls.
+Controls32px, option32px, gap/offset and parent filter dimensions remain unchanged.
+Escape closes the value list before its parent; outside, Cancel and Apply retain
+existing draft rules.390px application Portal is supported without overlapping
+field/operator/value controls or adding a backdrop.
+
+Sort, Filter comparisons and Copy still use the original stored values. Schema
+`options` may supply a different display label without changing its mapped tone.
+No data/API/permission changes. [Fresh verification](../reports/PRIORITY_CELL_UPDATE36_20261210.md).

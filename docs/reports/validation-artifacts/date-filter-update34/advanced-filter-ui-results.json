@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-10T01:46:23.455Z",
+  "browser": "Chrome headless",
+  "results": [
+    {
+      "name": "Empty and single condition progressively hide connectors/AND-OR; header has help and no X",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop rows align at 32px with explicit field/operator widths and fill-value; AND/OR connectors update",
+      "status": "PASS"
+    },
+    {
+      "name": "Searchable field picker supports click, search, keyboard and preserves existing native Select hooks",
+      "status": "PASS"
+    },
+    {
+      "name": "Nested groups remain reachable from simple mode, support two levels and retain independent logic",
+      "status": "PASS"
+    },
+    {
+      "name": "Typed bounds/membership/Boolean and validation gate Apply without changing applied results",
+      "status": "PASS"
+    },
+    {
+      "name": "Cancel, Escape/outside and draft reset preserve source/scope; Apply counts, Saved Views and pagination remain correct",
+      "status": "PASS"
+    },
+    {
+      "name": "Quick filter uses new surface, focuses typed value and does not change geometry or formatting",
+      "status": "PASS"
+    },
+    {
+      "name": "Body-only scrolling, left trigger anchoring and responsive viewport clamping keep footer accessible",
+      "status": "PASS"
+    },
+    {
+      "name": "Near-bottom trigger flips the popover upward and remains bounded after a short viewport resize",
+      "status": "PASS"
+    },
+    {
+      "name": "Real Bags page uses the same searchable compact filter without changing production scope or status",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,460 @@
+{
+  "at": "2026-12-10T03:10:10.296Z",
+  "rows": 60,
+  "baseFields": 50,
+  "cellFields": 69,
+  "types": [
+    "text",
+    "longtext",
+    "number",
+    "currency",
+    "select",
+    "multiselect",
+    "person",
+    "group",
+    "date",
+    "datetime",
+    "checkbox",
+    "image",
+    "images",
+    "attachment",
+    "url",
+    "email",
+    "phone",
+    "barcode",
+    "formula",
+    "lookup",
+    "relation",
+    "oneway",
+    "twoway",
+    "progress",
+    "rating",
+    "location",
+    "signature",
+    "flow",
+    "button",
+    "numbering",
+    "createdby",
+    "modifiedby",
+    "createdtime",
+    "modifiedtime",
+    "qrcode"
+  ],
+  "columns": [
+    {
+      "key": "demoCode",
+      "type": "text",
+      "label": "Mã Demo"
+    },
+    {
+      "key": "cellCase",
+      "type": "text",
+      "label": "Trường hợp"
+    },
+    {
+      "key": "c_text",
+      "type": "text",
+      "label": "Văn bản · Text"
+    },
+    {
+      "key": "c_longtext",
+      "type": "longtext",
+      "label": "Ghi chú dài · Long Text"
+    },
+    {
+      "key": "c_number",
+      "type": "number",
+      "label": "Số lượng · Number"
+    },
+    {
+      "key": "c_currency",
+      "type": "currency",
+      "label": "Giá trị · Currency"
+    },
+    {
+      "key": "c_select",
+      "type": "select",
+      "label": "Trạng thái · Single Select"
+    },
+    {
+      "key": "c_multiselect",
+      "type": "multiselect",
+      "label": "Nhiều nhãn · Multi Select"
+    },
+    {
+      "key": "c_person",
+      "type": "person",
+      "label": "Người phụ trách · Person"
+    },
+    {
+      "key": "c_group",
+      "type": "group",
+      "label": "Nhóm phụ trách · Group"
+    },
+    {
+      "key": "c_date",
+      "type": "date",
+      "label": "Ngày · Date"
+    },
+    {
+      "key": "c_datetime",
+      "type": "datetime",
+      "label": "Ngày giờ · DateTime"
+    },
+    {
+      "key": "c_checkbox",
+      "type": "checkbox",
+      "label": "Đã duyệt · Checkbox"
+    },
+    {
+      "key": "c_image",
+      "type": "image",
+      "label": "Ảnh · Image"
+    },
+    {
+      "key": "c_images",
+      "type": "images",
+      "label": "Nhiều ảnh · Multiple Images"
+    },
+    {
+      "key": "c_attachment",
+      "type": "attachment",
+      "label": "Tệp đính kèm · Attachment"
+    },
+    {
+      "key": "c_url",
+      "type": "url",
+      "label": "Website · URL"
+    },
+    {
+      "key": "c_email",
+      "type": "email",
+      "label": "Email · Email"
+    },
+    {
+      "key": "c_phone",
+      "type": "phone",
+      "label": "Điện thoại · Phone"
+    },
+    {
+      "key": "c_barcode",
+      "type": "barcode",
+      "label": "Mã vạch · Barcode"
+    },
+    {
+      "key": "c_formula",
+      "type": "formula",
+      "label": "Thành tiền · Formula"
+    },
+    {
+      "key": "c_lookup",
+      "type": "lookup",
+      "label": "Tra cứu · Lookup"
+    },
+    {
+      "key": "c_relation",
+      "type": "relation",
+      "label": "Bản ghi liên quan · Relation"
+    },
+    {
+      "key": "c_oneway",
+      "type": "oneway",
+      "label": "Liên kết một chiều · One-way Link"
+    },
+    {
+      "key": "c_twoway",
+      "type": "twoway",
+      "label": "Liên kết hai chiều · Two-way Link"
+    },
+    {
+      "key": "c_progress",
+      "type": "progress",
+      "label": "Tiến độ · Progress"
+    },
+    {
+      "key": "c_rating",
+      "type": "rating",
+      "label": "Đánh giá · Rating"
+    },
+    {
+      "key": "c_location",
+      "type": "location",
+      "label": "Vị trí · Location"
+    },
+    {
+      "key": "c_signature",
+      "type": "signature",
+      "label": "Chữ ký · Signature"
+    },
+    {
+      "key": "c_flow",
+      "type": "flow",
+      "label": "Luồng duyệt · Flow"
+    },
+    {
+      "key": "c_button",
+      "type": "button",
+      "label": "Hành động · Button"
+    },
+    {
+      "key": "c_numbering",
+      "type": "numbering",
+      "label": "Số thứ tự · Numbering"
+    },
+    {
+      "key": "c_createdby",
+      "type": "createdby",
+      "label": "Người tạo · Created By"
+    },
+    {
+      "key": "c_modifiedby",
+      "type": "modifiedby",
+      "label": "Người sửa · Modified By"
+    },
+    {
+      "key": "c_createdtime",
+      "type": "createdtime",
+      "label": "Thời gian tạo · Created Time"
+    },
+    {
+      "key": "c_modifiedtime",
+      "type": "modifiedtime",
+      "label": "Thời gian sửa · Modified Time"
+    },
+    {
+      "key": "c_qrcode",
+      "type": "qrcode",
+      "label": "Mã QR · QR Code"
+    },
+    {
+      "key": "decimal",
+      "type": "number",
+      "label": "Thập phân"
+    },
+    {
+      "key": "zero",
+      "type": "number",
+      "label": "Số 0"
+    },
+    {
+      "key": "negative",
+      "type": "number",
+      "label": "Số âm"
+    },
+    {
+      "key": "large",
+      "type": "currency",
+      "label": "Số lớn"
+    },
+    {
+      "key": "priority",
+      "type": "select",
+      "label": "Ưu tiên"
+    },
+    {
+      "key": "singleTag",
+      "type": "select",
+      "label": "Một nhãn"
+    },
+    {
+      "key": "multiline",
+      "type": "longtext",
+      "label": "Nhiều dòng"
+    },
+    {
+      "key": "unbroken",
+      "type": "text",
+      "label": "Chuỗi liền"
+    },
+    {
+      "key": "references",
+      "type": "relation",
+      "label": "Nhiều Reference"
+    },
+    {
+      "key": "ttOrder",
+      "type": "select",
+      "label": "Trạng thái"
+    },
+    {
+      "key": "created",
+      "type": "date",
+      "label": "Ngày tạo"
+    },
+    {
+      "key": "tenKH",
+      "type": "person",
+      "label": "Nhân viên · Avatar"
+    },
+    {
+      "key": "fixed",
+      "type": "text",
+      "label": "Fixed Width"
+    },
+    {
+      "key": "description",
+      "type": "longtext",
+      "label": "Mô tả linh hoạt"
+    },
+    {
+      "key": "nf_INTEGER",
+      "type": "number",
+      "label": "INTEGER · 0dp",
+      "numberFormat": {
+        "preset": "INTEGER"
+      }
+    },
+    {
+      "key": "nf_WEIGHT",
+      "type": "number",
+      "label": "WEIGHT · 4dp",
+      "numberFormat": {
+        "preset": "WEIGHT",
+        "unit": "g"
+      }
+    },
+    {
+      "key": "nf_PURE_GOLD",
+      "type": "number",
+      "label": "PURE_GOLD · 4dp",
+      "numberFormat": {
+        "preset": "PURE_GOLD",
+        "unit": "g"
+      }
+    },
+    {
+      "key": "nf_WEIGHT_LOSS",
+      "type": "number",
+      "label": "WEIGHT_LOSS · 4dp",
+      "numberFormat": {
+        "preset": "WEIGHT_LOSS",
+        "unit": "g"
+      }
+    },
+    {
+      "key": "nf_WEIGHT_RECOVERY",
+      "type": "number",
+      "label": "WEIGHT_RECOVERY · 4dp",
+      "numberFormat": {
+        "preset": "WEIGHT_RECOVERY",
+        "unit": "g"
+      }
+    },
+    {
+      "key": "nf_PURITY",
+      "type": "number",
+      "label": "PURITY · 4dp",
+      "numberFormat": {
+        "preset": "PURITY",
+        "decimalPlaces": 4
+      }
+    },
+    {
+      "key": "nf_KARAT",
+      "type": "number",
+      "label": "KARAT · 0dp",
+      "numberFormat": {
+        "preset": "KARAT",
+        "decimalPlaces": 0,
+        "unit": "K"
+      }
+    },
+    {
+      "key": "nf_LOSS_RATE",
+      "type": "number",
+      "label": "LOSS_RATE · 4dp",
+      "numberFormat": {
+        "preset": "LOSS_RATE",
+        "percentageScale": "percent"
+      }
+    },
+    {
+      "key": "nf_PERCENTAGE",
+      "type": "number",
+      "label": "PERCENTAGE · 2dp",
+      "numberFormat": {
+        "preset": "PERCENTAGE",
+        "percentageScale": "percent"
+      }
+    },
+    {
+      "key": "nf_UNIT_PRICE_VND",
+      "type": "number",
+      "label": "UNIT_PRICE_VND · 4dp",
+      "numberFormat": {
+        "preset": "UNIT_PRICE_VND",
+        "decimalPlaces": 4
+      }
+    },
+    {
+      "key": "nf_CURRENCY_VND",
+      "type": "currency",
+      "label": "CURRENCY_VND · 0dp",
+      "numberFormat": {
+        "preset": "CURRENCY_VND"
+      }
+    },
+    {
+      "key": "nf_CURRENCY_USD",
+      "type": "currency",
+      "label": "CURRENCY_USD · 2dp",
+      "numberFormat": {
+        "preset": "CURRENCY_USD"
+      }
+    },
+    {
+      "key": "nf_DIMENSION",
+      "type": "number",
+      "label": "DIMENSION · 4dp",
+      "numberFormat": {
+        "preset": "DIMENSION",
+        "decimalPlaces": 4,
+        "unit": "mm"
+      }
+    },
+    {
+      "key": "nf_CARAT",
+      "type": "number",
+      "label": "CARAT · 4dp",
+      "numberFormat": {
+        "preset": "CARAT",
+        "unit": "ct"
+      }
+    },
+    {
+      "key": "nf_DECIMAL",
+      "type": "number",
+      "label": "Decimal · 6dp",
+      "numberFormat": {
+        "decimalPlaces": 6,
+        "thousandsSeparator": ",",
+        "trailingZero": true
+      }
+    },
+    {
+      "key": "att_single",
+      "type": "attachment",
+      "label": "Single File"
+    },
+    {
+      "key": "att_multiple",
+      "type": "attachment",
+      "label": "Multiple Files"
+    },
+    {
+      "key": "att_mixed",
+      "type": "attachment",
+      "label": "Mixed Attachments"
+    }
+  ],
+  "missing": [
+    "Time",
+    "Duration",
+    "Multiple Persons",
+    "Standalone Icon",
+    "Hierarchy"
+  ],
+  "serializedFixtureBytes": 598283,
+  "fileSourcesReused": true,
+  "binaryFileSourcesUseBlob": true
+}

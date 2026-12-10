@@ -1,0 +1,10 @@
+{
+  "checkpoint": "/tmp/sevago-update34-20261210-083716",
+  "preserved": {
+    "src/shared-attachments.js": true,
+    "tests/master-table-playground-results.json": true,
+    "tests/shared-attachments-update33-unit-results.json": true,
+    "docs/handoff/SEVAGO_COMPONENT_HANDOFF.html": true
+  },
+  "sameGeneratedOutputs": true
+}

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "/tmp/sevago-update35-20261210-095621",
+  "changedSource": [
+    "src/modules/playground-data.js",
+    "src/modules/playground-page.js"
+  ],
+  "preserved": {
+    "src/grid.js": true,
+    "src/grid.css": true,
+    "src/shared-number-format.js": true,
+    "src/shared-attachments.js": true,
+    "src/shared-person.js": true,
+    "src/shared-date-filter.js": true,
+    "src/shared-date-filter.css": true,
+    "build.py": true,
+    "docs/handoff/SEVAGO_COMPONENT_HANDOFF.html": true
+  },
+  "generatedOutputsIdentical": true
+}

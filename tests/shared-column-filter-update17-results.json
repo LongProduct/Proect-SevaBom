@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-09T07:05:14.561Z",
+  "at": "2026-12-10T03:31:16.421Z",
   "results": [
     {
       "name": "No icon by default, on hover, on a selected column or while the filter is open; only an applied filter shows one Primary icon; no layout shift",
@@ -26,7 +26,7 @@
       "status": "PASS"
     },
     {
-      "name": "Typed values: empty, dates by day, numbers, tags, person, checkbox and case variants match the records",
+      "name": "Typed checkbox values: empty, numbers, tags, person, checkbox and case variants match the records (dates: UPDATE34)",
       "status": "PASS"
     },
     {

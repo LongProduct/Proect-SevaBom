@@ -1,0 +1,7 @@
+PASS Demo: Status, Priority, Label, Group and Multi-select hug when wide, shrink with ellipsis and full padding at every width 72–360px
+PASS Manual column resize updates the Tag during the drag, both directions
+PASS Click on a shortened Tag opens the Smart Preview with the full Tag; a complete Tag only gets focus
+PASS Sub-pixel boundary: an ellipsis always means a preview
+PASS Copy, Search, Column Filter and Export use the full value of a shortened Tag
+PASS Business pages: every Tag is inside its cell with full padding; narrow columns too
+PASS No uncaught JavaScript errors

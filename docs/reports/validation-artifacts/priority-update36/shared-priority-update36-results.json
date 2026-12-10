@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-10T03:41:21.363Z",
+  "results": [
+    {
+      "name": "Real All demo: High red/Medium amber/Low green, exact reference palette, Empty/Null dash and unknown neutral",
+      "status": "PASS"
+    },
+    {
+      "name": "Tag geometry/status/other Single Select are byte-for-byte equivalent computed styles to baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "Column Filter uses the same tags and mappings; checked values/counts/Apply remain raw and synchronize with Advanced Filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Advanced colored picker single/multiple/empty options change draft only; Apply, Cancel, reset and nested Escape work",
+      "status": "PASS"
+    },
+    {
+      "name": "Raw values/IDs drive colors and keep Sort/Filter/Copy unchanged; labels may change and unknown label resembling Status stays neutral",
+      "status": "PASS"
+    },
+    {
+      "name": "72px ellipsis and full Smart Preview preserve original label, 24px tag and 36px rows during actual resize",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved Views restore value filters and colors; no extra state or source data mutation",
+      "status": "PASS"
+    },
+    {
+      "name": "Bags Priority opts into shared renderer; Status/Execution exactly match baseline and unknown values stay neutral",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual390px Portal: keyboard and colored picker, outside/Escape cleanup and no backdrop",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

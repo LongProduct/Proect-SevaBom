@@ -1,0 +1,9 @@
+PASS One shared table, five primary tabs, 69 schema columns / 35 renderer types
+PASS All Cell Types scenarios render with 36px rows; no engine recreation
+PASS Every UI scenario can be triggered and reset
+PASS Layout variants, fill container, header alignment, sparse density
+PASS Stress 60 / 1200 / 10000 / 50 columns use virtualization and stable density
+PASS Shared popovers and independent Saved View identity
+PASS Preview has actual cell width and internal scroll; refresh error preserves data and recovers
+PASS Saved Views save and restore schema configuration independently
+PASS Module switch preserves Playground instance and synthetic records; Bag data isolated

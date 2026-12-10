@@ -1,6 +1,6 @@
 # Master Table Playground
 
-Updated: 2026-12-01. Entry: Component → Master Table Demo.
+Updated: 2026-12-10 (UPDATE35 Cell Types coverage). Entry: Component → Master Table Demo.
 Module relocation: [Component](../modules/component/README.md); table/scenarios unchanged.
 
 The former recruitment demo now composes the existing shared sidebar, data page,
@@ -10,10 +10,13 @@ page. No Production endpoint or business record is used.
 ## Architecture and configuration
 
 - `src/modules/playground-data.js`: deterministic synthetic fixtures and one union
-  schema of 50 fields, covering all 35 registered shared renderer types.
+  schema of69 Cell Types fields, covering all35 registered shared renderer types,
+  all14 Number Format presets, a custom Decimal and Single/Multiple/Mixed Attachments.
+  Other ordinary feature/stress scenarios keep the original50 visible base fields.
 - `src/modules/playground-page.js`: page lifecycle, scenario configuration and
-  demo-only controls. One iframe/controller is created, then retained across tabs
-  and module switches. Scenarios call existing `configure`, `setData`,
+  demo-only controls. One active shared iframe/controller is retained across compatible tabs and module
+  switches. Specialist Number Format/Attachment schemas use the existing host lifecycle;
+  no parallel table engine is created. `ready` resolves the current active host. Scenarios call existing `configure`, `setData`,
   `setDisplayState` and `refresh` APIs. No custom renderer or stylesheet is added.
 - `build.py`: defers the old root auto-bootstrap in the composed output so the
   shared page adapter can initialize instead. `src/grid.js` is unchanged by this
@@ -63,14 +66,14 @@ are embedded invalid data, requiring no network. See assets/playground/README.md
 
 | Capability | Audit | Existing limit / proposal |
 | --- | --- | --- |
-| Decimal | PARTIAL | Number renderer displays at most 2 decimal places; raw fixture retains precision. Add configurable precision globally if approved. |
-| Percentage | MISSING | Progress displays percentage plus bar; no standalone percentage renderer. |
+| Decimal | EXISTING (Updates30/35) | Shared Number Format; All includes Custom Decimal6dp. Number Format Playground remains available. |
+| Percentage | EXISTING via Number Format | PERCENTAGE2dp and LOSS_RATE4dp with explicit percent-point input convention; separate Progress renderer remains. |
 | Time / Duration | MISSING | No dedicated renderer; not fabricated as Text. |
 | Priority / single tag | EXISTING via Select | Uses existing badge renderer, not a separate priority engine. |
 | Multiple Users +N | MISSING | Person is single-user; no fake array/avatar renderer added. |
 | Avatar / Person format | EXISTING | Per-record photo + shared fallback, `[MSNV] - Full Name`; missing identity preserved; see Shared Person Cell contract (2026-12-02). |
-| Multiple Images | PARTIAL | Existing renderer shows `+-1` for one image and `+0` for two. Fixtures deliberately expose this defect. |
-| Broken Image fallback | PARTIAL | Image thumbnails retain their prior limitation. Person portraits now recover to the shared initials/silhouette fallback. |
+| Multiple Images | EXISTING (Update33) | Shared adaptive attachment/image presentation, real gallery and error fallback. |
+| Broken Image fallback | EXISTING | Image thumbnail keeps26px fallback; Person recovers to initials/silhouette. All contains both cases. |
 | Formula / Lookup | PARTIAL | Display provided values, not a calculation/resolution engine. |
 | Reference | PARTIAL | Existing linked-value rendering and full-value preview; no new linked-object resolver. |
 | Attachments | EXISTING (Update 33) | Shared Attachment adapter: mixed kinds, adaptive +N, 320px list, preview/download by permission, error states. Office/CAD preview is P2. |
@@ -87,8 +90,8 @@ are embedded invalid data, requiring no network. See assets/playground/README.md
 
 | Primary | Secondary scenarios |
 | --- | --- |
-| Cell Types | Tất cả, Basic, Advanced, Overflow, Empty / Null |
-| Table Features | Quản lý cột, Selection, Clipboard, Search / Filter / Sort / Group, Popover, Saved Views, Tô màu điều kiện, Manual Refresh, Summary Row, Row Actions, Export, Tag / Badge, Search nhiều giá trị |
+| Cell Types | Tất cả, Basic, Advanced, Overflow, Empty / Null, Number Format, Attachment |
+| Table Features | Date Filter (Update34), Quản lý cột, Selection, Clipboard, Search / Filter / Sort / Group, Popover, Saved Views, Tô màu điều kiện, Manual Refresh, Summary Row, Row Actions, Export, Tag / Badge, Search nhiều giá trị |
 | UI States | Default, Initial Loading, Refreshing (rows stay, Refresh icon spins), Empty, No Search Results, No Filter Results, Error, Disabled / Viewer, Permission / Viewer, Cell Range, Selected Cell, Selected Row, Selected Column, Expanded Preview |
 | Layout Test | Few/many columns, one/three/zero rows, grouped header, pinned, hidden, fixed/flexible, no tabs, primary only, both tab levels |
 | Stress Test | 60, 1,200, 10,000 records; 50 columns × 1,200 rows; long content; mixed tags/users/references; grouped header + pinned × 1,200 rows |
@@ -288,3 +291,44 @@ FPS is scripted rAF throughput, not hardware FPS; report medians, long tasks and
 latency limits honestly. Mounted pages intentionally persist; GC counter plateaus
 and disposed callback tests are checked separately from transient per-scenario heap.
 No Row/Column virtualization thresholds or dataset sizes were reduced by UPDATE31.
+
+## UPDATE35 - Full Cell Types Demo (PAGE_ONLY)
+
+**All** now contains69 unique columns through35 existing renderer types. It uses
+the same60 record IDs; no renderer or Shared Engine change. Basic/Advanced/Overflow
+share the union fixtures; Empty/Null uses8 targeted cases. Number Format uses10 and
+Attachment15 dedicated cases only on access. No automatic column groups are created.
+
+Added coverage:
+
+- All14 registered number presets: INTEGER, WEIGHT, PURE_GOLD, WEIGHT_LOSS,
+  WEIGHT_RECOVERY, PURITY, KARAT, LOSS_RATE, PERCENTAGE, UNIT_PRICE_VND,
+  CURRENCY_VND, CURRENCY_USD, DIMENSION, CARAT, plus Custom Decimal6dp.
+- Person photo/fallback and leading-zero employee ID/full name; missing ID/name/avatar,
+  missing Person and broken photo. Multiple Persons remains Missing, never an array
+  passed to the single Person renderer.
+- Single Image/Multiple Images, Single File/Multiple Files/Mixed Attachments; PDF,
+  spreadsheet, Word, video, audio, archive, technical3D and generic file metadata reuse
+  the Update33 adapter and real demo assets. Permission, loading, broken and missing-source
+  states are represented. Office/CAD/3D content viewers remain unsupported.
+- Date/DateTime/CreatedTime/ModifiedTime, null and business-timezone boundary fixtures.
+  Date headers open the actual Update34 condition filter; no fabricated date-filter cell type.
+- Case labels: default, negative, zero, large/small/trailing-zero, long/overflow,
+  multiple values, empty, null, broken media, unsupported file, permissions and missing data.
+
+Missing Shared renderers are listed in existing Demo Controls: **Time, Duration,
+Multiple Persons, Standalone Icon, Hierarchy**. Percentage/Decimal are existing number
+formats, not missing renderers. Formula/Lookup remain display-only supplied values.
+
+Attachment metadata for All uses cached Blob URLs for embedded file sources, avoiding
+repeated base64 payloads in60 records. Existing image thumbnail preparation is reused.
+Deep Number/Attachment case datasets are not appended to All or stress rows. The
+base50-field feature/stress visibility and source fixtures remain unchanged.
+
+[Implementation and fresh scoped verification](../reports/MASTER_TABLE_CELL_TYPES_UPDATE35_20261210.md).
+
+UPDATE35 attachment configuration: filename filtering opens the supported Advanced
+Filter (`contains`); a Column Schema comparator uses `SEVAGO_ATTACHMENTS.text` for
+name sorting. Shared metadata value-list filtering is not name-aware and remains
+a reported engine limitation. All's file columns allow actual drag-resize; the
+Attachment tab retains its existing width-slider configuration.

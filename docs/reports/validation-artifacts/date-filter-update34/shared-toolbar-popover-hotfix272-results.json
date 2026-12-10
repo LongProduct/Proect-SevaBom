@@ -1,0 +1,3128 @@
+{
+  "date": "2026-12-10T01:47:12.448Z",
+  "results": [
+    {
+      "name": "Six Toolbar popovers: real anchors,4px gap, viewport bounds, active state, no layout shift at 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Six Toolbar popovers: real anchors,4px gap, viewport bounds, active state, no layout shift at 768",
+      "status": "PASS"
+    },
+    {
+      "name": "Six Toolbar popovers: real anchors,4px gap, viewport bounds, active state, no layout shift at 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Click same trigger / outside in source and application document closes, without backdrop",
+      "status": "PASS"
+    },
+    {
+      "name": "Collision: flip above near lower edge; internally scroll without covering trigger",
+      "status": "PASS"
+    },
+    {
+      "name": "Tall panel is constrained below and keeps fixed Column Management header/footer; no trigger overlap",
+      "status": "PASS"
+    },
+    {
+      "name": "Live resize promotes the same open panel, preserves Search and tracks real trigger",
+      "status": "PASS"
+    },
+    {
+      "name": "Column child menu remains owned; width changes work; Escape closes child before parent",
+      "status": "PASS"
+    },
+    {
+      "name": "Filter draft/Apply, Sort, Row Group, Saved Views and More retain original handlers",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile Filter field picker and Sort controls remain interactive in application Portal",
+      "status": "PASS"
+    },
+    {
+      "name": "UPDATE34 Filter keeps516px width as draft content changes",
+      "status": "PASS"
+    },
+    {
+      "name": "Portal cleanup on module suspend; no unhandled JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "measurements": [
+    {
+      "route": "component/master-table-demo",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 204,
+        "width": 79.453125,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 240,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 620,
+      "id": "sort",
+      "anchor": {
+        "x": 317.453125,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 317.453125,
+        "y": 240,
+        "width": 620,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 357.453125,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 357.453125,
+        "y": 240,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 1132.953125,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1132.953125,
+        "y": 240,
+        "width": 280,
+        "height": 644
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 642,
+      "client": 642
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 1172.953125,
+        "y": 204,
+        "width": 122.046875,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 240,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 1392,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 240,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 79.453125,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 516,
+        "height": 304
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 302,
+      "client": 302
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 620,
+      "id": "sort",
+      "anchor": {
+        "x": 317.453125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 317.453125,
+        "y": 192,
+        "width": 620,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 357.453125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 357.453125,
+        "y": 192,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 1132.953125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1132.953125,
+        "y": 192,
+        "width": 280,
+        "height": 692
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 690,
+      "client": 690
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 1172.953125,
+        "y": 156,
+        "width": 122.046875,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 1392,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 79.453125,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 620,
+      "id": "sort",
+      "anchor": {
+        "x": 317.453125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 317.453125,
+        "y": 192,
+        "width": 620,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 357.453125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 357.453125,
+        "y": 192,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 1172.953125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1144,
+        "y": 192,
+        "width": 280,
+        "height": 504
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 502,
+      "client": 502
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 1212.953125,
+        "y": 156,
+        "width": 122.046875,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 1392,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 79.453125,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 620,
+      "id": "sort",
+      "anchor": {
+        "x": 317.453125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 317.453125,
+        "y": 192,
+        "width": 620,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 357.453125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 357.453125,
+        "y": 192,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 1132.953125,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1132.953125,
+        "y": 192,
+        "width": 280,
+        "height": 692
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 690,
+      "client": 690
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 1172.953125,
+        "y": 156,
+        "width": 122.046875,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 1392,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 1210,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        1210,
+        744
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 204,
+        "width": 79.453125,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 240,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 620,
+      "id": "sort",
+      "anchor": {
+        "x": 317.453125,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 317.453125,
+        "y": 240,
+        "width": 620,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 357.453125,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 357.453125,
+        "y": 240,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 1172.953125,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1144,
+        "y": 240,
+        "width": 280,
+        "height": 644
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 642,
+      "client": 642
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 1212.953125,
+        "y": 204,
+        "width": 122.046875,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 240,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 1392,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 240,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 240,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 522,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 240,
+        "width": 522,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 310,
+        "y": 240,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 551,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 472,
+        "y": 240,
+        "width": 280,
+        "height": 644
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 642,
+      "client": 642
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 591,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 240,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 720,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 240,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 516,
+        "height": 304
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 302,
+      "client": 302
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 522,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 522,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 310,
+        "y": 192,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 551,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 472,
+        "y": 192,
+        "width": 280,
+        "height": 692
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 690,
+      "client": 690
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 591,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 720,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 522,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 522,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 310,
+        "y": 192,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 591,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 472,
+        "y": 192,
+        "width": 280,
+        "height": 504
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 502,
+      "client": 502
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 631,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 720,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 522,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 192,
+        "width": 522,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 310,
+        "y": 192,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 551,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 472,
+        "y": 192,
+        "width": 280,
+        "height": 692
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 690,
+      "client": 690
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 591,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 720,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 538,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 692,
+      "viewport": [
+        538,
+        744
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 516,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 240,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 522,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 240,
+        "width": 522,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 420,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 310,
+        "y": 240,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 591,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 472,
+        "y": 240,
+        "width": 280,
+        "height": 644
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 642,
+      "client": 642
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 631,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 240,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 720,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 492,
+        "y": 240,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 538,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "",
+      "maxHeight": 644,
+      "viewport": [
+        538,
+        696
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 374,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 240,
+        "width": 374,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 374,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 240,
+        "width": 374,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 374,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 240,
+        "width": 374,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 286,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 102,
+        "y": 240,
+        "width": 280,
+        "height": 652
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 650,
+      "client": 650
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 326,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 240,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "component/master-table-demo",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 342,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 240,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 374,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 368
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 366,
+      "client": 366
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 374,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 374,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 286,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 102,
+        "y": 192,
+        "width": 280,
+        "height": 700
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 698,
+      "client": 698
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 326,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/bags",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 342,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 374,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 374,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 374,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 286,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 102,
+        "y": 192,
+        "width": 280,
+        "height": 504
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 502,
+      "client": 502
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 326,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/bag-weighing",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 342,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 374,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 374,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 374,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 192,
+        "width": 374,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 286,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 102,
+        "y": 192,
+        "width": 280,
+        "height": 700
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 698,
+      "client": 698
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 326,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 192,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/print-rejections",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 342,
+        "y": 156,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 192,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 148,
+        "width": 160,
+        "height": 744
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 700,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 374,
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 240,
+        "width": 374,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 374,
+      "id": "sort",
+      "anchor": {
+        "x": 270,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 240,
+        "width": 374,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 374,
+      "id": "group",
+      "anchor": {
+        "x": 310,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 8,
+        "y": 240,
+        "width": 374,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 280,
+      "id": "columns",
+      "anchor": {
+        "x": 286,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 102,
+        "y": 240,
+        "width": 280,
+        "height": 652
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 650,
+      "client": 650
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 260,
+      "id": "views",
+      "anchor": {
+        "x": 326,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 240,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "route": "manufacturing-execution/returns",
+      "width": 260,
+      "id": "more-tools",
+      "anchor": {
+        "x": 342,
+        "y": 204,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 122,
+        "y": 240,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 160,
+        "height": 696
+      },
+      "placement": "bottom-start",
+      "portal": "application",
+      "maxHeight": 652,
+      "viewport": [
+        390,
+        900
+      ],
+      "scroll": 81,
+      "client": 81
+    },
+    {
+      "scenario": "flip",
+      "id": "filter",
+      "anchor": {
+        "x": 230,
+        "y": 844,
+        "width": 79.453125,
+        "height": 32
+      },
+      "box": {
+        "x": 230,
+        "y": 661,
+        "width": 516,
+        "height": 179
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "top-start",
+      "portal": "",
+      "width": 516,
+      "maxHeight": 636,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 177,
+      "client": 177
+    },
+    {
+      "scenario": "flip",
+      "id": "sort",
+      "anchor": {
+        "x": 317.453125,
+        "y": 844,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 317.453125,
+        "y": 638,
+        "width": 620,
+        "height": 202
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "top-start",
+      "portal": "",
+      "width": 620,
+      "maxHeight": 636,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 200,
+      "client": 200
+    },
+    {
+      "scenario": "flip",
+      "id": "group",
+      "anchor": {
+        "x": 357.453125,
+        "y": 844,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 357.453125,
+        "y": 597,
+        "width": 420,
+        "height": 243
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "top-start",
+      "portal": "",
+      "width": 420,
+      "maxHeight": 636,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 241,
+      "client": 241
+    },
+    {
+      "scenario": "flip",
+      "id": "columns",
+      "anchor": {
+        "x": 1132.953125,
+        "y": 844,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1132.953125,
+        "y": 204,
+        "width": 280,
+        "height": 636
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "top-start",
+      "portal": "",
+      "width": 280,
+      "maxHeight": 636,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 634,
+      "client": 634
+    },
+    {
+      "scenario": "flip",
+      "id": "views",
+      "anchor": {
+        "x": 1172.953125,
+        "y": 844,
+        "width": 122.046875,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 693,
+        "width": 260,
+        "height": 147
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "top-start",
+      "portal": "",
+      "width": 260,
+      "maxHeight": 636,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 145,
+      "client": 145
+    },
+    {
+      "scenario": "flip",
+      "id": "more-tools",
+      "anchor": {
+        "x": 1392,
+        "y": 844,
+        "width": 32,
+        "height": 32
+      },
+      "box": {
+        "x": 1164,
+        "y": 757,
+        "width": 260,
+        "height": 83
+      },
+      "frame": {
+        "x": 222,
+        "y": 196,
+        "width": 1210,
+        "height": 696
+      },
+      "placement": "top-start",
+      "portal": "",
+      "width": 260,
+      "maxHeight": 636,
+      "viewport": [
+        1210,
+        696
+      ],
+      "scroll": 81,
+      "client": 81
+    }
+  ]
+}

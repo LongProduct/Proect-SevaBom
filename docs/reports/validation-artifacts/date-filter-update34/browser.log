@@ -1,0 +1,12 @@
+PASS Date columns only show one condition UI, 8 operators/14 presets, width320, controls32, no value-checkbox/search/bulk controls
+PASS 8 operators produce exact, strict before/after, inclusive from/to/range and distinct Null results
+PASS DateTime/CreatedTime/ModifiedTime cover entire business days independently of browser timezone
+PASS Range validation and value-control switching; Draft, Reset, Cancel, Apply/outside/ESC semantics
+PASS Column and Advanced Filter edit the same nested leaf; width516, relative and range controls
+PASS All relative presets execute in engine, keep dynamic saved config across clock changes and reload
+PASS Shared Calendar280 uses Material icons16 and 4px placement; date click, month navigation, keyboard, focus/Escape cleanup
+PASS Other types retain checkbox value filter; existing date-list Saved Views stay intact without a second mode
+PASS Multiple conditions are preserved; OR and other field clauses remain unchanged
+PASS Responsive320/516/calendar viewport clamp and near-bottom flip; row36 and header36 preserved
+PASS Component Date Filter Demo exists, switching scenarios preserves engine and no uncaught JS errors
+PASS Danh sách bag plannedEnd uses shared date conditions; count/icon/Advanced sync without modifying page scope/data

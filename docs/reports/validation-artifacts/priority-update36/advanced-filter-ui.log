@@ -1,0 +1,10 @@
+PASS Empty and single condition progressively hide connectors/AND-OR; header has help and no X
+PASS Desktop rows align at 32px with explicit field/operator widths and fill-value; AND/OR connectors update
+PASS Searchable field picker supports click, search, keyboard and preserves existing native Select hooks
+PASS Nested groups remain reachable from simple mode, support two levels and retain independent logic
+PASS Typed bounds/membership/Boolean and validation gate Apply without changing applied results
+PASS Cancel, Escape/outside and draft reset preserve source/scope; Apply counts, Saved Views and pagination remain correct
+PASS Quick filter uses new surface, focuses typed value and does not change geometry or formatting
+PASS Body-only scrolling, left trigger anchoring and responsive viewport clamping keep footer accessible
+PASS Near-bottom trigger flips the popover upward and remains bounded after a short viewport resize
+PASS Real Bags page uses the same searchable compact filter without changing production scope or status

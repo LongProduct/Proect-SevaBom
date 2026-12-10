@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-10T01:50:53.736Z",
+  "results": [
+    {
+      "name": "Date columns only show one condition UI, 8 operators/14 presets, width320, controls32, no value-checkbox/search/bulk controls",
+      "status": "PASS"
+    },
+    {
+      "name": "8 operators produce exact, strict before/after, inclusive from/to/range and distinct Null results",
+      "status": "PASS"
+    },
+    {
+      "name": "DateTime/CreatedTime/ModifiedTime cover entire business days independently of browser timezone",
+      "status": "PASS"
+    },
+    {
+      "name": "Range validation and value-control switching; Draft, Reset, Cancel, Apply/outside/ESC semantics",
+      "status": "PASS"
+    },
+    {
+      "name": "Column and Advanced Filter edit the same nested leaf; width516, relative and range controls",
+      "status": "PASS"
+    },
+    {
+      "name": "All relative presets execute in engine, keep dynamic saved config across clock changes and reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared Calendar280 uses Material icons16 and 4px placement; date click, month navigation, keyboard, focus/Escape cleanup",
+      "status": "PASS"
+    },
+    {
+      "name": "Other types retain checkbox value filter; existing date-list Saved Views stay intact without a second mode",
+      "status": "PASS"
+    },
+    {
+      "name": "Multiple conditions are preserved; OR and other field clauses remain unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive320/516/calendar viewport clamp and near-bottom flip; row36 and header36 preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Component Date Filter Demo exists, switching scenarios preserves engine and no uncaught JS errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Danh sách bag plannedEnd uses shared date conditions; count/icon/Advanced sync without modifying page scope/data",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

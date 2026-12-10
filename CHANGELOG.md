@@ -1,5 +1,37 @@
 # Changelog
 
+## 2026-12-10 - UPDATE36 Priority Cell Color System
+
+- Added schema `tag.colorMap` keyed by stored Value/ID and a scoped red/amber/green
+  semantic palette using the existing Shared Tag geometry; unknown values remain Neutral.
+- Unified Cell, Column Filter and Advanced Filter tag colors without changing raw
+  comparisons, copy or Saved Views. Added a lazy colored value list for mapped selects.
+- Demo All covers levels/empty/null/unknown; Bags Priority reuses the shared renderer.
+  Status/Execution and other Single Select palettes remain unchanged.
+- [Fresh38/38 scoped checks](docs/reports/PRIORITY_CELL_UPDATE36_20261210.md).
+
+
+## 2026-12-10 - UPDATE35 Full Cell Types Demo (PAGE_ONLY)
+
+- Cell Types All:69 columns /35 real renderers /14 number presets plus Custom Decimal,
+  still60 records. Added Single/Multiple/Mixed Attachments and explicit edge-case labels.
+- Covered Person identity/avatar missing states, media failures, attachment permissions
+  and business-timezone date fixtures using existing shared renderers and filters.
+- Reused Blob file sources and lazy specialist datasets; no Shared Engine or business module changes.
+- Missing renderers remain explicit in Demo Controls; no fake Time/Duration/Multiple Persons.
+- [Coverage, files and fresh tests](docs/reports/MASTER_TABLE_CELL_TYPES_UPDATE35_20261210.md).
+
+
+## 2026-12-10 — UPDATE34 Date & DateTime Filter
+
+- Replaced date value-checkbox UI with one shared condition editor in Column/Advanced Filter.
+- Added8 day operators, dynamic relative presets, business-timezone whole-day comparison
+  and reusable280px calendar; existing query engine, draft and Saved Views retained.
+- Column320 / Advanced516px,32px controls; other types retain checkbox filtering.
+- Added Component Date Filter Demo, focused tests and timezone/legacy compatibility documentation.
+- Verification: [UPDATE34 report](docs/reports/DATE_FILTER_UPDATE_34_20261210.md).
+
+
 ## Attachment Cell System — UPDATE 33, 2026-12-09
 
 - Shared `SEVAGO_ATTACHMENTS` adapter for Attachment, Image and Multiple Images: mixed file kinds, 26px lazy thumbnails, 16px file icons, adaptive `+N` by real cell width.

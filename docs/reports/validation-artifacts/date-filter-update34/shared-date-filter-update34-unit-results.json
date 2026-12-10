@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-10T01:49:08.032Z",
+  "results": [
+    {
+      "name": "8 operators and 14 presets; strict dates, leap years, invalid dates",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact DateTime covers whole business day, UTC offsets and naive business wall time",
+      "status": "PASS"
+    },
+    {
+      "name": "Before/after strict; from/to/range inclusive; empty distinct from invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "All relative presets with Monday weeks and inclusive 7/30-day windows",
+      "status": "PASS"
+    },
+    {
+      "name": "Relative conditions remain dynamic; timezone DST and year/month rollover",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy Saved View list conditions preserved without checkbox UI",
+      "status": "PASS"
+    }
+  ]
+}

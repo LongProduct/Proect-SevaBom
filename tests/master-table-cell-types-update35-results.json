@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-10T03:15:31.201Z",
+  "results": [
+    {
+      "name": "All69 fields/35 renderer types/14 presets are real and complete; no Time/Duration/MultiplePersons stand-in or auto column groups",
+      "status": "PASS"
+    },
+    {
+      "name": "Number variants render exact shared precision/unit for positive/negative/zero/large/trailing/empty/null values",
+      "status": "PASS"
+    },
+    {
+      "name": "Person avatar/leading-zero ID/full name, missing ID/name/avatar/person and broken avatar use shared real fallbacks",
+      "status": "PASS"
+    },
+    {
+      "name": "Single/multiple/mixed attachments use shared list, preserve order, readonly permissions and unsupported metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "Mixed attachment overflow adapts on72/180/340/640 resize, 26px thumbs; broken image fallback, loading and missing source are real",
+      "status": "PASS"
+    },
+    {
+      "name": "Single and multiple images retain real shared preview/modal; attachment download bytes remain correct",
+      "status": "PASS"
+    },
+    {
+      "name": "Number Filter/Sort use raw values; Date column uses UPDATE34 conditions; long-value copy stays complete",
+      "status": "PASS"
+    },
+    {
+      "name": "All/Basic/Advanced/Overflow/Null share union fixtures and stable host; specialist Number/Attachment stay lazy and return to complete All",
+      "status": "PASS"
+    },
+    {
+      "name": "Page/module lifecycle and data keep60 records, responsive row36, no production mutations or uncaught JS errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

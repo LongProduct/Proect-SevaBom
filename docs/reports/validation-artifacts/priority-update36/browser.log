@@ -1,0 +1,9 @@
+PASS Real All demo: High red/Medium amber/Low green, exact reference palette, Empty/Null dash and unknown neutral
+PASS Tag geometry/status/other Single Select are byte-for-byte equivalent computed styles to baseline
+PASS Column Filter uses the same tags and mappings; checked values/counts/Apply remain raw and synchronize with Advanced Filter
+PASS Advanced colored picker single/multiple/empty options change draft only; Apply, Cancel, reset and nested Escape work
+PASS Raw values/IDs drive colors and keep Sort/Filter/Copy unchanged; labels may change and unknown label resembling Status stays neutral
+PASS 72px ellipsis and full Smart Preview preserve original label, 24px tag and 36px rows during actual resize
+PASS Saved Views restore value filters and colors; no extra state or source data mutation
+PASS Bags Priority opts into shared renderer; Status/Execution exactly match baseline and unknown values stay neutral
+PASS Actual390px Portal: keyboard and colored picker, outside/Escape cleanup and no backdrop

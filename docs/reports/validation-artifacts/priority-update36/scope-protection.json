@@ -1,0 +1,28 @@
+{
+  "checkpoint": "/tmp/sevago-update36-20261210-101753",
+  "changedSource": [
+    "src/grid.css",
+    "src/grid.js",
+    "src/modules/bags-data.js",
+    "src/modules/bags-page.js",
+    "src/modules/playground-data.js"
+  ],
+  "algorithmsPreserved": {
+    "function matches(r,f)": true,
+    "function matchesFilters": true,
+    "function compareRecords": true,
+    "function selectedText": true,
+    "function columnValues": true
+  },
+  "preserved": {
+    "src/shared-attachments.js": true,
+    "src/shared-number-format.js": true,
+    "src/shared-person.js": true,
+    "src/shared-date-filter.js": true,
+    "src/modules/playground-page.js": true,
+    "build.py": true,
+    "docs/handoff/SEVAGO_COMPONENT_HANDOFF.html": true
+  },
+  "bagRecordLiteralPreserved": true,
+  "generatedOutputsIdentical": true
+}

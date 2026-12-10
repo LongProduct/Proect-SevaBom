@@ -6,7 +6,7 @@ Figma icon: purple gear, `30424:1778` / `d1781.svg`.
 - Canonical route: `#/apps/component/master-table-demo`.
 - Only sidebar page: Master Table Demo.
 - Page source: existing `src/modules/playground-page.js`.
-- Fixtures/schema: unchanged `src/modules/playground-data.js`.
+- Fixtures/schema: `src/modules/playground-data.js` (UPDATE35 Cell Types union).
 - [Playground scenarios and supported features](../../master-table/MASTER_TABLE_PLAYGROUND.md).
 - [Launcher and icon specification](../../components/APP_LAUNCHER.md).
 
@@ -30,3 +30,10 @@ it does not mount the Playground. No Manufacturing page is moved into Component.
 Summary Row (2026-12-03): **Table Features → Summary Row** demonstrates the shared
 table's optional Summary Row (default OFF) with live Demo Controls; no new tab or page.
 See [Master Table Playground](../../master-table/MASTER_TABLE_PLAYGROUND.md#table-features--summary-row--2026-12-03).
+
+UPDATE35 (PAGE_ONLY,2026-12-10): Cell Types → All now covers69 columns /35 existing
+renderer types /14 number presets plus Custom Decimal, using60 records. Single,
+multiple and mixed attachments, Person missing-data states and Update34 date-filter
+fixtures use the same shared components. Missing Time/Duration/Multiple Persons/Icon/
+Hierarchy remain explicitly reported in Demo Controls.
+See [current coverage and evidence](../../reports/MASTER_TABLE_CELL_TYPES_UPDATE35_20261210.md).
