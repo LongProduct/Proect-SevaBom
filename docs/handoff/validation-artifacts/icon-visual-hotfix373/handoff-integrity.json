@@ -1,0 +1,14 @@
+{
+  "local": {
+    "ids_preserved": 158,
+    "outer_ui_anchors_unchanged": true,
+    "unrelated_metadata_unchanged": true,
+    "only_icon_payload_and_two_color_callsites_changed": true
+  },
+  "publish": {
+    "ids_preserved": 156,
+    "outer_ui_anchors_unchanged": true,
+    "unrelated_metadata_unchanged": true,
+    "only_icon_payload_and_two_color_callsites_changed": true
+  }
+}

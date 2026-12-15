@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BarChart3, ChevronDown, ChevronUp } from 'lucide-react';
+import { BarChart3, ChevronDown, ChevronUp } from '../shared-icons';
 import { Machine, ProductionLine, Seat, Workcenter, Worker } from '../types/mes';
 import { getSeatStatusVisual } from '../utils/vietnameseSearch';
 

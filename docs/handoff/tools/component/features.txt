@@ -24,14 +24,14 @@ d Thu Sidebar còn icon để bảng rộng hơn.
 f Bấm "Ẩn điều hướng" ;; Bấm icon menu cha để mở Flyout ;; Bấm lại để mở rộng
 r Bảng tự tính lại độ rộng cột, không tải lại dữ liệu ;; Giữ bộ lọc, lựa chọn và vị trí cuộn
 e Viewport hẹp ;; Đang mở popover của bảng
-a 214 ↔ 56px ;; Header và thân bảng vẫn thẳng cột
+a 220 ↔ 56px ;; Header và thân bảng vẫn thẳng cột
 x click a:.workspace [data-sidebar-collapse]
 k SHELL-07
 
 @LAY-04|Layout & Điều hướng|Page Header: Title, Scope, Action|P0|layout/header-all|
 d Lắp các phần của Page Header theo cấu hình trang.
 f Chọn từng biến thể Header trong Layout Test ;; So chiều cao và vị trí
-r 56px ở cả 4 biến thể ;; Phần không dùng không để lại khoảng trống
+r Hug/default48px ở4 biến thể,padding8px0/control32px;không fixed56px ;; Phần không dùng không để lại khoảng trống;giữ Typography/Gap/Alignment
 e Title rất dài ;; Viewport 390px
 a Đúng 4 biến thể ;; Không chồng lấn
 x spot a:.sevago-page-header
@@ -217,7 +217,7 @@ d Ctrl/Cmd + C sao chép giá trị gốc, dán được vào Excel.
 f Chọn ô hoặc vùng ;; Ctrl/Cmd + C ;; Dán vào Excel
 r Vùng copy dạng TSV, đúng số dòng và cột ;; Lấy giá trị đầy đủ, không lấy phần rút gọn hoặc +N ;; Tab và xuống dòng trong ô đổi thành khoảng trắng
 e Mã có số 0 đầu ;; Ô rỗng ;; Trình duyệt chặn clipboard
-a Dán vào Excel đúng ô ;; Bị chặn thì không báo thành công
+a Dán vào Excel đúng ô ;; Bị chặn thì không báo thành công ;; Copy thành công dùng Shared Toast Success3s, không trùng lặp hoặc đẩy Layout
 x cell 0,demoCode
 y copy
 k FN-COPYCELL,FN-COPYRANGE,SEL-06,SEL-08,SC-features-clipboard
@@ -243,9 +243,9 @@ k FN-WIDTH,COL-03,PERF-04,SC-layout-flexible
 @COL-02|Bảng · Cột|Kéo đổi độ rộng|P1|features/query|COL-01
 d Kéo mép phải tiêu đề để đổi độ rộng một cột.
 f Rê tới mép phải tiêu đề ;; Kéo ;; Bấm đúp để tự khớp
-r Tối thiểu 72px, tối đa theo cấu hình hoặc 1200px ;; Chỉ đổi một cột, không đổi chiều cao dòng
+r Tối thiểu 72px, tối đa theo cấu hình hoặc 1200px ;; Chỉ đổi một cột, không đổi chiều cao dòng ;; Vùng kéo 7px × toàn bộ Header Cell: 36px ở header đơn/cột con, 59px ở rowspan2; không hardcode chiều cao
 e Cột khóa độ rộng không có mép kéo ;; Đang cuộn ngang
-a Header, thân, nhóm cột và dòng tổng đổi cùng lúc
+a Header, thân, nhóm cột và dòng tổng đổi cùng lúc ;; Hover Line phủ đủ chiều cao; kéo tại phần đáy ô rowspan2 và khi cột ghim vẫn đổi đúng một cột
 x spot t:th[data-key=c_number] .resize-handle
 k FN-RESIZE,COL-04,SC-layout-fixed,COL-02
 
@@ -272,7 +272,7 @@ d Giữ cột bên trái khi cuộn ngang.
 f Mở menu cột ;; Ghim cột này ;; Cuộn ngang ;; Bỏ ghim
 r Có "Ghim từ đầu đến cột này" và "Bỏ ghim tất cả" ;; Cột trong nhóm ghim theo cả nhóm ;; Màn hình quá hẹp: tạm ngưng ghim, không xóa cấu hình
 e Ghim nhiều cột ;; View cũ ghim một phần nhóm
-a Cột ghim thẳng hàng ;; Mở rộng màn hình thì ghim trở lại
+a Cột ghim thẳng hàng ;; Mở rộng màn hình thì ghim trở lại ;; HOTFIX37.2: Pin Solid + Primary khi đã ghim, Line hoặc ẩn khi bỏ ghim
 x menu demoCode ;; spot t:[data-menu=pin]
 y pin
 k FN-PIN,COL-07,SC-layout-pinned
@@ -486,10 +486,10 @@ k MEDIA-11,MEDIA-12
 
 @ADV-06|Bảng · Hỗ trợ & Nâng cao|Row Actions theo bản ghi|P1|features/row-actions|CORE-03,SEL-104
 d Nút thao tác trên từng dòng, tự gộp vào More.
-f Chọn cấu hình Action ở thanh Demo ;; Bấm icon trên dòng ;; Bấm (…)
-r 0–2 Action hiện icon; nhiều hơn thì 1–2 Primary và More ;; Quyền, ẩn, khóa và ưu tiên theo bản ghi, đọc lại khi bấm ;; Hành động nguy hiểm ở cuối
+f Chọn cấu hình Action ở thanh Demo, gồm Theo trạng thái ;; Bấm icon trên dòng ;; Bấm (…)
+r 0–2 Action hiện icon; nhiều hơn thì 1–2 Primary và More ;; Quyền, ẩn, khóa và ưu tiên theo bản ghi, đọc lại khi bấm ;; Trạng thái đã kết thúc (Hoàn thành / Đã hủy) hoặc không có quyền: ẩn Action không dùng lại được ;; Bị chặn tạm thời: hiện mờ kèm lý do ;; Mở chi tiết luôn hiện ;; Trang có nhiều Action: hành động nguy hiểm luôn trong More ;; Ẩn nút không thay cho kiểm tra quyền ở Backend
 e Dòng không có Action ;; Action bị khóa kèm lý do ;; Cuộn khi menu đang mở
-a Độ rộng cột đồng nhất ;; Bấm Action không tick dòng
+a Độ rộng cột đồng nhất, kể cả dòng 0 Action ;; Bấm Action không tick dòng ;; Đổi trạng thái thì Action cập nhật ngay, danh sách và trang chi tiết khớp nhau
 x click t:[data-row-more]
 k ROWACT-*,SC-features-row-actions
 
@@ -527,3 +527,19 @@ r Precision biến thiên phải khai báo cụ thể ;; Preset cố định gi�
 e Null khác Zero ;; Invalid không đổi thành0 ;; Percentage ratio/percent ;; Cột hẹp/Preview ;; Decimal string vượt IEEE754 và giới hạn Excel
 a Row36px ;; Không K/M/B/scientific notation ;; XLSX numeric cells có number masks khi Excel biểu diễn chính xác được ;; ID dạng text giữ leading zero
 x spot a:[data-testid=number-format-playground] ;; spot t:td[data-key=nf_CURRENCY_USD] .numeric
+
+@DASH-01|Dashboard|Production Scope / Period / Manual Refresh|P1|layout/no-tabs|CORE-01
+d Trang chủ Manufacturing lọc cùng nguồn Bag theo quyền, phạm vi và khoảng ngày đúng ngữ nghĩa.
+f Page Header → Chọn scope → Áp dụng ;; Chọn kỳ ;; Refresh thủ công
+r Site / Xưởng / Line / WC dùng Shared Scope ;; Hiện trạng không bị time filter ;; Chưa có timestamp hoàn thành: —
+e Phạm vi không quyền ;; Không dữ liệu ;; Khoảng ngày không hợp lệ
+a KPI / danh sách chi tiết cùng predicate ;; Dữ liệu gốc không đổi ;; Loading / Error / Empty / Permission / Refresh được kiểm thử
+x dashboard ready
+
+@DASH-02|Dashboard|Contextual Navigation / Retained State|P1|layout/no-tabs|DASH-01
+d Click KPI, Action, Status hoặc Chart chuyển đúng màn hình lọc; giữ mounted Table và cấu hình.
+f Click Overview KPI / Secondary / Alert / Chart Legend / Workshop ;; Xem Danh sách bag với điều kiện tương ứng ;; Bỏ bộ lọc Tổng quan để trở lại
+r Không tạo Shortcut Section ;; Tối đa một nguồn dữ liệu Bag ;; App Launcher vào Trang chủ Manufacturing; module khác giữ route
+e Bảng đã có search / filter ;; Quay lại Dashboard ;; Sidebar collapsed / mobile
+a Bộ lọc cũ được khôi phục khi bỏ context ;; Columns / Saved Views / Sort không bị thay ;; Không sửa Master Table Engine
+x dashboard ready

@@ -1,0 +1,17 @@
+{
+  "ids": 167,
+  "changed": {
+    "components": [
+      "D-14"
+    ],
+    "features": [
+      "SEL-106"
+    ]
+  },
+  "measurements": [
+    "D-14"
+  ],
+  "noRecordRollout": true,
+  "hash": "d45dd0476d9893d753854d5a32ade1edf73dafe23454fb6d0878c2815f54b59a",
+  "beforeHash": "6f7eef0239b6989f115af3ba3fa13444713a83c60f04163ad9c22f453c52f753"
+}

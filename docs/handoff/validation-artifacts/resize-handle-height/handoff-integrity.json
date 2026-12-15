@@ -1,0 +1,16 @@
+[
+  {
+    "artifact": "local",
+    "ids_preserved": 158,
+    "embedded_css_replacements": 2,
+    "unrelated_app_and_metadata_unchanged": true,
+    "hash": "5a51648bd77fdada1d144282bb00373a4bc5410645ddbda910e9fed1809f3467"
+  },
+  {
+    "artifact": "published",
+    "ids_preserved": 156,
+    "embedded_css_replacements": 2,
+    "unrelated_app_and_metadata_unchanged": true,
+    "hash": "5c997124050d71c1ecab876f35d1d5b6ba7393616625b23943a039010096f415"
+  }
+]

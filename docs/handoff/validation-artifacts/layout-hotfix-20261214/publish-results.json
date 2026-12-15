@@ -1,0 +1,39 @@
+{
+  "file": "/tmp/sevago-component-handoff-sync-20261214/index.html",
+  "results": [
+    {
+      "name": "Existing IDs remain unique; direct Primary Tabs anchor and saved UI measurements",
+      "pass": true
+    },
+    {
+      "name": "Actual Primary Tabs44px, border-box padding0 12px; item typography/padding unchanged",
+      "pass": true
+    },
+    {
+      "name": "Tabs hover, selection, keyboard and mounted instance preserved",
+      "pass": true
+    },
+    {
+      "name": "Expanded Sidebar width/max-width220; existing item sizing and full-label tooltip",
+      "pass": true
+    },
+    {
+      "name": "Sidebar Collapse56, Flyout, Escape and selected/expanded states",
+      "pass": true
+    },
+    {
+      "name": "Main Content fills remainder at1440/768/390px; actual sidebar never grows",
+      "pass": true
+    },
+    {
+      "name": "Related feature links and checklist remain navigable",
+      "pass": true
+    },
+    {
+      "name": "Offline delivery: no HTTP requests or uncaught JavaScript errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

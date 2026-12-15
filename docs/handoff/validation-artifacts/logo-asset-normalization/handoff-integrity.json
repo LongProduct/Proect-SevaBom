@@ -1,0 +1,18 @@
+[
+  {
+    "artifact": "local",
+    "hash": "6f7eef0239b6989f115af3ba3fa13444713a83c60f04163ad9c22f453c52f753",
+    "idsPreserved": 167,
+    "outerBytesPreserved": true,
+    "unrelatedMetadataAndMeasurementsPreserved": true,
+    "patchIsIdempotent": true
+  },
+  {
+    "artifact": "publish",
+    "hash": "685eb84bab24186c01ee02f6b93cdd3956f799bb9bc6500f8970259e59e3a886",
+    "idsPreserved": 165,
+    "outerBytesPreserved": true,
+    "unrelatedMetadataAndMeasurementsPreserved": true,
+    "patchIsIdempotent": true
+  }
+]

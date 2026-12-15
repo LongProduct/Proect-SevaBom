@@ -1,0 +1,36 @@
+[
+  {
+    "artifact": "local",
+    "preserved_ids": 158,
+    "added_ids": [
+      "E-01",
+      "E-02",
+      "E-03",
+      "E-04",
+      "E-05",
+      "E-06",
+      "E-07",
+      "DASH-01",
+      "DASH-02"
+    ],
+    "existing_metadata_and_app_bytes_preserved_except_scoped_additions": true,
+    "hash": "147b96c194c7cb9173abad79407b3d8f756141a384c98c0e436921b0e7d95786"
+  },
+  {
+    "artifact": "published",
+    "preserved_ids": 156,
+    "added_ids": [
+      "E-01",
+      "E-02",
+      "E-03",
+      "E-04",
+      "E-05",
+      "E-06",
+      "E-07",
+      "DASH-01",
+      "DASH-02"
+    ],
+    "existing_metadata_and_app_bytes_preserved_except_scoped_additions": true,
+    "hash": "529f8ea4c91b4a1c3c7c8371654a550a96f8a8bcb86bf122103a81cddb77b833"
+  }
+]

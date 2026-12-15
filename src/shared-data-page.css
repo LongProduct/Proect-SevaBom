@@ -4,7 +4,7 @@
 
 /* Reference: hug-width white status surface on the page background. */
 .sevago-data-page>.sevago-data-panel{background:transparent}
-.sevago-data-page .sevago-primary-tabs{width:max-content;max-width:100%;align-self:flex-start;flex:0 0 44px;gap:0;padding:0 24px 0 12px;background:#fff;border-radius:8px 8px 0 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.sevago-data-page .sevago-primary-tabs{width:max-content;max-width:100%;align-self:flex-start;flex:0 0 44px;gap:0;padding:0 12px;background:#fff;border-radius:8px 8px 0 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .sevago-data-page .sevago-primary-tabs::-webkit-scrollbar{display:none}
 .sevago-data-page .sevago-primary-tabs>.tab{height:44px;min-height:44px;padding:10px 16px;font:500 14px/20px Inter,Arial,sans-serif;flex:0 0 auto}
 .sevago-data-page .sevago-grid-slot{background:#fff}
@@ -27,7 +27,7 @@
 .sevago-config-page{flex:1;min-height:0}
 
 /* Shared Page Header and Action System — UPDATE29. */
-.sevago-page-header{box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 48px;height:48px;min-height:48px;width:100%;min-width:0;padding:8px 0}
+.sevago-page-header{box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;height:auto;min-height:0;width:100%;min-width:0;padding:8px 0}
 .sevago-page-header-left{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;height:32px;overflow:hidden}
 .sevago-page-header .sevago-page-title{display:block;flex:0 1 auto;min-width:0;height:auto;min-height:0;margin:0;padding:0;font-size:16px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sevago-page-scope{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:360px;height:32px}

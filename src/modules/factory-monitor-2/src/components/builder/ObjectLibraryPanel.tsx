@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, ChevronRight, Search } from 'lucide-react';
+import { ChevronDown, ChevronRight, Search } from '../../shared-icons';
 import { CAPABILITY_LABEL, OBJECT_CATALOG, ObjectCatalogGroup, ObjectCatalogItem } from '../object-library';
 import { renderObjectSVG } from './objectRenderer';
 import { capabilitySummary } from '../object-library/ComponentGuidelines';

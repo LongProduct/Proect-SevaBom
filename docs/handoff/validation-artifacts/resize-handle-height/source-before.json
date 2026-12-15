@@ -1,0 +1,29 @@
+{
+  "key": "f1",
+  "rowspan": 2,
+  "th": {
+    "x": 254,
+    "y": 48,
+    "w": 200,
+    "h": 59,
+    "bottom": 107,
+    "right": 454
+  },
+  "handle": {
+    "x": 446,
+    "y": 48,
+    "w": 7,
+    "h": 36,
+    "bottom": 84,
+    "right": 453
+  },
+  "css": {
+    "height": "36px",
+    "width": "7px",
+    "cursor": "col-resize",
+    "border": "0px",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "pinned": false
+}

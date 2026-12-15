@@ -1,0 +1,24 @@
+{
+  "protectedSourceFilesIdentical": [
+    "src/shared-data-page.css",
+    "src/shared-sidebar.js",
+    "src/application-icons.js",
+    "src/modules/bags-data.js",
+    "src/modules/factory-monitor-2-data.js",
+    "src/modules/factory-monitor-data.js",
+    "src/modules/playground-data.js",
+    "src/shared-date-filter.js",
+    "src/shared-number-format.js",
+    "src/shared-person.js",
+    "src/vendor/bwip-js-min.js"
+  ],
+  "tableFunctionsUnchanged": {
+    "display": "Only organization-group icon binding changed from data-group to users; value/tag behavior unchanged",
+    "matches": true,
+    "compareRecords": true,
+    "selectedText": true,
+    "columnValues": true,
+    "numericHTML": true
+  },
+  "appOutputsIdentical": true
+}

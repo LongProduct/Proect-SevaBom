@@ -38,3 +38,16 @@ Do not request a document again without checking the index and repository paths.
 - Tests accept `SEVAGO_TEST_URL`; use a free port and the documented local Playwright
   runtime. Report actual fresh results and limitations; never present old reports as new.
 - No publish/deploy/messages beyond authorization. Pushing `main` publishes GitHub Pages.
+
+## Component Handoff synchronization
+
+For every UPDATE or HOTFIX affecting Master Layout, Shared Components, UI
+Specifications, Table Features or Interaction, synchronize the affected sections of
+[SEVAGO Component Handoff](https://longproduct.github.io/sevago-component-handoff/).
+Update UI Specification and the relevant interactive Component Demo/Variants;
+update the Feature Checklist when functionality changes. Preserve all existing
+Component/Feature IDs and anchor links; do not create duplicates. Change only the
+affected sections, using the handoff sources/build tools rather than hand-editing
+generated HTML. Verify the UI and interactions before publishing. After successful
+tests, synchronize the dedicated `LongProduct/sevago-component-handoff` GitHub Pages
+repository when access is available; do not publish unrelated project changes.

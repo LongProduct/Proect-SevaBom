@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-15T08:29:01.434Z",
+  "results": [
+    {
+      "name": "Additive navigation,lazy mount,three independent read-only lists; Header56/Tabs44/Row36",
+      "status": "PASS"
+    },
+    {
+      "name": "Create required/invalid validation,Saving,real persistence and View Label/Value",
+      "status": "PASS"
+    },
+    {
+      "name": "Update,duplicate-code validation,Cancel/ESC keep draft and confirmed discard preserves source",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate persists an independent record; Delete Cancel/Confirm update the actual list",
+      "status": "PASS"
+    },
+    {
+      "name": "Complex Record uses same sections/fields across modes; lazy related data is the original read-only engine",
+      "status": "PASS"
+    },
+    {
+      "name": "Read-only record and Viewer have disabled writes and read-only field presentation",
+      "status": "PASS"
+    },
+    {
+      "name": "Editable line items are separate from Master Table: add/remove,invalid numbers,raw numeric save,total and reopen",
+      "status": "PASS"
+    },
+    {
+      "name": "Complex and Transaction also support real Create/Duplicate/Delete; hidden-tab validation and Zero remain correct",
+      "status": "PASS"
+    },
+    {
+      "name": "Save Error and storage write failure retain draft and leave persisted data unchanged; retry works",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty Record,Loading,Not Found and Permission are honest distinct states",
+      "status": "PASS"
+    },
+    {
+      "name": "Module/page switches retain unsaved draft and Master Table instance/state; no cross-module data leak",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive list/form/footer/line overflow: Header56,Tabs44,controls32 and no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Transaction line overflow stays inside its editor; long View values wrap; list search state is independent",
+      "status": "PASS"
+    },
+    {
+      "name": "Reset Demo Data changes only its own records and restores all three independent datasets",
+      "status": "PASS"
+    },
+    {
+      "name": "No runtime errors; same existing Master Table schema after all Record operations",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

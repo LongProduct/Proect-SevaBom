@@ -1,0 +1,543 @@
+{
+  "at": "2026-12-14T09:03:51.898Z",
+  "target": "http://127.0.0.1:6473",
+  "results": [
+    {
+      "name": "Single-level: full-cell 7px handle; unchanged hover line and row/header heights",
+      "status": "PASS"
+    },
+    {
+      "name": "Multi-level: full-cell 7px handle; unchanged hover line and row/header heights",
+      "status": "PASS"
+    },
+    {
+      "name": "Virtual 56 columns: full-cell 7px handle; unchanged hover line and row/header heights",
+      "status": "PASS"
+    },
+    {
+      "name": "Dragging bottom of 59px rowspan header changes only its column; double-click Auto Fit still works",
+      "status": "PASS"
+    },
+    {
+      "name": "Real Master Table Demo and Danh sách bag use the shared fix; sticky rowspan survives scroll",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "measurements": [
+    {
+      "scenario": "Single-level",
+      "key": "f0",
+      "rowspan": 1,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 200,
+        "h": 36,
+        "bottom": 84,
+        "right": 254
+      },
+      "handle": {
+        "x": 246,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 253
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": true
+    },
+    {
+      "scenario": "Single-level",
+      "key": "f1",
+      "rowspan": 1,
+      "th": {
+        "x": 254,
+        "y": 48,
+        "w": 200,
+        "h": 36,
+        "bottom": 84,
+        "right": 454
+      },
+      "handle": {
+        "x": 446,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 453
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Single-level",
+      "key": "f3",
+      "rowspan": 1,
+      "th": {
+        "x": 654,
+        "y": 48,
+        "w": 200,
+        "h": 36,
+        "bottom": 84,
+        "right": 854
+      },
+      "handle": {
+        "x": 846,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 853
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Multi-level",
+      "key": "f0",
+      "rowspan": 2,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 200,
+        "h": 59,
+        "bottom": 107,
+        "right": 254
+      },
+      "handle": {
+        "x": 246,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 253
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": true
+    },
+    {
+      "scenario": "Multi-level",
+      "key": "f1",
+      "rowspan": 2,
+      "th": {
+        "x": 254,
+        "y": 48,
+        "w": 200,
+        "h": 59,
+        "bottom": 107,
+        "right": 454
+      },
+      "handle": {
+        "x": 446,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 453
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Multi-level",
+      "key": "f3",
+      "rowspan": 1,
+      "th": {
+        "x": 654,
+        "y": 71,
+        "w": 200,
+        "h": 36,
+        "bottom": 107,
+        "right": 854
+      },
+      "handle": {
+        "x": 846,
+        "y": 71,
+        "w": 7,
+        "h": 36,
+        "bottom": 107,
+        "right": 853
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Virtual 56 columns",
+      "key": "f0",
+      "rowspan": 2,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 200,
+        "h": 59,
+        "bottom": 107,
+        "right": 254
+      },
+      "handle": {
+        "x": 246,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 253
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": true
+    },
+    {
+      "scenario": "Virtual 56 columns",
+      "key": "f1",
+      "rowspan": 2,
+      "th": {
+        "x": 254,
+        "y": 48,
+        "w": 200,
+        "h": 59,
+        "bottom": 107,
+        "right": 454
+      },
+      "handle": {
+        "x": 446,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 453
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Virtual 56 columns",
+      "key": "f3",
+      "rowspan": 1,
+      "th": {
+        "x": 654,
+        "y": 71,
+        "w": 200,
+        "h": 36,
+        "bottom": 107,
+        "right": 854
+      },
+      "handle": {
+        "x": 846,
+        "y": 71,
+        "w": 7,
+        "h": 36,
+        "bottom": 107,
+        "right": 853
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "component/master-table-demo",
+      "key": "demoCode",
+      "rowspan": 1,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 150,
+        "h": 36,
+        "bottom": 84,
+        "right": 204
+      },
+      "handle": {
+        "x": 196,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 203
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "component/master-table-demo",
+      "key": "cellCase",
+      "rowspan": 1,
+      "th": {
+        "x": 204,
+        "y": 48,
+        "w": 200,
+        "h": 36,
+        "bottom": 84,
+        "right": 404
+      },
+      "handle": {
+        "x": 396,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 403
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "component/master-table-demo",
+      "key": "c_text",
+      "rowspan": 1,
+      "th": {
+        "x": 404,
+        "y": 48,
+        "w": 170,
+        "h": 36,
+        "bottom": 84,
+        "right": 574
+      },
+      "handle": {
+        "x": 566,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 573
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "component/master-table-demo",
+      "key": "c_longtext",
+      "rowspan": 1,
+      "th": {
+        "x": 574,
+        "y": 48,
+        "w": 220,
+        "h": 36,
+        "bottom": 84,
+        "right": 794
+      },
+      "handle": {
+        "x": 786,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 793
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "manufacturing-execution/bags",
+      "key": "code",
+      "rowspan": 2,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 150,
+        "h": 59,
+        "bottom": 107,
+        "right": 204
+      },
+      "handle": {
+        "x": 196,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 203
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": true
+    },
+    {
+      "scenario": "manufacturing-execution/bags",
+      "key": "priority",
+      "rowspan": 2,
+      "th": {
+        "x": 204,
+        "y": 48,
+        "w": 108,
+        "h": 59,
+        "bottom": 107,
+        "right": 312
+      },
+      "handle": {
+        "x": 304,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 311
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "manufacturing-execution/bags",
+      "key": "status",
+      "rowspan": 1,
+      "th": {
+        "x": 312,
+        "y": 71,
+        "w": 104,
+        "h": 36,
+        "bottom": 107,
+        "right": 416
+      },
+      "handle": {
+        "x": 408,
+        "y": 71,
+        "w": 7,
+        "h": 36,
+        "bottom": 107,
+        "right": 415
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "manufacturing-execution/bags",
+      "key": "execution",
+      "rowspan": 1,
+      "th": {
+        "x": 416,
+        "y": 71,
+        "w": 107,
+        "h": 36,
+        "bottom": 107,
+        "right": 523
+      },
+      "handle": {
+        "x": 515,
+        "y": 71,
+        "w": 7,
+        "h": 36,
+        "bottom": 107,
+        "right": 522
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    }
+  ],
+  "errors": []
+}

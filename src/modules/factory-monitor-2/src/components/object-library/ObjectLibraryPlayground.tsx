@@ -11,7 +11,7 @@ import {
   RotateCw,
   Square,
   ZoomIn,
-} from 'lucide-react';
+} from '../../shared-icons';
 import {
   AssemblyBenchObject,
   BagCounterObject,

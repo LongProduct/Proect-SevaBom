@@ -1,0 +1,34 @@
+[
+ [
+  "// 46 / 76 / 108px hold one / two / three 28px buttons. A destructive action never takes a primary slot.",
+  "// 46 / 76 / 108px hold one / two / three 28px buttons. On a page with several actions a destructive one\n// always stays in More, even alone: it must never sit where other rows show More."
+ ],
+ [
+  "slots=[46,76,108].indexOf(rowActionsCfg.width)+1;if(actions.length<=Math.min(2,slots))return {direct:actions,overflow:[]};",
+  "slots=[46,76,108].indexOf(rowActionsCfg.width)+1,risky=rowActionsCfg.items.length>1&&actions.some(a=>a.destructive);if(!risky&&actions.length<=Math.min(2,slots))return {direct:actions,overflow:[]};"
+ ],
+ [
+  ".row-actions{display:flex;align-items:center;gap:4px;width:100%;height:28px}",
+  ".row-actions{display:flex;align-items:center;justify-content:flex-end;gap:4px;width:100%;height:28px}"
+ ],
+ [
+  "let rowActionProps={source:'record',maxPrimary:1};",
+  "// Status standard: an ended record hides actions that can never run again; the column keeps its width.\nconst ROW_ACTION_STATUS={'Mới':['open','edit','copy','delete'],'Đang xử lý':['open','edit','copy'],'Hoàn thành':['open','copy'],'Đã huỷ':['open','copy']};\nlet rowActionProps={source:'record',maxPrimary:1};"
+ ],
+ [
+  "function rowActionConfig(){const {source,maxPrimary}=rowActionProps;if(source!=='record')",
+  "function rowActionConfig(){const {source,maxPrimary}=rowActionProps;if(source==='status'){const used=ROW_ACTION_STATUS['Mới'];return {maxPrimary,items:ROW_ACTIONS.filter(a=>used.includes(actionId(a))).map(a=>({...(a==='open'?{id:'open'}:a),visible:r=>ROW_ACTION_STATUS[r.ttOrder].includes(actionId(a))}))};}if(source!=='record')"
+ ],
+ [
+  "<option value=\"record\">Theo từng bản ghi</option>",
+  "<option value=\"record\">Theo từng bản ghi</option><option value=\"status\">Theo trạng thái</option>"
+ ],
+ [
+  "rowActionProps[rowProp]=rowProp==='maxPrimary'?Number(e.target.value):e.target.value;applyRowActions(table.api);",
+  "rowActionProps[rowProp]=rowProp==='maxPrimary'?Number(e.target.value):e.target.value;if(rowProp==='source')table.api.setData(source('features','row-actions'),{resetPage:false});applyRowActions(table.api);"
+ ],
+ [
+  "r.description=ROW_ACTION_LABELS[r.demoActions];",
+  "r.description=rowActionProps.source==='status'?r.ttOrder+' · '+ROW_ACTION_STATUS[r.ttOrder].length+' Actions':ROW_ACTION_LABELS[r.demoActions];"
+ ]
+]

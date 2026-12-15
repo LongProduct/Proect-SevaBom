@@ -1,0 +1,466 @@
+{
+ "hash": "c0be40e58a17d1d0eac3e0758687e4718e02e78388c24fdc16e07b9ec7ea41ac",
+ "at": "2026-12-14T02:44:27.493Z",
+ "viewport": "1440 × 900px",
+ "items": {
+  "A-01": {
+   "rows": [
+    {
+     "label": "Global Header",
+     "target": "a:.app-header",
+     "w": 1440,
+     "h": 56,
+     "padding": "8px 12px",
+     "gap": "12px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "B 1px rgb(228, 230, 230)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Sidebar",
+     "target": "a:.workspace .sevago-shared-sidebar",
+     "w": 220,
+     "h": 844,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgb(7, 85, 75)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Main Content",
+     "target": "a:.workspace main",
+     "w": 1220,
+     "h": 844,
+     "padding": "0px 8px 8px 8px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Table Panel",
+     "target": "a:.sevago-data-panel",
+     "w": 1204,
+     "h": 788,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Vùng bảng",
+     "target": "t:.content",
+     "w": 1204,
+     "h": 696,
+     "padding": "8px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  },
+  "A-12": {
+   "rows": [
+    {
+     "label": "Thanh tab",
+     "target": "a:.sevago-primary-tabs",
+     "w": 564.5,
+     "h": 44,
+     "padding": "0px 12px",
+     "gap": "0px",
+     "radius": "8px 8px 0px 0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(255, 255, 255)",
+     "border": "B 1px rgb(228, 230, 230)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Tab",
+     "target": "a:.sevago-primary-tabs button",
+     "w": 102,
+     "h": 44,
+     "padding": "10px 16px",
+     "gap": "8px",
+     "radius": "0px",
+     "font": "14px / 20px / 500",
+     "color": "rgb(7, 85, 75)",
+     "background": "rgb(255, 255, 255)",
+     "border": "B 2px rgb(7, 85, 75)",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Default",
+     "target": "a:.sevago-primary-tabs button:not(.active)",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgb(255, 255, 255)",
+     "border": "B 2px rgba(0, 0, 0, 0)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    },
+    {
+     "label": "Hover",
+     "target": "a:.sevago-primary-tabs button:not(.active):hover",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgb(255, 255, 255)",
+     "border": "B 2px rgba(0, 0, 0, 0)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    },
+    {
+     "label": "Active",
+     "target": "a:.sevago-primary-tabs button.active",
+     "color": "rgb(7, 85, 75)",
+     "background": "rgb(255, 255, 255)",
+     "border": "B 2px rgb(7, 85, 75)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    },
+    {
+     "label": "Focus",
+     "target": "a:.sevago-primary-tabs button.active:focus",
+     "color": "rgb(7, 85, 75)",
+     "background": "rgb(255, 255, 255)",
+     "border": "B 2px rgb(7, 85, 75)",
+     "shadow": "—",
+     "outline": "2px rgb(60, 149, 137)",
+     "weight": "500",
+     "opacity": "1"
+    }
+   ]
+  },
+  "B-04": {
+   "rows": [
+    {
+     "label": "Sidebar",
+     "target": "a:#hf-sidebar .sevago-shared-sidebar",
+     "w": 220,
+     "h": 844,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgb(7, 85, 75)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Danh sách",
+     "target": "a:#hf-sidebar .ss-list",
+     "w": 220,
+     "h": 804,
+     "padding": "10px 6px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Nút thu gọn",
+     "target": "a:#hf-sidebar .collapse",
+     "w": 220,
+     "h": 40,
+     "padding": "0px 8px",
+     "gap": "10px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(216, 233, 229)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "T 1px rgba(255, 255, 255, 0.125)",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  },
+  "B-05": {
+   "rows": [
+    {
+     "label": "Menu cấp 1",
+     "target": "a:#hf-sidebar .nav-item",
+     "w": 208,
+     "h": 40,
+     "padding": "0px 8px",
+     "gap": "10px",
+     "radius": "7px",
+     "font": "14px / 20px / 600",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(255, 255, 255, 0.137)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Icon",
+     "target": "a:#hf-sidebar .ss-icon",
+     "w": 20,
+     "h": 20,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "20px / 20px / 600",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Label",
+     "target": "a:#hf-sidebar .ss-label",
+     "w": 162,
+     "h": 20,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 600",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Default",
+     "target": "a:#hf-sidebar .ss-list>.nav-item:not(.selected):not(.ss-parent-active)",
+     "color": "rgb(234, 245, 242)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "Hover",
+     "target": "a:#hf-sidebar .ss-list>.nav-item:not(.selected):not(.ss-parent-active):hover",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(255, 255, 255, 0.075)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "Selected",
+     "target": "a:#hf-sidebar .nav-item.selected",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(255, 255, 255, 0.137)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "600",
+     "opacity": "1"
+    },
+    {
+     "label": "Focus",
+     "target": "a:#hf-sidebar .ss-list>.nav-item:focus",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(255, 255, 255, 0.137)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "2px rgb(165, 234, 213)",
+     "weight": "600",
+     "opacity": "1"
+    }
+   ]
+  },
+  "B-06": {
+   "rows": [
+    {
+     "label": "Menu cha",
+     "target": "a:#hf-sidebar [data-sidebar-group]",
+     "w": 208,
+     "h": 40,
+     "padding": "0px 8px",
+     "gap": "10px",
+     "radius": "7px",
+     "font": "14px / 20px / 600",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(255, 255, 255, 0.05)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Nhóm con",
+     "target": "a:#hf-sidebar .ss-children",
+     "w": 208,
+     "h": 92,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Menu con",
+     "target": "a:#hf-sidebar .ss-child",
+     "w": 208,
+     "h": 40,
+     "padding": "0px 8px",
+     "gap": "10px",
+     "radius": "7px",
+     "font": "13px / 20px / 600",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(255, 255, 255, 0.125)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Cha đang chứa trang active",
+     "target": "a:#hf-sidebar .ss-parent-active",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(255, 255, 255, 0.05)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "600",
+     "opacity": "1"
+    },
+    {
+     "label": "Con · Default",
+     "target": "a:#hf-sidebar .ss-child:not(.selected)",
+     "color": "rgb(216, 233, 229)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "Con · Hover",
+     "target": "a:#hf-sidebar .ss-child:not(.selected):hover",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(255, 255, 255, 0.075)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    }
+   ]
+  },
+  "B-07": {
+   "rows": [
+    {
+     "label": "Sidebar thu gọn",
+     "target": "a:#hf-sidebar .sevago-shared-sidebar",
+     "w": 56,
+     "h": 844,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgb(7, 85, 75)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Flyout",
+     "target": "a:.ss-flyout",
+     "w": 220,
+     "h": 132.8,
+     "padding": "6px",
+     "gap": "—",
+     "radius": "10px",
+     "font": "13px / 18.85px / 400",
+     "color": "rgb(36, 58, 53)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(223, 232, 228)",
+     "shadow": "rgba(16, 45, 37, 0.125) 0px 8px 24px 0px",
+     "outline": "—"
+    },
+    {
+     "label": "Dòng Flyout",
+     "target": "a:.ss-flyout button",
+     "w": 206,
+     "h": 40,
+     "padding": "10px",
+     "gap": "8px",
+     "radius": "6px",
+     "font": "13px / 18.85px / 400",
+     "color": "rgb(36, 58, 53)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  },
+  "B-08": {
+   "rows": [
+    {
+     "label": "Tooltip",
+     "target": "a:.ss-tooltip",
+     "w": 317.6,
+     "h": 34.8,
+     "padding": "8px 12px",
+     "gap": "—",
+     "radius": "6px",
+     "font": "13px / 18.85px / 400",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgb(35, 59, 54)",
+     "border": "—",
+     "shadow": "rgba(16, 45, 37, 0.15) 0px 4px 12px 0px",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  }
+ }
+}

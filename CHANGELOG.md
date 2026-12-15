@@ -1,5 +1,139 @@
 # Changelog
 
+## Row Actions by status — standard, 2026-12-15
+
+- Actions that an ended status or role can never run are hidden; temporarily blocked ones
+  stay disabled with a reason. Column width is unchanged and buttons align right.
+- A destructive action on a page with several actions always stays in More.
+- Demos: Master Table → Row Actions → Theo trạng thái, and the Master Record Bag tab.
+  Record View re-reads permissions after saving. Business pages are unchanged.
+
+## HOTFIX — Shared Cell Renderer Consistency, 2026-12-15
+
+- One registry renders every cell from Schema type / semanticType in Master Table,
+  Master Record, detail dialogs and factory panels; page `renderCell` code removed.
+- Person fields that were plain text now show Avatar + `[ID] - Name`; missing parts are
+  not invented. Print Rejections exports the worker as `[000101]` (was `000101`).
+- Rows stay 36px; filters, sorting, records and business actions are unchanged.
+
+## HOTFIX — Shared Page Header Padding, 2026-12-15
+
+- Shared Page Header now hugs content:padding8px0,default48px with32px controls;
+  fixed basis/height/min-height removed.
+- Removed Record/Dashboard56px/padding12px overrides; existing wrapping,Typography,
+  Button dimensions,gaps,alignment and actions retained. Global Header remains56px.
+- Master Layout/UI specifications and affected Handoff sections synchronized.
+
+## UPDATE39.1 — Configuration-driven Master Record Demo, 2026-12-15
+
+- Six business-named tabs use one Shared Record Engine/Field registry and independent
+  lazy Mock adapters; previous layout types remain configurable variants.
+- Added conditional/default/read-only/disabled/validation/permission/action/slot
+  configuration and all requested form field categories through existing UI systems.
+- Generalized form-only line items; Receipt pricing and BOM quantity summaries have
+  separate configurations. Actual local file upload/Preview and scoped Reset.
+- Existing v1 Demo data, Master Table engine, business modules and Handoff preserved;
+  Handoff sync waits for UI approval. Attachment fitting now optionally disables for
+  Form reuse while existing Table defaults remain unchanged.
+
+## HOTFIX — Shared Toast Notification, 2026-12-15
+
+- Standardized the former per-table bottom notification into one shared top-center
+  stack: four semantic types,44px offset,max480px,min48px,16px icons,200ms motion.
+- Success3s,important Error manual-close,hover/focus/visibility pause,dedup/cooldown,
+  scoped cleanup and screen-reader status/alert. No Page layout reservation/backdrop.
+- Master Record operation results now use Toast; durable Form validation/errors
+  remain inline. CRUD data and business callbacks are unchanged.
+- Existing D-14 Toast and SEL-106 clipboard acceptance synchronized in Handoff.
+
+## UPDATE39 — Master Record Demo, 2026-12-15
+
+- Added Component → Master Record Demo beneath the unchanged Master Table Demo;
+  Standard/Complex/Transaction have independent lazy read-only Shared Tables.
+- Added schema-driven shared Create/View/Edit composition and separate editable
+  form line items, reusing Header, buttons, controls, icons, Calendar and Modal Portal.
+- Local CRUD/Duplicate persists actual Demo records; scoped Reset, validation,
+  saving/error/unsaved/permission/empty/loading states and responsive presentation.
+- Business modules and Master Table engine unchanged. Handoff sync/publication
+  remains pending UI approval as required by UPDATE39.
+
+## HOTFIX — Module Logo Asset Normalization, 2026-12-15
+
+- Audited all27 module logos:22 include84px effect canvases around60px artwork;
+  Header now uses22 derived SVG artboards so the main logo fills32px.5 assets
+  already fill their frame and are reused. No CSS scale compensation.
+- Original paths/colors/gradients retained,including composite People;outer shadow
+  beyond the Header design artboard excluded. Launcher originals/effects unchanged.
+- Shared registry API/layout/interaction retained;build verifies provenance hashes.
+  Only A-02/A-03 Handoff specs/assets/demo synchronized.
+
+## UPDATE38.2 — Production Dashboard UI V2, 2026-12-15
+
+- Manufacturing Home opts into a scoped Shared Dashboard presentation:Header filters,
+ 4 overview KPIs + dispatch secondary,4 alerts,7/5 grouped bars/Donut,Workshop table.
+- Content0 8px 8px;32px neutral KPIs,16px headings,compact Empty period and
+  Information tooltips. Existing source,formulas,permissions,state and drill unchanged.
+- Default Dashboard and unrelated Modules/Table Engine retained;E-01…E-07 and
+  DASH-01/02 Handoff variants/specifications synchronized without new IDs.
+
+## HOTFIX — Global Header Module Logo, 2026-12-15
+
+- Confirmed Figma Header logo32px; former44.8px image box came from84px export
+  effects scaled by32/60. Header now contains the full original asset in32px.
+- Fixed32px wrapper/no shrink/no padding; object-fit:contain and no CSS scaling.
+- Composite People layers preserved; Launcher60px, assets, Header56px, typography,
+  gaps, interaction states and routing unchanged. A-02/A-03 Handoff synchronized.
+
+## HOTFIX37.3 — Icon stroke and contrast, 2026-12-14
+
+- Figma audit traced thin strokes to viewBox scaling (1.4→0.9333/1.12px), pale color
+  to inherited #4C4D4D; default opacity was already100%.
+- Shared Seva Line keeps original stroke via non-scaling-stroke; default Neutral/950
+  #000000. Semantic/active/disabled colors and existing geometry/states retained.
+- More Line refreshed from original24px Figma export; Material filled paths unchanged.
+- Existing affected Handoff sections synchronized through the focused generator.
+
+## HOTFIX37.2 — Interactive icon states, 2026-12-14
+
+- Original Seva Line/Solid and official Rounded Fill0/Fill1 variants follow existing
+  toggle/applied states in shared controls; Pin active uses Primary color.
+- Disabled retains variant with scoped Disabled token; immediate actions remain
+  Line, and App Launcher remains Solid24px. Observer bindings clean up on unmount.
+- Only affected existing Handoff specs/demos/checklist sections synchronized.
+
+## HOTFIX37.1 — App Launcher Solid icon, 2026-12-14
+
+- Existing shared Header trigger uses the original Seva dots-grid Solid24px SVG.
+- Other icon styles, Button geometry/colors/states and launcher behavior preserved.
+- A-02/D-17 Handoff specs and embedded demo updated through a focused generator;
+  existing IDs, anchors and unrelated content retained.
+
+## UPDATE37 — Shared Icon System, 2026-12-14
+
+- 123 semantic mappings use approved local SVGs:109 Seva Line /14 documented official
+  Material Symbols Rounded fallbacks, sharing119 unique files with provenance/hashes.
+- Existing Shared Icon API now renders SVG; generic legacy helpers and90 Lucide
+  import names in25 Factory Monitor2 UI files use that implementation. Old Lucide
+  dependency removed after verifying no consumers. Branding/specialized visuals stay.
+- Icon/control geometry, currentColor states, read-only data and all business callbacks
+  preserved. No Icon Library, Showcase, page or Sidebar entry added.
+- Build, Factory build and TypeScript checks passed;54 focused/regression browser
+  checks passed. Existing Handoff D-17 and embedded icons updated without changing
+  other features or anchors. See the UPDATE37 verification report.
+
+
+## HOTFIX — Component Handoff layout synchronization, 2026-12-14
+
+- AGENTS.md now requires affected UI specs, demos/variants and applicable feature
+  checklists to synchronize with the Component Handoff, preserving IDs/anchors and
+  unrelated sections before publishing after successful validation.
+- Primary Tabs44px/padding `0 12px`; Sidebar expanded width/max-width220px and
+  collapsed56px synchronized into each existing embedded demo version. Scoped
+  generator and fresh Computed Style measurements avoid a full handoff rebuild.
+- 16/16 focused offline browser checks passed across local/published artifacts;
+  IDs, anchors and all unrelated app bytes/catalog sections remain intact.
+
+
 ## 2026-12-10 - UPDATE36 Priority Cell Color System
 
 - Added schema `tag.colorMap` keyed by stored Value/ID and a scoped red/amber/green
@@ -248,3 +382,23 @@ selection, native header reorder and independent dropdown/resize interactions.
   preserved assets, offline support, all UI and one shared engine.
 - Added reproducible benchmark/lifecycle/integrity probes and generated
   `SEVAGO_PERFORMANCE_REPORT.html` with raw evidence and known limits. No deploy.
+
+
+## 2026-12-14 — HOTFIX: Column Resize Handle Height
+
+- Shared resize handle follows the full Header Cell height, including its1px bottom border:36px single/child and59px rowspan2; width7px and hover/resize behavior retained.
+- Scoped Component Handoff synchronization updates existing C-03/C-04 and COL-02 without new IDs or unrelated changes.
+
+
+## 2026-12-14 — UPDATE38 Manufacturing Execution Home Dashboard
+
+- Added lazy `home` / Tổng quan sản xuất as Manufacturing App Launcher landing page
+  and first Sidebar item,using original Seva Home Line/Solid assets.
+- Added reusable Dashboard UI/Filter/KPI/Chart/Progress/Action/States,using existing
+  Bag source,Scope,Shared Header,Number format and Date Picker. No Table engine edits.
+- Contextual Bag navigation uses the same authorized scope/predicates; previous
+  Search/Advanced Filters restore on context dismissal. Existing routes retained.
+- Unknown completion timestamps/rates remain unavailable; resource/material-request
+  sources not joined or invented. Workshop/plan counts use bag units.
+- Synchronized existing Handoff with7 Dashboard sections/2 features and interactive
+  state/responsive fixtures; previous IDs/anchors preserved.

@@ -7,7 +7,7 @@ import {
   FolderTree,
   Layers,
   User,
-} from 'lucide-react';
+} from '../shared-icons';
 import {
   ProductionLine,
   ProductionUnit,

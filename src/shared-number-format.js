@@ -14,7 +14,7 @@ function parse(value){
  return {state:'valid',digits,scale,negative,canonical};
 }
 function resolve(column={}){
- const input=column.numberFormat??column,provided=column.numberFormat!=null||input.preset!=null||input.decimalPlaces!=null||input.thousandsSeparator!=null;
+ const input=column.numberFormat??column,provided=column.numberFormat!=null||input.preset!=null||input.decimalPlaces!=null||input.thousandsSeparator!=null||input.sourcePrecision===true;
  const preset=input.preset,p=presets[preset];if(preset&&!p)throw Error('Preset không hợp lệ: '+preset);
  let decimalPlaces=input.decimalPlaces??p?.decimalPlaces??2;
  if((p?.range||p?.catalog)&&input.decimalPlaces==null)throw Error(preset+' cần decimalPlaces cụ thể từ Column Schema');
@@ -25,13 +25,15 @@ function resolve(column={}){
  if(!['',','].includes(thousandsSeparator)||decimalSeparator!=='.'||thousandsSeparator&&thousandsSeparator===decimalSeparator)throw Error('Separator không hợp lệ');
  if(input.trailingZero!=null&&typeof input.trailingZero!=='boolean')throw Error('Trailing Zero phải là boolean');
  const unit=String(input.unit??column.unit??p?.unit??(column.type==='currency'?'₫':'')),unitPosition=input.unitPosition??p?.unitPosition??'after';if(!['before','after'].includes(unitPosition))throw Error('Unit Position không hợp lệ');
- return {preset:preset||null,decimalPlaces,thousandsSeparator,decimalSeparator,trailingZero:input.trailingZero??Boolean(provided),unit,unitPosition,percentageScale:percentageScale||null};
+ return {preset:preset||null,decimalPlaces,thousandsSeparator,decimalSeparator,trailingZero:input.trailingZero??Boolean(provided),unit,unitPosition,percentageScale:percentageScale||null,...(input.sourcePrecision===true?{sourcePrecision:true}:{})};
 }
 function scaled(p,shift=0){return {...p,scale:p.scale-shift};}
 function quantize(p,precision){let n=BigInt(p.digits),scale=p.scale;if(scale<0){n*=10n**BigInt(-scale);scale=0;}if(scale<precision)n*=10n**BigInt(precision-scale);else if(scale>precision){const factor=10n**BigInt(scale-precision),remainder=n%factor;n=n/factor+(remainder*2n>=factor?1n:0n);}const digits=String(n).padStart(precision+1,'0');return {integer:precision?digits.slice(0,-precision):digits,fraction:precision?digits.slice(-precision):'',negative:p.negative&&n!==0n};}
 function details(value,column={}){
  const p=parse(value);let config;try{config=resolve(column);}catch(error){return {state:'invalid-config',text:'Cấu hình số không hợp lệ',error:error.message};}
  if(p.state!=='valid')return {state:p.state,text:p.state==='invalid'?'Không hợp lệ':'—',config};
+ // Unverified precision: keep every supplied digit, including trailing zeroes; never round.
+ if(config.sourcePrecision){const number=String(value).trim();return {state:'valid',text:config.unit?(config.unitPosition==='before'?config.unit+' '+number:number+' '+config.unit):number,number,canonical:p.canonical,config:{...config,decimalPlaces:Math.min(20,(number.split('.')[1]||'').replace(/[eE].*$/,'').length),thousandsSeparator:''}};}
  const q=quantize(scaled(p,config.percentageScale==='ratio'?2:0),config.decimalPlaces);if(!config.trailingZero)q.fraction=q.fraction.replace(/0+$/,'');const integer=config.thousandsSeparator?q.integer.replace(/\B(?=(\d{3})+(?!\d))/g,config.thousandsSeparator):q.integer,number=(q.negative?'-':'')+integer+(q.fraction?config.decimalSeparator+q.fraction:'');
  const text=config.unit?(config.unitPosition==='before'?config.unit+' '+number:number+' '+config.unit):number;
  return {state:'valid',text,number,canonical:p.canonical,config};

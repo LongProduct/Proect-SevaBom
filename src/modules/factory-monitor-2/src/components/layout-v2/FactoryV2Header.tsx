@@ -16,7 +16,7 @@ import {
   Users,
   Wifi,
   WifiOff,
-} from 'lucide-react';
+} from '../../shared-icons';
 import {
   Building,
   DemoScenario,

@@ -7,6 +7,11 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [
+      {
+        name:'sevago-shared-svg-data',
+        resolveId(id){if(id==='virtual:sevago-icon-data')return '\0sevago-icon-data';},
+        load(id){if(id!=='\0sevago-icon-data')return;const root=path.resolve(__dirname,'../../..');const registry=JSON.parse(fs.readFileSync(path.join(root,'src/shared-icon-registry.json'),'utf8'));const records=Object.values(registry.icons).flatMap((item:any)=>[item,...Object.values(item.variants||{})]);const svgAssets=Object.fromEntries(records.map((item:any)=>[item.asset,fs.readFileSync(path.join(root,item.asset),'utf8')]));return 'export default '+JSON.stringify({...registry,svgAssets});}
+      },
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like

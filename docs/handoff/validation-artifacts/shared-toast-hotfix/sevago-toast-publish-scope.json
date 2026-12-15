@@ -1,0 +1,14 @@
+{
+  "ids": 165,
+  "changed": {
+    "components": [
+      "D-14"
+    ],
+    "features": [
+      "SEL-106"
+    ]
+  },
+  "hash": "b60fca6681d0f5ee1af28c8497cb2a0a529ac34380e281612d0d31d54107b475",
+  "baseline": "685eb84bab24186c01ee02f6b93cdd3956f799bb9bc6500f8970259e59e3a886",
+  "noRecordRollout": true
+}

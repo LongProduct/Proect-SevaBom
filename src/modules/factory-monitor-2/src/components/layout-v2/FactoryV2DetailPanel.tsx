@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { PersonCell } from '../../shared-person-cell';
 import {
   Boxes,
   ChevronDown,
@@ -10,7 +11,7 @@ import {
   Layers,
   User,
   X,
-} from 'lucide-react';
+} from '../../shared-icons';
 import {
   BagItem,
   Building,
@@ -278,11 +279,7 @@ export const FactoryV2DetailPanel: React.FC<FactoryV2DetailPanelProps> = ({
             <dt className="text-slate-500">{isMachineSeat ? 'Người vận hành' : 'Nhân viên'}</dt>
             <dd className="min-w-0 flex items-center justify-end gap-1.5" data-testid="summary-operator">
               {worker ? (
-                <>
-                  <WorkerAvatar worker={worker} size="xs" />
-                  <span className="truncate text-slate-900" title={`${worker.fullName} · ${worker.code}`}>{worker.fullName}</span>
-                  <span className="font-mono-tabular text-[11px] text-slate-500 shrink-0">{worker.code}</span>
-                </>
+                <PersonCell worker={worker} />
               ) : (
                 <span className="text-slate-400">Chưa gán nhân viên</span>
               )}
@@ -528,15 +525,8 @@ export const FactoryV2DetailPanel: React.FC<FactoryV2DetailPanelProps> = ({
                 {worker ? (
                   <div className="p-3 rounded-md border border-slate-200 bg-slate-50/50 space-y-2.5">
                     <div className="flex items-center gap-2.5">
-                      <WorkerAvatar worker={worker} size="md" />
-                      <div className="min-w-0">
-                        <div className="font-semibold text-slate-900 truncate">
-                          {worker.fullName}
-                        </div>
-                        <div className="text-[11px] font-mono-tabular text-slate-500">
-                          {worker.code} · {worker.status}
-                        </div>
-                      </div>
+                      <PersonCell worker={worker} />
+                      <span className="ml-auto shrink-0 text-[11px] font-mono-tabular text-slate-500">{worker.status}</span>
                     </div>
                     <dl className="grid grid-cols-2 gap-y-1.5 gap-x-3 pt-2 border-t border-slate-200/70">
                       <dt className="text-slate-500">Đơn vị</dt>
@@ -681,13 +671,13 @@ export const FactoryV2DetailPanel: React.FC<FactoryV2DetailPanelProps> = ({
                         {seat.audit.createdAt}
                       </dd>
                       <dt className="text-slate-500">Người tạo</dt>
-                      <dd className="text-slate-700 text-right truncate">{seat.audit.createdBy}</dd>
+                      <dd className="text-slate-700 min-w-0 flex justify-end"><PersonCell value={seat.audit.createdBy} type="createdby" /></dd>
                       <dt className="text-slate-500">Sửa gần nhất</dt>
                       <dd className="font-mono-tabular text-slate-700 text-right">
                         {seat.audit.updatedAt}
                       </dd>
                       <dt className="text-slate-500">Người sửa</dt>
-                      <dd className="text-slate-700 text-right truncate">{seat.audit.updatedBy}</dd>
+                      <dd className="text-slate-700 min-w-0 flex justify-end"><PersonCell value={seat.audit.updatedBy} type="modifiedby" /></dd>
                     </dl>
                     {seat.description && (
                       <p className="text-slate-500 pt-2 border-t border-slate-100 leading-relaxed">

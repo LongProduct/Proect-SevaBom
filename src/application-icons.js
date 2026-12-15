@@ -16,13 +16,18 @@ window.SEVAGO_APPLICATION_ICONS=(()=>{
   'manufacturing-execution':['bd2d9',84,'30419:31546'],component:['d1781',60,'30424:1778']
  };
  const src=key=>SHELL_ASSETS['v2-'+key];
- const image=(key,w,h,left,top,extra='')=>`<img src="${src(key)}" width="${w}" height="${h}" alt="" style="left:${left}px;top:${top}px;${extra}">`;
- function artwork(id){const spec=icons[id];if(!spec)return '';const [key,size]=spec;
-  if(key==='people')return image('1ff68',84,84,-12,-12)+image('4dd09',38,38,11,11)+`<span class="sevago-app-icon-mask" style="left:28.539px;top:23.25755px;width:13.522px;height:15.1449px;mask-image:url('${src('6251d')}');mask-position:-.052px 0">${image('8bed1',13.522,15.1449,0,0)}</span><span class="sevago-app-icon-mask" style="left:17.9466px;top:21.74305px;width:16.5268px;height:18.1739px;mask-image:url('${src('6e29c')}');mask-position:-.063px 0">${image('18306',16.5268,18.1739,0,0)}</span>`;
-  return image(key,size,size,size===84?-12:0,size===84?-12:0);
+ // Header uses normalized design-artboard assets; Launcher keeps its original
+ // 60px composition and full effects. No CSS scaling compensates Header size.
+ const image=(key,w,h,left,top,ratio=1,offset=0)=>ratio===1&&offset===0?`<img src="${src(key)}" width="${w}" height="${h}" alt="" style="left:${left}px;top:${top}px;">`:`<img src="${src(key)}" width="${w*ratio}" height="${h*ratio}" alt="" style="width:${w*ratio}px;height:${h*ratio}px;left:${(left+offset)*ratio}px;top:${(top+offset)*ratio}px;">`;
+ function artwork(id,ratio=1,offset=0){const spec=icons[id];if(!spec)return '';const [key,size]=spec;
+  const img=(key,w,h,left,top)=>image(key,w,h,left,top,ratio,offset);
+  const mask=(key,part,w,h,left,top,x)=>ratio===1&&offset===0?`<span class="sevago-app-icon-mask" style="left:${left}px;top:${top}px;width:${w}px;height:${h}px;mask-image:url('${src(key)}');mask-position:${x}px 0">${image(part,w,h,0,0)}</span>`:`<span class="sevago-app-icon-mask" style="left:${(left+offset)*ratio}px;top:${(top+offset)*ratio}px;width:${w*ratio}px;height:${h*ratio}px;mask-image:url('${src(key)}');mask-size:${w*ratio}px ${h*ratio}px;mask-position:${x*ratio}px 0">${image(part,w,h,0,0,ratio)}</span>`;
+  if(key==='people')return img('1ff68',84,84,-12,-12)+img('4dd09',38,38,11,11)+mask('6251d','8bed1',13.522,15.1449,28.539,23.25755,-.052)+mask('6e29c','18306',16.5268,18.1739,17.9466,21.74305,-.063);
+  return img(key,size,size,size===84?-12:0,size===84?-12:0);
  }
  return Object.freeze({has:id=>Boolean(icons[id]),url:id=>icons[id]?src(icons[id][0]==='people'?'1ff68':icons[id][0]):undefined,
-  markup(id,size=60){if(!icons[id])return '';return `<span class="sevago-app-icon" data-application-icon="${id}" aria-hidden="true" style="width:${size}px;height:${size}px"><span class="sevago-app-icon-art" style="transform:scale(${size/60})">${artwork(id)}</span></span>`;},
+  markup(id,size=60,{fit='design'}={}){if(!icons[id])return '';const contain=fit==='contain',headerAsset=contain&&SHELL_ASSETS['header-'+id],canvas=icons[id][0]==='people'?84:icons[id][1],ratio=contain?size/canvas:1,offset=contain&&canvas===84?12:0;
+   return `<span class="sevago-app-icon" data-application-icon="${id}" aria-hidden="true" style="width:${size}px;height:${size}px"><span class="sevago-app-icon-art" style="${contain?`width:${size}px;height:${size}px;transform:none`:`transform:scale(${size/60})`}">${headerAsset?`<img src="${headerAsset}" width="${size}" height="${size}" alt="" style="width:${size}px;height:${size}px;left:0;top:0;">`:artwork(id,ratio,offset)}</span></span>`;},
   snapshot:()=>Object.entries(icons).map(([id,[asset,intrinsicWidth,nodeId]])=>({id,asset,intrinsicWidth,nodeId}))
  });
 })();

@@ -1,0 +1,42 @@
+{
+ "hash": "98c2e383f053b412a6d4d542c9c9d40a8de98a0c37832a0e0b40df4e90740d5b",
+ "at": "2026-12-14T04:47:09.043Z",
+ "viewport": "1440 × 900px",
+ "items": {
+  "D-17": {
+   "rows": [
+    {
+     "label": "Icon Toolbar",
+     "target": "t:#sort .sevago-icon",
+     "w": 16,
+     "h": 16,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 14px / 500",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Icon Sidebar",
+     "target": "a:.workspace .ss-icon",
+     "w": 20,
+     "h": 20,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 14px / 600",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  }
+ }
+}

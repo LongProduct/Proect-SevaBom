@@ -1,0 +1,9 @@
+{
+  "checked": 412,
+  "changed": [
+    "src/application-icons.js",
+    "src/shell.css",
+    "src/shell.js"
+  ],
+  "assetsUnchanged": true
+}

@@ -9,7 +9,7 @@
  function mountToolbar(doc,{api,quickFilters=[],label='Công cụ bảng',features={},compatibility=false,exportAction,exportTitle}={}){
   const toolbar=doc.querySelector('.toolbar'),right=toolbar.querySelector('.toolbar-right'),left=doc.createElement('div'),end=doc.createElement('div'),cleanup=[],originalChildren=[...toolbar.children],restores=[];
   const icon=name=>SEVAGO_ICON.create({name:name==='tag'?'tagLabel':name,size:16},{document:doc});
-  const toolbarIcon=name=>SEVAGO_ICON.create({name:'toolbar'+name[0].toUpperCase()+name.slice(1),size:16,fill:0,weight:400,grade:0,opticalSize:20,color:'currentColor'},{document:doc});
+  const toolbarIcon=name=>SEVAGO_ICON.create({name:'toolbar'+name[0].toUpperCase()+name.slice(1),size:16,fill:0,weight:400,grade:0,opticalSize:20,...(name==='dropdown'?{color:'currentColor'}:{})},{document:doc});
   toolbar.classList.add('sevago-toolbar');left.className='sevago-toolbar-left'+(compatibility?' bag-toolbar-left':'');left.setAttribute('role','group');left.setAttribute('aria-label',label);
   end.className='sevago-toolbar-end';end.setAttribute('role','group');end.setAttribute('aria-label','Cột, chế độ xem và thao tác bảng');end.append(right);
   const selectors={filter:'#filter',sort:'#sort',group:'#group',search:'.search',date:'.date',status:'#status',columns:'#columns',more:'#more-tools'};
@@ -30,6 +30,8 @@
   const primary=right.querySelector('#create');if(primary&&api.getDemoSettings()){remember(primary);const label=primary.textContent.trim(),text=doc.createElement('span');text.className='sevago-action-label';text.textContent=label;primary.replaceChildren(icon('settings'),text);primary.setAttribute('aria-label',label);}
   const search=controls.get('search');search.dataset.toolbarTool='search';const searchIcon=search.querySelector(':scope>img,:scope>.ico');if(searchIcon){const replacement=toolbarIcon('search');searchIcon.replaceWith(replacement);restores.push(()=>replacement.replaceWith(searchIcon));}
   for(const [id,key]of [['search-values-chip','dropdown'],['search-settings','more'],['search-close','clear']]){const button=doc.querySelector('#'+id),old=button?.querySelector('.ico');if(old){const replacement=toolbarIcon(key);old.replaceWith(replacement);restores.push(()=>replacement.replaceWith(old));}}
+  for(const key of ['filter','sort','group','columns','views','more'])cleanup.push(SEVAGO_ICON.bindState(controls.get(key),{icons:[controls.get(key).querySelector('svg.sevago-icon')]}));
+  cleanup.push(SEVAGO_ICON.bindState(doc.querySelector('#search-settings')));
   // The compact contract owns ordering. Old per-page order arrays cannot reinsert quick/demo controls.
   for(const key of DEFAULT_TOOL_ORDER){const control=controls.get(key);if(features[key]===false){control.hidden=true;continue;}(RIGHT_TOOLS.has(key)?end:left).append(control);}
   const bank=doc.createElement('div');bank.hidden=true;bank.className='sevago-toolbar-legacy-controls';for(const control of controls.values())if(!left.contains(control)&&!end.contains(control))bank.append(control);

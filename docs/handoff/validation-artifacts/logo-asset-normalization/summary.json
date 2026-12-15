@@ -1,0 +1,30 @@
+{
+  "passed": 19,
+  "failed": 0,
+  "suites": [
+    {
+      "suite": "source",
+      "passed": 7,
+      "at": "2026-12-15T03:46:11.371Z"
+    },
+    {
+      "suite": "handoff-local",
+      "passed": 6,
+      "at": "2026-12-15T03:46:14.144Z"
+    },
+    {
+      "suite": "handoff-publish",
+      "passed": 6,
+      "at": "2026-12-15T03:46:15.045Z"
+    }
+  ],
+  "normalized": 22,
+  "reused": 5,
+  "build": "PASS",
+  "size": {
+    "before": 5689598,
+    "after": 5825814,
+    "beforeGzip": 3081810,
+    "afterGzip": 3109080
+  }
+}

@@ -103,7 +103,7 @@ scope) stays in that module's custom lifecycle.
 returns `section`, `panel`, `primary`, `secondary`, `slot`, `setTabs`, `destroy`.
 
 - Tab item: `{key, label}`. Primary items are configured once on creation.
-- Shared Primary strip/items: 44px, item padding `10px 16px`, unchanged 14px/20px
+- Shared Primary strip/items:44px; strip padding `0 12px` (HOTFIX 2026-12-14), item padding `10px 16px`, unchanged14px/20px
   typography and active/hover/keyboard behavior (Update 04). Secondary uses 48px
   with 32px items and 8px container padding (Update 05); item gap/style stays unchanged. All sizing belongs to `shared-data-page.css`.
 - Tab options: `{items, label, attribute, onChange}`; `attribute` is an optional
@@ -157,7 +157,8 @@ Additional composition options:
 | `compatibility` | Retain legacy grouped-header selector hooks when true |
 
 `schema` entries keep existing `{key,label,type,width,hidden,group}`. `type` selects the
-existing shared cell display. `renderCell(record,column,helpers)` may return custom
+existing shared cell display; see [Cell Renderer Registry](#shared-cell-renderer-registry--hotfix-2026-12-15).
+Project pages must not supply `renderCell`: it remains only for API compatibility. It may return custom
 markup for a specific field or `null` to retain the standard renderer. It must stay
 read-only and fit a 36px row. Escape untrusted values with supplied helpers. `group`
 is presentation metadata, not the engine's record-grouping configuration.
@@ -590,7 +591,7 @@ The root Playground uses `sevago-master-layout` with the existing
 `sevago-data-content` / `sevago-data-page` composition. This opt-in aliases the
 shared content/title rules. Page titles come from `createDataPage({title})`; the
 shared Page Header also covers configuration-driven modules and MES. Updates 07/08/13:
-56px header container (Update29), 16px/24px semantic H1, zero title margin/padding, original
+Hug/default48px header container,padding8px0 (HOTFIX2026-12-15), 16px/24px semantic H1, zero title margin/padding, original
 font/weight/color, centered vertically with no flex shrink. Following visible tabs/table have no gap. Do not add
 page-specific title sizing or spacing overrides.
 
@@ -848,7 +849,7 @@ set `sourceComplete: false` until it does: unknown values then read "chưa xác 
 
 Applies to schema types `person`, `createdby`, `modifiedby` in the existing shared
 renderer. Labels such as Người phụ trách / Công nhân / Người khai báo do not change
-this contract. `group`, ordinary `text` and page-specific business data are excluded.
+this contract; `semanticType` in Schema selects it. `group`, ordinary `text` and page-specific business data are excluded.
 
 ### Data contract and compatibility
 
@@ -945,7 +946,8 @@ page.header.setScopeSelector(optionalControlOrNull);
 page.header.setActions(existingButtonNodes); // [] removes the optional slot
 ```
 
-All four combinations of optional Scope/Actions use48px border-box, padding8px 0 (48px reconfirmed 2026-12-08).
+All four optional Scope/Actions combinations inherit Hug/default48px,padding8px0.
+HOTFIX2026-12-15 removes fixed height/min-height/flex-basis and page size overrides.
 H1 remains semantic, 16px/24px, original typography/color; Scope and shared `.primary`
 / `.btn` controls are 32px, gaps 12px (title/scope) and 8px (actions). Header is a div,
 not the H1 itself. `createPageHeader` also supports standalone shared composition and
@@ -1006,6 +1008,25 @@ SEVAGO_UI.createTable(slot, {
 - A width with too few slots keeps every action reachable through More.
 - `api.setRowActions(config)` changes the configuration at runtime; `null` restores the page's.
 
+### Hide or disable by status — standard, 2026-12-15
+
+| Situation of the record | Rule | Example |
+| --- | --- | --- |
+| Ended status; the action can never run again | Hide with `visible` | Hoàn thành / Đã hủy: no Chỉnh sửa, Xóa |
+| Role has no permission | Hide with `permission` or `visible` | Viewer |
+| Temporarily blocked, can be unblocked | Keep, `disabled` returns the reason | Bản ghi đang bị khóa |
+| Read-only action | Always show | Mở chi tiết |
+
+- Hiding is per record; the page configuration keeps every action. Count what is left, then
+  apply the 4 / 3 / 2 / 1 / 0 display rules. Disabled actions count.
+- The column width never changes. Buttons align right; an empty record leaves an empty cell.
+- On a page with several actions a `destructive` action always stays in More, even when it is
+  one of two or the last one. A page configured with a single action shows it directly.
+- Record View hides the same actions and states the reason. `SEVAGO_RECORD.create` accepts
+  `permissions.hidden` (action keys), `permissions.reason`, and `getPermissions(record)`, which
+  is read again after a save.
+- Which status ends a record is a page rule confirmed by BA. The backend must enforce it too.
+
 ## Shared Table Export — Update 16
 
 ```js
@@ -1058,6 +1079,10 @@ collapse/footer button, in expanded/collapsed and all interaction states. Border
 and flex centering prevent global button styles from inflating items. The navigation
 list keeps its existing6px horizontal insets; footer fills the Sidebar parent. Colors,
 typography, icons, radii and all navigation/permission/flyout/tooltip APIs stay unchanged.
+
+Expanded Sidebar width/max-width is220px, min-width0, flex:none (HOTFIX 2026-12-14).
+Collapsed width remains56px; full-label tooltips and ellipsis prevent long labels
+from changing the Sidebar width. Main Content continues to fill the remaining space.
 
 ## Shared Pagination sizing — Update23
 
@@ -1460,3 +1485,259 @@ reclassified or renamed.
 
 [UI palette](../standards/UI_SPECIFICATIONS.md#update36---priority-cell-color-system),
 [implementation and scoped tests](../reports/PRIORITY_CELL_UPDATE36_20261210.md).
+
+## UPDATE37 — Shared Icon SVG migration
+
+Existing `SEVAGO_ICON.create` now instantiates approved Seva Line local SVGs, with
+14 documented official Rounded fallbacks.123 semantic records share119 SVG assets;
+90 Factory Monitor2 import names use the same renderer through its React adapter.
+Sizes, currentColor, interaction states, caller events and accessibility labels stay
+owned by existing controls. No new UI component catalog/menu is added.
+[Current API, provenance and packaging](ICON_SYSTEM.md).
+
+## HOTFIX37.1 — Global Header App Launcher
+
+Existing `apps` semantic name resolves to original Seva `Icon/General/dots-grid`,
+Style=Solid, node28723:55808, local SVG at24 × 24px. Other functional icons retain
+their current style. Button geometry, inherited color, states and launcher events
+remain unchanged; no application artwork is replaced.
+
+## HOTFIX37.2 — Icon interaction states
+
+Shared Icon state API renders original Line (Default/Hover), Solid or Rounded Fill1
+(Active/Selected/Applied), with independent Disabled color and retained variant.
+Toolbar/Pin/Filter/Column Manager/Saved Views/Sidebar and semantic React toggles reuse
+existing state. Immediate business actions do not opt in; App Launcher remains Solid.
+Bindings are released on destroy/unmount. See [ICON_SYSTEM](ICON_SYSTEM.md).
+
+## HOTFIX37.3 — Shared Icon appearance
+
+Default Neutral/950 #000000, opacity1. Seva Line uses its original per-asset stroke
+with non-scaling-stroke; Solid and Material filled geometry remain intact. Explicit
+currentColor and semantic/active/disabled/inverse contexts retain their colors.
+See [Icon contract](ICON_SYSTEM.md). Icon/control geometry and HOTFIX37.2 states stay.
+
+
+## Column Resize Handle — full Header Cell height (2026-12-14)
+
+Shared `.resize-handle` remains7px wide, with its existing2px brand hover line,
+background, col-resize cursor, touch behavior and resize/Auto Fit handlers. It follows
+the positioned Header Cell:36px single-level/child,59px ungrouped rowspan2.
+`height:calc(100% + 1px)` includes the existing1px bottom border, excluded from the
+absolute containing block; no fixed36px handle height or per-page override. Native,
+virtualized and sticky headers use the same rule. Header23/36/59px and Data Row36px
+remain unchanged.
+
+
+## Shared Dashboard UI — UPDATE38 (2026-12-14)
+
+`src/shared-dashboard.js/.css` exports `SEVAGO_DASHBOARD.create()` and reused Card,
+KPI,Chart,Action List,Status and Progress builders. No Manufacturing repository or
+calculation is embedded in the UI. The caller provides a read-only view model,
+existing page-owned Scope control,time configuration and callbacks:
+
+```js
+const ui = SEVAGO_DASHBOARD.create({
+  section, title, scopeControl, time,
+  onTimeChange(time) {}, onRefresh() {}, onNavigate(id, model) {}
+});
+ui.render({kpis, plan, actions, execution, workshops, time, updatedAt, sourceNote});
+ui.setState('loading'); // ready / empty / error / permission / refreshing
+ui.close(); // transient calendar and Header actions
+ui.destroy(); // removes owned handlers and Calendar/Header lifecycle
+```
+
+Card/Filter/state anatomy is shared; business predicates/permission/data loading
+live in `production-overview-data.js` and `production-overview-page.js`. Data is
+read-only,fixtures immutable by UI,charts HTML/CSS with accessible native tooltips
+and callback buttons; no new dependency. Number presentation reuses SEVAGO_NUMBER
+and date controls reuse SEVAGO_DATE_FILTER. Unsupported actuals remain null/—.
+Progress entity/unit/running labels are configurable.
+
+Production Scope gains an additive `destroy()` using AbortSignal for its existing
+Document/Window listeners. Existing Draft/Apply/Reset/Cancel semantics unchanged.
+Dashboard is cached/lazily mounted on `home`; no Component Showcase/Sidebar added.
+Handoff E-01…E-07 and DASH-01/02 use explicit synthetic UI fixtures and the same UI;
+all previous Component/Feature IDs and anchors retained.
+
+### Global Header module logo — HOTFIX 2026-12-15
+
+The logo wrapper is32×32px, padding0, flex-shrink0, vertically centered with
+App Launcher and Module Title inside the unchanged56px Header. The Header uses
+`SEVAGO_APPLICATION_ICONS.markup(id,32,{fit:'contain'})`; existing calls without
+`fit` retain the original Launcher60px design-slot composition. Header fitting uses Header-only normalized SVG artboards so the main logo is32px,
+with object-fit:contain and no CSS transform.22 Header variants use the original60px
+design artboard instead of the84px outer-effect canvas; all original paths,colors,
+gradients and inner effects remain. Exterior shadow beyond that artboard is excluded
+only on Header. Composite People retains its original six source layers/masks.
+Five existing full-frame assets need no normalization. Original Launcher assets and
+60px composition remain untouched. `tools/normalize_header_logos.py` regenerates
+`assets/launcher/header/`;manifest hashes guard source/derivative freshness at build.
+Figma Header3824:38080 / LogoI29278:18474;28214:1540 is32px; user confirmed32px.
+The former44.8px image box was84×32/60, from a60px design slot with84px effects.
+
+## Dashboard Control Center variant — UPDATE38.2
+
+`SEVAGO_DASHBOARD.create({variant:'control-center', ...existingOptions})` is an
+opt-in presentation variant. Default callers retain UPDATE38 rendering. The
+Manufacturing Page maps its existing read model to4 display KPIs,secondaryKpis
+and ordered alert items without modifying the source model or drill predicates.
+Header hosts the original Scope/Date/Refresh controls. V2 renders grouped bars,
+execution Donut with every distinct source state,Workshop summary table and
+compact period Empty UI. Source/technical notes use the existing Shared Floating
+Popover via Information controls (hover/focus/click,ESC/outside,viewport fit).
+`sourceLabel` supplies a short data label; no business repository/formula in UI.
+Existing render/state/close/destroy APIs and default presentation remain intact.
+
+## Shared Record composition — UPDATE39
+
+### UPDATE39.1 — configuration-driven engine v2
+
+`src/shared-record.js/.css` exports one `SEVAGO_RECORD` renderer; initially only
+Component → Master Record Demo adopts it. Six Record Types use that same function,
+not six renderers. Business modules and the read-only Master Table remain unchanged.
+
+```js
+const config = {
+  id:'example', recordType:'example', label:'Example', layout:'complex',
+  tabs:[{key:'general',label:'General'}],
+  sections:[{id:'info',tab:'general',title:'Information',columns:2,fields:[
+    {key:'name',label:'Name',type:'text',required:true,maxLength:120},
+    {key:'note',label:'Note',type:'textarea',span:2,
+      visible:record=>record.name!==''}
+  ]}],
+  actions:SEVAGO_RECORD.defaultActions,
+  calculate(record) { return {}; }, // caller-owned derived fields
+  validate(record,context) { return {}; } // field-key → error
+};
+const record = SEVAGO_RECORD.create({section, schema:config,
+  record:adapter.newRecord(), mode:'create', permissions:currentPermissions,
+  onSave:async(draft,mode)=>adapter.save(draft,{mode}),
+  onBack:async({unsaved})=>confirmAndNavigate(unsaved),
+  onEdit(){}, onDuplicate(){}, onDelete(){}, onRelated(){}, onAction(){}
+});
+record.getDraft(); record.isDirty(); record.snapshot();
+record.message('Đã lưu','success'); record.setState('loading');
+record.close(); record.resume(); record.destroy();
+```
+
+- `create/view/edit` share Section/Field Schema and ordering. View is label/value.
+  Header, controls, Date Picker, Modal Portal and Sticky Footer retain the existing
+  systems. Saving/reading files disables relevant controls; failure retains draft.
+- `SEVAGO_RECORD.defaults(config,context)`, `calculate`, `validate`, `fields` and
+  `assertConfig` are shared with the caller's data adapter. Field defaults can be
+  constants or functions of the supplied default context. Configurations are not
+  mutable record storage. Duplicate IDs/unsupported field types fail explicitly.
+- Field/Section/Tab visibility and field required/read-only/disabled accept booleans
+  or `(record,context)=>boolean`. Predicate changes refresh the affected presentation,
+  retaining values. Visible editable fields validate; hidden/read-only/disabled do
+  not receive editable-field errors. Business validation remains `config.validate`.
+- `sections[].related` supplies source key/columns/title to caller `onRelated`.
+  `sections[].slot` resolves `config.slots[name]({element,record,mode,schema,onChange})`.
+  A slot uses owned DOM, returns optional `update(record,mode)`/`destroy()` and must
+  not mutate another module's data. Section IDs and field keys remain stable.
+- `config.actions` declares ID/label/icon/permission/priority/primary/modes plus
+  visible/disabled predicates and optional callback. Core actions delegate to caller;
+  extra actions delegate once to their own callback or `onAction`. Footer labels are
+  configurable; default Cancel/Create/Save placement is retained.
+- `permissions` is an explicit caller-provided read/create/update/delete/duplicate
+  profile; data adapters must also enforce their own rules. This frontend API is not
+  a backend security boundary. Page/module switches preserve draft; Cancel/Back
+  uses caller confirmation, unload uses the native unsaved guard.
+
+`src/shared-record-fields.js` provides one registry over existing `.control`, native
+select/input/checkbox/radio, Shared Date Picker, Number formatter, Person and
+Attachment presentation/Preview. Types: text/longtext/textarea/email; integer/
+ decimal/weight/currency/percentage; select/multiselect; radio/checkbox/switch;
+ date/datetime/daterange; person/persons/organization/reference/record-selector;
+ image/attachment/upload; readonly/calculated/auto-id. Native multi-select and
+textarea retain their natural expanded height; single-line controls remain32px.
+Selectors use configured ID/label catalogs; server lookup is adapter-owned and not
+invented. `numberFormat`, min/max/precision/pattern and custom validation configure
+presentation and constraints. Uploaded file bytes are read locally, cancellable and
+size/count/MIME limited; the caller owns persistence and any future backend upload.
+
+`SEVAGO_EDITABLE_LINES.create({element,rows,configuration,record,readOnly,onChange})`
+uses explicit `configuration.columns`, `createRow`, `summary`, `validateRow` and
+`validate`. A column can provide `compute(row,record)` and number format. The UI owns
+add/remove/input/validation/scrolling; it contains no Receipt/BOM pricing/workflow.
+Receipt VND arithmetic and BOM gram/scrap rules are separate Demo configurations.
+Methods: getValue/setErrors/setBusy/refreshSummary/destroy. No editable Master Table.
+
+`SEVAGO_ATTACHMENTS.create({document,adaptive:false})` reuses its renderer/list/
+Preview/download outside Table while skipping table-cell fitting/font callbacks.
+The default remains adaptive=true and table interaction/geometry is unchanged.
+
+[Current page/configuration contract](../modules/component/master-record-demo/PAGE_SPECIFICATION.md).
+
+
+## Shared Toast Notification — HOTFIX 2026-12-15
+
+`src/shared-toast.js/.css` exports one application-level `SEVAGO_TOAST` service.
+It replaces the old per-table single bottom toast. Existing Table notifications
+forward to this service with the root Document as owner; algorithms and business
+callbacks are unchanged. Master Record Demo uses the same service.
+
+```js
+SEVAGO_TOAST.success('Tạo mới thành công.'); // fixed3s
+SEVAGO_TOAST.error('Không thể lưu. Vui lòng thử lại.'); // manual close
+SEVAGO_TOAST.warning('Kiểm tra dữ liệu.'); //6s
+SEVAGO_TOAST.info('Thông tin đã cập nhật.'); //5s
+const scope = SEVAGO_TOAST.scope(pageElement);
+const id = scope.show('Thông báo', {type:'info'});
+SEVAGO_TOAST.dismiss(id);
+scope.clear(); // only this owner, not another page/table
+```
+
+Top Center44px; hug/max480px; min-height48px; padding12px; radius8px; gap8px;
+Shared Icon16px; typography14px/20px. Uses shared semantic success/error/warning/info
+surface/text/border tokens. One manual popover hosts the fixed stack without
+backdrop/focus capture or layout space; fixed positioning also works without the
+Popover API. Each item is independently dismissible. Errors default to no timeout;
+other non-success durations can be configured. Hover/focus/hidden tab pause the timer
+and resume its remaining duration. Reduced motion removes the200ms slide/fade.
+
+Same type/text (or explicit key) is deduplicated without extending the timer;
+2s cooldown after dismissal prevents immediate repeated announcements. Different
+owners of a deduplicated item retain it until all owners clear it. Each Toast uses
+role=status/polite/atomic; Error uses alert/assertive. Content is text, never HTML.
+Success/CRUD results occupy no Page layout. Required validation and durable Form
+errors remain inline; save errors also notify through Toast without a second live
+announcement of the same error. D-14 Handoff retains its ID/anchor and now demonstrates
+four types, stack and dedup using this actual renderer.
+
+
+### Shared Page Header Hug sizing — HOTFIX 2026-12-15
+
+One `.sevago-page-header` rule owns padding8px0,height:auto,min-height0 and
+flex-basis:auto.32px content gives48px default. Record List/Create/View/Edit and
+both Shared Dashboard variants inherit it; no scoped size override remains.
+Dashboard may wrap its original filters and naturally grow. Existing Header API,
+Typography/Button/gap/alignment/action callbacks are unchanged; Global Header56px
+is separate. [Master Layout](../standards/MASTER_LAYOUT.md#hotfix--shared-page-header-padding-2026-12-15).
+
+## Shared Cell Renderer Registry — HOTFIX 2026-12-15
+
+`src/shared-cell-renderer.js` (`SEVAGO_CELL`) is the only owner of cell markup:
+**Column Schema → Data Type / Semantic Type → Shared Cell Renderer → UI**. Master Table,
+Master Record list/view/lines, detail dialogs and factory resource panels call it.
+
+| Schema | Effect |
+| --- | --- |
+| `type` | One of `SEVAGO_CELL.types`. Record Field types map through `fieldTypes` (decimal → number, organization → relation, persons → person, radio → select, switch → checkbox…) |
+| `semanticType` | `person`, `employee`, `worker`, `owner`, `assignee`, `approver` → Person; `creator` → Created By; `modifier` → Modified By. Takes precedence over `type` |
+| `link: 'record'` | Text opens the existing Record Detail of its row |
+| `tag.colorMap` | Select value → `red` / `amber` / `green` / `blue` / `neutral` |
+| `valueNote` | Extra tooltip text for a number, e.g. an unverified unit |
+| `numberFormat: {sourcePrecision: true}` | Keeps every supplied digit when precision is unverified |
+
+- A label never selects a type. An unknown `type` or `semanticType` throws.
+- `render(column, value, context)` is the grid renderer. `view(column, value)` is the same
+  look outside a grid row: no dead buttons, and every item of an array is shown.
+- `onOpenRecord(record, api, {detailHTML})` supplies `detailHTML(record, columns, extra)` for dialogs.
+- Person styles are in `src/shared-person.css`, also imported by the Factory Monitor 2 bundle.
+- New type: add one entry to the registry. Do not add markup to a page.
+- Limits: the grid has no multi-person column; Record View shows every person. Factory
+  canvas seats, pickers and dispatch cards are not data cells and keep their own UI.
+
+Acceptance: `tests/shared-cell-renderer-hotfix.cjs`.

@@ -1,0 +1,44 @@
+[
+  {
+    "delivery": "local",
+    "catalog_changes": {
+      "components": [
+        "A-12",
+        "B-04"
+      ],
+      "features": [
+        "LAY-03"
+      ],
+      "measurements": [
+        "A-01",
+        "A-12",
+        "B-04",
+        "B-05",
+        "B-06"
+      ]
+    },
+    "ids_anchors_outer_ui_preserved": true,
+    "embedded_app_only_two_css_changes": true
+  },
+  {
+    "delivery": "publish",
+    "catalog_changes": {
+      "components": [
+        "A-12",
+        "B-04"
+      ],
+      "features": [
+        "LAY-03"
+      ],
+      "measurements": [
+        "A-01",
+        "A-12",
+        "B-04",
+        "B-05",
+        "B-06"
+      ]
+    },
+    "ids_anchors_outer_ui_preserved": true,
+    "embedded_app_only_two_css_changes": true
+  }
+]

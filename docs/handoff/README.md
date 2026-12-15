@@ -8,6 +8,25 @@ directly in Chrome/Edge. All runtime, fonts, photos, icons, source excerpts and
 screenshots needed by the portal are embedded. No server/npm/Production API is needed.
 Print / Save PDF prints the selected section; use browser print settings for paper size.
 
+## Focused Primary Tabs / Sidebar sync — 2026-12-14
+
+Primary Tabs remains44px with strip padding `0 12px`; Sidebar expanded width and
+max-width are220px, collapsed56px. Component IDs `A-12`, `B-04` and feature `LAY-03`
+retain their existing anchors. Existing variants, tooltip, flyout and keyboard
+behavior are preserved. Only related catalog fields and geometry measurements change.
+
+For this hotfix, preserve each delivery's embedded application version and run the
+focused generator rather than rebuilding unrelated sections:
+
+```bash
+python3 docs/handoff/tools/component/sync_layout_hotfix.py INPUT.html
+node docs/handoff/tools/component/measure-layout-hotfix.cjs INPUT.html /tmp/layout-measurements.json
+python3 docs/handoff/tools/component/sync_layout_hotfix.py INPUT.html --measurements /tmp/layout-measurements.json
+node tests/component-handoff-layout-hotfix.cjs INPUT.html /tmp/layout-checks
+```
+
+[Fresh focused evidence](validation-artifacts/layout-hotfix-20261214/).
+
 ## HOTFIX 28.1 — Column Header icon row
 
 Label, Pin, Filter, Sort and Dropdown share one centered row in 36px and 59px headers.
@@ -305,3 +324,75 @@ Current Header48px, Title16px, buttons32px/hug/padding6x12/icons16/gap8.
 0/1/2/3/5/Responsive demo cases use original Button nodes and shared Bottom End/4px
 Popover; max2 direct/one Primary; Secondary moves into Overflow first. No Table engine
 or workflow replacement. [Report](../reports/PAGE_HEADER_ACTION_SYSTEM_UPDATE29_20261208.md).
+
+
+## Full-cell Column Resize Handle hotfix — 2026-12-14
+
+Existing C-03/C-04 demos and COL-02 keep their IDs/anchors. The same7px handle
+follows the full Header Cell (36px single/child,59px rowspan2), including its
+existing1px bottom border. Only resize CSS, related rules/variants and measurements
+are synchronized; other embedded features remain unchanged.
+
+```bash
+python3 docs/handoff/tools/component/sync_resize_handle_height.py INPUT.html
+node docs/handoff/tools/component/measure-resize-handle-height.cjs INPUT.html /tmp/resize-measurements.json
+python3 docs/handoff/tools/component/sync_resize_handle_height.py INPUT.html --measurements /tmp/resize-measurements.json
+SEVAGO_HANDOFF_FILE=INPUT.html node tests/resize-handle-height.cjs
+```
+
+
+## UPDATE38 — Shared Dashboard (2026-12-14)
+
+Seven sections E-01…E-07 and two features DASH-01/02 are added in the existing
+Handoff. No application Showcase Page. Demo values are explicit UI fixtures;
+production Bag timestamps/permissions are not inferred from them. Existing sections
+and anchors remain unchanged. The focused generator updates only Dashboard UI,
+its required Number/Date/Scope dependencies,Home icon and its runner/catalog fields.
+
+```bash
+python3 docs/handoff/tools/component/sync_dashboard_update38.py INPUT.html
+node docs/handoff/tools/component/measure-dashboard-update38.cjs INPUT.html /tmp/dashboard-measurements.json
+python3 docs/handoff/tools/component/sync_dashboard_update38.py INPUT.html --measurements /tmp/dashboard-measurements.json
+node tests/dashboard-handoff-update38.cjs INPUT.html /tmp/dashboard-checks
+```
+
+The existing full-build template also supports these sections; this delivery uses
+the scoped generator so unrelated old application/data versions are preserved.
+
+
+## Shared Toast — HOTFIX 2026-12-15
+
+D-14 keeps its existing ID/anchor; the actual Shared Toast now supports four
+semantic types,top44px,max480px,min48px,stack8px,3s Success,manual Error,dedup and
+accessible dismissal. SEL-106 adds the corresponding copy-success acceptance.
+Only these sections and the Toast runtime/runner extension are synchronized.
+
+```bash
+python3 docs/handoff/tools/component/sync_toast_hotfix.py INPUT.html
+node docs/handoff/tools/component/measure-toast-hotfix.cjs INPUT.html /tmp/toast-measurements.json
+python3 docs/handoff/tools/component/sync_toast_hotfix.py INPUT.html --measurements /tmp/toast-measurements.json
+SEVAGO_HANDOFF_FILE=INPUT.html node tests/shared-toast-hotfix.cjs
+```
+
+This focused sync does not publish the still-unapproved UPDATE39 Master Record
+Handoff. Existing Header/logo/layout/Icon/Dashboard sections remain intact.
+
+## Shared Cell Renderer — HOTFIX 2026-12-15
+
+C-06 and D-15 keep their IDs, anchors, demos and measurements; only their rules and
+acceptance text change because the cell UI itself is unchanged.
+
+```bash
+python3 docs/handoff/tools/component/sync_cell_renderer_hotfix.py INPUT.html
+```
+
+## Row Actions by status — 2026-12-15
+
+C-08 and ADV-06 keep their IDs and anchors. The embedded demo gets the shared rule, right
+alignment and the "Theo trạng thái" option; only C-08 is measured again.
+
+```bash
+python3 docs/handoff/tools/component/sync_row_action_status.py INPUT.html
+node docs/handoff/tools/component/measure-row-action-status.cjs INPUT.html /tmp/row-action.json
+python3 docs/handoff/tools/component/sync_row_action_status.py INPUT.html --measurements /tmp/row-action.json
+```

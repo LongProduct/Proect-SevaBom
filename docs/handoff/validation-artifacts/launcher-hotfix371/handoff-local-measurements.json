@@ -1,0 +1,171 @@
+{
+ "hash": "8e99fdd94f69ffe3e25c58418fd66a924ed235b8c4c5187cb8cadab63dceb6a0",
+ "at": "2026-12-14T04:54:37.684Z",
+ "viewport": "1440 × 900px",
+ "items": {
+  "A-02": {
+   "rows": [
+    {
+     "label": "Header",
+     "target": "a:.app-header",
+     "w": 1440,
+     "h": 56,
+     "padding": "8px 12px",
+     "gap": "12px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "B 1px rgb(228, 230, 230)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Nút App Launcher",
+     "target": "a:#apps",
+     "w": 32,
+     "h": 32,
+     "padding": "4px",
+     "gap": "8px",
+     "radius": "6px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Logo",
+     "target": "a:.app-header .app-logo",
+     "w": 32,
+     "h": 32,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Tên ứng dụng",
+     "target": "a:.app-header>strong",
+     "w": 89.9,
+     "h": 24,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "16px / 24px / 600",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Thông báo",
+     "target": "a:#notifications",
+     "w": 40,
+     "h": 40,
+     "padding": "4px",
+     "gap": "8px",
+     "radius": "6px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Tài khoản",
+     "target": "a:#user",
+     "w": 209,
+     "h": 40,
+     "padding": "2px 6px",
+     "gap": "12px",
+     "radius": "6px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "App Launcher · Default",
+     "target": "a:#apps",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "App Launcher · Hover",
+     "target": "a:#apps:hover",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "App Launcher · Focus",
+     "target": "a:#apps:focus",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "2px rgb(60, 149, 137)",
+     "weight": "400",
+     "opacity": "1"
+    }
+   ]
+  },
+  "D-17": {
+   "rows": [
+    {
+     "label": "Icon Toolbar",
+     "target": "t:#sort .sevago-icon",
+     "w": 16,
+     "h": 16,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 14px / 500",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Icon Sidebar",
+     "target": "a:.workspace .ss-icon",
+     "w": 20,
+     "h": 20,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 14px / 600",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  }
+ }
+}

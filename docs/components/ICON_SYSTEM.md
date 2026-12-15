@@ -1,131 +1,137 @@
-# SEVAGO Shared Icon System — Material Symbols Rounded
+# SEVAGO Shared Icon System — UPDATE37
 
-Generic UI icons in new Pages and Components must use `SEVAGO_ICON`. Reuse this
-implementation; do not copy SVG helpers into modules or add another icon library.
-Specialized Machine/Workstation SVGs, illustrations, brand/application logos,
-avatars and actual scannable barcode/QR graphics are separate visual assets.
+Generic UI icons use the existing `SEVAGO_ICON` API and one Shared SVG Renderer.
+Primary source: [Seva Design System, Icons / Style variants](https://www.figma.com/design/kVKzO1iNWcx05ilnUSRKJU/Seva-Design-System--Company-?node-id=29064-28), **Line**.
+HOTFIX37.1 exception: only the Global Header App Launcher (`apps`) uses original
+`Icon/General/dots-grid`, **Solid**, node28723:55808, at24 × 24px.
+Only functions without a matching approved Line asset use official **Material Symbols
+Rounded**, FILL0 / weight400 / grade0 / opticalSize20. All assets are local SVGs.
+This contract supersedes the earlier font-based generic icon migration policy.
 
-## Standard and integration
+## Registry and sources
 
-- Material **Symbols** Rounded; no legacy Material Icons font or mixed styles.
-- Defaults: FILL **0**, weight **400**, grade **0**, optical size **20/24**.
-- Color defaults to `currentColor`, inherited from the parent control.
-- Sizes: Small 16, Default 20, Medium 24, Large 32, Extra Large 48px.
-- Sidebar icons, including chevrons/collapse, are 20px. Sidebar stays 214/56px;
-  all Shared Sidebar navigation items remain40px (Update22).
-- One application-level script/font registration. Self-hosted official WOFF2
-  subset is embedded in each standalone build; there is no runtime Google URL.
-- [Google developer documentation](https://developers.google.com/fonts/docs/material_symbols),
-  [official variable fonts](https://github.com/google/material-design-icons/tree/master/variablefont),
-  [font provenance/license](../../assets/fonts/material-symbols-rounded/README.md).
+`src/shared-icon-registry.json` owns existing functional aliases, Sidebar mappings,
+React import-name mappings and semantic records. Every record includes semanticName,
+source, originalName, style, local asset path and SHA256; Seva records identify the
+original file/node, and fallback records give a reason and pinned official source URL.
+There are124 semantic records:110 Seva (109 Line /1 Solid) /14 Rounded, sharing120 base SVG files; registered active variants add37 unique assets (157 referenced SVGs total).
+Shared file references avoid duplicate asset copies. SVG exports retain their original
+geometry; the renderer applies currentColor and the existing control's dimensions.
 
-## Shared component
+- Seva SVGs: `assets/icons/seva-line/`; read-only Figma node exports, no redrawing.
+- Seva Solid exception: `assets/icons/seva-solid/dots-grid.svg`; exact original Figma export, currentColor via the shared renderer.
+- Rounded SVGs: `assets/icons/material-rounded/`; official `symbols/web/.../materialsymbolsrounded/` exports, Apache-2.0 license retained.
+- Logos, Application/Module Icons, Company Logo, portraits, machine/workstation SVGs,
+  minimap geometry, barcode/QR encodings and the approved loading spinner are distinct
+  visual assets and are not generic icon replacements.
+
+## Existing API
 
 ```js
-// The alias resolves through the central registry; a bundled canonical name also works.
-const icon = SEVAGO_ICON.create({name: 'search', size: 20});
-const button = document.createElement('button');
-button.type = 'button';
-button.setAttribute('aria-label', 'Tìm kiếm'); // required for an icon-only button
+const icon = SEVAGO_ICON.create({name:'search',size:20});
+button.setAttribute('aria-label','Tìm kiếm');
 button.append(icon);
-
-// An intentional selected state may opt into fill 1.
-const selected = SEVAGO_ICON.create({name: 'star', fill: 1, size: 24});
-
-// Cross-document table/module consumers use the same implementation, not a copy.
-const nested = SEVAGO_ICON.create({name: 'search'}, {document: frame.contentDocument});
-await SEVAGO_ICON.ready({document: frame.contentDocument});
+const nested = SEVAGO_ICON.create({name:'search',size:16},{document:frame.contentDocument});
+await SEVAGO_ICON.ready({document:frame.contentDocument});
 ```
 
-| Property | Default | Accepted values |
-| --- | --- | --- |
-| `name` | required | Registry alias or bundled canonical Material Symbols name |
-| `size` | 20 | 16, 20, 24, 32, 48; or `small`, `default`, `medium`, `large`, `extraLarge` |
-| `color` | `currentColor` | Valid CSS color including tokens via `var(...)` |
-| `fill` | 0 | 0/1; use 1 only for an intentional selected state/design-system rule |
-| `weight` | 400 | Finite number 100–700 |
-| `grade` | 0 | Finite number -50–200 |
-| `opticalSize` | 20 for size ≤20, otherwise 24 | 20/24 |
-| `className` | empty | Additional CSS class names |
+`create`, `resolve`, `isValid`, `sizes`, `symbols`, `registry.aliases`,
+`registry.sidebar`, `ready` and `status` remain available. `registry.icons` exposes
+provenance. `hydrate(document)` replaces marked legacy image slots through the same
+renderer while retaining their computed box and positioning.
 
-API: `create`, `resolve(name)`, `isValid(name)`, `sizes`, `symbols`,
-`registry.aliases`, `registry.sidebar`, `ready({document?})`, `status({document?})`.
-The optional second argument to `create` selects an owner Document; it is not a
-separate renderer. Readiness/status default to the application Document.
+The result is a decorative `svg.sevago-icon`, not a font glyph/span. It has
+`aria-hidden=true`, `focusable=false`, fixed requested intrinsic size and100% default
+opacity. Default color is Neutral/950 (#000000); explicit `color`/`currentColor`,
+semantic/inverse component contexts, active Primary and Disabled overrides remain.
+The owning control still provides accessible labels, states, events and focus rings.
+Named sizes16/20/24/32/48 remain; positive numeric sizes preserve legacy12/18px and
+other existing UI slots. CSS sizing classes on React SVGs remain authoritative.
 
-Names are checked before creating DOM. Unknown/unbundled names or invalid
-properties throw an explicit error rather than producing a missing-glyph icon.
-`src/shared-icon-registry.json` is the source of functional aliases and Sidebar
-mapping. `manifest.json` is the source of official codepoints for the bundled set.
-Aliases cannot shadow a different canonical name (build validates this); for example `tag` is the canonical hash symbol, while alias `tagLabel` resolves to `label`. Add names to the registry and explicitly update the font before using new names.
+Options `name`, `size`, `color`, `fill`, `weight`, `grade`, `opticalSize`, `className`
+remain accepted. Static approved SVG assets do not implement variable-font stroke
+axes: weight/grade are validated for caller compatibility, not used to redraw paths.
+Default/Hover preserve the original Line variant. Active/Selected/Applied use the
+registered original Solid SVG, or official Rounded Fill1 SVG. No path is filled to
+simulate another style. App Launcher remains always Solid.
+Unknown names and invalid props throw; no ligature text or missing-glyph box appears.
+`ready()` installs scoped styles and resolves immediately; no icon font is loaded.
 
-## Layout, states, accessibility and loading
+## Shared consumers and packaging
 
-The returned node is a decorative `span.sevago-icon` with `aria-hidden=true`,
-fixed width/height, `flex:none` and `line-height:1`. Its glyph has its own font
-family and axes, so selected/bold text does not implicitly change icon weight.
-Parent controls own hover/active/disabled/focus/selected colors and focus rings.
-The component creates no buttons or tab stops; the owning icon-only button must
-provide an accessible label. Text buttons keep their visible labels.
+- Shared Sidebar, Header, Toolbar, Table Cell/Header/Filter/Column Management,
+  Pagination, Row Actions, Scope controls and Preview close/navigation controls use
+  the same renderer; existing generic SVG path helpers are removed.
+- Factory Monitor2's90 prior Lucide import names map through a thin React adapter
+  (`src/shared-icons.tsx`) that calls this renderer. Existing size/class/color/event
+  props remain. No Lucide library implementation is bundled or required.
+- Per-document SVG templates are cached in a WeakMap and cloned with `importNode`
+  into the requested Document. One scoped style installation per Document.
+- `build.py` packages the registry's referenced SVGs. The React build uses the same
+  source/registry, with a standalone local-data fallback. No runtime Figma API,
+  Google icon CDN or icon font request; no Icon Library/Showcase/menu is added.
+- Historical generic image/font assets remain where required by retained backups or
+  tooling; unused old icon payloads are not embedded in the current application.
 
-Official private-use codepoints are rendered instead of ASCII ligature names.
-Glyphs start hidden and become visible only after the FontFace loads. The fixed
-box remains in loading/error states, preventing layout shift and fallback tofu.
-Font failure keeps the glyph hidden and marks `data-icon-ready=error`; it never
-shows a ligature name. `ready()` rejects on failure; the built-in background load
-handles rejection, so it does not generate an unhandled error.
+The existing Factory Monitor2 typography Google-font links are unchanged; they are
+not an icon dependency and remain outside this icon-only migration.
 
-A WeakMap deduplicates FontFace/style installation per Document. Primary app
-registration is eager, before Sidebar mounts. Grid iframe templates remain
-unchanged and do not include duplicate icon-font payloads. Future iframe consumers
-register the same local font through the existing shared API when first needed.
+## Verification and Handoff
 
-## Migration policy
+[Fresh UPDATE37 verification](../reports/SHARED_ICON_UPDATE37_20261214.md).
+Existing Handoff `D-17` and its embedded shared icons are synchronized through the
+focused generator; no new page or Feature ID. All unrelated snapshot features remain.
 
-Phase 1 installs this component and migrates only Shared Sidebar V3.1. Existing
-Header, Button/Form/Table/Modal SVG helpers, unicode controls and Factory module
-Lucide dependency remain for their current consumers.
+## HOTFIX37.2 — interactive states
 
-[Phase 2 audit and proposed mapping](../reports/ICON_SYSTEM_MIGRATION_AUDIT_20261203.md)
-is a review artifact. Broad replacement has not been performed. Review each
-control's accessible label, measured geometry, disabled/focus/selected behavior,
-iframe ownership and table copy semantics before replacing its old icon.
+`create({name,state,disabled})` supports `default`, `hover`, `active`, `selected`,
+`applied`; Disabled is independent and retains the corresponding variant. Existing
+`fill:1` selects a registered active variant when supported. `setState(svg,options)`
+updates the same SVG element and retains its dimensions/classes/position. Registry
+`variants.active` records the original local asset, source, style/fill, node/URL and
+SHA256.37 semantic mappings share36 added active assets:29 original Seva Solid SVGs
+and7 official Material Symbols Rounded Fill1 SVGs. No invented SVG or icon library.
 
-## Toolbar icon mapping — Update25, 2026-12-08
+`bindState(control,{icons})` explicitly follows existing active/selected/pressed/
+checked/current/expanded attributes. It shares one attribute observer per control
+and returns an idempotent release function. Toolbar destruction/React effect cleanup
+release bindings. Immediate Add/Copy/Export/Refresh/Edit/Delete actions do not bind.
+Sidebar and Pin/Filter/visibility indicators render directly from their existing state.
+Pin active is Solid + `--brand`/`--primary`; unpin restores Line or removes the indicator
+under the existing visibility rules. Disabled uses component-scoped
+`--sevago-icon-disabled-color` → existing `--text-disabled` → #98A2B3 fallback, without
+changing global tokens. Geometry, visibility, callbacks and stored config are untouched.
 
-Shared Master Table Toolbar uses `SEVAGO_ICON.create` and Toolbar-specific registry
-aliases (`toolbarFilter`, `toolbarSort`, etc.). Existing generic aliases and Sidebar /
-Row Action / menu mappings remain unchanged. All icons are Material Symbols Rounded,
-16×16px, FILL0 / weight400 / grade0 / opticalSize20 / currentColor. The existing32px
-buttons, labels/tooltips/counts, Left/Right grouping, ordering, gaps/padding, states
-and callbacks are retained. No extra text label is added.
+## HOTFIX37.3 — Figma stroke and appearance
 
-| Function | Official Material Symbol |
-| --- | --- |
-| Bộ lọc | `filter_alt` |
-| Sắp xếp | `sort_by_alpha` |
-| Nhóm dữ liệu | `list_alt` |
-| Quản lý cột | `settings` |
-| Chế độ xem | `settings_applications` |
-| Tìm kiếm | `search` |
-| Làm mới dữ liệu | `refresh` |
-| Xuất dữ liệu | `download` |
-| Công cụ khác / Search settings | `more_horiz` |
-| Dropdown / search-value chip | `keyboard_arrow_down` |
-| Xóa tìm kiếm | `close` |
+Audit confirmed original Seva Line stroke1.4 on the four target assets. At16px,
+24px SVGs rendered0.9333px stroke and20px SVGs1.12px because viewBox scaling also
+scaled strokes. Shared Renderer now uses `vector-effect:non-scaling-stroke` only
+on Seva Line stroked shapes. It retains each asset's own stroke width, viewBox,
+vector/frame distinction and all Solid/Material filled geometry. No global stroke
+weight increment or new strokes on filled Material Symbols.
 
-At UPDATE25 the official local WOFF2 subset was74 glyphs (the prior70 plus4 missing glyphs), with
-Apache-2.0 and pinned provenance retained. Runtime needs no Google connection. Shared
-Toolbar consumers (Component and all configured business pages) use the same mapping;
-the isolated legacy debug bootstrap is not a Shared Toolbar consumer. Generic dropdown
-menus/row icons keep their earlier aliases through the existing generic icon callback.
-[Fresh verification](../reports/TOOLBAR_ICON_UPDATE_25_20261208.md).
+Neutral/950 resolves to #000000 (Figma variable1388:103). Icon/Primary in Figma
+currently aliases Neutral/900 #262727; the requested950 default deliberately takes
+precedence. Toolbar previously inherited #4C4D4D from its label. Controls now use
+the shared neutral default; active/disabled/inverse and explicit custom colors
+remain caller-owned. Default opacity was already1 and remains1.
+
+Default token hook: `--sevago-icon-default-color`; semantic context hook:
+`--sevago-icon-color`. Omitting `color` uses this neutral default, explicit
+`color:'currentColor'` keeps inheritance, and changing an interactive state restores
+the appropriate default or active color. Existing Primary/Danger/Error/Sidebar/
+Preview contexts preserve their semantic/inverse colors.
+
+The current original More Line node2866:85340 exports24px, vector16 × 2. Its older
+local20px export was refreshed from Figma; the rendered16px vector footprint stays
+10.6667 × 1.3333 before stroke. Frame size is not vector path size.
 
 
-## Column Management V2 — UPDATE 27
+## UPDATE38 — Home icon
 
-The same Shared Icon component serves all V2 panel/type/action/menu icons at16px,
-FILL0/weight400/grade0/opticalSize20/currentColor. `dragIndicator` adds the official
-`drag_indicator` glyph; `columnUp`/`columnDown` reuse existing Rounded chevrons.
-The current official local subset contains75 glyphs (94,116 bytes). Existing alias
-values and codepoints remain unchanged. Machine/Workstation assets are untouched.
+Manufacturing Home uses original Seva `General/home-01`: Line28723:42336 and
+Solid28723:56244 from filekVKzO1iNWcx05ilnUSRKJU. Local home-01.svg files retain
+original24px viewBox/path geometry and native1.4 Line stroke; existing Shared Icon
+Renderer handles currentColor,Neutral950/non-scaling stroke and Active/Selected Solid.
+No other icon/brand asset is replaced.

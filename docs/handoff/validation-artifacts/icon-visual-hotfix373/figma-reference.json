@@ -1,0 +1,264 @@
+{
+  "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+  "nativeIcons": [
+    {
+      "id": "10275:52809",
+      "name": "Style=Line",
+      "frame": {
+        "width": 24,
+        "height": 24
+      },
+      "opacity": 1,
+      "bounds": {
+        "x": 9544,
+        "y": 8103,
+        "width": 24,
+        "height": 24
+      },
+      "shapes": [
+        {
+          "id": "28723:42231",
+          "name": "Icon",
+          "type": "VECTOR",
+          "width": 20,
+          "height": 20,
+          "bounds": {
+            "x": 9546,
+            "y": 8105,
+            "width": 20,
+            "height": 20
+          },
+          "strokeWeight": 1.399999976158142,
+          "strokeAlign": "CENTER",
+          "opacity": 1,
+          "strokes": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0.14901961386203766,
+                "g": 0.15294118225574493,
+                "b": 0.15294118225574493
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:28771:55"
+                }
+              }
+            }
+          ],
+          "fills": [],
+          "bindings": {
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:28771:55"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "11293:170591",
+      "name": "Style=Line",
+      "frame": {
+        "width": 20,
+        "height": 20
+      },
+      "opacity": 1,
+      "bounds": {
+        "x": 10164,
+        "y": 4883,
+        "width": 20,
+        "height": 20
+      },
+      "shapes": [
+        {
+          "id": "28723:41581",
+          "name": "Icon",
+          "type": "VECTOR",
+          "width": 15.833333015441895,
+          "height": 15,
+          "bounds": {
+            "x": 10166.5,
+            "y": 4885.5,
+            "width": 15.833333015441895,
+            "height": 15
+          },
+          "strokeWeight": 1.399999976158142,
+          "strokeAlign": "CENTER",
+          "opacity": 1,
+          "strokes": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0.14901961386203766,
+                "g": 0.15294118225574493,
+                "b": 0.15294118225574493
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:28771:55"
+                }
+              }
+            }
+          ],
+          "fills": [],
+          "bindings": {
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:28771:55"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3039:79360",
+      "name": "Style=Line",
+      "frame": {
+        "width": 24,
+        "height": 24
+      },
+      "opacity": 1,
+      "bounds": {
+        "x": 8924,
+        "y": 6843,
+        "width": 24,
+        "height": 24
+      },
+      "shapes": [
+        {
+          "id": "28723:41972",
+          "name": "Icon",
+          "type": "VECTOR",
+          "width": 18,
+          "height": 18,
+          "bounds": {
+            "x": 8927,
+            "y": 6846,
+            "width": 18,
+            "height": 18
+          },
+          "strokeWeight": 1.399999976158142,
+          "strokeAlign": "CENTER",
+          "opacity": 1,
+          "strokes": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0.14901961386203766,
+                "g": 0.15294118225574493,
+                "b": 0.15294118225574493
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:28771:55"
+                }
+              }
+            }
+          ],
+          "fills": [],
+          "bindings": {
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:28771:55"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2866:85340",
+      "name": "Style=Line",
+      "frame": {
+        "width": 24,
+        "height": 24
+      },
+      "opacity": 1,
+      "bounds": {
+        "x": 8304,
+        "y": 6843,
+        "width": 24,
+        "height": 24
+      },
+      "shapes": [
+        {
+          "id": "28723:41968",
+          "name": "Icon",
+          "type": "VECTOR",
+          "width": 16,
+          "height": 2,
+          "bounds": {
+            "x": 8308,
+            "y": 6854,
+            "width": 16,
+            "height": 2
+          },
+          "strokeWeight": 1.399999976158142,
+          "strokeAlign": "CENTER",
+          "opacity": 1,
+          "strokes": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0.14901961386203766,
+                "g": 0.15294118225574493,
+                "b": 0.15294118225574493
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:28771:55"
+                }
+              }
+            }
+          ],
+          "fills": [],
+          "bindings": {
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:28771:55"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "iconPrimary": {
+      "id": "VariableID:28771:55",
+      "alias": "VariableID:1388:104",
+      "aliasName": "Neutral/900",
+      "color": "#262727"
+    },
+    "requestedDefault": {
+      "id": "VariableID:1388:103",
+      "name": "Neutral/950",
+      "color": "#000000",
+      "opacity": 1
+    }
+  },
+  "interpretation": "The user requested Neutral950, which overrides the source Icon/Primary alias to Neutral900. Original native stroke is retained; SVG viewBox scaling caused thinner CSS-pixel strokes."
+}

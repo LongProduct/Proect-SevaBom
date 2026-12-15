@@ -1,0 +1,37 @@
+{
+ "at": "2026-12-15T10:29:44.852Z",
+ "results": [
+  {
+   "name": "Master Table demo by status: 4 → 3 → 2 → 2, same column width, last button always at the right inset",
+   "status": "PASS"
+  },
+  {
+   "name": "A destructive action stays in More, also as one of two or as the last one; a page with one action still shows it",
+   "status": "PASS"
+  },
+  {
+   "name": "Master Record · Bag list: status decides the visible actions; nothing ended is shown disabled",
+   "status": "PASS"
+  },
+  {
+   "name": "Record View agrees with the list and says why; the adapter rejects a forced edit or delete",
+   "status": "PASS"
+  },
+  {
+   "name": "A copy of an ended record starts at the first status and is editable",
+   "status": "PASS"
+  },
+  {
+   "name": "Ending a record while working hides its actions as soon as it is saved",
+   "status": "PASS"
+  },
+  {
+   "name": "A temporary lock stays visible and disabled with its reason",
+   "status": "PASS"
+  },
+  {
+   "name": "No uncaught JavaScript errors",
+   "status": "PASS"
+  }
+ ]
+}

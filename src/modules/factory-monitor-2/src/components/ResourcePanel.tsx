@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, Search, X } from 'lucide-react';
+import { ChevronDown, Search, X } from '../shared-icons';
 import {
   Machine,
   ProductionLine,
@@ -8,6 +8,7 @@ import {
   Workcenter,
   Worker,
 } from '../types/mes';
+import { PersonCell } from '../shared-person-cell';
 import { formatIdleDuration, normalizeVietnamese } from '../utils/vietnameseSearch';
 
 interface ResourcePanelProps {
@@ -250,8 +251,7 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
             <table className="w-full text-left border-collapse text-xs">
               <thead className="sticky top-0 bg-slate-50 border-b border-slate-200 text-slate-500">
                 <tr>
-                  <th className="py-2 px-4 font-medium">Mã NV</th>
-                  <th className="py-2 px-4 font-medium">Họ tên</th>
+                  <th className="py-2 px-4 font-medium">Công nhân</th>
                   <th className="py-2 px-4 font-medium">Workcenter</th>
                   <th className="py-2 px-4 font-medium">Seat</th>
                   <th className="py-2 px-4 font-medium">Trạng thái Seat</th>
@@ -269,8 +269,7 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
                       onClick={() => seat && onLocateSeat(seat.id)}
                       className={`hover:bg-slate-50 ${seat ? 'cursor-pointer' : ''}`}
                     >
-                      <td className="py-2 px-4 font-mono-tabular font-medium text-slate-900">{w.code}</td>
-                      <td className="py-2 px-4 text-slate-800">{w.fullName}</td>
+                      <td className="py-1 px-4 text-slate-900"><PersonCell worker={w} /></td>
                       <td className="py-2 px-4 font-mono-tabular text-slate-600">{wc?.code ?? '—'}</td>
                       <td className="py-2 px-4 font-mono-tabular text-blue-700">{seat?.code ?? '—'}</td>
                       <td className="py-2 px-4 text-slate-600">{seat ? 'Có Seat' : 'Chưa có Seat'}</td>
@@ -368,8 +367,7 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
             <table className="w-full text-left border-collapse text-xs">
               <thead className="sticky top-0 bg-slate-50 border-b border-slate-200 text-slate-500">
                 <tr>
-                  <th className="py-2 px-4 font-medium">Mã NV</th>
-                  <th className="py-2 px-4 font-medium">Họ tên</th>
+                  <th className="py-2 px-4 font-medium">Công nhân</th>
                   <th className="py-2 px-4 font-medium">Đơn vị (Org Unit)</th>
                   <th className="py-2 px-4 font-medium">Chức danh</th>
                   <th className="py-2 px-4 font-medium text-right">Bậc nghề</th>
@@ -378,8 +376,7 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
               <tbody className="divide-y divide-slate-100">
                 {unassignedWorkers.map((w) => (
                   <tr key={w.id} className="hover:bg-slate-50">
-                    <td className="py-2 px-4 font-mono-tabular font-medium text-slate-900">{w.code}</td>
-                    <td className="py-2 px-4 text-slate-800">{w.fullName}</td>
+                    <td className="py-1 px-4 text-slate-900"><PersonCell worker={w} /></td>
                     <td className="py-2 px-4 text-slate-600">{w.orgUnit}</td>
                     <td className="py-2 px-4 text-slate-600">{w.jobTitle}</td>
                     <td className="py-2 px-4 text-right font-mono-tabular text-slate-700">{w.skillLevel}</td>
@@ -398,8 +395,7 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
             <table className="w-full text-left border-collapse text-xs">
               <thead className="sticky top-0 bg-slate-50 border-b border-slate-200 text-slate-500">
                 <tr>
-                  <th className="py-2 px-4 font-medium">Mã NV</th>
-                  <th className="py-2 px-4 font-medium">Họ tên</th>
+                  <th className="py-2 px-4 font-medium">Công nhân</th>
                   <th className="py-2 px-4 font-medium">Workcenter</th>
                   <th className="py-2 px-4 font-medium">Mã Seat</th>
                   <th className="py-2 px-4 font-medium">Bậc nghề (HRM)</th>
@@ -417,8 +413,7 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
                       onClick={() => seat && onLocateSeat(seat.id)}
                       className={`hover:bg-slate-50 ${seat ? 'cursor-pointer' : ''}`}
                     >
-                      <td className="py-2 px-4 font-mono-tabular font-medium text-slate-900">{w.code}</td>
-                      <td className="py-2 px-4 text-slate-800">{w.fullName}</td>
+                      <td className="py-1 px-4 text-slate-900"><PersonCell worker={w} /></td>
                       <td className="py-2 px-4 font-mono-tabular text-slate-600">{wc?.code ?? '—'}</td>
                       <td className="py-2 px-4 font-mono-tabular text-blue-700">{seat?.code ?? '—'}</td>
                       <td className="py-2 px-4 font-mono-tabular text-slate-700">{w.skillLevel}</td>

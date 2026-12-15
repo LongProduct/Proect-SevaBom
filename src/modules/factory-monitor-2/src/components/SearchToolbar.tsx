@@ -5,7 +5,7 @@ import {
   Filter,
   Search,
   X,
-} from 'lucide-react';
+} from '../shared-icons';
 import {
   BagExecutionStatus,
   ExecutionMode,

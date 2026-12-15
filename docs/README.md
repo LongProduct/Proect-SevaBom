@@ -30,7 +30,8 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 
 - [Interactive Component Handoff](handoff/SEVAGO_COMPONENT_HANDOFF.html): one offline file; rebuild with
   `python3 docs/handoff/tools/component/build.py --measure`, then `node docs/handoff/tools/component/validate.cjs`.
-- [Component](modules/component/README.md): Master Table Demo ownership and route.
+- [Component](modules/component/README.md): Master Table Demo and Master Record Demo ownership/routes.
+- [Master Record Demo](modules/component/master-record-demo/PAGE_SPECIFICATION.md): UPDATE39.1: one configured Record Engine, six Mock adapters, field variants and local CRUD.
 - [Module architecture](modules/MODULE_ARCHITECTURE.md): lifecycle and historical integration.
 - [Manufacturing Execution](modules/manufacturing-execution/README.md): page document index.
 
@@ -63,9 +64,17 @@ Do not copy layout/table rules into page specifications or the template. Use lin
 the owning standard/component. Existing historical summaries remain preserved; known
 contradictions are recorded in the organization report, not resolved by behavior changes.
 
-Shared generic UI icons: [Material Symbols Rounded contract](components/ICON_SYSTEM.md), [phase 2 mapping audit](reports/ICON_SYSTEM_MIGRATION_AUDIT_20261203.md). New Pages/Components use `SEVAGO_ICON`; specialized visuals/brand assets stay outside generic icon migration, and existing generic consumers await phase 2 review.
+Shared generic UI icons: [Seva Line / Rounded local SVG contract](components/ICON_SYSTEM.md), [phase 2 mapping audit](reports/ICON_SYSTEM_MIGRATION_AUDIT_20261203.md). New Pages/Components use `SEVAGO_ICON`; specialized visuals/brand assets stay outside generic icon migration, and existing generic consumers await phase 2 review.
 
 Shared layout updates 2026-12-07: [Compact Toolbar 06](reports/MASTER_TABLE_TOOLBAR_UPDATE_06_20261207.md),
 [Page Header 07/08](reports/SHARED_PAGE_HEADER_UPDATE_07_08_20261207.md).
 
 - [UPDATE31 Performance Audit & Optimization](../SEVAGO_PERFORMANCE_REPORT.html): fresh before/after benchmarks, profiler evidence, lifecycle and regression results.
+
+- [Manufacturing Production Overview](modules/manufacturing-execution/production-overview/PAGE_SPECIFICATION.md): UPDATE38, read-only Dashboard and shared Dashboard UI.
+
+- [Row Actions by status](reports/ROW_ACTIONS_STATUS_STANDARD_20261215.md): hide, disable and overflow standard with demos.
+- [Shared Cell Renderer hotfix](reports/SHARED_CELL_RENDERER_HOTFIX_20261215.md): one Schema-driven renderer registry for tables, records and module panels.
+- [Shared Toast hotfix](reports/SHARED_TOAST_HOTFIX_20261215.md): shared floating feedback, Master Record integration and focused Handoff publish.
+
+- [UPDATE39.1 Record verification](reports/MASTER_RECORD_UPDATE391_20261215.md): six configurations,28 form adapters, local CRUD and source protection.

@@ -7,7 +7,7 @@ import {
   Package,
   RefreshCw,
   UserCheck,
-} from 'lucide-react';
+} from '../shared-icons';
 import { AnimatePresence, motion } from 'motion/react';
 import { RuntimeActivityEvent, RuntimeActivityType } from '../types/mes';
 

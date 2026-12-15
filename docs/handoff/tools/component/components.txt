@@ -16,17 +16,17 @@ d Thanh đầu ứng dụng, giữ nguyên khi đổi trang hoặc đổi ứng 
 n Nút App Launcher → Logo ứng dụng → Tên ứng dụng → Thông báo → Vạch ngăn → Tài khoản
 m Header=a:.app-header ;; Nút App Launcher=a:#apps ;; Logo=a:.app-header .app-logo ;; Tên ứng dụng=a:.app-header>strong ;; Thông báo=a:#notifications ;; Tài khoản=a:#user
 s App Launcher · Default=a:#apps ;; App Launcher · Hover=a:#apps:hover ;; App Launcher · Focus=a:#apps:focus
-r Header cố định, không cuộn theo nội dung ;; Đổi ứng dụng chỉ thay Logo và Tên
-a Cao 56px ở mọi viewport ;; Logo và Tên đổi đúng theo ứng dụng ;; Tab bàn phím đi qua đủ các nút
+r Header cố định, không cuộn theo nội dung ;; Logo/Wrapper32×32px theo Figma, contain, không co; App Launcher/Logo/Title căn giữa theo chiều dọc ;; Đổi ứng dụng chỉ thay Logo và Tên ;; App Launcher: Icon/General/dots-grid, Seva Solid gốc, 24 × 24px; giữ nguyên Button/Color/States
+a Cao 56px ở mọi viewport ;; Logo và Tên đổi đúng theo ứng dụng ;; Tab bàn phím đi qua đủ các nút ;; Nút App Launcher dùng SVG Solid local 24px, mở/đóng menu như cũ
 x spot a:.app-header
 
 @A-03|A. Master Layout & Header|Logo và Module Icon|P0|cells/all|src/application-icons.js
 d Icon nhận diện ứng dụng, dùng chung một asset cho Header và App Launcher.
 n Khung icon → Nền ứng dụng → Ký hiệu
-m Icon trên Header=a:.app-header .sevago-app-icon ;; Icon trong Launcher=a:.sl-app .sevago-app-icon
+m Khung Logo Header=a:.app-header .app-logo ;; Icon trên Header=a:.app-header .sevago-app-icon ;; Ảnh Logo Header=a:.app-header .app-logo img ;; Icon trong Launcher=a:.sl-app .sevago-app-icon
 v Header 32px ;; App Launcher 60px
-r Một registry icon duy nhất; không tạo bản sao cho từng trang ;; Ứng dụng chưa có icon riêng dùng asset gốc
-a Icon Header và Launcher của cùng ứng dụng giống nhau ;; Không méo tỉ lệ
+r Một registry icon duy nhất; không tạo bản sao cho từng trang ;; Header: Hình chính Logo và Wrapper32×32px,padding0,flex-shrink0,object-fit:contain,không CSS scale;SVG riêng theo artboard60px,giữ nguyên paths/màu/tỷ lệ,loại vùng bóng ngoài artboard ;; App Launcher giữ60px,asset/hiệu ứng gốc không đổi ;; Ứng dụng chưa có icon riêng dùng asset gốc
+a Icon Header và Launcher của cùng ứng dụng dùng cùng asset ;; Khung/ảnh/vùng hình chính Header32px,không tràn,không mất nét/nội dung;People giữ đủ vector/mask gốc ;; Không méo tỉ lệ; Header56px, căn giữa theo chiều dọc
 x click a:#apps
 
 @A-04|A. Master Layout & Header|Module Title|P0|cells/all|src/shared-header.js
@@ -62,8 +62,8 @@ d Hàng đầu của trang: tiêu đề, phạm vi dữ liệu và nút nghiệp
 n Bên trái: Page Title → Scope (nếu có) ;; Bên phải: Action Group (nếu có)
 m Page Header=a:.sevago-page-header ;; Khối trái=a:.sevago-page-header-left ;; Action Group=a:.sevago-page-actions
 v Chỉ Title ;; Title + Actions ;; Title + Scope ;; Title + Scope + Actions
-r Cao 48px, padding 8px 0 ;; Mọi control cao 32px, căn giữa dọc ;; Nút nghiệp vụ đặt ở đây; công cụ bảng đặt ở Toolbar
-a Đủ 4 biến thể, chiều cao không đổi ;; Không xuống dòng ở 390px
+r Hug Height, mặc định48px = control32px + padding8px0; không fixed height/min-height/flex-basis ;; Mọi control cao32px,căn giữa dọc;giữ Typography/gap/alignment ;; List/Create/Detail/Edit/Dashboard dùng cùng rule;không override kích thước theo Page
+a Đủ4 biến thể,mặc định48px;padding8px0 ;; Nội dung cao/wrap tăng chiều cao tự nhiên;không cắt controls ;; Action Overflow giữ nguyên ở390px
 x spot a:.sevago-page-header
 
 @A-08|A. Master Layout & Header|Page Title|P0|layout/header-title|src/shared-data-page.css
@@ -107,7 +107,7 @@ n Thanh tab → Tab → Gạch chân active
 m Thanh tab=a:.sevago-primary-tabs ;; Tab=a:.sevago-primary-tabs button
 s Default=a:.sevago-primary-tabs button:not(.active) ;; Hover=a:.sevago-primary-tabs button:not(.active):hover ;; Active=a:.sevago-primary-tabs button.active ;; Focus=a:.sevago-primary-tabs button.active:focus
 r Rộng theo nội dung, cuộn ngang khi thiếu chỗ ;; Phím ← → Home End chuyển tab ;; Đổi tab dùng lại cùng một bảng
-a Cao 44px ;; Chỉ một tab active ;; Dùng được bằng bàn phím
+a Cao 44px, padding thanh tab 0px 12px ;; Chỉ một tab active ;; Dùng được bằng bàn phím
 x spot a:.sevago-primary-tabs
 
 @A-13|A. Master Layout & Header|Secondary Tabs|P1|features/columns|src/shared-data-page.js, src/shared-data-page.css
@@ -149,9 +149,9 @@ x click a:#apps ;; type a:.sevago-launcher input=cham cong
 d Menu trang của ứng dụng (Shared Sidebar V3.1).
 n Danh sách menu (cuộn) → Nút Ẩn điều hướng (cố định đáy)
 m Sidebar=a:#hf-sidebar .sevago-shared-sidebar ;; Danh sách=a:#hf-sidebar .ss-list ;; Nút thu gọn=a:#hf-sidebar .collapse
-v Mở rộng 214px ;; Thu gọn 56px ;; Đang tải quyền ;; Không có mục khả dụng
-r Mục không có quyền không hiện ;; Danh sách dài cuộn bên trong, thanh cuộn chỉ hiện khi hover ;; Trạng thái mở, cuộn và active giữ theo từng ứng dụng
-a Chiều rộng đúng 214 / 56px ;; Nút thu gọn luôn thấy khi menu dài ;; Cuộn không làm cuộn trang
+v Mở rộng / max-width 220px ;; Thu gọn 56px ;; Đang tải quyền ;; Không có mục khả dụng ;; Line / Solid (Fill0 / Fill1) theo state
+r Mở rộng width / max-width 220px, không giãn theo Label ;; Mục không có quyền không hiện ;; Danh sách dài cuộn bên trong, thanh cuộn chỉ hiện khi hover ;; Trạng thái mở, cuộn và active giữ theo từng ứng dụng ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token
+a Chiều rộng / max-width mở rộng 220px, thu gọn 56px ;; Nút thu gọn luôn thấy khi menu dài ;; Cuộn không làm cuộn trang
 x sidebar
 
 @B-05|B. Application Menu & List Menu|Menu Item|P0|cells/all|src/shared-sidebar.js
@@ -159,7 +159,7 @@ d Một dòng menu cấp 1.
 n Icon 20px → Label → Mũi tên (menu cha)
 m Menu cấp 1=a:#hf-sidebar .nav-item ;; Icon=a:#hf-sidebar .ss-icon ;; Label=a:#hf-sidebar .ss-label
 s Default=a:#hf-sidebar .ss-list>.nav-item:not(.selected):not(.ss-parent-active) ;; Hover=a:#hf-sidebar .ss-list>.nav-item:not(.selected):not(.ss-parent-active):hover ;; Selected=a:#hf-sidebar .nav-item.selected ;; Focus=a:#hf-sidebar .ss-list>.nav-item:focus
-r Mọi trạng thái cao 40px (UPDATE 22) ;; Selected có vạch xanh bên trái và aria-current ;; Label dài rút gọn, tooltip chỉ hiện khi bị cắt
+r Mọi trạng thái cao 40px (UPDATE 22) ;; Selected có vạch xanh bên trái và aria-current ;; Label dài rút gọn, tooltip chỉ hiện khi bị cắt ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token
 a Đổi trạng thái không dịch chữ hoặc icon ;; Chỉ một mục selected
 x sidebar ;; spot a:#hf-sidebar .nav-item.selected
 
@@ -168,7 +168,7 @@ d Menu 2 cấp, mở và đóng tại chỗ.
 n Menu cha → Mũi tên xoay → Nhóm menu con có đường dẫn dọc
 m Menu cha=a:#hf-sidebar [data-sidebar-group] ;; Nhóm con=a:#hf-sidebar .ss-children ;; Menu con=a:#hf-sidebar .ss-child
 s Cha đang chứa trang active=a:#hf-sidebar .ss-parent-active ;; Con · Default=a:#hf-sidebar .ss-child:not(.selected) ;; Con · Hover=a:#hf-sidebar .ss-child:not(.selected):hover
-r Tối đa 2 cấp ;; Bấm cha chỉ mở hoặc đóng, không chuyển trang ;; Trang con active thì cha tự mở ;; Cha không còn con được phép thì ẩn
+r Tối đa 2 cấp ;; Bấm cha chỉ mở hoặc đóng, không chuyển trang ;; Trang con active thì cha tự mở ;; Cha không còn con được phép thì ẩn ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token
 a Menu con 40px, chữ 13px ;; aria-expanded đúng ;; Bấm con chuyển trang đúng một lần
 x sidebar child
 
@@ -193,8 +193,8 @@ d Công cụ của bảng, chia hai nhóm trái và phải.
 n Trái: Bộ lọc → Sắp xếp → Nhóm dữ liệu → vạch → Tìm kiếm ;; Phải: Quản lý cột → Chế độ xem → vạch → Làm mới → Xuất → Công cụ khác
 m Toolbar=t:.toolbar ;; Nút Bộ lọc=t:#filter ;; Nút icon=t:#sort ;; Vạch ngăn=t:.sevago-toolbar-divider ;; Chế độ xem=t:#views ;; Icon=t:#sort .sevago-icon
 s Nút · Default=t:#sort ;; Nút · Hover=t:#sort:hover ;; Nút · Focus=t:#sort:focus
-v Mặc định ;; Đang có bộ lọc hoặc sắp xếp (nền xanh nhạt và số đếm) ;; Viewport hẹp cuộn ngang một dòng
-r Nhóm phải sát mép phải bảng ;; Công cụ đang dùng có nền active ;; Trang tắt được từng công cụ bằng features ;; Không đặt nút nghiệp vụ ở đây
+v Mặc định ;; Đang có bộ lọc hoặc sắp xếp (nền xanh nhạt và số đếm) ;; Viewport hẹp cuộn ngang một dòng ;; Line / Solid (Fill0 / Fill1) theo state
+r Nhóm phải sát mép phải bảng ;; Công cụ đang dùng có nền active ;; Trang tắt được từng công cụ bằng features ;; Không đặt nút nghiệp vụ ở đây ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token ;; HOTFIX37.3: Default Neutral/950 #000000, opacity100%; Seva Line giữ stroke gốc qua non-scaling-stroke; giữ màu semantic/active/disabled
 a Control 32px, icon 16px, gap 8px ;; Thứ tự công cụ đúng ;; 390px vẫn một dòng
 x spot t:.toolbar
 
@@ -210,19 +210,20 @@ x spot t:#table-scroll
 d Ô tiêu đề cột: chọn cột, kéo đổi thứ tự, mở menu và đổi độ rộng.
 n Label (fill, …) → Pin → Filter → Sort → Dropdown → Mép kéo độ rộng
 m Ô header=t:th[data-key=c_number] ;; Label=t:th[data-key=c_number] .column-title ;; Cụm icon khi hover=t:th[data-key=c_number] .column-header-icons:hover ;; Dropdown khi hover=t:th[data-key=c_number] .column-action:hover ;; Mép kéo=t:th[data-key=c_number] .resize-handle
-s Default=t:th[data-key=c_number] ;; Selected=t:th.column-selected
-v Single-level 36px ;; Cột ngoài nhóm 59px ;; Đang ghim / lọc / sắp xếp ;; Đang chọn
-r Icon nằm một hàng, gap 4px, Dropdown cuối (HOTFIX 28.1) ;; Dropdown chỉ hiện khi hover, focus hoặc đang mở ;; Bấm chọn cột; kéo từ 5px mới là đổi thứ tự
-a Label và icon cùng tâm dọc ;; Label dài có … ;; Dropdown, mép kéo và chọn cột không kích hoạt nhầm nhau
+s Default=t:th[data-key=c_number] ;; Selected=t:th.column-selected ;; Hover Resize Line=t:th[data-key=c_number] .resize-handle:hover
+v Single-level 36px ;; Cột ngoài nhóm 59px ;; Đang ghim / lọc / sắp xếp ;; Đang chọn ;; Line / Solid (Fill0 / Fill1) theo state
+r Icon nằm một hàng, gap 4px, Dropdown cuối (HOTFIX 28.1) ;; Dropdown chỉ hiện khi hover, focus hoặc đang mở ;; Bấm chọn cột; kéo từ 5px mới là đổi thứ tự ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token ;; Resize Handle rộng 7px, cao toàn bộ Header Cell (36px hoặc rowspan2 59px), gồm border dưới 1px; không cố định 36px
+a Label và icon cùng tâm dọc ;; Label dài có … ;; Dropdown, mép kéo và chọn cột không kích hoạt nhầm nhau ;; Pin đã ghim: Solid + Primary; bỏ ghim trở về Line hoặc ẩn theo state hiện tại ;; Hover Resize Line phủ hết Header Cell; giữ line 2px, màu, cursor và hành vi kéo/Auto Fit ở cột ghim
 x col c_number
 
 @C-04|C. Master Table|Multi-level Header|P2|layout/grouped|src/grid.js, src/grid.css
 d Header 2 cấp cho nhóm cột (UPDATE 28).
 n Group Header (colspan) → Column Header ;; Cột ngoài nhóm: rowspan 2
-m Cả header=t:#data-table thead ;; Group Header=t:th.column-group-header ;; Cột con=t:#head-row th[data-key]
-v 36px khi không có nhóm hiển thị ;; 23 + 36 = 59px khi có nhóm
-r Chiều rộng nhóm bằng tổng cột con đang hiện ;; Ẩn hết cột con thì ẩn nhóm ;; Tối đa 2 cấp ;; Nhóm được ghim theo cả nhóm
-a Tổng 59px, dòng dữ liệu vẫn 36px ;; Cả hai cấp sticky ;; Resize, ẩn hoặc đổi thứ tự vẫn thẳng cột
+m Cả header=t:#data-table thead ;; Group Header=t:th.column-group-header ;; Cột con=t:#head-row th[data-key] ;; Cột đơn rowspan2=t:th[data-key=demoCode] ;; Resize cột đơn=t:th[data-key=demoCode] .resize-handle ;; Resize cột con=t:th[data-key=c_number] .resize-handle
+s Hover Resize Line=t:th[data-key=demoCode] .resize-handle:hover
+v 36px khi không có nhóm hiển thị ;; 23 + 36 = 59px khi có nhóm ;; Resize cột đơn 59px / cột con 36px
+r Chiều rộng nhóm bằng tổng cột con đang hiện ;; Ẩn hết cột con thì ẩn nhóm ;; Tối đa 2 cấp ;; Nhóm được ghim theo cả nhóm ;; Resize Handle rộng 7px, cao toàn bộ Header Cell (36px hoặc rowspan2 59px), gồm border dưới 1px; không cố định 36px
+a Tổng 59px, dòng dữ liệu vẫn 36px ;; Cả hai cấp sticky ;; Resize, ẩn hoặc đổi thứ tự vẫn thẳng cột ;; Hover Resize Line phủ hết Header Cell; giữ line 2px, màu, cursor và hành vi kéo/Auto Fit ở cột ghim
 x spot t:th.column-group-header
 
 @C-05|C. Master Table|Data Row|P0|states/default|src/grid.js, src/grid.css
@@ -237,12 +238,12 @@ x spot t:.record-row
 
 @C-06|C. Master Table|Data Cell|P0|states/selected-cell|src/grid.js, src/grid.css
 d Ô dữ liệu chỉ xem, một dòng, rút gọn bằng ….
-n Cell → cell-inner → Renderer theo kiểu dữ liệu
+n Column Schema → Data Type / Semantic Type → Shared Cell Renderer → cell-inner
 m Ô=t:td.data-cell ;; Ô đang chọn=t:td.cell-focused
 s Default=t:td.data-cell:not(.cell-selected) ;; Đang chọn=t:td.cell-focused
 v Default ;; Hover ;; Focus ;; Trong vùng chọn ;; Đã copy ;; Tô màu điều kiện
-r Rỗng hiển thị — ;; Copy luôn lấy giá trị gốc đầy đủ ;; Màu chọn ưu tiên hơn tô màu điều kiện
-a Viền focus không làm đổi kích thước ô ;; Không có ô nào sửa được
+r Rỗng hiển thị — ;; Copy luôn lấy giá trị gốc đầy đủ ;; Màu chọn ưu tiên hơn tô màu điều kiện ;; Mọi trang dùng chung một Renderer Registry, không tự viết Cell Renderer riêng ;; Kiểu ô khai báo bằng type hoặc semanticType trong Schema, không đoán theo tên cột ;; Trường đã có Shared Cell thì không hiển thị Plain Text
+a Viền focus không làm đổi kích thước ô ;; Không có ô nào sửa được ;; Cùng Data Type thì cùng UI ở Master Table, Master Record và mọi Module
 x cell 0,c_longtext
 
 @C-07|C. Master Table|Cột STT / Checkbox|P0|states/selected-row|src/grid.js, src/grid.css
@@ -258,9 +259,9 @@ x spot t:td.row-check
 d Cột thao tác theo từng bản ghi, ghim bên phải (UPDATE 15).
 n Primary Action (icon) → More (…)
 m Cột=t:td.actions ;; Nút=t:td.actions button ;; Icon=t:td.actions button .sevago-icon
-v 0 Action ;; 1 ;; 2 ;; Từ 3 có More ;; maxPrimary 1 hoặc 2
-r Cột rộng 46 / 76 / 108px theo cấu hình Page, bằng nhau ở mọi dòng ;; Quyền, ẩn, khóa và ưu tiên tính theo bản ghi ;; Hành động nguy hiểm nằm cuối sau vạch ngăn
-a Cột không nhảy độ rộng khi cuộn ;; Bấm Action không chọn dòng
+v 0 Action ;; 1 ;; 2 ;; Từ 3 có More ;; maxPrimary 1 hoặc 2 ;; Theo trạng thái: 4 → 3 → 2
+r Cột rộng 46 / 76 / 108px theo cấu hình Page, bằng nhau ở mọi dòng ;; Quyền, ẩn, khóa và ưu tiên tính theo bản ghi ;; Nút căn phải; đếm Action còn lại sau khi ẩn rồi áp quy tắc 4 / 3 / 2 / 1 / 0 ;; Trang có nhiều Action: hành động nguy hiểm luôn nằm trong More, cuối menu sau vạch ngăn
+a Cột không nhảy độ rộng khi cuộn hoặc khi Action bị ẩn ;; Bấm Action không chọn dòng ;; Xóa không bao giờ nằm ở vị trí nút More của dòng khác
 x click t:[data-row-more]
 
 @C-09|C. Master Table|Summary Row|P2|features/summary|src/grid.js, src/grid.css
@@ -312,8 +313,8 @@ d Bảng quản lý cột V2 (UPDATE 27, 27.1, 28).
 n Tiêu đề và (…) → Tìm tên cột → Số cột hiện / tổng → Danh sách (cuộn) → Hiện tất cả / Khôi phục mặc định
 m Panel=t:.column-manager ;; Ô tìm=t:#column-query ;; Danh sách=t:#column-list ;; Dòng cột=t:.column-option ;; Nút Mắt=t:.column-manager .cm-visibility ;; Icon=t:.column-manager .cm-visibility .sevago-icon
 s Dòng · Default=t:.column-option ;; Dòng · Hover=t:.column-option:hover
-v Danh sách phẳng ;; Cây nhóm cột ;; Cột ẩn (xám) ;; Cột bắt buộc (khóa) ;; Nhóm hiện một phần
-r Dòng: tay kéo → icon kiểu dữ liệu → tên → ghim / khóa → mắt → (…) ;; Đầu và chân cố định ;; Thay đổi áp dụng ngay, không đóng bảng ;; Không có lớp phủ nền
+v Danh sách phẳng ;; Cây nhóm cột ;; Cột ẩn (xám) ;; Cột bắt buộc (khóa) ;; Nhóm hiện một phần ;; Line / Solid (Fill0 / Fill1) theo state
+r Dòng: tay kéo → icon kiểu dữ liệu → tên → ghim / khóa → mắt → (…) ;; Đầu và chân cố định ;; Thay đổi áp dụng ngay, không đóng bảng ;; Không có lớp phủ nền ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token ;; HOTFIX37.3: Default Neutral/950 #000000, opacity100%; Seva Line giữ stroke gốc qua non-scaling-stroke; giữ màu semantic/active/disabled
 a Rộng 280px, dòng 36px ;; Cột bắt buộc không ẩn được ;; Luôn còn ít nhất một cột
 x click t:#columns
 
@@ -321,8 +322,8 @@ x click t:#columns
 d Menu (…) của từng cột, từng nhóm và của cả bảng trong Quản lý cột.
 n Tên cột → Thao tác
 m Menu=t:.column-manager-menu ;; Dòng=t:.column-manager-menu button
-v Cột: ghim, độ rộng, tự khớp, đặt lại, lên / xuống, nhóm ;; Nhóm: đổi tên, thêm cột, hủy nhóm ;; Chung: tạo nhóm, hiện tất cả, đặt lại độ rộng, bỏ ghim, khôi phục
-r Mục không hợp lệ bị khóa ;; ESC đóng menu con trước, panel sau
+v Cột: ghim, độ rộng, tự khớp, đặt lại, lên / xuống, nhóm ;; Nhóm: đổi tên, thêm cột, hủy nhóm ;; Chung: tạo nhóm, hiện tất cả, đặt lại độ rộng, bỏ ghim, khôi phục ;; Line / Solid (Fill0 / Fill1) theo state
+r Mục không hợp lệ bị khóa ;; ESC đóng menu con trước, panel sau ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token
 a Rộng 222px ;; Không bị danh sách cắt ;; Không tràn viewport
 x click t:#columns ;; click t:[data-column-more=c_number]
 
@@ -372,7 +373,7 @@ d Danh sách chế độ xem và thao tác quản lý.
 n Mặc định → View cá nhân → vạch → Tạo / Quản lý / Khôi phục
 m Menu=t:.sevago-dropdown-menu ;; Dòng=t:.sevago-dropdown-menu .menu-option
 s Dòng · Đang chọn=t:.sevago-dropdown-menu .menu-option.selected
-r Tên view đang dùng hiện trên nút Toolbar ;; View đang dùng có dấu tick
+r Tên view đang dùng hiện trên nút Toolbar ;; View đang dùng có dấu tick ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token
 a Tên dài rút gọn, không đẩy Toolbar
 x click t:#views
 
@@ -546,21 +547,23 @@ r Mỗi nguyên nhân có nội dung và nút riêng
 a Nút đưa người dùng về trạng thái có dữ liệu ;; Vẫn dùng được Toolbar
 x spot t:#grid-state
 
-@D-14|D. Shared UI Components|Toast|P1|features/clipboard|src/grid.js, src/grid.css
-d Thông báo ngắn sau thao tác, tự ẩn sau 3,2 giây.
-n Hộp chữ
-m Toast=t:#toast
-r role=status, không chiếm focus ;; Chỉ một toast tại một thời điểm
-a Copy xong có thông báo; lỗi clipboard không báo thành công
-x cell 0,c_longtext ;; key t:#table-scroll=Delete
+@D-14|D. Shared UI Components|Toast|P1|features/clipboard|src/shared-toast.js, src/shared-toast.css, src/grid.js
+d Shared Floating Toast cho kết quả thao tác; một stack cấp ứng dụng, không đẩy nội dung Page.
+n Icon 16px → Nội dung 14px → Nút đóng
+m Stack=a:#toast ;; Toast=a:.sevago-toast ;; Icon=a:.sevago-toast-icon ;; Nút đóng=a:.sevago-toast-close
+s Success=a:.sevago-toast[data-toast-type=success] ;; Error=a:.sevago-toast[data-toast-type=error] ;; Warning=a:.sevago-toast[data-toast-type=warning] ;; Information=a:.sevago-toast[data-toast-type=info]
+v Success ;; Error ;; Warning ;; Information ;; Multiple / Deduplication ;; Long Content / Mobile
+r Fixed Top Center, top44px; hug content/max480px; min-height48px; padding12px; radius8px; gap8px ;; Semantic tokens + Shared Icon16px; slide down/fade200ms, reduced-motion ;; Success tự đóng3s; Error quan trọng giữ đến khi đóng thủ công; Warning6s/Information5s ;; Stack gap8px; trùng nội dung/type không tạo thêm hoặc kéo dài timer; cooldown2s sau đóng ;; Hover/focus/tab ẩn tạm dừng timer; không backdrop, không chiếm focus/layout ;; role=status/polite; Error=alert/assertive; aria-atomic
+a Nút demo chạy đủ4 trạng thái và stack/dedup thực tế ;; Toast từ Table dùng cùng stack cấp ứng dụng ;; Success/Create/Edit/Delete/Duplicate/Reset Demo và Save Error dùng shared API; giữ Inline Validation/Error lâu dài
+x toast all
 
 @D-15|D. Shared UI Components|Person / Avatar|P1|cells/overflow|src/shared-person.js
 d Hiển thị nhân viên: ảnh và "[MSNV] - Họ và tên".
 n Avatar 25px → [MSNV] → Họ và tên
 m Ô Person=t:td[data-key=c_person] .person-cell ;; Avatar=t:td[data-key=c_person] .person-avatar
 v Ảnh ;; Chữ viết tắt ;; Hình mặc định ;; Thiếu mã hoặc tên
-r MSNV là chuỗi, giữ số 0 đầu ;; Thiếu chỗ thì cắt tên trước, giữ mã ;; Ảnh lỗi thì về chữ viết tắt
-a Tìm và lọc được theo mã và tên ;; Không tự tạo phần bị thiếu
+r Dùng cho mọi trường người: phụ trách, tạo, cập nhật, duyệt, nhân viên, công nhân (semanticType: owner, creator, modifier, approver, employee, worker) ;; MSNV là chuỗi, giữ số 0 đầu ;; Thiếu chỗ thì cắt tên trước, giữ mã ;; Ảnh lỗi thì về chữ viết tắt
+a Tìm và lọc được theo mã và tên ;; Không tự tạo phần bị thiếu ;; Giống nhau ở bảng, Record View, hộp chi tiết và danh sách nguồn lực
 x spot t:td[data-key=c_person]
 
 @D-16|D. Shared UI Components|Image Thumbnail|P2|cells/advanced|src/grid.js, src/grid.css
@@ -574,13 +577,12 @@ g PARTIAL: luôn hiện 2 ảnh và +N (N = tổng − 2), chưa tự co theo c�
 x spot t:td[data-key=c_images]
 
 @D-17|D. Shared UI Components|Icon System|P0|cells/all|src/shared-icon.js, src/shared-icon-registry.json
-d Icon giao diện dùng Material Symbols Rounded, font cục bộ.
-n Span → Glyph
+d Icon giao diện dùng Seva Design System Line; Material Symbols Rounded chỉ fallback có lý do, SVG local.
+n Semantic Name → Shared Registry → Local SVG → Shared Renderer
 m Icon Toolbar=t:#sort .sevago-icon ;; Icon Sidebar=a:.workspace .ss-icon
-v 16 ;; 20 ;; 24 ;; 32 ;; 48px
-r Fill 0, Weight 400, Grade 0, màu currentColor ;; Gọi bằng tên trong registry; tên lạ báo lỗi ;; Không tải font từ Internet
-a Offline vẫn hiện đủ icon ;; Icon trang trí có aria-hidden
-g PARTIAL: Pin, Filter, Dropdown trên header cột, icon phân trang và icon trong ô vẫn là SVG nét cũ.
+v 16 ;; 20 ;; 24 ;; 32 ;; 48px ;; Line / Solid (Fill0 / Fill1) theo state
+r Ưu tiên Seva Line, fallback Rounded0/400/0/20; riêng App Launcher dùng Seva dots-grid Solid24px theo HOTFIX37.1 ;; currentColor và kích thước theo control hiện tại ;; Không gọi Figma/Google tại runtime ;; Giữ nguyên Module/Application/Company Logo ;; HOTFIX37.2: Default/Hover Line; Active/Selected/Applied Solid hoặc Rounded Fill1; Disabled giữ style và dùng Disabled Color Token ;; HOTFIX37.3: Default Neutral/950 #000000, opacity100%; Seva Line giữ stroke gốc qua non-scaling-stroke; giữ màu semantic/active/disabled
+a Offline hiện đủ icon SVG, gồm App Launcher Solid24px ;; Icon trang trí aria-hidden ;; Registry có Source, Original Name, Style, Local Asset ;; Tên lạ báo lỗi, không render glyph text ;; Action tức thời không toggle; App Launcher luôn Solid24px; giữ nguyên geometry ;; Toolbar16px/control32px; stroke gốc1.4px không co theo viewBox; không thêm stroke cho Material filled path
 x spot t:.toolbar
 
 @NUM-30|D. Number Format|Shared Number Format System|P0|cells/number-format|src/shared-number-format.js, src/grid.js
@@ -592,3 +594,70 @@ r Dấu phẩy hàng nghìn, dấu chấm thập phân ;; Trailing zero theo pre
 e Precision sai hiện lỗi cấu hình ;; Số ngoài15 chữ số chính xác của Excel xuất text để giữ raw ;; Trường nghiệp vụ chưa xác minh giữ max2 cũ, chỉ đổi separator
 a Mọi preset chạy qua một renderer ;; Không scientific notation trên UI ;; Raw không bị làm tròn hoặc sửa ;; Clipboard giữ đủ raw value
 x spot a:[data-testid=number-format-playground] ;; spot t:td[data-key=nf_WEIGHT] .numeric
+
+@E-01|E. Dashboard|Dashboard Container|P1|layout/no-tabs|src/shared-dashboard.js, src/shared-dashboard.css
+d Dashboard grid 12 cột; UI nhận view model, không giữ dữ liệu nghiệp vụ.
+n Page Header + Filter → Overview KPI + Secondary → Compact Alerts → Plan7 / Execution5 → Workshop12
+m Container=a:#hf-dashboard ;; Page Header=a:#hf-dashboard .sevago-page-header ;; Grid=a:#hf-dashboard .sd-grid
+v Desktop / Tablet / Mobile ;; Sidebar220 /56 ;; Loading / Empty / Error / Permission / Refresh
+r V2 opt-in: Content0 8px 8px ;; Header chứa Scope/Date/Refresh,Hug/default48px,padding8px0 và wrap khi hẹp/custom ;; Grid12 cột,Gap12px,Card padding16px/radius8px ;; Default Dashboard và Page khác không đổi
+a Không overflow khi thay viewport ;; Không tạo Shortcut hoặc trang Showcase ;; Lazy mount trên Trang chủ Manufacturing
+x dashboard ready
+
+@E-02|E. Dashboard|Dashboard Filter|P1|layout/no-tabs|src/shared-dashboard.js, src/modules/bags-scope.js
+d Tái sử dụng Production Scope và Shared Date Picker; tách hiện trạng khỏi chỉ số trong kỳ.
+n Site → Xưởng → Line → Workcenter ;; Period → Date Range ;; Last Update → Manual Refresh
+m Filter=a:#hf-dashboard .sd-filter ;; Scope=a:#hf-dashboard .bag-scope-trigger ;; Period=a:#hf-dashboard [data-dashboard-period] ;; Refresh=a:#hf-dashboard [data-dashboard-refresh]
+s Focus=a:#hf-dashboard [data-dashboard-refresh]:focus
+v Hôm nay / Hôm qua / Tuần này / Tháng này ;; Custom Range ;; Invalid Range
+r V2 đặt bộ lọc trong Page Header;Control32px ;; Hiện trạng chỉ lọc scope; chỉ số trong kỳ lọc thêm thời gian ;; Không auto refresh
+a Scope có Draft/Apply và quyền Site ;; Ngày kết thúc bao gồm cả ngày ;; Khoảng sai không áp dụng
+x dashboard ready
+
+@E-03|E. Dashboard|KPI Card|P1|layout/no-tabs|src/shared-dashboard.js
+d Label, Value, Icon, Caption và contextual callback; hỗ trợ unavailable.
+n Label + Shared Icon → Value → Contextual Navigation
+m KPI=a:#hf-dashboard .sd-kpi ;; Icon=a:#hf-dashboard .sd-kpi svg
+s Hover=a:#hf-dashboard .sd-kpi:hover
+v Default / Hover / Focus ;; Zero ;; Unavailable / Disabled
+r V2:4 KPI32px/600 Neutral,total/running/waiting/completed;dispatch secondary ;; Hiện trạng và Trong kỳ có chú thích riêng ;; Chưa có dữ liệu dùng —, không giả thành0 ;; Icon theo Shared Icon System
+a Callback truyền đúng cấu hình Page ;; Không sửa dữ liệu trực tiếp ;; Bag hoàn thành theo kỳ thiếu timestamp thì unavailable ở Page thật
+x dashboard ready
+
+@E-04|E. Dashboard|Chart Card / Execution Status|P1|layout/no-tabs|src/shared-dashboard.js
+d Grouped bar chart và V2 Execution Donut; Default giữ Status bars; HTML/CSS, không thêm thư viện nặng.
+n Title → Context → Totals → Legend → Chart → Note
+m Chart Card=a:#hf-dashboard [data-dashboard-widget=plan] ;; Bar=a:#hf-dashboard .sd-bar-bin ;; Status=a:#hf-dashboard [data-dashboard-widget=execution]
+s Hover=a:#hf-dashboard .sd-bar-bin:hover
+v Plan / Actual ;; Tooltip chi tiết ;; Actual unavailable ;; Zero Actual ;; Empty Period ;; Execution Donut V2 / Default Status bars
+r V2 Plan7/12,Execution5/12 ;; Giữ từng trạng thái thực thi,không gộp với TT hiện tại ;; Tổng/tỷ lệ chỉ khi có nguồn phù hợp ;; Empty Period dùng Icon/Title/Description/Change Time,không giữ chiều cao chart rỗng ;; Raw model không bị sửa
+a Chart click phát callback contextual ;; Tooltip có giá trị đầy đủ ;; Không dùng ngày dự kiến thay ngày hoàn thành
+x dashboard ready
+
+@E-05|E. Dashboard|Progress Card|P1|layout/no-tabs|src/shared-dashboard.js
+d V2 Summary Table toàn hàng + Progress Bar; Default giữ Progress Card; callback drill-down theo phạm vi.
+n Name → Plan → Actual → Running → Ratio / Progress Track
+m Progress Card=a:#hf-dashboard [data-dashboard-widget=workshops] ;; Progress Row=a:#hf-dashboard .sd-workshop ;; Track=a:#hf-dashboard .sd-progress-track
+v Default / Narrow ;; Zero denominator ;; Actual unavailable
+r Ratio không tính khi mẫu số0 hoặc thiếu dữ liệu ;; Scope drill-down do Page cấu hình ;; Progress không thay dữ liệu
+a Mobile không tràn ngang container ;; Nhãn và số đủ đọc ;; Giữ scope khi drill-down
+x dashboard ready
+
+@E-06|E. Dashboard|Action Required List|P1|layout/no-tabs|src/shared-dashboard.js
+d Danh sách hoặc V2 bốn Compact Alert Cards:Quá hạn,Thiếu nguyên liệu,Pause,Pending; cùng callback/điều kiện nguồn.
+n Icon → Label / Context → Count → Chevron
+m Action Card=a:#hf-dashboard [data-dashboard-widget=actions] ;; Action Item=a:#hf-dashboard .sd-action
+s Hover=a:#hf-dashboard .sd-action:hover
+v Default List / V2 Compact Cards ;; Zero ;; Long Label ;; Permission-aware model
+r Page cung cấp điều kiện/quyền ;; Không tạo nghiệp vụ mới hoặc fake success ;; Không chỉnh sửa trực tiếp
+a Callback đi đúng nhóm công việc và scope ;; Nguồn chưa có thì ghi chú hoặc ẩn
+x dashboard ready
+
+@E-07|E. Dashboard|Dashboard UI States|P1|layout/no-tabs|src/shared-dashboard.js
+d Loading, Empty, Error, Permission, Refresh dùng chung; state control chỉ nằm trong Handoff.
+n State Surface → Message → Optional Retry
+m State Control=a:#hf-dashboard .sd-handoff-state ;; Dashboard=a:#hf-dashboard
+v Default / Actual Unavailable / Zero Actual / Empty Period / Loading / Empty / Error / Permission / Refreshing
+r aria-busy theo Loading/Refresh ;; Error có Thử lại ;; Empty có Icon/Title/Description và Action chọn phạm vi/thời gian ;; Information Tooltip chứa ghi chú kỹ thuật,portal4px/ESC/outside/no backdrop ;; Scope/calendar/tooltip/timer có cleanup khi đóng demo
+a Không tự refresh liên tục ;; Không tạo quyền giả ;; Loading/Empty/Error/Permission không lộ KPI cũ
+x dashboard ready

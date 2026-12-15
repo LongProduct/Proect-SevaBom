@@ -68,15 +68,20 @@ uncovered=[r['id'] for r in old_rows if not any(fnmatch.fnmatchcase(r['id'],p) f
 
 # Documents that disagree with the running application (measured / read in source during this audit).
 diffs=[
-['docs/standards/PAGE_REDESIGN_STANDARD.md','Sidebar 240px / 64px','214px / 56px'],['docs/standards/PAGE_REDESIGN_STANDARD.md','Main content padding 0 16px 16px','0 8px 8px'],
+['docs/standards/PAGE_REDESIGN_STANDARD.md','Sidebar 240px / 64px','220px / 56px'],['docs/standards/PAGE_REDESIGN_STANDARD.md','Main content padding 0 16px 16px','0 8px 8px'],
 ['docs/standards/PAGE_REDESIGN_STANDARD.md','Primary Tabs 48px, Secondary Tabs 56px','44px và 48px'],
 ['docs/master-table/MASTER_TABLE_CHECKLIST.md','P0-09 Quản lý cột: PARTIAL, chưa đổi thứ tự trong panel','Đã có từ UPDATE 27'],
-['SEVAGO_Master_Table_Handoff.html · bảng thông số','Sidebar 240 / 64px, Primary 48px, Secondary 56px','214 / 56px, 44px, 48px'],
+['SEVAGO_Master_Table_Handoff.html · bảng thông số','Sidebar 240 / 64px, Primary 48px, Secondary 56px','220 / 56px, 44px/padding0 12px, 48px'],
 ['Hộp thoại "Phím tắt và thông tin" (src/grid.js)','Tab di chuyển giữa các ô','Tab rời khỏi bảng; dùng phím mũi tên để di chuyển'],
 ['docs/standards/UI_SPECIFICATIONS.md · Header','Hiện Dropdown không làm thay đổi bố cục','Độ rộng cột không đổi, nhưng Label co lại và Pin dịch trái (HOTFIX 28.1)']]
 tokens=sorted({f'{k}: {v.strip()}' for f in ['backups/figma-v1/styles.css','src/grid.css','src/shell.css'] for rule in re.findall(r':root\{([^}]*)\}',read(f)) for k,v in re.findall(r'(--[\w-]+):([^;]+)',rule)})
 updates=re.findall(r'^## (.+)$',read('CHANGELOG.md'),re.M)
-app=(R/'index.html').read_bytes()
+# The existing full-build path also supports the new Dashboard sections. Scoped delivery
+# updates use sync_dashboard_update38.py to retain unrelated embedded app versions.
+app_source=(R/'index.html').read_text()
+app_source=app_source.replace('</script>', '\n'+(H/'dashboard_demo.js').read_text()+'\n</script>', 1)
+app_source=app_source.replace('</style>', '.sd-handoff-state{display:flex;align-items:center;gap:8px;font-size:11px}.sd-handoff-state select{height:32px;font:inherit;max-width:120px}body:has(.workspace .ss-collapsed) #hf-dashboard{left:56px!important}</style>',1)
+app=app_source.encode()
 meta=dict(built=datetime.date.today().isoformat(),hash=hashlib.sha256(app).hexdigest(),components=components,features=features,missing=missing,diffs=diffs,tokens=tokens,updates=updates,scenarios=scenarios,measurements={},audited=len(old_rows))
 def write():
     safe=json.dumps(meta,ensure_ascii=False).replace('</','<\\/')

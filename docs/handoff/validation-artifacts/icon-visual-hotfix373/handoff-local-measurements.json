@@ -1,0 +1,289 @@
+{
+ "hash": "d62cae0fe77b07208b017a5e39830c9a3e337dc0f6b2014698297ba4afa916bb",
+ "at": "2026-12-14T07:58:13.850Z",
+ "viewport": "1440 × 900px",
+ "items": {
+  "C-01": {
+   "rows": [
+    {
+     "label": "Toolbar",
+     "target": "t:.toolbar",
+     "w": 1188,
+     "h": 32,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Nút Bộ lọc",
+     "target": "t:#filter",
+     "w": 79.5,
+     "h": 32,
+     "padding": "0px 8px",
+     "gap": "6px",
+     "radius": "4px",
+     "font": "14px / 20px / 500",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgb(230, 238, 237)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Nút icon",
+     "target": "t:#sort",
+     "w": 32,
+     "h": 32,
+     "padding": "0px",
+     "gap": "6px",
+     "radius": "4px",
+     "font": "14px / 20px / 500",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Vạch ngăn",
+     "target": "t:.sevago-toolbar-divider",
+     "w": 1,
+     "h": 24,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(224, 227, 229)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Chế độ xem",
+     "target": "t:#views",
+     "w": 122,
+     "h": 32,
+     "padding": "0px 8px",
+     "gap": "6px",
+     "radius": "4px",
+     "font": "14px / 20px / 500",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Icon",
+     "target": "t:#sort .sevago-icon",
+     "w": 16,
+     "h": 16,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 14px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Nút · Default",
+     "target": "t:#sort",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    },
+    {
+     "label": "Nút · Hover",
+     "target": "t:#sort:hover",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgb(230, 238, 237)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    },
+    {
+     "label": "Nút · Focus",
+     "target": "t:#sort:focus",
+     "color": "rgb(76, 77, 77)",
+     "background": "rgb(255, 255, 255)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "2px rgb(60, 149, 137)",
+     "weight": "500",
+     "opacity": "1"
+    }
+   ]
+  },
+  "C-14": {
+   "rows": [
+    {
+     "label": "Panel",
+     "target": "t:.column-manager",
+     "w": 280,
+     "h": 582,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "8px",
+     "font": "13px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(223, 229, 226)",
+     "shadow": "rgba(25, 62, 48, 0.08) 0px 6px 24px 0px",
+     "outline": "—"
+    },
+    {
+     "label": "Ô tìm",
+     "target": "t:#column-query",
+     "w": 254,
+     "h": 32,
+     "padding": "0px 8px 0px 30px",
+     "gap": "—",
+     "radius": "5px",
+     "font": "13px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(214, 219, 221)",
+     "shadow": "—",
+     "outline": "2px rgb(67, 140, 129)"
+    },
+    {
+     "label": "Danh sách",
+     "target": "t:#column-list",
+     "w": 278,
+     "h": 412,
+     "padding": "4px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "T 1px rgb(236, 238, 239), B 1px rgb(236, 238, 239)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Dòng cột",
+     "target": "t:.column-option",
+     "w": 270,
+     "h": 36,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "4px",
+     "font": "13px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Nút Mắt",
+     "target": "t:.column-manager .cm-visibility",
+     "w": 28,
+     "h": 28,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "4px",
+     "font": "13px / 13px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Icon",
+     "target": "t:.column-manager .cm-visibility .sevago-icon",
+     "w": 16,
+     "h": 16,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 13px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Dòng · Default",
+     "target": "t:.column-option",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "Dòng · Hover",
+     "target": "t:.column-option:hover",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(240, 243, 243)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    }
+   ]
+  },
+  "D-17": {
+   "rows": [
+    {
+     "label": "Icon Toolbar",
+     "target": "t:#sort .sevago-icon",
+     "w": 16,
+     "h": 16,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 14px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Icon Sidebar",
+     "target": "a:.workspace .ss-icon",
+     "w": 20,
+     "h": 20,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 14px / 600",
+     "color": "rgb(255, 255, 255)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  }
+ }
+}

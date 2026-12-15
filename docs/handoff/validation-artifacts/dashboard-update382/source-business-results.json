@@ -1,0 +1,154 @@
+{
+  "at": "2026-12-15T03:30:37.037Z",
+  "results": [
+    {
+      "name": "Lazy Dashboard: no home DOM before access; Manufacturing landing/sidebar/Home Solid only; other module routes unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "KPI/action/execution counts match authorized original Bag records; unknown actuals stay null; original data unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Time presets/custom inclusive dates change period widgets only; invalid range blocks Apply; shared calendar works",
+      "status": "PASS"
+    },
+    {
+      "name": "Scope draft/cancel and all four hierarchy levels; site permission fails closed; empty and completion-capable models tested",
+      "status": "PASS"
+    },
+    {
+      "name": "Every enabled KPI/action/status/chart drill uses the same scope and predicate as the live Bag table",
+      "status": "PASS"
+    },
+    {
+      "name": "Bag context restores prior advanced filter/search configuration; cached DOM/column width survive Dashboard navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Loading / Refresh / Error retry / Empty / Permission UI states; no automatic refresh; scope destroy cleans global listeners",
+      "status": "PASS"
+    },
+    {
+      "name": "1728/1440/1024/768/390: adaptive Header,8px content inset,12px gaps,8px radius; no overflow with Sidebar open/collapsed",
+      "status": "PASS"
+    },
+    {
+      "name": "App Launcher always returns Manufacturing Home; table features, other module landing and original data retained",
+      "status": "PASS"
+    }
+  ],
+  "metrics": [
+    {
+      "width": 1728,
+      "collapsed": false,
+      "header": 124,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 220
+    },
+    {
+      "width": 1728,
+      "collapsed": true,
+      "header": 124,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 56
+    },
+    {
+      "width": 1440,
+      "collapsed": false,
+      "header": 124,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 220
+    },
+    {
+      "width": 1440,
+      "collapsed": true,
+      "header": 124,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 56
+    },
+    {
+      "width": 1024,
+      "collapsed": false,
+      "header": 168,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 220
+    },
+    {
+      "width": 1024,
+      "collapsed": true,
+      "header": 168,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 56
+    },
+    {
+      "width": 768,
+      "collapsed": false,
+      "header": 312,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 220
+    },
+    {
+      "width": 768,
+      "collapsed": true,
+      "header": 168,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 56
+    },
+    {
+      "width": 390,
+      "collapsed": false,
+      "header": 312,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 220
+    },
+    {
+      "width": 390,
+      "collapsed": true,
+      "header": 312,
+      "title": "16px",
+      "padding": "8px",
+      "gap": "12px",
+      "radius": "8px",
+      "overflow": false,
+      "sidebar": 56
+    }
+  ],
+  "errors": []
+}

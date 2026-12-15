@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-15T03:32:20.896Z",
+  "target": "/tmp/sevago-component-handoff-logo-20261215/index.html",
+  "results": [
+    {
+      "name": "Four neutral32px KPIs,secondary dispatch,ordered compact alerts and Header filters",
+      "status": "PASS"
+    },
+    {
+      "name": "12-column grid uses7/5 analytics then12-column Workshop table; no extra Quick Access",
+      "status": "PASS"
+    },
+    {
+      "name": "Information tooltip works with hover/keyboard/ESC/outside; viewport containment and cleanup",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty period has compact Icon/Title/Description/time action; missing actual and genuine zero stay distinct",
+      "status": "PASS"
+    },
+    {
+      "name": "Execution states remain distinct,legend navigation and Workshop drill are functional",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive content width and Sidebar states: no page overflow;32px KPI remains readable",
+      "status": "PASS"
+    },
+    {
+      "name": "No runtime errors and tooltip released on refresh/close",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

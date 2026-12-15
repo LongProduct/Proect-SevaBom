@@ -1,0 +1,23 @@
+{
+  "applySavedView": true,
+  "savePersonalView": true,
+  "columnLayoutChanged": true,
+  "pinColumnKeys": true,
+  "value": true,
+  "matches": true,
+  "matchesFilters": true,
+  "compareRecords": true,
+  "quickSort": true,
+  "display": true,
+  "filterPanel": true,
+  "src/shared-number-format.js": true,
+  "src/shared-date-filter.js": true,
+  "src/shared-attachments.js": true,
+  "src/shared-person.js": true,
+  "src/shared-page-actions.js": true,
+  "src/grid-host.js": true,
+  "src/shell.js": true,
+  "src/application-icons.js": true,
+  "src/modules/playground-data.js": true,
+  "src/modules/bags-page.js": true
+}

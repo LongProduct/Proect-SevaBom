@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-14T09:29:03.720Z",
+  "target": "/tmp/sevago-component-handoff-sync-20261214/index.html",
+  "results": [
+    {
+      "name": "Seven added sections and two features have unique stable IDs/anchors and real interactive shared UI",
+      "status": "PASS"
+    },
+    {
+      "name": "Filter Scope/Period/valid range and original Calendar are functional; callbacks are explicit demo events",
+      "status": "PASS"
+    },
+    {
+      "name": "KPI/Chart/Action/Progress callbacks work; tooltip values and fully rendered bars present",
+      "status": "PASS"
+    },
+    {
+      "name": "Loading/Empty/Error/Permission/Refreshing and Retry, plus cleanup when switching to existing component",
+      "status": "PASS"
+    },
+    {
+      "name": "1440/1024/768/390 and collapsed Sidebar: no dashboard overflow; Header56 and controls32",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught errors, no new application Icon Library or dashboard showcase menu",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

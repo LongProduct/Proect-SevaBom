@@ -11,7 +11,7 @@ import {
   Settings,
   ShieldCheck,
   Users,
-} from 'lucide-react';
+} from '../shared-icons';
 
 interface MasterLayoutProps {
   children: React.ReactNode;

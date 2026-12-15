@@ -7,7 +7,7 @@ import {
   Search,
   Square,
   Users,
-} from 'lucide-react';
+} from '../shared-icons';
 import {
   DispatchPendingBag,
   Machine,

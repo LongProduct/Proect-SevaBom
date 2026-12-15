@@ -8,7 +8,7 @@ import {
   ShieldAlert,
   UserCheck,
   X,
-} from 'lucide-react';
+} from '../shared-icons';
 import {
   DispatchPendingBag,
   DispatchTargetEligibility,

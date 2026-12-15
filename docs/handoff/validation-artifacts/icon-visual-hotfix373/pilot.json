@@ -1,0 +1,57 @@
+[
+  {
+    "tool": "columns",
+    "frame": [
+      16,
+      16
+    ],
+    "strokeWidth": "1.4px",
+    "vectorEffect": "non-scaling-stroke",
+    "color": "rgb(0, 0, 0)",
+    "opacity": "1"
+  },
+  {
+    "tool": "views",
+    "frame": [
+      16,
+      16
+    ],
+    "strokeWidth": "1px",
+    "vectorEffect": "none",
+    "color": "rgb(0, 0, 0)",
+    "opacity": "1"
+  },
+  {
+    "tool": "refresh-data",
+    "frame": [
+      16,
+      16
+    ],
+    "strokeWidth": "1.4px",
+    "vectorEffect": "non-scaling-stroke",
+    "color": "rgb(0, 0, 0)",
+    "opacity": "1"
+  },
+  {
+    "tool": "export-data",
+    "frame": [
+      16,
+      16
+    ],
+    "strokeWidth": "1.4px",
+    "vectorEffect": "non-scaling-stroke",
+    "color": "rgb(0, 0, 0)",
+    "opacity": "1"
+  },
+  {
+    "tool": "more-tools",
+    "frame": [
+      16,
+      16
+    ],
+    "strokeWidth": "1.4px",
+    "vectorEffect": "non-scaling-stroke",
+    "color": "rgb(0, 0, 0)",
+    "opacity": "1"
+  }
+]

@@ -57,7 +57,7 @@ Run `node tests/launcher-drawer.cjs` for the focused drawer suite. Rebuild the c
 
 ## Manufacturing Execution initialization
 
-`src/modules/manufacturing-execution.js` registers `manufacturing-execution` in Vận hành sản xuất. Its default route is `#/apps/manufacturing-execution/bags`. Twelve top-level items plus six configuration children produce eighteen independent page containers. Configuration and Reports have explicit expansion state; Reports contains an honest empty message rather than invented report types.
+`src/modules/manufacturing-execution.js` registers `manufacturing-execution` in Vận hành sản xuất. UPDATE38 sets its default and App Launcher landing route to `#/apps/manufacturing-execution/home` (Tổng quan sản xuất). Fourteen top-level items plus six configuration children produce twenty independent page containers. Existing routes including `bags` are retained. Configuration and Reports have explicit expansion state; Reports contains an honest empty message rather than invented report types.
 
 `src/shared-sidebar.js` composes the existing `.nav-item`, `.collapse`, original SVG navigation assets and original sidebar design tokens. Each module supplies its own configuration and navigation state. The old sidebar DOM/handlers are unchanged. A module's `mount` returns its cached host; the global shell attaches that host and calls its `activate` hook on routing. Original and custom modules retain their own DOM, selection and scroll state.
 

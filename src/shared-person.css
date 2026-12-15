@@ -1,0 +1,21 @@
+/* One Person Cell appearance for Master Table, Record View, dialogs and module panels. */
+.person-cell{display:flex;align-items:center;gap:7px;max-width:100%}
+.person-cell{width:100%;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.person-avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;min-width:25px;flex:0 0 25px;border-radius:50%;overflow:hidden}
+.person-avatar .initials{display:flex;align-items:center;justify-content:center;width:25px;height:25px;min-width:25px;line-height:25px}
+.person-avatar .initials .ico{width:15px;height:15px}
+.person-avatar .person-avatar-photo{position:absolute;inset:0;width:25px;height:25px;object-fit:cover;border-radius:50%;background:#fff}
+.person-label{display:flex;align-items:center;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.person-code{flex:0 0 auto;min-width:0;max-width:100%;white-space:nowrap}
+.person-separator{flex:none;white-space:pre}
+.person-name{flex:1 1 auto;min-width:0;white-space:nowrap}
+.person-cell>.system-icon{flex:0 0 12px}
+.expanded-cell-content .person-cell{align-items:flex-start;flex-wrap:nowrap;overflow:visible;height:auto;max-height:none}
+.expanded-cell-content .person-avatar{flex:0 0 25px}
+.expanded-cell-content .person-label{display:block;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+.expanded-cell-content :is(.person-code,.person-name,.person-separator){display:inline;max-width:none;white-space:pre-wrap;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* Self-contained fallback surface where grid.css is not loaded. */
+.person-avatar .initials{border-radius:50%;background:#e6eeed;color:#07554b;text-align:center;font-size:10px;font-weight:500}
+.person-label .clip{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.person-avatar-photo[hidden]{display:none}
+.shared-person-host{display:flex;min-width:0;max-width:100%}

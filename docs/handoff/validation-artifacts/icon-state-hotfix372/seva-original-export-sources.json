@@ -1,0 +1,147 @@
+[
+  {
+    "name": "Layout/columns-01",
+    "solid": "28723:54501",
+    "url": "https://www.figma.com/api/mcp/asset/96096b73-1626-4bcb-8ace-81bc7b65e2ba/e31f220e17a35245.svg"
+  },
+  {
+    "name": "Layout/grid-01",
+    "solid": "28723:54531",
+    "url": "https://www.figma.com/api/mcp/asset/d40cd17a-80a8-40b1-a885-6b9c07ce13f9/0f488a83a9393a6f.svg"
+  },
+  {
+    "name": "Layout/layers-three-01",
+    "solid": "28723:54573",
+    "url": "https://www.figma.com/api/mcp/asset/57d491c9-734a-4b20-9f94-20962ec4b241/872aa391333e2f44.svg"
+  },
+  {
+    "name": "Layout/layout-grid-01",
+    "solid": "28723:54600",
+    "url": "https://www.figma.com/api/mcp/asset/46b5f955-334b-4152-81ef-9a595d29f587/53129a14460f7357.svg"
+  },
+  {
+    "name": "Layout/layout-left",
+    "solid": "28723:54606",
+    "url": "https://www.figma.com/api/mcp/asset/aba534c4-e45b-43ec-8be6-102abf639477/3e129b68487f996c.svg"
+  },
+  {
+    "name": "Layout/rows-01",
+    "solid": "28723:54630",
+    "url": "https://www.figma.com/api/mcp/asset/44b7a2dc-7536-4d1b-ba7b-5ab39b21ff91/a9ad4e39c7eb7cd6.svg"
+  },
+  {
+    "name": "Charts/bar-chart-01",
+    "solid": "28723:54654",
+    "url": "https://www.figma.com/api/mcp/asset/3ba9cd2d-725f-4572-beac-b97862dc1af8/c63716ecb0fa23b8.svg"
+  },
+  {
+    "name": "Development/package",
+    "solid": "14641:139763",
+    "url": "https://www.figma.com/api/mcp/asset/ce7ebe3c-2cef-4cb9-b5d9-16f180697aee/c63bf202766458c0.svg"
+  },
+  {
+    "name": "Arrows/corner-up-left",
+    "solid": "28723:55363",
+    "url": "https://www.figma.com/api/mcp/asset/ff6d49db-4694-489f-a265-c38c76b112b2/77c62025ed8200f4.svg"
+  },
+  {
+    "name": "Arrows/switch-horizontal-01",
+    "solid": "28723:55431",
+    "url": "https://www.figma.com/api/mcp/asset/fb42d18e-9143-4ba6-a268-a5c97f4afc80/7cf851a21d4c02d5.svg"
+  },
+  {
+    "name": "Arrows/switch-vertical-01",
+    "solid": "28723:55437",
+    "url": "https://www.figma.com/api/mcp/asset/1f14b4b2-c697-4dcb-9e6e-83dcc1e08b8b/2ede46540246d8b1.svg"
+  },
+  {
+    "name": "Finance & eCommerce/diamond-01",
+    "solid": "28723:55594",
+    "url": "https://www.figma.com/api/mcp/asset/7ac872c7-5ae9-4bd5-a879-9240517b2222/29f8dc3a3f769b25.svg"
+  },
+  {
+    "name": "Finance & eCommerce/scales-01",
+    "solid": "28723:55633",
+    "url": "https://www.figma.com/api/mcp/asset/11613d0e-d1f2-47d0-9dc8-4c8e7d67eb67/ed495f374c828b55.svg"
+  },
+  {
+    "name": "Finance & eCommerce/shopping-bag-01",
+    "solid": "28723:55639",
+    "url": "https://www.figma.com/api/mcp/asset/8cfefdf1-a049-4a7d-ac77-a5dd04c4ef73/c76e37a78f0b23d3.svg"
+  },
+  {
+    "name": "General/dots-horizontal",
+    "solid": "28723:55811",
+    "url": "https://www.figma.com/api/mcp/asset/7a80fb42-26f9-47a4-b25c-921a10c2b5e7/b59cddd7700c4405.svg"
+  },
+  {
+    "name": "General/pin-01",
+    "solid": "28723:56089",
+    "url": "https://www.figma.com/api/mcp/asset/c592b1c6-9991-4568-b6e9-af8149bdf997/a5c85efb2838e3e1.svg"
+  },
+  {
+    "name": "General/settings-01",
+    "solid": "28723:56128",
+    "url": "https://www.figma.com/api/mcp/asset/4b190ce4-aaa9-4c93-a3ce-4a9117f0ddc8/d7b6a7ac7c6eb8c3.svg"
+  },
+  {
+    "name": "General/eye",
+    "solid": "28723:56185",
+    "url": "https://www.figma.com/api/mcp/asset/cc3799a4-89da-4d28-b2c1-db0f9cea57ea/d6d640f18f3ae5b5.svg"
+  },
+  {
+    "name": "General/eye-off",
+    "solid": "28723:56188",
+    "url": "https://www.figma.com/api/mcp/asset/112345d2-46e1-4c5d-b0bc-45e3a4b09337/24d0e1e06e03a25e.svg"
+  },
+  {
+    "name": "General/filter-funnel-01",
+    "solid": "28723:56191",
+    "url": "https://www.figma.com/api/mcp/asset/44812c95-3529-4f04-ab86-6ac183ba0838/a5d4f80250f5be69.svg"
+  },
+  {
+    "name": "Media & devices/monitor-01",
+    "solid": "28723:56693",
+    "url": "https://www.figma.com/api/mcp/asset/39a50c91-098c-4ae9-8bc1-f583aff5f9a0/67c3d81e3689b881.svg"
+  },
+  {
+    "name": "Media & devices/sliders-01",
+    "solid": "28723:56807",
+    "url": "https://www.figma.com/api/mcp/asset/9e859caa-ca8c-49dc-8f1e-c1f2f815336b/6d7b30acee901432.svg"
+  },
+  {
+    "name": "Media & devices/sliders-02",
+    "solid": "28723:56810",
+    "url": "https://www.figma.com/api/mcp/asset/50133b97-ea78-4fa1-91b2-ec05b6237519/7cd6872b9d95303a.svg"
+  },
+  {
+    "name": "Maps & travel/map-01",
+    "solid": "28723:57833",
+    "url": "https://www.figma.com/api/mcp/asset/60c2e808-388b-433c-9100-afa51eb976d8/99ba97f6fbe9ab07.svg"
+  },
+  {
+    "name": "Education/ruler",
+    "solid": "28723:54987",
+    "url": "https://www.figma.com/api/mcp/asset/afae61a8-b45b-4ef4-bf24-0c91f11da265/dc832a5048b6173b.svg"
+  },
+  {
+    "name": "Communication/send-01",
+    "solid": "28723:57145",
+    "url": "https://www.figma.com/api/mcp/asset/aacedcda-6089-4ae3-abf0-eab3d0a88dcd/b98747f435bba435.svg"
+  },
+  {
+    "name": "Layout/minimize-01",
+    "solid": "28723:54624",
+    "url": "https://www.figma.com/api/mcp/asset/ee8f481a-744f-4977-aa1b-1e4da093abe2/a9b85a9c305a16e1.svg"
+  },
+  {
+    "name": "Arrows/expand-01",
+    "solid": "28723:55369",
+    "url": "https://www.figma.com/api/mcp/asset/d29b290c-9dcb-4e2d-9ee5-5cc7bc3c75bd/3572c018baccb399.svg"
+  },
+  {
+    "name": "Users/users-01",
+    "solid": "28723:56540",
+    "url": "https://www.figma.com/api/mcp/asset/d40d15cd-3fb4-4d66-a2f2-3096f03e8ece/202747c3d6d774df.svg"
+  }
+]

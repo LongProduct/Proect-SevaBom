@@ -1,0 +1,28 @@
+{
+  "file": "kVKzO1iNWcx05ilnUSRKJU",
+  "session": "9ef35e7d-d91e-4e84-b4c6-6962366e966f",
+  "header": {
+    "id": "3824:38080",
+    "width": 1440,
+    "height": 56,
+    "padding": [
+      8,
+      12,
+      8,
+      12
+    ]
+  },
+  "logo": {
+    "id": "I29278:18474;28214:1540",
+    "width": 32,
+    "height": 32
+  },
+  "original3DLogo": {
+    "id": "30419:31546",
+    "width": 60,
+    "height": 60,
+    "renderWidth": 84,
+    "renderHeight": 84
+  },
+  "userConfirmedSize": 32
+}

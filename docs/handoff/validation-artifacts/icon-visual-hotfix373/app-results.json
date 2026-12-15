@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T07:58:12.925Z",
+  "target": "http://127.0.0.1:6473",
+  "results": [
+    {
+      "name": "Five target icons:16px frames,32px controls, Neutral950 and100% default opacity",
+      "pass": true
+    },
+    {
+      "name": "Seva Line preserves original1.4 stroke at display size; filled Material path is not stroked",
+      "pass": true
+    },
+    {
+      "name": "Global shared defaults and specific semantic/currentColor/disabled overrides remain explicit",
+      "pass": true
+    },
+    {
+      "name": "Line/Solid, Primary active color, Cancel restore and App Launcher Solid are preserved",
+      "pass": true
+    },
+    {
+      "name": "Original weights survive16/20/24/32px without a shared stroke-width override",
+      "pass": true
+    },
+    {
+      "name": "Fresh before/after: target layout and vector footprint retained; stroke/color are corrected",
+      "pass": true
+    },
+    {
+      "name": "Responsive frames/control heights remain fixed; no uncaught errors or icon-network requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

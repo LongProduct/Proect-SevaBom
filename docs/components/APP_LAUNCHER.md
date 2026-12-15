@@ -55,3 +55,10 @@ asset load/geometry, icon parity across 26 mapped entries, cached Demo state,
 Manufacturing before/after fixtures, direct links/reload/history, 390px viewport
 and JavaScript errors. Historical legacy drawer tests use `?legacy=1`; this debug
 bootstrap remains separate from the Component Playground.
+
+## Global Header trigger — HOTFIX37.1
+
+The existing `#apps` button uses shared semantic icon `apps`: original Seva
+`Icon/General/dots-grid`, Style=Solid, node28723:55808,24 × 24px. Local SVG;
+currentColor, existing Button geometry and interactions unchanged. Application
+tile/module/company artwork is unaffected.

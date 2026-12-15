@@ -1,0 +1,16 @@
+[
+  {
+    "delivery": "local",
+    "outerUIAndAnchorsIdentical": true,
+    "onlyCatalogSectionChanged": "D-17",
+    "otherFeaturesAndMeasurementsIdentical": true,
+    "idsPreserved": 158
+  },
+  {
+    "delivery": "publish",
+    "outerUIAndAnchorsIdentical": true,
+    "onlyCatalogSectionChanged": "D-17",
+    "otherFeaturesAndMeasurementsIdentical": true,
+    "idsPreserved": 156
+  }
+]

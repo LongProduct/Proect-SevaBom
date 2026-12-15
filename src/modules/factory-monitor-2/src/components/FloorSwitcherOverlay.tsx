@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, Layers } from 'lucide-react';
+import { Building2, Layers } from '../shared-icons';
 import { BagTransferEvent, Building, Floor, PhysicalViewMode } from '../types/mes';
 
 interface FloorSwitcherOverlayProps {

@@ -1,5 +1,6 @@
 # Manufacturing Execution documentation
 
+- [Production Overview / Trang chủ](production-overview/PAGE_SPECIFICATION.md).
 - [Bag list field mapping](bag-list/BAG_FIELD_MAPPING.html), [Primary Action Update 20](bag-list/PRIMARY_ACTION.md).
 - [Bag weighing document index](bag-weighing/README.md).
 - [Print rejections page specification/report](print-rejections/PRINT_REJECTIONS_PAGE.md).

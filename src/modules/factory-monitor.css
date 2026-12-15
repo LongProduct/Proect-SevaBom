@@ -4,3 +4,4 @@
 .fm-page .fm-explorer{background:white;color:#303434}.fm-page .fm-panel-head{color:#303434}.fm-page .fm-resource .fm-panel-head>div{display:flex;gap:6px;min-width:0}.fm-page .fm-resource .fm-panel-head select{max-width:155px}
 .fm-page .fm-region-title{font-size:var(--fm-heading-size,15px)}.fm-page .fm-wc-title{font-size:var(--fm-wc-heading-size,13px)}
 .fm-page .fm-seat{align-items:stretch;gap:4px;line-height:14px}.fm-page .fm-seat-top,.fm-page .fm-seat-bottom{height:14px;line-height:14px;flex:none;min-width:0}.fm-page .fm-seat-name{height:16px;line-height:16px;flex:none;min-width:0}.fm-page .fm-seat-name span{line-height:16px}.fm-page .fm-seat-bottom{white-space:nowrap;overflow:hidden}
+.fm-page dd{min-width:0}.fm-cell{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}.fm-cell>.person-cell{flex:1 1 auto;min-width:0}

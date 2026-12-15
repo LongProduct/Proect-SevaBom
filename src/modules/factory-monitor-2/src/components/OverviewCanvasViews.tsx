@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Building2, Layers } from 'lucide-react';
+import { ArrowRight, Building2, Layers } from '../shared-icons';
 import {
   BagTransferEvent,
   Building,

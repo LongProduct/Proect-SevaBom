@@ -1,0 +1,228 @@
+{
+ "hash": "5c997124050d71c1ecab876f35d1d5b6ba7393616625b23943a039010096f415",
+ "at": "2026-12-14T08:30:46.778Z",
+ "viewport": "1440 × 900px",
+ "items": {
+  "C-03": {
+   "rows": [
+    {
+     "label": "Ô header",
+     "target": "t:th[data-key=c_number]",
+     "w": 110,
+     "h": 36,
+     "padding": "0px 9px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 18px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(235, 241, 255)",
+     "border": "R 1px rgb(229, 231, 235), B 1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Label",
+     "target": "t:th[data-key=c_number] .column-title",
+     "w": 87,
+     "h": 18,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 18px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Cụm icon khi hover",
+     "target": "t:th[data-key=c_number] .column-header-icons:hover",
+     "w": 20,
+     "h": 24,
+     "padding": "0px",
+     "gap": "4px",
+     "radius": "0px",
+     "font": "13px / 18px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Dropdown khi hover",
+     "target": "t:th[data-key=c_number] .column-action:hover",
+     "w": 20,
+     "h": 24,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "3px",
+     "font": "13px / 18px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Mép kéo",
+     "target": "t:th[data-key=c_number] .resize-handle",
+     "w": 7,
+     "h": 36,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 18px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Default",
+     "target": "t:th[data-key=c_number]",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(235, 241, 255)",
+     "border": "R 1px rgb(229, 231, 235), B 1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    },
+    {
+     "label": "Selected",
+     "target": "t:th.column-selected",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(235, 241, 255)",
+     "border": "R 1px rgb(229, 231, 235), B 1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    },
+    {
+     "label": "Hover Resize Line",
+     "target": "t:th[data-key=c_number] .resize-handle:hover",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(7, 85, 75, 0.04)",
+     "border": "R 2px rgb(7, 85, 75)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    }
+   ]
+  },
+  "C-04": {
+   "rows": [
+    {
+     "label": "Cả header",
+     "target": "t:#data-table thead",
+     "w": 8472,
+     "h": 59,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Group Header",
+     "target": "t:th.column-group-header",
+     "w": 390,
+     "h": 23,
+     "padding": "0px 8px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "12px / 22px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(243, 243, 246)",
+     "border": "R 1px rgb(229, 231, 235), B 1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Cột con",
+     "target": "t:#head-row th[data-key]",
+     "w": 170,
+     "h": 36,
+     "padding": "0px 9px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 18px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(243, 243, 246)",
+     "border": "R 1px rgb(229, 231, 235), B 1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Cột đơn rowspan2",
+     "target": "t:th[data-key=demoCode]",
+     "w": 150,
+     "h": 59,
+     "padding": "0px 9px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 18px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(243, 243, 246)",
+     "border": "R 1px rgb(229, 231, 235), B 1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Resize cột đơn",
+     "target": "t:th[data-key=demoCode] .resize-handle",
+     "w": 7,
+     "h": 59,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 18px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Resize cột con",
+     "target": "t:th[data-key=c_number] .resize-handle",
+     "w": 7,
+     "h": 36,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "13px / 18px / 500",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Hover Resize Line",
+     "target": "t:th[data-key=demoCode] .resize-handle:hover",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(7, 85, 75, 0.04)",
+     "border": "R 2px rgb(7, 85, 75)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "500",
+     "opacity": "1"
+    }
+   ]
+  }
+ }
+}

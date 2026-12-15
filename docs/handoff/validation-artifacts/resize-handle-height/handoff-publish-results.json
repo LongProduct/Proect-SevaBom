@@ -1,0 +1,393 @@
+{
+  "at": "2026-12-14T08:31:38.150Z",
+  "target": "/tmp/sevago-component-handoff-sync-20261214/index.html",
+  "results": [
+    {
+      "name": "Existing Handoff C-03/C-04 interactive demos: single/rowspan/child handles and hover",
+      "status": "PASS"
+    },
+    {
+      "name": "Single-level: full-cell 7px handle; unchanged hover line and row/header heights",
+      "status": "PASS"
+    },
+    {
+      "name": "Multi-level: full-cell 7px handle; unchanged hover line and row/header heights",
+      "status": "PASS"
+    },
+    {
+      "name": "Virtual 56 columns: full-cell 7px handle; unchanged hover line and row/header heights",
+      "status": "PASS"
+    },
+    {
+      "name": "Dragging bottom of 59px rowspan header changes only its column; double-click Auto Fit still works",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "measurements": [
+    {
+      "scenario": "Handoff C-03",
+      "key": "c_number",
+      "rowspan": 1,
+      "th": {
+        "x": 424,
+        "y": 48,
+        "w": 110,
+        "h": 36,
+        "bottom": 84,
+        "right": 534
+      },
+      "handle": {
+        "x": 526,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 533
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "2px",
+        "color": "rgb(7, 85, 75)",
+        "background": "rgba(7, 85, 75, 0.04)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Handoff C-04",
+      "key": "demoCode",
+      "rowspan": 2,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 150,
+        "h": 59,
+        "bottom": 107,
+        "right": 204
+      },
+      "handle": {
+        "x": 196,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 203
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "2px",
+        "color": "rgb(7, 85, 75)",
+        "background": "rgba(7, 85, 75, 0.04)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Handoff C-04",
+      "key": "c_number",
+      "rowspan": 1,
+      "th": {
+        "x": 594,
+        "y": 71,
+        "w": 110,
+        "h": 36,
+        "bottom": 107,
+        "right": 704
+      },
+      "handle": {
+        "x": 696,
+        "y": 71,
+        "w": 7,
+        "h": 36,
+        "bottom": 107,
+        "right": 703
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "2px",
+        "color": "rgb(7, 85, 75)",
+        "background": "rgba(7, 85, 75, 0.04)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Single-level",
+      "key": "f0",
+      "rowspan": 1,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 200,
+        "h": 36,
+        "bottom": 84,
+        "right": 254
+      },
+      "handle": {
+        "x": 246,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 253
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": true
+    },
+    {
+      "scenario": "Single-level",
+      "key": "f1",
+      "rowspan": 1,
+      "th": {
+        "x": 254,
+        "y": 48,
+        "w": 200,
+        "h": 36,
+        "bottom": 84,
+        "right": 454
+      },
+      "handle": {
+        "x": 446,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 453
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Single-level",
+      "key": "f3",
+      "rowspan": 1,
+      "th": {
+        "x": 654,
+        "y": 48,
+        "w": 200,
+        "h": 36,
+        "bottom": 84,
+        "right": 854
+      },
+      "handle": {
+        "x": 846,
+        "y": 48,
+        "w": 7,
+        "h": 36,
+        "bottom": 84,
+        "right": 853
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Multi-level",
+      "key": "f0",
+      "rowspan": 2,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 200,
+        "h": 59,
+        "bottom": 107,
+        "right": 254
+      },
+      "handle": {
+        "x": 246,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 253
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": true
+    },
+    {
+      "scenario": "Multi-level",
+      "key": "f1",
+      "rowspan": 2,
+      "th": {
+        "x": 254,
+        "y": 48,
+        "w": 200,
+        "h": 59,
+        "bottom": 107,
+        "right": 454
+      },
+      "handle": {
+        "x": 446,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 453
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Multi-level",
+      "key": "f3",
+      "rowspan": 1,
+      "th": {
+        "x": 654,
+        "y": 71,
+        "w": 200,
+        "h": 36,
+        "bottom": 107,
+        "right": 854
+      },
+      "handle": {
+        "x": 846,
+        "y": 71,
+        "w": 7,
+        "h": 36,
+        "bottom": 107,
+        "right": 853
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Virtual 56 columns",
+      "key": "f0",
+      "rowspan": 2,
+      "th": {
+        "x": 54,
+        "y": 48,
+        "w": 200,
+        "h": 59,
+        "bottom": 107,
+        "right": 254
+      },
+      "handle": {
+        "x": 246,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 253
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": true
+    },
+    {
+      "scenario": "Virtual 56 columns",
+      "key": "f1",
+      "rowspan": 2,
+      "th": {
+        "x": 254,
+        "y": 48,
+        "w": 200,
+        "h": 59,
+        "bottom": 107,
+        "right": 454
+      },
+      "handle": {
+        "x": 446,
+        "y": 48,
+        "w": 7,
+        "h": 59,
+        "bottom": 107,
+        "right": 453
+      },
+      "css": {
+        "height": "59px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    },
+    {
+      "scenario": "Virtual 56 columns",
+      "key": "f3",
+      "rowspan": 1,
+      "th": {
+        "x": 654,
+        "y": 71,
+        "w": 200,
+        "h": 36,
+        "bottom": 107,
+        "right": 854
+      },
+      "handle": {
+        "x": 846,
+        "y": 71,
+        "w": 7,
+        "h": 36,
+        "bottom": 107,
+        "right": 853
+      },
+      "css": {
+        "height": "36px",
+        "width": "7px",
+        "cursor": "col-resize",
+        "border": "0px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "pinned": false
+    }
+  ],
+  "errors": []
+}

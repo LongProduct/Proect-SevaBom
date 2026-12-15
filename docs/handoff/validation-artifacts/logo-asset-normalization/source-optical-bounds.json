@@ -1,0 +1,218 @@
+[
+  {
+    "id": "recruitment",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "people",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "attendance",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "payroll",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "project",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "request",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "workflow",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "process",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "message",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "training",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "form",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "inside",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "booking",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "manufacturing",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "planning",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "quality",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "bom",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "purchase",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "warehouse",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "sales",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "logistics",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "finance",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "accounting",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "data",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "system",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "manufacturing-execution",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  },
+  {
+    "id": "component",
+    "w": 32,
+    "h": 32,
+    "left": 0,
+    "top": 0,
+    "src": "data:image/svg+xml;base64"
+  }
+]

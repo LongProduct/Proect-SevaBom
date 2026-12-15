@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T04:55:33.947Z",
+  "target": "http://127.0.0.1:6471",
+  "results": [
+    {
+      "name": "Original Seva dots-grid Solid24px asset is rendered through the existing apps API",
+      "pass": true
+    },
+    {
+      "name": "Only the apps mapping changes; all other semantic records and aliases are identical",
+      "pass": true
+    },
+    {
+      "name": "Button/icon geometry, padding, gap, color and interaction states match the captured baseline",
+      "pass": true
+    },
+    {
+      "name": "All27 module Headers keep the same Solid24px trigger and launcher interactions",
+      "pass": true
+    },
+    {
+      "name": "Launcher opens from the trigger, searches and closes with Escape/outside click",
+      "pass": true
+    },
+    {
+      "name": "Solid follows inherited color without resizing; responsive Header remains unchanged",
+      "pass": true
+    },
+    {
+      "name": "No runtime icon network dependency or uncaught JavaScript error",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

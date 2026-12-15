@@ -1,0 +1,117 @@
+{
+ "hash": "b60fca6681d0f5ee1af28c8497cb2a0a529ac34380e281612d0d31d54107b475",
+ "at": "2026-12-15T08:43:46.597Z",
+ "viewport": "1440 × 900px",
+ "items": {
+  "D-14": {
+   "rows": [
+    {
+     "label": "Stack",
+     "target": "a:#toast",
+     "w": 342.4,
+     "h": 216,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Toast",
+     "target": "a:.sevago-toast",
+     "w": 289,
+     "h": 48,
+     "padding": "12px",
+     "gap": "8px",
+     "radius": "8px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(232, 245, 236)",
+     "border": "1px rgb(183, 223, 196)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Icon",
+     "target": "a:.sevago-toast-icon",
+     "w": 16,
+     "h": 16,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 14px / 400",
+     "color": "rgb(22, 121, 74)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Nút đóng",
+     "target": "a:.sevago-toast-close",
+     "w": 20,
+     "h": 20,
+     "padding": "2px",
+     "gap": "8px",
+     "radius": "4px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(22, 121, 74)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Success",
+     "target": "a:.sevago-toast[data-toast-type=success]",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(232, 245, 236)",
+     "border": "1px rgb(183, 223, 196)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "Error",
+     "target": "a:.sevago-toast[data-toast-type=error]",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(254, 236, 236)",
+     "border": "1px rgb(254, 202, 202)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "Warning",
+     "target": "a:.sevago-toast[data-toast-type=warning]",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(255, 247, 224)",
+     "border": "1px rgb(247, 217, 139)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    },
+    {
+     "label": "Information",
+     "target": "a:.sevago-toast[data-toast-type=info]",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(231, 240, 255)",
+     "border": "1px rgb(178, 204, 255)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    }
+   ]
+  }
+ }
+}

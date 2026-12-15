@@ -15,7 +15,7 @@ import {
   RefreshCw,
   RotateCcw,
   X,
-} from 'lucide-react';
+} from '../shared-icons';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   BagTransferEvent,

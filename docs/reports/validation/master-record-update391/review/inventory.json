@@ -1,0 +1,299 @@
+{
+  "engine": "2.0",
+  "supported": [
+    "text",
+    "longtext",
+    "textarea",
+    "email",
+    "integer",
+    "decimal",
+    "weight",
+    "currency",
+    "percentage",
+    "select",
+    "multiselect",
+    "radio",
+    "checkbox",
+    "switch",
+    "date",
+    "datetime",
+    "daterange",
+    "person",
+    "persons",
+    "organization",
+    "reference",
+    "record-selector",
+    "image",
+    "attachment",
+    "upload",
+    "readonly",
+    "calculated",
+    "auto-id"
+  ],
+  "used": [
+    "auto-id",
+    "text",
+    "select",
+    "textarea",
+    "person",
+    "organization",
+    "persons",
+    "radio",
+    "integer",
+    "multiselect",
+    "switch",
+    "checkbox",
+    "daterange",
+    "longtext",
+    "reference",
+    "weight",
+    "date",
+    "datetime",
+    "calculated",
+    "attachment",
+    "decimal",
+    "currency",
+    "percentage",
+    "image",
+    "email",
+    "readonly",
+    "record-selector",
+    "upload"
+  ],
+  "types": [
+    {
+      "id": "worker-team",
+      "label": "Worker Team",
+      "layout": "standard",
+      "fields": 15,
+      "sections": 2,
+      "storage": "sevago-component-master-record-worker-team-v2",
+      "list": [
+        {
+          "key": "code",
+          "type": "text"
+        },
+        {
+          "key": "name",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "type": "select"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "id": "bag",
+      "label": "Bag",
+      "layout": "complex",
+      "fields": 16,
+      "sections": 5,
+      "storage": "sevago-component-master-record-bag-v2",
+      "list": [
+        {
+          "key": "code",
+          "type": "text"
+        },
+        {
+          "key": "name",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "type": "select"
+        },
+        {
+          "key": "quantity",
+          "type": "number"
+        },
+        {
+          "key": "progress",
+          "type": "number"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "id": "product",
+      "label": "Sản phẩm",
+      "layout": "complex",
+      "fields": 15,
+      "sections": 3,
+      "storage": "sevago-component-master-record-product-v2",
+      "list": [
+        {
+          "key": "code",
+          "type": "text"
+        },
+        {
+          "key": "name",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "type": "select"
+        },
+        {
+          "key": "weight",
+          "type": "number"
+        },
+        {
+          "key": "netPrice",
+          "type": "currency"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "id": "employee",
+      "label": "Nhân viên",
+      "layout": "standard",
+      "fields": 14,
+      "sections": 2,
+      "storage": "sevago-component-master-record-employee-v2",
+      "list": [
+        {
+          "key": "code",
+          "type": "text"
+        },
+        {
+          "key": "name",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "type": "select"
+        },
+        {
+          "key": "email",
+          "type": "text"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "id": "receipt",
+      "label": "Phiếu nhập",
+      "layout": "transaction",
+      "fields": 11,
+      "sections": 2,
+      "storage": "sevago-component-master-record-receipt-v2",
+      "list": [
+        {
+          "key": "code",
+          "type": "text"
+        },
+        {
+          "key": "name",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "type": "select"
+        },
+        {
+          "key": "date",
+          "type": "date"
+        },
+        {
+          "key": "total",
+          "type": "currency"
+        }
+      ],
+      "lines": [
+        {
+          "key": "code",
+          "type": "text",
+          "computed": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "computed": false
+        },
+        {
+          "key": "unit",
+          "type": "text",
+          "computed": false
+        },
+        {
+          "key": "quantity",
+          "type": "integer",
+          "computed": false
+        },
+        {
+          "key": "unitPrice",
+          "type": "currency",
+          "computed": false
+        },
+        {
+          "key": "amount",
+          "type": "currency",
+          "computed": true
+        }
+      ]
+    },
+    {
+      "id": "bom",
+      "label": "BOM",
+      "layout": "transaction",
+      "fields": 10,
+      "sections": 4,
+      "storage": "sevago-component-master-record-bom-v2",
+      "list": [
+        {
+          "key": "code",
+          "type": "text"
+        },
+        {
+          "key": "name",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "type": "select"
+        },
+        {
+          "key": "versionLabel",
+          "type": "text"
+        },
+        {
+          "key": "totalWeight",
+          "type": "number"
+        }
+      ],
+      "lines": [
+        {
+          "key": "code",
+          "type": "text",
+          "computed": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "computed": false
+        },
+        {
+          "key": "quantity",
+          "type": "weight",
+          "computed": false
+        },
+        {
+          "key": "scrap",
+          "type": "percentage",
+          "computed": false
+        },
+        {
+          "key": "requiredQuantity",
+          "type": "weight",
+          "computed": true
+        }
+      ]
+    }
+  ],
+  "initial": [
+    "worker-team"
+  ]
+}

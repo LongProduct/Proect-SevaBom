@@ -1,0 +1,11 @@
+{
+  "checked": 412,
+  "changed": [
+    "src/modules/production-overview-page.js",
+    "src/shared-dashboard.css",
+    "src/shared-dashboard.js"
+  ],
+  "assetsUnchanged": true,
+  "readModelAndBagDataUnchanged": true,
+  "tableShellOtherModulesUnchanged": true
+}

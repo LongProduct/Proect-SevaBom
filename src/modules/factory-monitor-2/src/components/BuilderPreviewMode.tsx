@@ -10,7 +10,7 @@ import {
   MapPin,
   Monitor,
   Plus,
-} from 'lucide-react';
+} from '../shared-icons';
 import {
   Building,
   Floor,

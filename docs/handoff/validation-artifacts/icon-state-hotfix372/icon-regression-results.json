@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-14T06:42:31.962Z",
+  "results": [
+    {
+      "name": "Registry records have traceable sources, exact file hashes and no duplicate SVG files",
+      "pass": true
+    },
+    {
+      "name": "Every registered icon and alias resolves, paints nonzero geometry and carries no glyph text",
+      "pass": true
+    },
+    {
+      "name": "Existing create/resolve/ready API, unknown-name validation, size and ownerDocument work",
+      "pass": true
+    },
+    {
+      "name": "currentColor inherits hover/selected/disabled colors without changing geometry",
+      "pass": true
+    },
+    {
+      "name": "Toolbar16px, Sidebar20px, Row36px, Tabs44px and Sidebar220px retained",
+      "pass": true
+    },
+    {
+      "name": "Search, Column Manager, Advanced Filter, Row Action and Pagination use shared SVGs",
+      "pass": true
+    },
+    {
+      "name": "Module switching, business scopes and old monitor controls have no missing generic icons",
+      "pass": true
+    },
+    {
+      "name": "React Factory Monitor2 generic icons use same renderer and preserve CSS sizes",
+      "pass": true
+    },
+    {
+      "name": "Responsive navigation and table icon alignment at768/390px",
+      "pass": true
+    },
+    {
+      "name": "No runtime Figma/Google requests, missing icons or uncaught JavaScript errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": []
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "source": "src/shared-data-page.js",
+    "old": "  const toolbarIcon=name=>SEVAGO_ICON.create({name:'toolbar'+name[0].toUpperCase()+name.slice(1),size:16,fill:0,weight:400,grade:0,opticalSize:20,color:'currentColor'},{document:doc});\n",
+    "new": "  const toolbarIcon=name=>SEVAGO_ICON.create({name:'toolbar'+name[0].toUpperCase()+name.slice(1),size:16,fill:0,weight:400,grade:0,opticalSize:20,...(name==='dropdown'?{color:'currentColor'}:{})},{document:doc});\n"
+  },
+  {
+    "source": "src/grid.js",
+    "old": " el.columnManager=globalThis.SEVAGO_COLUMN_MANAGEMENT.mount({element:el,anchor,engine,close:closePopup,createIcon:(name,options={})=>globalThis.SEVAGO_ICON.create({name:name==='tag'?'tagLabel':name,size:16,fill:0,weight:400,grade:0,opticalSize:20,color:'currentColor',...options},{document})});\n",
+    "new": " el.columnManager=globalThis.SEVAGO_COLUMN_MANAGEMENT.mount({element:el,anchor,engine,close:closePopup,createIcon:(name,options={})=>globalThis.SEVAGO_ICON.create({name:name==='tag'?'tagLabel':name,size:16,fill:0,weight:400,grade:0,opticalSize:20,...options},{document})});\n"
+  }
+]

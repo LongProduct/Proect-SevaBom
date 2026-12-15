@@ -1,0 +1,31 @@
+{
+  "file": "/Users/longho04157/Documents/Project SEVA BOM/docs/handoff/SEVAGO_COMPONENT_HANDOFF.html",
+  "results": [
+    {
+      "name": "D-17 keeps its anchor; unique component/feature IDs and updated icon source contract",
+      "pass": true
+    },
+    {
+      "name": "Toolbar and Sidebar use local SVGs at16/20px; no icon font is required",
+      "pass": true
+    },
+    {
+      "name": "All123 icon records instantiate valid SVG shapes in the embedded app",
+      "pass": true
+    },
+    {
+      "name": "Existing Column Manager/Filter interactions remain available with shared icons",
+      "pass": true
+    },
+    {
+      "name": "Sidebar tooltip/collapse/flyout demos retain the current220/56px geometry",
+      "pass": true
+    },
+    {
+      "name": "Offline delivery makes no network requests and has no uncaught errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

@@ -14,7 +14,7 @@ import {
   Send,
   Sparkles,
   Shapes,
-} from 'lucide-react';
+} from '../shared-icons';
 import {
   Building,
   DemoScenario,
@@ -390,6 +390,7 @@ export const FactoryHeader: React.FC<FactoryHeaderProps> = ({
         <button
           type="button"
           onClick={onToggleResourcePanel}
+          aria-pressed={resourcePanelOpen}
           className={`flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
             resourcePanelOpen
               ? 'bg-blue-50 border-blue-200 text-blue-700'
@@ -405,6 +406,7 @@ export const FactoryHeader: React.FC<FactoryHeaderProps> = ({
           <button
             type="button"
             onClick={onToggleObjectLibrary}
+            aria-pressed={isObjectLibraryOpen}
             className={`flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
               isObjectLibraryOpen
                 ? 'bg-slate-900 border-slate-900 text-white'
@@ -420,6 +422,7 @@ export const FactoryHeader: React.FC<FactoryHeaderProps> = ({
         <button
           type="button"
           onClick={onToggleFullscreen}
+          aria-pressed={isFullscreen}
           className="flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
         >
           {isFullscreen ? (

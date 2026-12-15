@@ -1,0 +1,17 @@
+{
+  "changedExisting": [
+    "CHANGELOG.md",
+    "SEVAGO_Advanced_Data_Table.html",
+    "build.py",
+    "docs/README.md",
+    "docs/components/SHARED_COMPONENTS.md",
+    "docs/modules/component/README.md",
+    "docs/standards/UI_SPECIFICATIONS.md",
+    "index.html",
+    "src/modules/playground-page.js",
+    "src/shared-icon-registry.json"
+  ],
+  "protectedChanges": [],
+  "handoffUnchanged": true,
+  "syntax": "7/7"
+}

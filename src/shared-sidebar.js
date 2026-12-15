@@ -10,7 +10,7 @@
   const style=document.createElement('style');style.id=styleId;
   // Component-local styles: do not edit shell/global tokens or page CSS.
   style.textContent=`
-.sevago-shared-sidebar[data-sidebar-version="3.1"]{box-sizing:border-box;width:214px;height:100%;min-height:0;flex:none;display:flex;flex-direction:column;overflow:hidden;background:var(--brand,#07554b);color:#fff;transition:width 200ms cubic-bezier(.2,.7,.2,1)}
+.sevago-shared-sidebar[data-sidebar-version="3.1"]{box-sizing:border-box;width:220px;max-width:220px;min-width:0;height:100%;min-height:0;flex:none;display:flex;flex-direction:column;overflow:hidden;background:var(--brand,#07554b);color:#fff;transition:width 200ms cubic-bezier(.2,.7,.2,1)}
 .sevago-shared-sidebar[data-sidebar-version="3.1"].ss-collapsed{width:56px}
 .sevago-shared-sidebar[data-sidebar-version="3.1"] .ss-list{box-sizing:border-box;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:10px 6px;scrollbar-width:thin;scrollbar-color:transparent transparent}
 .sevago-shared-sidebar[data-sidebar-version="3.1"] .ss-list:hover,.sevago-shared-sidebar[data-sidebar-version="3.1"] .ss-list:focus-within{scrollbar-color:#ffffff38 transparent}
@@ -54,7 +54,7 @@
 `;
   document.head.append(style);
  }
- function icon(key,chevron=false){return SEVAGO_ICON.create({name:chevron?'chevron':key,size:20,className:'ss-icon'+(chevron?' nav-chevron':'')});}
+ function icon(key,chevron=false,active=false){return SEVAGO_ICON.create({name:chevron?'chevron':key,size:20,className:'ss-icon'+(chevron?' nav-chevron':''),state:active?'selected':'default'});}
  let instanceId=0;
  window.SEVAGO_SHARED_SIDEBAR=Object.freeze({create({moduleId,label,items,state,onNavigate,access}){
   installStyles();const uid=`ss-${++instanceId}`;
@@ -67,7 +67,8 @@
   function allowed(item){if(access===undefined)return true;if(access?.status!=='ready'||typeof access.canAccess!=='function')return false;try{return access.canAccess(item)===true;}catch{return false;}}
   function filteredItems(){return items.flatMap(item=>{if(!allowed(item))return [];if(!group(item))return [item];const children=(item.children||[]).filter(child=>!group(child)&&allowed(child));return children.length?[{...item,children}]:[];});}
   function closeTip(){if(tipOwner)tipOwner.removeAttribute('aria-describedby');tip?.remove();tip=null;tipOwner=null;}
-  function closeFlyout(restoreFocus=false){const owner=flyoutOwner;owner?.setAttribute('aria-expanded','false');if(owner)owner.setAttribute('aria-controls',panels.get(owner.dataset.sidebarGroup).id);flyout?.remove();flyout=null;flyoutOwner=null;if(restoreFocus&&owner?.isConnected)owner.focus({preventScroll:true});}
+  function syncIcon(b){const glyph=b?.querySelector('.ss-icon:not(.nav-chevron)');if(glyph)SEVAGO_ICON.setState(glyph,{state:b.matches('.selected,.ss-parent-active,[aria-expanded="true"]')?'active':'default'});}
+  function closeFlyout(restoreFocus=false){const owner=flyoutOwner;owner?.setAttribute('aria-expanded','false');syncIcon(owner);if(owner)owner.setAttribute('aria-controls',panels.get(owner.dataset.sidebarGroup).id);flyout?.remove();flyout=null;flyoutOwner=null;if(restoreFocus&&owner?.isConnected)owner.focus({preventScroll:true});}
   function dismiss(){closeTip();closeFlyout();}
   function position(node,owner){const rect=owner.getBoundingClientRect(),view=window.visualViewport;const left=view?.offsetLeft||0,top=view?.offsetTop||0,width=view?.width||innerWidth,height=view?.height||innerHeight;node.style.maxWidth=`${Math.max(0,width-16)}px`;node.style.maxHeight=`${Math.max(0,height-16)}px`;node.style.left=`${left+8}px`;node.style.top=`${top+8}px`;const r=node.getBoundingClientRect();node.style.left=`${Math.max(left+8,Math.min(rect.right+8,left+width-r.width-8))}px`;node.style.top=`${Math.max(top+8,Math.min(rect.top,top+height-r.height-8))}px`;}
   function showTip(b,fullLabel,force=false){closeTip();const text=b.querySelector('.ss-label');if(!force&&(!text||text.scrollWidth<=text.clientWidth))return;tip=document.createElement('div');tip.className='ss-sidebar-portal ss-tooltip';tip.id=uid+'-tooltip';tip.setAttribute('role','tooltip');tip.textContent=fullLabel;document.body.append(tip);tipOwner=b;b.setAttribute('aria-describedby',tip.id);position(tip,b);}
@@ -75,10 +76,10 @@
   function activate(item){dismiss();onNavigate(item.id);}
   function openFlyout(item,owner){if(flyoutOwner===owner){closeFlyout();return;}dismiss();flyout=document.createElement('div');flyout.className='ss-sidebar-portal ss-flyout';flyout.id=uid+'-flyout';flyout.setAttribute('role','region');flyout.setAttribute('aria-label',item.label);const heading=document.createElement('strong');heading.textContent=item.label;flyout.append(heading);
    for(const child of item.children){const b=document.createElement('button');b.type='button';b.dataset.sidebarPage=child.id;b.setAttribute('aria-label',child.label);const text=document.createElement('span');text.className='ss-label';text.textContent=child.label;b.append(text);if(child.id===state.active)b.setAttribute('aria-current','page');tooltip(b,child.label);b.onclick=()=>activate(child);flyout.append(b);}
-   flyout.addEventListener('scroll',closeTip);document.body.append(flyout);flyoutOwner=owner;owner.setAttribute('aria-controls',flyout.id);owner.setAttribute('aria-expanded','true');position(flyout,owner);
+   flyout.addEventListener('scroll',closeTip);document.body.append(flyout);flyoutOwner=owner;owner.setAttribute('aria-controls',flyout.id);owner.setAttribute('aria-expanded','true');syncIcon(owner);position(flyout,owner);
   }
-  function updateGroup(b,panel,item){const open=Boolean(state.expanded[item.id])&&!state.collapsed;b.setAttribute('aria-expanded',String(open));panel.classList.toggle('ss-open',open);panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));}
-  function button(item,depth=0){const b=document.createElement('button');b.type='button';b.className='nav-item'+(depth?' ss-child':'');b.dataset.sidebarPage=item.id;b.setAttribute('aria-label',item.label);if(!depth)b.append(icon(SEVAGO_ICON.registry.sidebar[item.id]||(group(item)?'settings':'layout')));const text=document.createElement('span');text.className='ss-label';text.textContent=item.label;b.append(text);
+  function updateGroup(b,panel,item){const open=Boolean(state.expanded[item.id])&&!state.collapsed;b.setAttribute('aria-expanded',String(open));syncIcon(b);panel.classList.toggle('ss-open',open);panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));}
+  function button(item,depth=0){const b=document.createElement('button');b.type='button';b.className='nav-item'+(depth?' ss-child':'');b.dataset.sidebarPage=item.id;b.setAttribute('aria-label',item.label);if(!depth)b.append(icon(SEVAGO_ICON.registry.sidebar[item.id]||(group(item)?'settings':'layout'),false,item.id===state.active||item.children?.some(c=>c.id===state.active)));const text=document.createElement('span');text.className='ss-label';text.textContent=item.label;b.append(text);
    if(item.id===state.active){b.classList.add('selected');b.setAttribute('aria-current','page');}else if(item.children?.some(c=>c.id===state.active))b.classList.add('ss-parent-active');
    if(!depth&&group(item)){b.dataset.sidebarGroup=item.id;b.setAttribute('aria-controls',uid+'-'+item.id+'-children');b.setAttribute('aria-expanded','false');b.append(icon(null,true));b.onclick=()=>{closeTip();if(state.collapsed)openFlyout(item,b);else{state.expanded[item.id]=!state.expanded[item.id];updateGroup(b,panels.get(item.id),item);}};}else b.onclick=()=>activate(item);
    tooltip(b,item.label,!depth);return b;

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "url": "https://longproduct.github.io/sevago-component-handoff/",
+  "commit": "0e09bada40bcf9bb2d539c6caf2d7ce5a2aca1b1",
+  "http": 200,
+  "pagesBuild": "built",
+  "servedMetadataMatchesTestedArtifact": true,
+  "servedPrefixBytesMatched": 797687,
+  "tabs": {
+    "height": 44,
+    "padding": "0px 12px"
+  },
+  "sidebarWidth": 220,
+  "embeddedAppHash": "c0be40e58a17d1d0eac3e0758687e4718e02e78388c24fdc16e07b9ec7ea41ac",
+  "limitation": "Direct online Chrome navigation timed out at30s; full HTTPS download also timed out after30s (797687 of5357036 bytes). Received prefix, complete served metadata and expected embedded-app hash match the tested release; full live-file byte equality and direct online browser interactions were not verified."
+}

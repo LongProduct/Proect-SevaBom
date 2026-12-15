@@ -99,7 +99,8 @@ show a bulk bar. Reposition on actual geometry/scroll changes. Close when the so
 is hidden/removed/occluded or selection moves away; range/column drag, outside click
 and Escape dismiss. Short fitting values never expand. One preview only. Preserve
 full-value selection copy and read-only behavior. Custom renderers may supply
-`renderExpandedCell` or use the existing `renderCell` expanded context.
+`renderExpandedCell` or use the existing `renderCell` expanded context; project pages use
+the [Cell Renderer Registry](../components/SHARED_COMPONENTS.md#shared-cell-renderer-registry--hotfix-2026-12-15) instead.
 
 Acceptance: 11 browser scenarios in `tests/smart-cell-preview-results.json`, plus shared
 P0/interaction/density/module regressions; see `../reports/SMART_CELL_PREVIEW_REPORT.md`.
@@ -352,7 +353,8 @@ Specialized Factory canvases do not consume the shared table content rule.
 
 ## Shared Primary Tabs — Update 04, 2026-12-07
 
-Primary container `nav.tabs.sevago-primary-tabs`: 44px height/min-height/flex-basis.
+Primary container `nav.tabs.sevago-primary-tabs`: 44px height/min-height/flex-basis,
+border-box padding `0 12px` (HOTFIX 2026-12-14).
 Direct tab buttons: 44px height/min-height, `10px 16px` padding, unchanged 14px/20px
 text, font weight/family/colors and horizontal widths. Label center and active /
 inactive / hover / selected / keyboard behavior remain unchanged.
@@ -364,6 +366,14 @@ Primary→visible Secondary/Table have no added gap. Visible Primary Tabs releas
 
 [Owning spec](MASTER_LAYOUT.md#primary-tabs-height--global_shared-update-04-2026-12-07),
 [fresh evidence](../reports/PRIMARY_TABS_UPDATE_04_20261207.md).
+
+### Shared Sidebar width — HOTFIX 2026-12-14
+
+Shared Sidebar V3.1 expanded width and max-width are `220px`, with `min-width:0`
+and `flex:none` so menu labels cannot widen it. Collapsed width remains `56px`.
+Labels retain single-line ellipsis and full-label portaled tooltips; menu padding,
+gap,20px icons, typography,40px item height and interaction states are unchanged.
+Main Content fills the remaining width through the existing flex layout.
 
 
 ## Shared Secondary Tabs — Update 05, 2026-12-07
@@ -452,7 +462,7 @@ table engine are unchanged. [Fresh verification](../reports/PAGE_HEADER_TOOLBAR_
 | Actions of the record | Display |
 | --- | --- |
 | 0 | Empty cell |
-| 1 / 2 | 1 / 2 icons |
+| 1 / 2 | 1 / 2 icons; with a destructive action: 1 icon + More |
 | 3 or more | 1 Primary Action + More; 2 Primary Actions + More with `maxPrimary: 2` |
 
 | Surface | Value |
@@ -464,8 +474,10 @@ table engine are unchanged. [Fresh verification](../reports/PAGE_HEADER_TOOLBAR_
 | Button | Always visible, native tooltip; hover #E6EEED; disabled 45% opacity with the reason in the tooltip; destructive #B42318 |
 | More Menu | Shared Dropdown Menu 260px, rows 32px, icon + label; destructive actions last after a divider; opens down or up inside the viewport; closes on Escape, outside click and table scroll |
 
-More appears only with overflow actions. A destructive action never takes a Primary slot
-when More is shown. Action buttons do not change cell, range, column or row selection.
+More appears only with overflow actions. Buttons align right. On a page with several actions a
+destructive action is always in More. Actions an ended status can never run again are hidden;
+temporarily blocked ones stay disabled with a reason
+([standard](../components/SHARED_COMPONENTS.md#hide-or-disable-by-status--standard-2026-12-15)). Action buttons do not change cell, range, column or row selection.
 [Contract](../components/SHARED_COMPONENTS.md#shared-row-actions--update-15),
 [fresh verification](../reports/ROW_ACTIONS_UPDATE_15_20261207.md).
 
@@ -771,3 +783,182 @@ field/operator/value controls or adding a backdrop.
 Sort, Filter comparisons and Copy still use the original stored values. Schema
 `options` may supply a different display label without changing its mapped tone.
 No data/API/permission changes. [Fresh verification](../reports/PRIORITY_CELL_UPDATE36_20261210.md).
+
+## UPDATE37 — Shared generic icons, 2026-12-14
+
+Use Seva Design System **Line** local SVG first; Material Symbols **Rounded** local
+SVG only for a documented functional gap. This supersedes older font-only icon
+statements. Preserve each caller's current icon/control dimensions, padding, gap,
+alignment, typography and state colors. Icons inherit currentColor; decorative SVGs
+are aria-hidden and never add focus stops. Icon-only controls retain their labels.
+No icon font/Google CDN/Figma runtime dependency. Branding and specialized assets
+remain unchanged. The existing Shared Icon API and registry own all generic sources;
+no Icon Library, Showcase or new navigation is introduced.
+See [Shared Icon contract](../components/ICON_SYSTEM.md).
+
+## HOTFIX37.1 — App Launcher icon exception
+
+Global Header App Launcher: Seva `Icon/General/dots-grid`, **Solid**, original SVG
+node28723:55808;24 × 24px, currentColor. Preserve existing Button dimensions,
+padding, gap, alignment and default/hover/focus/disabled states. Only this icon is
+an exception to the UPDATE37 Line default. Applies across all modules.
+
+## HOTFIX37.2 — Interactive icon variants
+
+Default/Hover: Seva Line (Rounded Fill0 fallback). Active/Selected/Applied: original
+Seva Solid (Rounded Fill1 fallback). Disabled retains style and uses the scoped
+`--sevago-icon-disabled-color` token, falling back to `--text-disabled`/#98A2B3.
+Pin applied: Solid + Primary (`--brand`/`--primary`); unpin returns Line or existing
+hidden state. App Launcher stays Solid24px. Add/Copy/Export/Refresh/Edit/Delete do
+not switch styles. Preserve all icon/control sizes, visibility, spacing and callbacks.
+
+## HOTFIX37.3 — Icon stroke and contrast
+
+Default icon color: Neutral/950 #000000, opacity100%. Seva Line keeps its original
+stroke width in CSS pixels via non-scaling-stroke; no blanket stroke-width override.
+Toolbar frame16px/control32px retained. The audited1.4px stroke previously scaled
+to0.9333px (24→16) or1.12px (20→16), now remains1.4px. Saved Views is a filled
+Material path: no stroke added. Preserve active Primary, Disabled token, inverse
+contexts and Line/Solid states. More uses the current original24px Figma export.
+
+
+## HOTFIX — Column Resize Handle Height (2026-12-14)
+
+Shared `.resize-handle` remains7px wide, with its existing2px brand hover line,
+background, col-resize cursor, touch behavior and resize/Auto Fit handlers. It follows
+the positioned Header Cell:36px single-level/child,59px ungrouped rowspan2.
+`height:calc(100% + 1px)` includes the existing1px bottom border, excluded from the
+absolute containing block; no fixed36px handle height or per-page override. Native,
+virtualized and sticky headers use the same rule. Header23/36/59px and Data Row36px
+remain unchanged.
+
+
+## UPDATE38 — Reusable Dashboard / Manufacturing Home (2026-12-14)
+
+- Shell remains unchanged; Shared Page Header Hug/default48px, H1 16px, content16px,
+  grid12 columns,card gap12px,padding16px,radius8px; white/light-border/no shadow.
+- Desktop:6 KPIs; Plan/Actual8 + Action4; Execution5 + Workshop7. Narrow layouts
+  stack within the available content width and both220/56px Sidebar states.
+- Scope reuses Production Scope Site→Xưởng→Line→WC with Draft/Apply; time offers
+  Today/Yesterday/This Week/This Month/Custom inclusive range in Asia/Ho_Chi_Minh.
+  Shared Date Picker280px and controls32px. Invalid ranges cannot apply.
+- Current-state metrics only use authorization/scope. Period metrics additionally
+  use the selected dates; no inferred completion timestamp. Missing actual=—,
+  never0; completion ratio unavailable for missing actual or zero planned count.
+- KPI/Action/Execution/Plan/Workshop callbacks drill to the same Bag source predicate.
+  Dashboard contexts are in-session, dismissible; prior table Search/Advanced Filter
+  restored on dismiss, while column/View/Sort/Row Grouping configuration is retained.
+- No Quick Access,upload/edit/delete,automatic refresh or new Showcase Page.
+- Loading,Empty,Error+Retry,Permission and Refreshing use the shared state surface;
+  closing/suspending closes Scope/calendar and destroys owned listeners/timers.
+- Home icon is original Seva General/home-01 Line / Solid; other icons unchanged.
+
+[Data limitations and page contract](../modules/manufacturing-execution/production-overview/PAGE_SPECIFICATION.md).
+
+## Global Header Module Logo — HOTFIX 2026-12-15
+
+- Logo and wrapper32×32px, padding0, flex-shrink0; original assets, object-fit:contain.
+- Main logo optical bounds32×32px. Header-only SVG derivatives normalize the60px
+  design artboard, excluding the84px outer-effect margin; no CSS scale/negative offset.
+  Preserve original vector paths,colors,proportions,gradients and all foreground content.
+  The outer shadow beyond the design artboard is not part of Header optical bounds.
+  People composition retains original layers/masks in a single normalized SVG.
+- Global Header56px,8px/12px padding,12px gap, Typography and interactions unchanged.
+- App Launcher32px Button /24px Solid icon and Module Title remain vertically centered.
+- App Launcher application logos remain60px with original exports/effects;original source SVGs unchanged.
+- Figma Header3824:38080 specifies32px;40px was not adopted (user confirmation).
+
+## UPDATE38.2 — opt-in Production Dashboard UI V2
+
+- Applies only to Manufacturing Home and its Handoff variant; other Pages and
+  default Shared Dashboard presentation retain their specifications.
+- Content0 8px 8px;12-column grid,gap12px,white card padding16px/radius8px.
+- Scope,Date,Refresh in Page Header; Hug/default48px,padding8px0,controls32px. Header wraps only
+  when available content/custom range needs space; no clipped controls.
+- Overview4 KPIs:total/running/waiting/completed;dispatch as secondary link.
+- Alerts4:overdue/material/Pause/Pending; existing conditions and semantic colors.
+- Analytics grouped bars7/12 + execution Donut5/12; full-width Workshop table below.
+- KPI32px/600 neutral;widget heading16px/600;body14px;secondary12px.
+- Empty period has Icon/Title/Description/Change Time,without chart height reservation.
+  Missing actual=—,genuine Zero=0; no inferred completion/rates.
+- Technical/source notes use accessible portal Information tooltips,offset4px,
+  max-width320px,viewport shift/flip,no backdrop;cleaned on render/close/destroy.
+- Content-width responsive layout supports expanded/collapsed Sidebar;unchanged
+  scope/time state,authorization,source IDs,drill predicates and read-only behavior.
+
+## UPDATE39 — Master Record Demo
+
+- New Component page only; existing Master Table Demo and business modules retain
+  their current UI. Shared Record composition supports Standard/Complex/Transaction
+  with the same field schema across Create/View/Edit.
+- Content padding0 8px 8px; shared Page Header Hug/default48px,padding8px0; Sidebar max220px; existing
+  Primary Tabs44px. Single-line controls32px; multiline textareas expand normally.
+- Header Create primary; row Open + More; View Header Edit primary, Duplicate
+  secondary and Delete in More; Cancel/Create/Save at the sticky bottom footer.
+  Existing Header overflow allocator handles constrained width.
+- White sections/light border/radius8px/padding16px; headings16px, fields14px,
+  labels/validation12px. Two-column grid collapses to one; read-only label/value
+  wraps full content. No lists of disabled inputs in View Mode.
+- Complex Record tabs retain draft across sections; Related Data is the same
+  read-only Shared Table. Transaction lines are a separate editable form table,
+  with confined horizontal scroll, add/remove and VND integer Demo totals.
+- Required/invalid errors appear beside fields; hidden-tab errors activate their
+  tab. Saving disables writes; Success returns View; Error retains draft.
+- Existing Modal Portal hosts Delete/Reset/Duplicate and Unsaved Changes dialogs.
+  Escape/cancel keeps data/draft. Page/module switches retain drafts; unload has
+  the browser guard. Loading/Empty/Not Found/Permission are distinct Demo states.
+- Existing Master Table rows36px, preview/copy/filter/sort remain read-only.
+  The new components have no business module consumers yet.
+- Handoff synchronization waits for user approval of this UI (UPDATE39).
+
+[Page specification](../modules/component/master-record-demo/PAGE_SPECIFICATION.md).
+
+
+## Shared Toast Notification — HOTFIX 2026-12-15
+
+- One application stack, fixed Top Center/top44px, no backdrop or layout reservation.
+- Hug content/max480px (viewport minus16px when narrow), min-height48px,
+  padding12px, radius8px, gap8px, Shared Icon16px, font14px/20px.
+- Semantic Success/Error/Warning/Information colors; white-space wraps long messages.
+- Slide Down8px + Fade200ms; respect reduced-motion. Multiple items stack8px apart,
+  with bounded viewport scrolling when necessary.
+- Success3s; Error important/manual-close; Warning6s and Information5s by default.
+  Hover/focus/background tab pauses timing; dismiss control is keyboard accessible.
+- Duplicate type/message/key neither stacks nor extends its timeout.2s cooldown
+  after dismissal. No focus stealing; status/polite/atomic, Error alert/assertive.
+- Master Record Create/Edit/Delete/Duplicate/Reset successes and Save Error use
+  shared Toast. Inline success below Header is hidden; field validation and durable
+  error/permission/Empty context remain in Form. Inline error is not a second live
+  announcement when the Error Toast already announces it.
+- Existing Handoff D-14 and clipboard acceptance SEL-106 are synchronized without
+  new Component/Feature IDs or changes to unrelated sections.
+
+
+## UPDATE39.1 — configuration-driven Master Record Demo
+
+- Component page now has Worker Team/Bag/Sản phẩm/Nhân viên/Phiếu nhập/BOM Primary
+  Tabs; each list uses Shared Master Table and a lazy independent adapter.
+- One shared Record/Field renderer,with Standard/Complex/Transaction selected by
+  config. Stable sections/field positions across Create/View/Edit,conditional
+  visibility/required/read-only/disabled,defaults,validation,permissions and actions.
+- Existing content0 8px 8px/Header Hug48/Sidebar220/Tabs44/single-line controls32 retained.
+  Native multi-select104px and textarea minimum88px are multiline exceptions.
+- Text/number/select/boolean/date/person/reference/media/read-only/calculated/auto-ID
+  adapters reuse existing controls/formatter/Picker/Person/Preview. View label/value;
+  editable and disabled states remain distinct. Long values wrap; lines scroll inside.
+- Custom slots/Related Table and business-specific line columns/summary are configured,
+  not separate form engines. Receipt and BOM have independent labeled Mock formulas.
+- Create/Edit/Delete/Duplicate/Reset and save failures use Shared Toast; validation,
+  unsaved/delete dialogs,loading/saving/empty/not-found/permission remain supported.
+- Upload is actual local-file input,not server upload; selectors use Mock catalogs.
+  Reset affects the current type only; old UPDATE39 v1 storage and other types remain.
+- No Handoff synchronization/publication until user UI approval of UPDATE39.1.
+
+
+## Shared Page Header Padding — HOTFIX 2026-12-15
+
+- Common `.sevago-page-header`:padding8px0,Hug height,default48px with32px controls.
+- No fixed height/min-height56px or flex basis; no page-specific padding/size rule.
+- List/Create/Detail/Edit/Dashboard inherit the same sizing and vertical alignment.
+- Taller/wrapped content grows naturally; preserve existing Dashboard filter wrapping.
+- Typography,Button32px,padding,gaps and interactions remain; Global Header56px unchanged.

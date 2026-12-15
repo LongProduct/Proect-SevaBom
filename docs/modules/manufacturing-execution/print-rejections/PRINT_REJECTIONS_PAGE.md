@@ -39,3 +39,10 @@ Safety backup for this update: /tmp/sevago-print-export-checkpoint/. No Producti
 The list export moved from the Page Header to the shared Toolbar Export (default: Excel, filtered
 data, all 18 columns). File name, sheet and content are unchanged. An empty result can no longer be
 exported. Export permission is still UNVERIFIED.
+
+## Shared Cell Renderer — HOTFIX 2026-12-15
+
+Supersedes "without avatars" above. `Công nhân` is Shared Person (`semanticType: worker`)
+with the known code and no name: `[000101]` and the default avatar. No name is invented.
+Copy and XLSX export therefore contain `[000101]` instead of `000101`; search by `000101`
+still works. Status colors, links and weight digits are declared in Schema.

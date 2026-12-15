@@ -29,11 +29,11 @@ production scope, order validation, status transition rules, or API authorizatio
 | --- | --- |
 | Brand | Existing `--brand`, #07554B |
 | Font | Embedded Inter, existing type scale |
-| Global Header | 56px, existing 8px/12px padding and 12px gap |
-| Sidebar | Shared Sidebar V3.1: 214px, collapsed 56px; all shared `button.nav-item` 40px, fill parent width, padding `0 8px` (Update 22 supersedes the earlier level 1 44px / footer 56px). Legacy Sidebar unchanged. |
+| Global Header | 56px, existing 8px/12px padding and 12px gap; Module Logo optical bounds/wrapper32×32px, normalized Header asset, contain, no shrink (HOTFIX2026-12-15) |
+| Sidebar | Shared Sidebar V3.1: expanded width/max-width220px (HOTFIX 2026-12-14), collapsed56px; all shared `button.nav-item`40px, fill parent width, padding `0 8px` (Update22 supersedes the earlier level1 44px / footer56px). Legacy Sidebar unchanged. |
 | Shared Data Layout content | Shared padding `0 8px 8px` (top/right/bottom/left: 0/8/8/8), all viewport sizes; specialized layouts retain their existing insets |
-| Page Header / Title | 48px border-box, padding `8px 0` (48px reconfirmed 2026-12-08); semantic H1 16px/24px, weight/color unchanged; Scope/Actions 32px; title–scope gap 12px / actions gap 8px (Updates 07/08) |
-| Primary Tabs | White, hug width, max-width 100%, 44px, top radii 8px, active underline (Update 04) |
+| Page Header / Title | Hug height, default48px with32px controls + padding `8px 0`; no fixed height/min-height/flex-basis (HOTFIX2026-12-15); semantic H1 16px/24px, weight/color unchanged; Scope/Actions 32px; title–scope gap 12px / actions gap 8px (Updates 07/08) |
+| Primary Tabs | White, hug width, max-width100%,44px, padding `0 12px` (HOTFIX 2026-12-14), top radii8px, active underline (Update04) |
 | Primary items | Hug, 10px/16px item padding, 44px height, 14px/20px, weight 500 |
 | Secondary Tabs | White, fill width, padding 8px on all sides, 48px total (Update 05) |
 | Secondary items | 32px, hug/left, 6px/12px padding, 10px gap, radius 6px |
@@ -376,8 +376,9 @@ Toolbar begins after only the existing 8px Table Content inset, with no extra ma
 
 ## Shared Page Header — Updates 07/08/13, 2026-12-07
 
-Update29 supersedes Update13: all four variants use
-48px, padding `8px 0`, border-box, fill width. The semantic H1 is a separate 16px/24px
+HOTFIX2026-12-15 standardizes List/Create/Detail/Edit/Dashboard through one rule:
+Hug height, default48px from32px content + padding `8px 0`, border-box, fill width.
+No fixed height/min-height/flex-basis or page-specific size override. The semantic H1 is a separate 16px/24px
 heading, zero margin/padding, original Inter/600/color. Optional Scope (gap 12px) and
 business controls (gap 8px) are 32px and vertically centered. Optional slots are absent
 when unconfigured. Long titles truncate with their full native title; controls remain
@@ -432,8 +433,8 @@ without rebuilding the table; Saved Views and Reset preserve Page protections.
 
 ## UPDATE29 — Current Page Header Action Contract
 
-This supersedes the Header geometry/actions in Updates07/08/13. Shared Header48px
-border-box, padding8px 0; semantic H1 font16px/24px; existing family/weight/color.
+This supersedes the Header geometry/actions in Updates07/08/13. HOTFIX2026-12-15:
+Shared Page Header hugs content,default48px,border-box,padding8px 0; semantic H1 font16px/24px; existing family/weight/color.
 Scope and actions32px, title/scope gap12px. Buttons hug content, padding6px12px,
 icons16px Rounded, action gap8px; Overflow32×32.
 
@@ -448,3 +449,32 @@ in place. Same Button DOM/callback/permission/disabled state; Shared Bottom End
 Popover,4px gap, Shift/Flip/internal scroll and outside/Escape/keyboard cleanup.
 Component Layout Test provides0/1/2/3/5/Responsive cases.
 [API and detailed shared contract](../components/SHARED_COMPONENTS.md#update29--shared-page-header-action-system-2026-12-08).
+
+
+## UPDATE38 — Dashboard layout exception (2026-12-14)
+
+Manufacturing `home` reuses the current shell/Header/Sidebar and standalone Shared
+Page Header API. The original56px/padding12px Header brief is superseded by
+HOTFIX2026-12-15: shared Hug/default48px Header,padding8px0,H1 16px, content0 16px16px,12-column grid,12px gaps,white cards with16px padding
+and8px radius. Sidebar220/56px is unchanged. This exception is scoped to
+`.sevago-dashboard-page`; Header sizing now inherits the common shared rule.
+Existing Shared Data Layout pages keep default48px Header and
+0 8px8px content. No Shared Table geometry or behavior changes.
+
+### UPDATE38.2 Dashboard presentation exception
+
+Manufacturing Home opts into Control Center UI with content0 8px 8px. Existing
+Page Header hosts Scope/Date/Refresh (Hug/default48px,padding8px0,wraps on constrained content or
+custom range). This supersedes UPDATE38 content16px only for that variant; shell,
+Master Table and other Pages retain their geometry and behavior.
+
+
+## HOTFIX — Shared Page Header Padding, 2026-12-15
+
+All List/Create/Detail/Edit/Dashboard compositions inherit one
+`.sevago-page-header` size rule: `padding:8px 0; height:auto; min-height:0;
+flex:0 0 auto; align-items:center`. Default32px controls produce48px total height.
+Taller or wrapped content increases natural height. No Record/Dashboard-specific
+height/min-height/padding override. Existing Dashboard wrap placement remains;
+Typography,Button32px,gaps and action allocation/interaction are unchanged.
+Global Header remains56px; it is a separate component.

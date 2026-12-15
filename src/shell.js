@@ -93,13 +93,13 @@ function activate(id,page='overview'){
  }
  active=id;document.body.dataset.activeModule=id;instance.state.page=page;
  if(id===workspaceModule){
-  original.workspace.hidden=false;SEVAGO_SHARED_HEADER.configure({name:module.name,logoHTML:module.applicationIcon?SEVAGO_APPLICATION_ICONS.markup(module.id,32):original.logo,legacy:true});
+  original.workspace.hidden=false;SEVAGO_SHARED_HEADER.configure({name:module.name,logoHTML:module.applicationIcon?SEVAGO_APPLICATION_ICONS.markup(module.id,32,{fit:'contain'}):original.logo,legacy:true});
   window.SEVAGO_MODULE.resume();requestAnimationFrame(()=>{if(active===id)previous!==instance&&instance.scroll.forEach(([el,top,left])=>{el.scrollTop=top;el.scrollLeft=left;});});
  }else{
   if(!instance.host)instance.host=module.mount?module.mount({state:instance.state,data:instance.data,navigate}):mountPending(module,instance);
   if(!instance.host.isConnected)document.body.append(instance.host);
   instance.host.hidden=false;const content=instance.host.querySelector('.sm-content');if(content)content.scrollTop=instance.state.scroll||0;
-  SEVAGO_SHARED_HEADER.configure({name:module.name,icon:module.icon,iconSize:module.iconSize||60,...(module.applicationIcon?{logoHTML:SEVAGO_APPLICATION_ICONS.markup(module.id,32),legacy:true}:{})});
+  SEVAGO_SHARED_HEADER.configure({name:module.name,icon:module.icon,iconSize:module.iconSize||60,...(module.applicationIcon?{logoHTML:SEVAGO_APPLICATION_ICONS.markup(module.id,32,{fit:'contain'}),legacy:true}:{})});
   module.activate?.(instance.host,{page,state:instance.state,data:instance.data});
  }
  $('#apps').setAttribute('aria-label','Ứng dụng SEVAGO');
@@ -118,7 +118,7 @@ launcher=document.createElement('dialog');launcher.className='sevago-launcher';l
 launcher.innerHTML=`<header class="sl-head"><div class="sl-heading"><div><h2 id="sevago-launcher-title">Ứng dụng SEVAGO</h2><p class="sl-subtitle">Truy cập nhanh các ứng dụng trong hệ sinh thái</p></div><button class="sl-close" aria-label="Đóng ứng dụng SEVAGO"><img src="${asset('4e85c')}" width="20" height="20" alt=""></button></div><label class="sl-search"><img src="${asset('169a6')}" width="20" height="20" alt=""><input type="search" placeholder="Tìm ứng dụng, ví dụ: Cuộc họp, Tuyển dụng…" aria-label="Tìm ứng dụng" autocomplete="off"></label></header><div class="sl-list"></div><footer class="sl-footer"><span class="sl-total"></span><button class="sl-help">Hướng dẫn</button></footer>`;
 document.body.append(launcher);launcherList=$('.sl-list',launcher);launcherSearch=$('input',launcher);
 $('.sl-close',launcher).onclick=closeLauncher;launcherSearch.oninput=renderLauncher;
-launcherList.onclick=e=>{const button=e.target.closest('[data-module]');if(button)navigate(button.dataset.module);};
+launcherList.onclick=e=>{const button=e.target.closest('[data-module]');if(button)navigate(button.dataset.module,registry.get(button.dataset.module)?.launcherPage);};
 $('.sl-help',launcher).onclick=()=>shellDialog('Hướng dẫn chuyển ứng dụng','Tìm theo tên ứng dụng hoặc tên nghiệp vụ, sau đó chọn ứng dụng để mở. Các ứng dụng Chưa triển khai chỉ có trang thông tin. Khi quay lại Master Table Demo, bảng giữ nguyên bộ lọc, vùng chọn, phân trang và vị trí cuộn. Bạn có thể dùng Back / Forward của trình duyệt.');
 launcher.addEventListener('click',e=>{if(e.target===launcher){const r=launcher.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeLauncher();}});
 launcher.addEventListener('close',()=>{$('#apps').setAttribute('aria-expanded','false');document.body.classList.remove('sevago-drawer-open');});

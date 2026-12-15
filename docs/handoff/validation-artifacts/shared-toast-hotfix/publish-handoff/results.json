@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-15T08:44:38.746Z",
+  "handoff": "/tmp/sevago-component-handoff-toast-20261215/index.html",
+  "results": [
+    {
+      "name": "One Shared Toast supports four semantic types, Top44, hug/max480,min48,padding12,gap8,icons16,font14,200ms; no layout shift/backdrop",
+      "status": "PASS"
+    },
+    {
+      "name": "Success closes after3s; duplicate events produce one notification without extending its timer",
+      "status": "PASS"
+    },
+    {
+      "name": "Critical Error stays until manually closed; close is accessible and does not steal focus on arrival",
+      "status": "PASS"
+    },
+    {
+      "name": "Hover/focus pause dismissal; remaining time resumes; owner cleanup keeps other scopes intact",
+      "status": "PASS"
+    },
+    {
+      "name": "Long content wraps at480px and narrow viewport; semantic token override and literal text are safe",
+      "status": "PASS"
+    },
+    {
+      "name": "Table notifications use the same application stack, not an iframe-local renderer",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing D-14 keeps its ID/anchor and interactive four-type/duplicate/stack controls work",
+      "status": "PASS"
+    },
+    {
+      "name": "No missing icons or runtime errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

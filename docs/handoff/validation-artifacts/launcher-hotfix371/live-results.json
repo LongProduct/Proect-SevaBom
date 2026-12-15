@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-14T11:57:41.241500+07:00",
+  "url": "https://longproduct.github.io/sevago-component-handoff/#A-02",
+  "commit": "6d4168bfece1e166efe8037cc23e7ea352ae027a",
+  "pages_status": "built",
+  "verified_prefix_bytes": 230001,
+  "prefix_matches_tested_release": true,
+  "embedded_app_hash": "61939a96a1e7849219a79a14f4a755f204f62ddb7e7b3d9582ac4d513a381185",
+  "live_specs": [
+    "A-02",
+    "D-17"
+  ],
+  "limitation": "Full UI/interaction tests ran against the complete offline release before publishing; live verification used Pages API and HTTPS byte/metadata match."
+}

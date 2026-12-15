@@ -1,0 +1,32 @@
+{
+  "changedExisting": [
+    "docs/modules/component/master-record-demo/FEATURE_CHECKLIST.md",
+    "docs/modules/component/master-record-demo/PAGE_SPECIFICATION.md",
+    "src/modules/record-demo-data.js",
+    "src/modules/record-demo-page.js",
+    "src/shared-editable-lines.js",
+    "src/shared-record.css",
+    "src/shared-record.js",
+    "CHANGELOG.md",
+    "SEVAGO_Advanced_Data_Table.html",
+    "build.py",
+    "docs/README.md",
+    "docs/components/SHARED_COMPONENTS.md",
+    "docs/modules/component/README.md",
+    "docs/standards/UI_SPECIFICATIONS.md",
+    "index.html",
+    "src/shared-attachments.js",
+    "tests/shared-attachments-update33.cjs"
+  ],
+  "newSourceAndReport": [
+    "docs/reports/MASTER_RECORD_UPDATE391_20261215.md",
+    "src/modules/record-demo-config.js",
+    "src/shared-record-fields.js",
+    "tests/master-record-update391.cjs"
+  ],
+  "protectedChanges": [],
+  "handoff": "all existing source/generated artifacts byte-identical; waiting UI approval",
+  "masterTableShellAssetsBusiness": "byte-identical",
+  "legacyV1": "preserved by tested adapter namespace",
+  "tests": "80/80 PASS"
+}

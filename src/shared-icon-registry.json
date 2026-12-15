@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "family": "Material Symbols Rounded",
+  "schemaVersion": 3,
+  "family": "Seva Line / Material Symbols Rounded",
   "aliases": {
     "bag": "shopping_bag",
     "scale": "scale",
@@ -88,7 +88,8 @@
     "toolbarClear": "close",
     "dragIndicator": "drag_indicator",
     "columnUp": "expand_less",
-    "columnDown": "expand_more"
+    "columnDown": "expand_more",
+    "home": "home"
   },
   "sidebar": {
     "bags": "bag",
@@ -104,6 +105,1880 @@
     "configuration": "settings",
     "mc-weighing": "scale",
     "reports": "report",
-    "master-table-demo": "playground"
+    "master-table-demo": "playground",
+    "home": "home",
+    "master-record-demo": "file"
+  },
+  "reactAliases": {
+    "Activity": "activity",
+    "AlertCircle": "error",
+    "AlertTriangle": "warning",
+    "AlignCenter": "align_center",
+    "ArrowLeft": "arrow_left",
+    "ArrowRight": "arrow_right",
+    "ArrowRightLeft": "swap_horiz",
+    "BarChart3": "bar_chart",
+    "Boxes": "boxes",
+    "Building2": "building",
+    "Check": "check",
+    "CheckCircle2": "check_circle",
+    "CheckSquare": "check_square",
+    "ChevronDown": "expand_more",
+    "ChevronLeft": "chevron_left",
+    "ChevronRight": "chevron_right",
+    "ChevronUp": "expand_less",
+    "Clipboard": "clipboard",
+    "ClipboardList": "clipboard_list",
+    "Clock": "schedule",
+    "Code2": "code",
+    "Cog": "settings",
+    "Copy": "content_copy",
+    "Cpu": "cpu",
+    "Download": "download",
+    "Eye": "visibility",
+    "EyeOff": "visibility_off",
+    "Factory": "factory",
+    "FilePlus": "file_plus",
+    "Filter": "filter_alt",
+    "Flame": "flame",
+    "FolderOpen": "folder_open",
+    "FolderTree": "folder_tree",
+    "FolderX": "folder_x",
+    "Gauge": "gauge",
+    "Grid": "grid_view",
+    "GripVertical": "drag_indicator",
+    "History": "history",
+    "Info": "info",
+    "Layers": "layers",
+    "LayoutGrid": "grid_view",
+    "Link": "link",
+    "Lock": "lock",
+    "Map": "map",
+    "MapPin": "location_on",
+    "Maximize": "fullscreen",
+    "Maximize2": "fullscreen",
+    "Minimize2": "fullscreen_exit",
+    "Minus": "minus",
+    "Monitor": "monitor",
+    "MoreHorizontal": "more_horiz",
+    "Package": "inventory_2",
+    "PackageCheck": "package_check",
+    "PackagePlus": "package_plus",
+    "PanelLeft": "panel_left",
+    "Pause": "pause",
+    "Pencil": "edit",
+    "PencilRuler": "pencil_ruler",
+    "Play": "play",
+    "Plus": "add",
+    "Redo2": "redo",
+    "RefreshCw": "refresh",
+    "RotateCcw": "rotate_left",
+    "RotateCw": "rotate_right",
+    "Save": "save",
+    "Search": "search",
+    "Send": "send",
+    "Settings": "settings",
+    "Shapes": "shapes",
+    "ShieldAlert": "shield_alert",
+    "ShieldCheck": "shield_check",
+    "Sliders": "sliders",
+    "SlidersHorizontal": "sliders_horizontal",
+    "Sparkles": "sparkles",
+    "Square": "square",
+    "Trash2": "delete",
+    "Truck": "truck",
+    "Undo2": "undo",
+    "Unlock": "unlock",
+    "Upload": "upload",
+    "User": "person",
+    "UserCheck": "user_check",
+    "UserMinus": "user_minus",
+    "UserPlus": "user_plus",
+    "Users": "users",
+    "Wifi": "wifi",
+    "WifiOff": "wifi_off",
+    "X": "close",
+    "XCircle": "x_circle",
+    "ZoomIn": "zoom_in"
+  },
+  "icons": {
+    "shopping_bag": {
+      "semanticName": "shopping_bag",
+      "source": "Seva Design System",
+      "originalName": "Finance & eCommerce/shopping-bag-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/shopping-bag-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "10275:52810",
+      "sha256": "b42fd1d489b8d6da9dd81b4c61d3fcce76627f056a3d4e4228be7cc215c2fc32",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Finance & eCommerce/shopping-bag-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/shopping-bag-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:55639",
+          "sha256": "648fa50a4187bb26e56eb0935e58d9cbcb83c847855c516c593895ae464edbce"
+        }
+      }
+    },
+    "scale": {
+      "semanticName": "scale",
+      "source": "Seva Design System",
+      "originalName": "Finance & eCommerce/scales-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/scales-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "26228:5648",
+      "sha256": "84d1acaf6f70c023af24d4e6fd1d66644a41012345c25d4fac5086b77583ef97",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Finance & eCommerce/scales-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/scales-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:55633",
+          "sha256": "20e242bc8b1140d1ed23b929082f2d26c35b0adf29c49ec33361b53d73b520f0"
+        }
+      }
+    },
+    "print_disabled": {
+      "semanticName": "print_disabled",
+      "source": "Material Symbols",
+      "originalName": "print_disabled",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/print_disabled.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "ac9ed1ac3927f8eedb0a6b04fb36551740ac7c14b06626bd073f24492a0faa1f",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/print_disabled/materialsymbolsrounded/print_disabled_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "print_disabled",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/print_disabled_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/print_disabled/materialsymbolsrounded/print_disabled_fill1_20px.svg",
+          "sha256": "9e29804040629dba8243e52b534dfdde00b5194c3353883991f16fbca54d3f35"
+        }
+      }
+    },
+    "assignment_return": {
+      "semanticName": "assignment_return",
+      "source": "Seva Design System",
+      "originalName": "Arrows/corner-up-left",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/corner-up-left.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41535",
+      "sha256": "0a47389d673e4a8d3766c4d88746b94e02e80dc5f33c45c2b8e3c5d08a8d5f77",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Arrows/corner-up-left",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/corner-up-left.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:55363",
+          "sha256": "15e9c9edf8e35990e9966b45aa208e844ac04cae337dc44ee055d1cacb726023"
+        }
+      }
+    },
+    "inventory_2": {
+      "semanticName": "inventory_2",
+      "source": "Seva Design System",
+      "originalName": "Development/package",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/package.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "10275:52813",
+      "sha256": "eaaa462547db57f86e25e254f57c72a862bfad3a66ca5627a7d84b93f84d40ef",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Development/package",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/package.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "14641:139763",
+          "sha256": "5443089c65c1ccb5af1e330fb043d37177f8113b924c77fba16939a868b66cc5"
+        }
+      }
+    },
+    "precision_manufacturing": {
+      "semanticName": "precision_manufacturing",
+      "source": "Material Symbols",
+      "originalName": "precision_manufacturing",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/precision_manufacturing.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "d6c3451418a91f069a1e01bc65b0b1482a0410402035a4aed88513d9a6653c56",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/precision_manufacturing/materialsymbolsrounded/precision_manufacturing_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "precision_manufacturing",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/precision_manufacturing_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/precision_manufacturing/materialsymbolsrounded/precision_manufacturing_fill1_20px.svg",
+          "sha256": "68f0053362f2de7e79262bd9cbefbf22c83bd31efe475279265d617de2a5eabb"
+        }
+      }
+    },
+    "diamond": {
+      "semanticName": "diamond",
+      "source": "Seva Design System",
+      "originalName": "Finance & eCommerce/diamond-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/diamond-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "2465:273958",
+      "sha256": "9f057b9a85d6f0de3d2f7c1522355a482e75344ca52658e91ddf39e04f3e0a89",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Finance & eCommerce/diamond-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/diamond-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:55594",
+          "sha256": "7aa47a360e77d44f9360c444518915a7bbd5a26a78026de287173678d1c7c82f"
+        }
+      }
+    },
+    "swap_horiz": {
+      "semanticName": "swap_horiz",
+      "source": "Seva Design System",
+      "originalName": "Arrows/switch-horizontal-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/switch-horizontal-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41602",
+      "sha256": "e8de30181eedefe6fb74eaa473a7d024b8ff7121896f3033980387c8c6e06a04",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Arrows/switch-horizontal-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/switch-horizontal-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:55431",
+          "sha256": "e6106d4797e260c86af19d6e4e8a1e184f8f0ac110ef2978c16abb6f2a0a3ac7"
+        }
+      }
+    },
+    "grid_view": {
+      "semanticName": "grid_view",
+      "source": "Seva Design System",
+      "originalName": "Layout/grid-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/grid-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "8994:251583",
+      "sha256": "81e16eacb25f5fc0feee72ba3123a9d06cddb1c9e8f77d8cf33f4e30f82b8640",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Layout/grid-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/grid-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54531",
+          "sha256": "22f52e00986eef9310c6b5ed97e41aa56eefb9e1f0bef87607f656c22e307377"
+        }
+      }
+    },
+    "factory": {
+      "semanticName": "factory",
+      "source": "Material Symbols",
+      "originalName": "factory",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/factory.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "f4a17b7aa7368daf814dcaf01f8adce692f8ccbba41507593bf229162354a7c9",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/factory/materialsymbolsrounded/factory_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "factory",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/factory_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/factory/materialsymbolsrounded/factory_fill1_20px.svg",
+          "sha256": "9c3d34ab0a3b6c48a005a0ec5fedb09ee492c38e983f26320a813f58999025ca"
+        }
+      }
+    },
+    "settings": {
+      "semanticName": "settings",
+      "source": "Seva Design System",
+      "originalName": "General/settings-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/settings-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "10275:52809",
+      "sha256": "5d16d77b2d5bad588e97b0ac70e2ceffceb4cee9d5273d5aba291326034cff9f",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "General/settings-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/settings-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56128",
+          "sha256": "66f8d5716d6b9dd703206bcb89d83381b437158fccf3114a375c13064cee775b"
+        }
+      }
+    },
+    "bar_chart": {
+      "semanticName": "bar_chart",
+      "source": "Seva Design System",
+      "originalName": "Charts/bar-chart-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/bar-chart-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "10275:52814",
+      "sha256": "aec76f3500b63a08cb3dd5e2488364646d5fa3bd926b231a17a827fdd86b29dd",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Charts/bar-chart-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/bar-chart-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54654",
+          "sha256": "e6a99035a56415046807815bfbcc40406631ea72337b4b19034aaf934b2a788d"
+        }
+      }
+    },
+    "keyboard_double_arrow_left": {
+      "semanticName": "keyboard_double_arrow_left",
+      "source": "Seva Design System",
+      "originalName": "Arrows/chevron-left-double",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/chevron-left-double.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "3471:194393",
+      "sha256": "6012408bb14126c03af4b5a666fd154628e3df904fc310c3ca60424f7fcd739a"
+    },
+    "chevron_right": {
+      "semanticName": "chevron_right",
+      "source": "Seva Design System",
+      "originalName": "Arrows/chevron-right",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/chevron-right.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1394:179801",
+      "sha256": "694eb7626ac95bf9ab44efdb0d6d215878fddadc1cfb9d8f36587a26d61af9c5"
+    },
+    "view_quilt": {
+      "semanticName": "view_quilt",
+      "source": "Seva Design System",
+      "originalName": "Layout/layout-grid-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/layout-grid-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:40786",
+      "sha256": "3aae9b6ae47e6782b10defed293f4dde5cb45a8e293d63625c768cbbdd5ca7b7",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Layout/layout-grid-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/layout-grid-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54600",
+          "sha256": "4565f6058b25ea40a53c0b71e2191d4677ca793222d251e1ec8219cf51afc059"
+        }
+      }
+    },
+    "filter_alt": {
+      "semanticName": "filter_alt",
+      "source": "Seva Design System",
+      "originalName": "General/filter-funnel-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/filter-funnel-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "12912:102370",
+      "sha256": "dff2d7d9d7753499537b9c7d45977df512eb156bb74f169f2f7a37e14f42ffdf",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "General/filter-funnel-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/filter-funnel-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56191",
+          "sha256": "60957259324efd9648f8d6c23fb4130cda7b9dbde9648d8dfc5af506aa677d29"
+        }
+      }
+    },
+    "sort": {
+      "semanticName": "sort",
+      "source": "Seva Design System",
+      "originalName": "Arrows/switch-vertical-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/switch-vertical-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41608",
+      "sha256": "0c58618dbdbe8564637b4c873956916be3ba8c13d1ae1ca2a98cabed661dbf81",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Arrows/switch-vertical-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/switch-vertical-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:55437",
+          "sha256": "21bcb2f6ba8f5ecb4031adaac967ed10320b786cce7609a296c78e0a5382f253"
+        }
+      }
+    },
+    "table_rows": {
+      "semanticName": "table_rows",
+      "source": "Seva Design System",
+      "originalName": "Layout/rows-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/rows-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:40815",
+      "sha256": "01e98273ee78be2bb1b8ad736090c4043a99b139d7c8fd0190225305b69967ec",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Layout/rows-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/rows-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54630",
+          "sha256": "dee9c7a38fcc75b2452a62c5fb1f3c72bc2273484288d6ed16f2da57a96f1080"
+        }
+      }
+    },
+    "view_column": {
+      "semanticName": "view_column",
+      "source": "Seva Design System",
+      "originalName": "Layout/columns-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/columns-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:40688",
+      "sha256": "b0dbb411ace9cba0e975bcdd3bed672ef7795bdbf5a7757d529bdd54bbb2731a",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Layout/columns-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/columns-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54501",
+          "sha256": "11936b74d311cdbd95a0c9fbc27fdd101f40a20d9796a640f32340db2e5086fb"
+        }
+      }
+    },
+    "more_horiz": {
+      "semanticName": "more_horiz",
+      "source": "Seva Design System",
+      "originalName": "General/dots-horizontal",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/dots-horizontal.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "2866:85340",
+      "sha256": "9a2988d680e1b980966699cf8af5d787c1ac633a153ed17468c296c5e7813679",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "General/dots-horizontal",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/dots-horizontal.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:55811",
+          "sha256": "733d91dd6ac826d351fd31a92e4df26873e515cdbfae7c819bc060aaeae8d4af"
+        }
+      }
+    },
+    "search": {
+      "semanticName": "search",
+      "source": "Seva Design System",
+      "originalName": "General/search-lg",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/search-lg.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1396:179868",
+      "sha256": "b0f53283ffc4a334fedbdb7bf26fef5f8cb57033a17c54295a45c1bb8abc26bb"
+    },
+    "expand_more": {
+      "semanticName": "expand_more",
+      "source": "Seva Design System",
+      "originalName": "Arrows/chevron-down",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/chevron-down.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "6936:164204",
+      "sha256": "00f828cbd5ce9680473919a308ff07b73956e1800b112c914b4265e748b5ccf0"
+    },
+    "expand_less": {
+      "semanticName": "expand_less",
+      "source": "Seva Design System",
+      "originalName": "Arrows/chevron-up",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/chevron-up.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1392:101284",
+      "sha256": "53d9f2c33b506a84cb521961f0631a3c41f5bc57043b7bc071b869c8f868e87b"
+    },
+    "chevron_left": {
+      "semanticName": "chevron_left",
+      "source": "Seva Design System",
+      "originalName": "Arrows/chevron-left",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/chevron-left.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "12660:172745",
+      "sha256": "82516805effa35b9b4785dc26d8a92ed3ca200c1286992350794356e6c9cc574"
+    },
+    "first_page": {
+      "semanticName": "first_page",
+      "source": "Material Symbols",
+      "originalName": "first_page",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/first_page.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "4faf00556a7b7c1b18e37d4cf0948dd92306fa81a7638a4b45dc839af935995b",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/first_page/materialsymbolsrounded/first_page_20px.svg"
+    },
+    "last_page": {
+      "semanticName": "last_page",
+      "source": "Material Symbols",
+      "originalName": "last_page",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/last_page.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "1540d816290a0ae3bb423923d6b0abaa8c673d5fe3653806a524b228a7ef155b",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/last_page/materialsymbolsrounded/last_page_20px.svg"
+    },
+    "close": {
+      "semanticName": "close",
+      "source": "Seva Design System",
+      "originalName": "General/x-close",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/x-close.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:42093",
+      "sha256": "d94758a7fe6563e270994c4cfa47b23882131fcc2e4b7c1882a959689754128a"
+    },
+    "add": {
+      "semanticName": "add",
+      "source": "Seva Design System",
+      "originalName": "General/plus",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/plus.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1399:2125",
+      "sha256": "4cbd630ca246e8eecd27b783a6d83d21a2216adc83cdcac2c193fc9dbbb65ff4"
+    },
+    "check": {
+      "semanticName": "check",
+      "source": "Seva Design System",
+      "originalName": "General/check",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/check.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1869:52385",
+      "sha256": "d1d360767ae1966c38d57006640e3b299043c5e0bf95e7b511fb8e758124e5f9"
+    },
+    "content_copy": {
+      "semanticName": "content_copy",
+      "source": "Seva Design System",
+      "originalName": "General/copy-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/copy-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1426:78799",
+      "sha256": "77bbbf08bba131df8cda16c327f3e2fa4197fb02872d4838dd72fce4c93b64b4"
+    },
+    "keep": {
+      "semanticName": "keep",
+      "source": "Seva Design System",
+      "originalName": "General/pin-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/pin-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:42199",
+      "sha256": "a9c312f8792b33146aa30ee3d179a006ed9f75247b977f7c78bd4cce7b1f6b21",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "General/pin-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/pin-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56089",
+          "sha256": "00ffda1ce358a60079cbb01bfa33584b4bb38be0d0d808727d0450a2c90bc958"
+        }
+      }
+    },
+    "visibility": {
+      "semanticName": "visibility",
+      "source": "Seva Design System",
+      "originalName": "General/eye",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/eye.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1426:36142",
+      "sha256": "15ef99ffdb3a3e8bb8a52e4a3ddd5ae9c5600ab3e796d11ab45f920e082a8174",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "General/eye",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/eye.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56185",
+          "sha256": "d06627c94e76875b42f186c697c3b783f1a52eaa13f294be059bab4ec2d0dd7b"
+        }
+      }
+    },
+    "refresh": {
+      "semanticName": "refresh",
+      "source": "Seva Design System",
+      "originalName": "Arrows/refresh-cw-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/refresh-cw-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "11293:170591",
+      "sha256": "848828171c67d59729fa8a03defed5ea95c6921973636df0a706b23f66350107"
+    },
+    "download": {
+      "semanticName": "download",
+      "source": "Seva Design System",
+      "originalName": "General/download-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/download-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "3039:79360",
+      "sha256": "98a322ad819fbaa75dd42df99a3780761e4618a7a6a17fa23455ef0aed61d4a8"
+    },
+    "save": {
+      "semanticName": "save",
+      "source": "Seva Design System",
+      "originalName": "General/save-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/save-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "24876:737352",
+      "sha256": "fccfb02b00b1fd6b271c0d72d7efc3c92b71716863f1e726caeb6a6cdc62cc1f"
+    },
+    "delete": {
+      "semanticName": "delete",
+      "source": "Seva Design System",
+      "originalName": "General/trash-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/trash-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1408:42400",
+      "sha256": "723d6175289eafd1ae507d006e534e876df968b5b8baf3993c7585cc880f442d"
+    },
+    "edit": {
+      "semanticName": "edit",
+      "source": "Seva Design System",
+      "originalName": "General/edit-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/edit-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1408:42401",
+      "sha256": "8e6204eb898f4091fd331c4dafef5af8c6c38604f6ac07fd868d422104f8ac93"
+    },
+    "lock": {
+      "semanticName": "lock",
+      "source": "Seva Design System",
+      "originalName": "Security/lock-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/lock-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "6359:232917",
+      "sha256": "ff74d30090e383fe85adaaf024344f40090d512aea6bcc3dd5d0b5912a89ed1b"
+    },
+    "info": {
+      "semanticName": "info",
+      "source": "Seva Design System",
+      "originalName": "General/info-circle",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/info-circle.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "1492:54771",
+      "sha256": "5c615b0255b75da08b3d2f177a67f25727f98a3c86c44bc4017a2f9d5172e639"
+    },
+    "title": {
+      "semanticName": "title",
+      "source": "Seva Design System",
+      "originalName": "Editor/type-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/type-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44699",
+      "sha256": "485004a43d1bba70d56d5b9c03fcbee7fcb11fc298d495a6303eb05890d13041"
+    },
+    "tag": {
+      "semanticName": "tag",
+      "source": "Seva Design System",
+      "originalName": "General/hash-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/hash-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:42295",
+      "sha256": "68e617d64a3ecc77dec595c0b33f84a202a7e0eaa6e5bb063d0d5d4277256868"
+    },
+    "calendar_today": {
+      "semanticName": "calendar_today",
+      "source": "Seva Design System",
+      "originalName": "Time/calendar",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/calendar.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "24903:699042",
+      "sha256": "d8ebe475803c77faa681a108cef7afdbce0b06a0393fc956317f1fee0bdfc75b"
+    },
+    "person": {
+      "semanticName": "person",
+      "source": "Seva Design System",
+      "originalName": "Users/user-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/user-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "3032:154992",
+      "sha256": "554c5ce996ac6999f8e4b7e5512b65e2c692e5cd254d15786b681fcf6db9f042"
+    },
+    "image": {
+      "semanticName": "image",
+      "source": "Seva Design System",
+      "originalName": "Images/image-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/image-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "2524:26391",
+      "sha256": "8b85b0d7c3120f96e0cf61c5ef2b1f98af490b9e96f544b71152e9a3db634de5"
+    },
+    "description": {
+      "semanticName": "description",
+      "source": "Seva Design System",
+      "originalName": "Files/file-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/file-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "19202:96456",
+      "sha256": "3964fedeef58dad1561529dfe81eead0125a77d135d245020f2db65831070386"
+    },
+    "link": {
+      "semanticName": "link",
+      "source": "Seva Design System",
+      "originalName": "General/link-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/link-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "13953:82435",
+      "sha256": "96fe3a0f43b2b1ba747fb48e0d95b726d76a39d8461a48104009f3bad0a6c046"
+    },
+    "mail": {
+      "semanticName": "mail",
+      "source": "Seva Design System",
+      "originalName": "Communication/mail-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/mail-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44279",
+      "sha256": "56564303aae4f13bbe839cb8b5b7e329f762416bf2e220e076b0e802ab4c21cd"
+    },
+    "call": {
+      "semanticName": "call",
+      "source": "Seva Design System",
+      "originalName": "Communication/phone",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/phone.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44378",
+      "sha256": "3ffb73675c910f1978c12102af4b0343faba9f6f187c204164f3fa552007e3c2"
+    },
+    "star": {
+      "semanticName": "star",
+      "source": "Seva Design System",
+      "originalName": "Shapes/star-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/star-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "14876:32140",
+      "sha256": "896e5cec6f025bd854c4f0d67a8a3d5d5431940cf1de9d2a09b7853cb874d4eb"
+    },
+    "location_on": {
+      "semanticName": "location_on",
+      "source": "Seva Design System",
+      "originalName": "Maps & travel/marker-pin-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/marker-pin-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "27450:4168",
+      "sha256": "1947a142b7fbe3e56a7cb82cdb481e99889d6fdf784950a83bcbfff77a313aaf"
+    },
+    "account_tree": {
+      "semanticName": "account_tree",
+      "source": "Seva Design System",
+      "originalName": "Development/dataflow-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/dataflow-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "11883:87767",
+      "sha256": "23256cd8fe4b62105ac3eb0ad8873aaed14339b4cd434164092fda47367dad7c"
+    },
+    "warning": {
+      "semanticName": "warning",
+      "source": "Seva Design System",
+      "originalName": "Alerts & feedback/alert-triangle",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/alert-triangle.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "2866:87206",
+      "sha256": "33009e5bddec06bd3fd71055b8333660238c9b024d503d27496186450c8ac870"
+    },
+    "schedule": {
+      "semanticName": "schedule",
+      "source": "Seva Design System",
+      "originalName": "Time/clock",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/clock.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "7552:293994",
+      "sha256": "93030ce7ac6e271cc295b75ca324a5bf4166e2fe07777b48758d6c87254442a4"
+    },
+    "barcode": {
+      "semanticName": "barcode",
+      "source": "Material Symbols",
+      "originalName": "barcode",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/barcode.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "4f850587dd2030f6736e981d1384dfea10406cbd94fc4d4a8e8696e560a70c03",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/barcode/materialsymbolsrounded/barcode_20px.svg"
+    },
+    "open_in_new": {
+      "semanticName": "open_in_new",
+      "source": "Seva Design System",
+      "originalName": "General/link-external-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/link-external-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:42122",
+      "sha256": "1bfd0e780c1361a832e0b3fdee3ec0df4074b8eba36d9777ac9a3de8724c93aa"
+    },
+    "apps": {
+      "semanticName": "apps",
+      "source": "Seva Design System",
+      "originalName": "General/dots-grid",
+      "style": "Solid",
+      "asset": "assets/icons/seva-solid/dots-grid.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:55808",
+      "sha256": "42735e399dc8982b9442045b9c66107ebbd7cf48d7bfc0e158f078fba4448ef4"
+    },
+    "notifications": {
+      "semanticName": "notifications",
+      "source": "Seva Design System",
+      "originalName": "Alerts & feedback/bell-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/bell-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "8994:248988",
+      "sha256": "bcdcabf59c696d8ff6eb230b22539e0e7ed557adf3e663f119653c0237c02b6f"
+    },
+    "help": {
+      "semanticName": "help",
+      "source": "Seva Design System",
+      "originalName": "General/help-circle",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/help-circle.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "8994:249261",
+      "sha256": "efe85e04f71912e277433b059f5619e2e1db508bf0466a5ae85c86a42b65a111"
+    },
+    "upload": {
+      "semanticName": "upload",
+      "source": "Seva Design System",
+      "originalName": "General/upload-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/upload-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "7437:170082",
+      "sha256": "20ad96e4d19aba00bd9a70b3abe2ed5a9d3b245d42baabfac37957015088cea6"
+    },
+    "attach_file": {
+      "semanticName": "attach_file",
+      "source": "Seva Design System",
+      "originalName": "Files/paperclip",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/paperclip.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44952",
+      "sha256": "38a4bc4fa521c75252713852f451834b017453b9c89a73689871b920ba29623b"
+    },
+    "print": {
+      "semanticName": "print",
+      "source": "Seva Design System",
+      "originalName": "Media & devices/printer",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/printer.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "7163:358049",
+      "sha256": "a80054ba2a1f0f9d4b01925f8599795acfd46f04d89f6937364e46ebd33177ea"
+    },
+    "zoom_in": {
+      "semanticName": "zoom_in",
+      "source": "Seva Design System",
+      "originalName": "Editor/zoom-in",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/zoom-in.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44723",
+      "sha256": "7eca9a189e65dfe99329e47f227cb76a49b6a7dfdc07c039b16b57d4e656a09a"
+    },
+    "zoom_out": {
+      "semanticName": "zoom_out",
+      "source": "Seva Design System",
+      "originalName": "Editor/zoom-out",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/zoom-out.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44726",
+      "sha256": "fa339fece9eb77f4a82dd95d0d20897a84e38163596cb8e736068257145aa33f"
+    },
+    "rotate_right": {
+      "semanticName": "rotate_right",
+      "source": "Seva Design System",
+      "originalName": "Arrows/refresh-cw-02",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/refresh-cw-02.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41584",
+      "sha256": "f7943e2cd31148b8bee98ccfdce30637387a8c13fc1fda95e2946609f174e984"
+    },
+    "fullscreen": {
+      "semanticName": "fullscreen",
+      "source": "Seva Design System",
+      "originalName": "Arrows/expand-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/expand-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41541",
+      "sha256": "a07f4ec640632187200468f876a1fbe421d5567e9975f5a1539df2d5d298fe58",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Arrows/expand-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/expand-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:55369",
+          "sha256": "e0aac7b923d5a77caaedfeba53bfcb5efc577794d1d85d22fe90fa76a0707626"
+        }
+      }
+    },
+    "fullscreen_exit": {
+      "semanticName": "fullscreen_exit",
+      "source": "Seva Design System",
+      "originalName": "Layout/minimize-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/minimize-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:40809",
+      "sha256": "35717862e3f260402955ec1483ecfcb0c50d696fa5fd99d798fe1e863774a37e",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Layout/minimize-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/minimize-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54624",
+          "sha256": "42dd8fce9f1a89d6fb8fa1920a3b97a9b4c416f61c585705e716ed1ca331c500"
+        }
+      }
+    },
+    "visibility_off": {
+      "semanticName": "visibility_off",
+      "source": "Seva Design System",
+      "originalName": "General/eye-off",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/eye-off.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "2064:14608",
+      "sha256": "cbc1af8578be76364bdcc05cc22cb3a839ba9b100f31166bd0630276e0eb94bf",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "General/eye-off",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/eye-off.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56188",
+          "sha256": "9e96acb140ac5fb648ca1e93adbbfb2bfb7e9d8f28136d3000d09df6f05f54e6"
+        }
+      }
+    },
+    "check_circle": {
+      "semanticName": "check_circle",
+      "source": "Seva Design System",
+      "originalName": "General/check-circle",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/check-circle.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "21158:84254",
+      "sha256": "65590b3fdd0f2bbe9b423a08e5a90c8c62034eb6de177a07a8250c1b84216c64"
+    },
+    "error": {
+      "semanticName": "error",
+      "source": "Seva Design System",
+      "originalName": "Alerts & feedback/alert-circle",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/alert-circle.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "10609:203279",
+      "sha256": "3e41c6fae662d5ea2b58778ac338520f7fc2d9ef1fd6a15484ed0e21ccc2d640"
+    },
+    "label": {
+      "semanticName": "label",
+      "source": "Seva Design System",
+      "originalName": "Finance & eCommerce/tag-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/tag-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41820",
+      "sha256": "0daf3d7bf7734e2bda7ea3a5e7f7e0ddab07cebc3ac29cf481e673b03de5e933"
+    },
+    "sort_by_alpha": {
+      "semanticName": "sort_by_alpha",
+      "source": "Material Symbols",
+      "originalName": "sort_by_alpha",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/sort_by_alpha.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "c48c11050b8f65050e52ad1fbb80480726b7f0d2b6145c6fc27cd73a1941bd6f",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/sort_by_alpha/materialsymbolsrounded/sort_by_alpha_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "sort_by_alpha",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/sort_by_alpha_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/sort_by_alpha/materialsymbolsrounded/sort_by_alpha_fill1_20px.svg",
+          "sha256": "c48c11050b8f65050e52ad1fbb80480726b7f0d2b6145c6fc27cd73a1941bd6f"
+        }
+      }
+    },
+    "list_alt": {
+      "semanticName": "list_alt",
+      "source": "Material Symbols",
+      "originalName": "list_alt",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/list_alt.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "56c7f0774896406b6ad0b2eaf25f4f3e9aaa9b7c668b8cc3e433953218616d35",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/list_alt/materialsymbolsrounded/list_alt_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "list_alt",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/list_alt_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/list_alt/materialsymbolsrounded/list_alt_fill1_20px.svg",
+          "sha256": "970423a87d68ecfd2db8f667449ba8fc8c980a35719849c9910073e89f54f403"
+        }
+      }
+    },
+    "settings_applications": {
+      "semanticName": "settings_applications",
+      "source": "Material Symbols",
+      "originalName": "settings_applications",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/settings_applications.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "51e7c780a6aeeccb0ae4fcd7c3ed45f7d20527bb74fb7e499662a81d18772ec1",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/settings_applications/materialsymbolsrounded/settings_applications_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "settings_applications",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/settings_applications_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/settings_applications/materialsymbolsrounded/settings_applications_fill1_20px.svg",
+          "sha256": "3f67ba0581a6636f38c7bdcf91b2a5b074286a8beabf5f514557dab749c51df3"
+        }
+      }
+    },
+    "keyboard_arrow_down": {
+      "semanticName": "keyboard_arrow_down",
+      "source": "Seva Design System",
+      "originalName": "Arrows/chevron-down",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/chevron-down.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "6936:164204",
+      "sha256": "00f828cbd5ce9680473919a308ff07b73956e1800b112c914b4265e748b5ccf0"
+    },
+    "drag_indicator": {
+      "semanticName": "drag_indicator",
+      "source": "Material Symbols",
+      "originalName": "drag_indicator",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/drag_indicator.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "7e1d26005d6cf13a86503a8aa9888cb8bb7f2a2091f2ae6af17536e7d20dd970",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/drag_indicator/materialsymbolsrounded/drag_indicator_20px.svg"
+    },
+    "activity": {
+      "semanticName": "activity",
+      "source": "Seva Design System",
+      "originalName": "General/activity",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/activity.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41844",
+      "sha256": "598ca83571591436e7a08525638650a343f8df527b9761af9bf9d7278ec7f516"
+    },
+    "align_center": {
+      "semanticName": "align_center",
+      "source": "Seva Design System",
+      "originalName": "Editor/align-center",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/align-center.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44419",
+      "sha256": "120a01a39b618b2f59a1f9120bf92cd3dbc86918f558af0c03b9e94100deb22d"
+    },
+    "arrow_left": {
+      "semanticName": "arrow_left",
+      "source": "Seva Design System",
+      "originalName": "Arrows/arrow-left",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/arrow-left.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "27897:150",
+      "sha256": "5b9f3351278dffcf93d892be280e3dddaecfdf959409acee74e3ddff2b20e859"
+    },
+    "arrow_right": {
+      "semanticName": "arrow_right",
+      "source": "Seva Design System",
+      "originalName": "Arrows/arrow-right",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/arrow-right.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "8470:237116",
+      "sha256": "332b3c5acc59e7f45e41b43dfbac7842334b341faf92addb0026b6b431cf1b87"
+    },
+    "boxes": {
+      "semanticName": "boxes",
+      "source": "Seva Design System",
+      "originalName": "Development/package",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/package.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "10275:52813",
+      "sha256": "eaaa462547db57f86e25e254f57c72a862bfad3a66ca5627a7d84b93f84d40ef",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Development/package",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/package.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "14641:139763",
+          "sha256": "5443089c65c1ccb5af1e330fb043d37177f8113b924c77fba16939a868b66cc5"
+        }
+      }
+    },
+    "building": {
+      "semanticName": "building",
+      "source": "Seva Design System",
+      "originalName": "General/building-02",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/building-02.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41881",
+      "sha256": "3a2868372c070e7ff554d565bc92fb7780fc9972c9cd9e7d4df1b60684719ab0"
+    },
+    "check_square": {
+      "semanticName": "check_square",
+      "source": "Seva Design System",
+      "originalName": "General/check-square",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/check-square.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41917",
+      "sha256": "e44fd31c3aa5933cc6e7a39ecbb1d2225aa37bed15edb177cb0b3f3e7609d439"
+    },
+    "clipboard": {
+      "semanticName": "clipboard",
+      "source": "Seva Design System",
+      "originalName": "Files/clipboard",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/clipboard.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44955",
+      "sha256": "b07112c3177757354b6cfdd16e580fd2fdfcbf4a8252aeaafc8cde7f0dfc1207"
+    },
+    "clipboard_list": {
+      "semanticName": "clipboard_list",
+      "source": "Seva Design System",
+      "originalName": "Files/clipboard",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/clipboard.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44955",
+      "sha256": "b07112c3177757354b6cfdd16e580fd2fdfcbf4a8252aeaafc8cde7f0dfc1207"
+    },
+    "code": {
+      "semanticName": "code",
+      "source": "Seva Design System",
+      "originalName": "Development/code-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/code-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41211",
+      "sha256": "90d8df97cee41687a279811baf01b46ccea2e696a067e9a0e5f04031c32dc724"
+    },
+    "cpu": {
+      "semanticName": "cpu",
+      "source": "Seva Design System",
+      "originalName": "Development/cpu-chip-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/cpu-chip-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41241",
+      "sha256": "6485a2a06ca5ff6aa92849afae782f5f118b2b90bf5daaefb3548664dbc44b7f"
+    },
+    "file_plus": {
+      "semanticName": "file_plus",
+      "source": "Seva Design System",
+      "originalName": "Files/file-plus-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/file-plus-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "26630:2031",
+      "sha256": "926870f2867174fcb058ab92e78259051f823056b053396ca63361620f7a39df"
+    },
+    "flame": {
+      "semanticName": "flame",
+      "source": "Material Symbols",
+      "originalName": "local_fire_department",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/flame.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "a6ebc4963b3b9acafc7c2fa9f7d6886e135c40402dbe03543999fc10945e5348",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/local_fire_department/materialsymbolsrounded/local_fire_department_20px.svg"
+    },
+    "folder_open": {
+      "semanticName": "folder_open",
+      "source": "Seva Design System",
+      "originalName": "Files/folder",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/folder.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44922",
+      "sha256": "1d764e0e7263197c39eec066500d626dbb615597bdabd481f5343130c289a3d5"
+    },
+    "folder_tree": {
+      "semanticName": "folder_tree",
+      "source": "Seva Design System",
+      "originalName": "Development/dataflow-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/dataflow-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "11883:87767",
+      "sha256": "23256cd8fe4b62105ac3eb0ad8873aaed14339b4cd434164092fda47367dad7c"
+    },
+    "folder_x": {
+      "semanticName": "folder_x",
+      "source": "Seva Design System",
+      "originalName": "Files/folder-x",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/folder-x.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44949",
+      "sha256": "44c6460c8bca133b0fdf7af44e42313a83f41bbbea8c8aa13c22eaad9048f96f"
+    },
+    "gauge": {
+      "semanticName": "gauge",
+      "source": "Seva Design System",
+      "originalName": "General/speedometer-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/speedometer-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "9721:743827",
+      "sha256": "ef2824eb4ab684fbcfd891ed8afa5c7e161549966d44c81ca629c811661c82ea"
+    },
+    "history": {
+      "semanticName": "history",
+      "source": "Seva Design System",
+      "originalName": "Time/clock-rewind",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/clock-rewind.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "9728:751473",
+      "sha256": "82f7ae35db297e3e17f7db490cbc56ae38641ae8c66189e8cdfcddb0f9fc2339"
+    },
+    "layers": {
+      "semanticName": "layers",
+      "source": "Seva Design System",
+      "originalName": "Layout/layers-three-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/layers-three-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:40759",
+      "sha256": "b1d2c1a6d62885deef023b5f544ab867990d4b45755a56dabbfad9f93fcd768f",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Layout/layers-three-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/layers-three-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54573",
+          "sha256": "646099d26b768901427ff38a37a2d29e1d5a3196746bae6388e0fb0f784c2e14"
+        }
+      }
+    },
+    "map": {
+      "semanticName": "map",
+      "source": "Seva Design System",
+      "originalName": "Maps & travel/map-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/map-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "25818:915",
+      "sha256": "72cfaea9fedef55731887a0ab1c173939aa625a6c61549a3a4a887d774486fb5",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Maps & travel/map-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/map-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:57833",
+          "sha256": "d8fdf439c588b4c61a586f1e5340e647a1349f551ebd5688ae7a7bc1525f59c9"
+        }
+      }
+    },
+    "minus": {
+      "semanticName": "minus",
+      "source": "Seva Design System",
+      "originalName": "General/minus",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/minus.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "7623:422586",
+      "sha256": "e2700768db578ee3ead873608a68bfa9148dc6b74af99d3a782edd3d7ba52109"
+    },
+    "monitor": {
+      "semanticName": "monitor",
+      "source": "Seva Design System",
+      "originalName": "Media & devices/monitor-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/monitor-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:43964",
+      "sha256": "dfca9e60535a4fc1ee338bf04301ef80ba2106f7fe0ae1f4e920870da7f4f08a",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Media & devices/monitor-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/monitor-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56693",
+          "sha256": "7c04974ee474142a0d1e82506c82fab3b443861d68ad06869500beba56eb8b4f"
+        }
+      }
+    },
+    "package_check": {
+      "semanticName": "package_check",
+      "source": "Seva Design System",
+      "originalName": "Development/package-check",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/package-check.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41299",
+      "sha256": "fd7ab76e12c8e92072a445d544caa84356b91d4ab96fe187b42c4a791018da79"
+    },
+    "package_plus": {
+      "semanticName": "package_plus",
+      "source": "Seva Design System",
+      "originalName": "Development/package-plus",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/package-plus.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "26282:372",
+      "sha256": "dd2b70fff18b59cb62c7b5c84a2655117244d02dbe7afa9e0d2e63b3f4190465"
+    },
+    "panel_left": {
+      "semanticName": "panel_left",
+      "source": "Seva Design System",
+      "originalName": "Layout/layout-left",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/layout-left.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:40792",
+      "sha256": "27b933984558752687f0fc9ebe220f5a2516bc403e0ac609bba1ef112056ca8f",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Layout/layout-left",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/layout-left.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54606",
+          "sha256": "61a9351054cf3468026c9d336d528ed2e1a60e5c99542a6c65bd7a8c637d8ee0"
+        }
+      }
+    },
+    "pause": {
+      "semanticName": "pause",
+      "source": "Material Symbols",
+      "originalName": "pause",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/pause.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "8c986d9661f9a7d36869b0b6dd8a66c3fe28ba1ae4cf8538959f7ab1fb933458",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/pause/materialsymbolsrounded/pause_20px.svg"
+    },
+    "pencil_ruler": {
+      "semanticName": "pencil_ruler",
+      "source": "Seva Design System",
+      "originalName": "Education/ruler",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/ruler.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41172",
+      "sha256": "6245dcc1b857e2c989f33d328680abfb9ee98ea1ebfe75872e8448df3ebee6c5",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Education/ruler",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/ruler.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:54987",
+          "sha256": "2d8eb42649efdbc3de1e6530f76071d3d8eb85a64ae4cad0e57915b52228f7dc"
+        }
+      }
+    },
+    "play": {
+      "semanticName": "play",
+      "source": "Seva Design System",
+      "originalName": "Media & devices/play",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/play.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44003",
+      "sha256": "bcdaea43a8d4981fa2365d0fa86832f6ffa02f6df5c959c694af46a8740bc913"
+    },
+    "redo": {
+      "semanticName": "redo",
+      "source": "Seva Design System",
+      "originalName": "Arrows/reverse-right",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/reverse-right.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41599",
+      "sha256": "0f1cf0c894bb2c89120c52588a1ca68c629bb2de534353d5266066bd80b93c91"
+    },
+    "rotate_left": {
+      "semanticName": "rotate_left",
+      "source": "Seva Design System",
+      "originalName": "Arrows/refresh-ccw-02",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/refresh-ccw-02.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41570",
+      "sha256": "8248a7f886478cc30ceff25244dccdfe4dfdc50ca428e9a9ac1ecb038513c50b"
+    },
+    "send": {
+      "semanticName": "send",
+      "source": "Seva Design System",
+      "originalName": "Communication/send-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/send-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "25880:1426",
+      "sha256": "e21f9639208058bedc344898a807a381a442ea8d72b08a5221bb90db6740c20d",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Communication/send-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/send-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:57145",
+          "sha256": "db4fe45d125daefe49e07460c920425a1d763bcaf39db2821c1e65a898d95ae7"
+        }
+      }
+    },
+    "shapes": {
+      "semanticName": "shapes",
+      "source": "Material Symbols",
+      "originalName": "shapes",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/shapes.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No matching functional Line icon in the supplied Seva section",
+      "sha256": "fa3901a48b409721d093956783a568f9f736b1a2205d4a9d047a1a184d29f3ac",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/shapes/materialsymbolsrounded/shapes_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "shapes",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/shapes_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/shapes/materialsymbolsrounded/shapes_fill1_20px.svg",
+          "sha256": "24f2a22b3b7661b120dd9f9030f39e1b4289e68f38805c7a823cfd115fdd6adc"
+        }
+      }
+    },
+    "shield_alert": {
+      "semanticName": "shield_alert",
+      "source": "Material Symbols",
+      "originalName": "gpp_maybe",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/shield_alert.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "Seva section has generic/shield-check/lightning shields but no shield-with-warning icon",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/gpp_maybe/materialsymbolsrounded/gpp_maybe_20px.svg",
+      "sha256": "875f05f593e7e10ca0282f52f5028264e8add5ec67dc4ec7ef8f6e4cab5fdd9c"
+    },
+    "shield_check": {
+      "semanticName": "shield_check",
+      "source": "Seva Design System",
+      "originalName": "Security/shield-tick",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/shield-tick.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41086",
+      "sha256": "f61d4ad820c583665c66b52b3369b197f5812f923a750456d5e00f38242c9623"
+    },
+    "sliders": {
+      "semanticName": "sliders",
+      "source": "Seva Design System",
+      "originalName": "Media & devices/sliders-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/sliders-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44075",
+      "sha256": "e63b1120470723407e3a322729cc7083e751dec0a1a1b8fd007e5d7c30af08e3",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Media & devices/sliders-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/sliders-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56807",
+          "sha256": "d63ca0da39ed77b5cb88e7745d3f06d5f055dda295ca31bf6582bce51fe4d75d"
+        }
+      }
+    },
+    "sliders_horizontal": {
+      "semanticName": "sliders_horizontal",
+      "source": "Seva Design System",
+      "originalName": "Media & devices/sliders-02",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/sliders-02.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44078",
+      "sha256": "8c8d797154d498b98fe99f7c773ab78c01c1c63dedfaf5db09552d1bcf5efc9f",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Media & devices/sliders-02",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/sliders-02.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56810",
+          "sha256": "8d5ddb4f866b3ad0b0897dd1739a49c08c52858536e1f7ef442d86a0762c59e3"
+        }
+      }
+    },
+    "sparkles": {
+      "semanticName": "sparkles",
+      "source": "Seva Design System",
+      "originalName": "Weather/stars-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/stars-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "25882:1826",
+      "sha256": "5ad6359280fa31622046dbc7dc2ecb0f53b42bd0ea34063fdf6dc6ef99347599"
+    },
+    "square": {
+      "semanticName": "square",
+      "source": "Seva Design System",
+      "originalName": "Shapes/square",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/square.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:42436",
+      "sha256": "99feadacf45bc939740c6032199ff1d636dcbeedde7d3d76b73202fb483d3e3e"
+    },
+    "truck": {
+      "semanticName": "truck",
+      "source": "Seva Design System",
+      "originalName": "Maps & travel/truck-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/truck-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "10179:50849",
+      "sha256": "572f2cfea81409975be969beb971f01c6a4c1552687ce31465be19eed88559f4"
+    },
+    "undo": {
+      "semanticName": "undo",
+      "source": "Seva Design System",
+      "originalName": "Arrows/reverse-left",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/reverse-left.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:41596",
+      "sha256": "ad5172898051e261548fc5ca6a62c1e79d5c66d0fe76ac11ef13492a27e61d06"
+    },
+    "unlock": {
+      "semanticName": "unlock",
+      "source": "Seva Design System",
+      "originalName": "Security/lock-unlocked-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/lock-unlocked-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "6359:232916",
+      "sha256": "70b00e1c7df72d998e5135a85c83e31521f2a42b31645e610a2b3eb196b48944"
+    },
+    "user_check": {
+      "semanticName": "user_check",
+      "source": "Seva Design System",
+      "originalName": "Users/user-check-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/user-check-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "14745:113430",
+      "sha256": "9a08b1e3d0bbd59bd984776450257bbfba29e9d6018adf80f599057e4b2ba2a2"
+    },
+    "user_minus": {
+      "semanticName": "user_minus",
+      "source": "Seva Design System",
+      "originalName": "Users/user-minus-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/user-minus-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:42518",
+      "sha256": "a779e9b0040b2161133b602d5964f14c4a83636801edd9773ded6787d1053ba4"
+    },
+    "user_plus": {
+      "semanticName": "user_plus",
+      "source": "Seva Design System",
+      "originalName": "Users/user-plus-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/user-plus-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "6612:119457",
+      "sha256": "78431a5bb39fe7574f367db8bc02bd35dcd8dfd648f17aa4429b2f439527a9c8"
+    },
+    "users": {
+      "semanticName": "users",
+      "source": "Seva Design System",
+      "originalName": "Users/users-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/users-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "25818:913",
+      "sha256": "a664dc437bb676e06b7f5a3631cbf14280bc71232c9335e34a6876d706c4c7b4",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "Users/users-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/users-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56540",
+          "sha256": "aec324c4f48d0fbeba82934b9c847cc5b480a87b3c35e0d01f859a6df455f45c"
+        }
+      }
+    },
+    "wifi": {
+      "semanticName": "wifi",
+      "source": "Seva Design System",
+      "originalName": "Media & devices/wifi",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/wifi.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44152",
+      "sha256": "f9b2bcb2a5e878107d15a26585d893e04b2fbe5201a454ec811b4e8ccb7b847b"
+    },
+    "wifi_off": {
+      "semanticName": "wifi_off",
+      "source": "Seva Design System",
+      "originalName": "Media & devices/wifi-off",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/wifi-off.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:44155",
+      "sha256": "82e2cb10556b5288610a80865ea70eac8f94012fd17da41d19e138a585b12b68"
+    },
+    "x_circle": {
+      "semanticName": "x_circle",
+      "source": "Seva Design System",
+      "originalName": "General/x-circle",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/x-circle.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:42090",
+      "sha256": "3c0350f90e6b2f9f87465e301f615fe1f13d512a0a9e0256a5f987c65d6b023f"
+    },
+    "home": {
+      "semanticName": "home",
+      "source": "Seva Design System",
+      "originalName": "General/home-01",
+      "style": "Line",
+      "asset": "assets/icons/seva-line/home-01.svg",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "nodeId": "28723:42336",
+      "sha256": "9d327635eb3e3adb625f199c414c2a4b4e12ff6d105369e20b560e1e7bcb86d3",
+      "variants": {
+        "active": {
+          "source": "Seva Design System",
+          "originalName": "General/home-01",
+          "style": "Solid",
+          "asset": "assets/icons/seva-solid/home-01.svg",
+          "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+          "nodeId": "28723:56244",
+          "sha256": "ce4086b7aec0d9dcc3c859339c54a712a9ee3ef77b60862441071d725cc67e9b"
+        }
+      }
+    }
+  },
+  "legacyAssets": {
+    "assets/29978-21815-18d80.svg": {
+      "name": "apps",
+      "size": 24
+    },
+    "assets/29978-21815-0cff7.svg": {
+      "name": "notifications",
+      "size": 18
+    },
+    "assets/29978-21815-5e7f6.svg": {
+      "name": "down",
+      "size": 20
+    },
+    "assets/29978-21837-942a1.svg": {
+      "name": "toolbarFilter",
+      "size": 20
+    },
+    "assets/29978-21837-aed8d.svg": {
+      "name": "search",
+      "size": 20
+    },
+    "assets/29978-21837-d29bb.svg": {
+      "name": "down",
+      "size": 20
+    },
+    "assets/29978-21907-d29bb.svg": {
+      "name": "down",
+      "size": 20
+    },
+    "assets/29978-21837-1441d.svg": {
+      "name": "plus",
+      "size": 20
+    },
+    "assets/29978-21837-265f1.svg": {
+      "name": "plus",
+      "size": 20
+    },
+    "assets/29978-21821-816b3.svg": {
+      "name": "person",
+      "size": 20
+    },
+    "assets/29978-21821-896d4.svg": {
+      "name": "group",
+      "size": 20
+    },
+    "assets/29978-21821-8c38e.svg": {
+      "name": "settings",
+      "size": 20
+    },
+    "assets/29978-21837-54c26.svg": {
+      "name": "calendar",
+      "size": 24
+    }
+  },
+  "appearance": {
+    "defaultColor": {
+      "token": "Neutral/950",
+      "value": "#000000",
+      "fileKey": "kVKzO1iNWcx05ilnUSRKJU",
+      "variableId": "VariableID:1388:103"
+    },
+    "defaultOpacity": 1,
+    "sevaLineStrokeScaling": "non-scaling-stroke"
   }
 }

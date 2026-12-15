@@ -66,8 +66,16 @@ const actions={
   if(mode==='collapsed')pick(d,'#hf-sidebar [data-sidebar-group]').click();if(mode==='tip')pick(d,'#hf-sidebar [data-sidebar-page=reports]').dispatchEvent(new d.defaultView.MouseEvent('mouseenter'));
   return mode==='collapsed'?pick(d,'.ss-flyout'):mode==='child'?pick(d,'#hf-sidebar .ss-children'):host;}
 };
+/* BEGIN UPDATE38 DASHBOARD RUNNER */
+// Existing Handoff hosts the real shared UI; no new application page/showcase.
+actions.dashboard=async mode=>{frame.contentWindow.HF_DASHBOARD?.destroy();frame.contentWindow.HF_DASHBOARD=frame.contentWindow.SEVAGO_DASHBOARD_HANDOFF.mount(mode);return frame.contentWindow.HF_DASHBOARD.element;};
+/* END UPDATE38 DASHBOARD RUNNER *//* BEGIN SHARED TOAST RUNNER */
+actions.toast=async()=>{frame.contentWindow.HF_TOAST=frame.contentWindow.SEVAGO_TOAST_HANDOFF.mount();return frame.contentDocument.querySelector('.sevago-toast');};
+/* END SHARED TOAST RUNNER */
 let runToken=0;
 async function run(id,{quick=false}={}){await ready;const token=++runToken,x=byId.get(id),w=frame.contentWindow,d=frame.contentDocument;if(!x)return;$('spot').hidden=true;
+ w.HF_TOAST?.destroy();w.HF_TOAST=null;w.SEVAGO_TOAST?.clear();
+ w.HF_DASHBOARD?.destroy();w.HF_DASHBOARD=null;
  const old=d.getElementById('hf-sidebar');old?.sidebar?.destroy();old?.remove();d.querySelectorAll('dialog[open]').forEach(n=>n.close());w.SEVAGO_IMAGE_PREVIEW?.close?.(true);w.SEVAGO_BARCODE_PREVIEW?.close?.(true);
  if(w.SEVAGO_SHELL.snapshot().active!=='component')w.SEVAGO_SHELL.navigate('component');if(d.querySelector('.workspace .ss-collapsed'))d.querySelector('.workspace [data-sidebar-collapse]').click();
  tableFrame()?.contentDocument.querySelectorAll('dialog[open]').forEach(n=>n.close());await w.SEVAGO_PLAYGROUND.selectScenario(...x.scenario);if(token!==runToken)return;await locate('t:#data-table');tableFrame().contentDocument.querySelector('#table-scroll').scrollTo(0,0);await wait(quick?120:260);

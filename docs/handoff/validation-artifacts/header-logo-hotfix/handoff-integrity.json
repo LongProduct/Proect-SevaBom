@@ -1,0 +1,24 @@
+[
+  {
+    "artifact": "local",
+    "hash": "4eae56f3042ed6ffebd63776aff4fae98e5dad850586b5c52ecc768895ef55e9",
+    "idsPreserved": 167,
+    "onlySections": [
+      "A-02",
+      "A-03"
+    ],
+    "outsidePayloadBytesPreserved": true,
+    "idempotent": true
+  },
+  {
+    "artifact": "publish",
+    "hash": "fa8c1d0dc4963929eb456c52d655518959ff72e07934bba837047a07b4dbb802",
+    "idsPreserved": 165,
+    "onlySections": [
+      "A-02",
+      "A-03"
+    ],
+    "outsidePayloadBytesPreserved": true,
+    "idempotent": true
+  }
+]

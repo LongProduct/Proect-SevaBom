@@ -1,0 +1,17 @@
+{
+  "other_icon_records_unchanged": true,
+  "sources": {
+    "src/shared-sidebar.js": true,
+    "src/shared-column-management.js": true,
+    "src/shared-number-format.js": true,
+    "src/shared-date-filter.js": true,
+    "src/shared-attachments.js": true,
+    "src/shared-person.js": true,
+    "src/shared-page-actions.js": true,
+    "src/grid-host.js": true,
+    "src/shell.js": true,
+    "src/application-icons.js": true,
+    "src/modules/playground-data.js": true,
+    "src/modules/bags-page.js": true
+  }
+}

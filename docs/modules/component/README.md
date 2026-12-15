@@ -4,7 +4,7 @@ Group: Setting ERP. Name: Component. Description: Quản lý Component.
 Figma icon: purple gear, `30424:1778` / `d1781.svg`.
 
 - Canonical route: `#/apps/component/master-table-demo`.
-- Only sidebar page: Master Table Demo.
+- Sidebar: Master Table Demo, then Master Record Demo (UPDATE39).
 - Page source: existing `src/modules/playground-page.js`.
 - Fixtures/schema: `src/modules/playground-data.js` (UPDATE35 Cell Types union).
 - [Playground scenarios and supported features](../../master-table/MASTER_TABLE_PLAYGROUND.md).
@@ -37,3 +37,17 @@ multiple and mixed attachments, Person missing-data states and Update34 date-fil
 fixtures use the same shared components. Missing Time/Duration/Multiple Persons/Icon/
 Hierarchy remain explicitly reported in Demo Controls.
 See [current coverage and evidence](../../reports/MASTER_TABLE_CELL_TYPES_UPDATE35_20261210.md).
+
+## UPDATE39 — Master Record Demo
+
+Route: `#/apps/component/master-record-demo`. The module default remains Master
+Table Demo. [Page specification](master-record-demo/PAGE_SPECIFICATION.md) and
+[feature checklist](master-record-demo/FEATURE_CHECKLIST.md) govern the new page.
+UPDATE39.1 uses six independent configurations: Worker Team, Bag, Sản phẩm,
+Nhân viên, Phiếu nhập and BOM, with local Create/Read/Update/Delete/Duplicate.
+Standard/Complex/Transaction are layout variants under the same Record Engine. All lists and
+Related Data reuse the read-only Shared Master Table; Editable Line Items are a
+separate form component. Demo permissions and mutations never reach business data.
+The existing Master Table Demo remains mounted, with its schema/scenarios unchanged.
+Shared Record components are not rolled out to business modules. Handoff sync is
+deferred until the user approves this UI, as explicitly required by UPDATE39.

@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-14T04:56:29.159Z",
+  "target": "/tmp/sevago-component-handoff-sync-20261214/index.html",
+  "results": [
+    {
+      "name": "Original Seva dots-grid Solid24px asset is rendered through the existing apps API",
+      "pass": true
+    },
+    {
+      "name": "A-02/D-17 retain existing anchors, IDs and declare the Solid exception",
+      "pass": true
+    },
+    {
+      "name": "Launcher opens from the trigger, searches and closes with Escape/outside click",
+      "pass": true
+    },
+    {
+      "name": "Solid follows inherited color without resizing; responsive Header remains unchanged",
+      "pass": true
+    },
+    {
+      "name": "No runtime icon network dependency or uncaught JavaScript error",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

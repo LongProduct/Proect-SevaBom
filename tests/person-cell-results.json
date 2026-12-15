@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08T04:50:58.964Z",
+  "date": "2026-12-15T10:31:32.601Z",
   "measurements": {
     "personAvatar": {
       "rect": {
@@ -116,7 +116,7 @@
       "status": "PASS"
     },
     {
-      "name": "Existing Bag / Weighing / Returns inherit Person; print-worker Text remains untouched",
+      "name": "Existing Bag / Weighing / Returns inherit Person; print-rejection worker keeps a code-only Person",
       "status": "PASS"
     },
     {

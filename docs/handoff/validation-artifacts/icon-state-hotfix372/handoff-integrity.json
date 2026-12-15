@@ -1,0 +1,14 @@
+{
+  "local": {
+    "ids_preserved": 158,
+    "outer_ui_and_anchors_unchanged": true,
+    "unrelated_metadata_unchanged": true,
+    "only_shared_icon_payload_and_13_consumer_state_patches": true
+  },
+  "publish": {
+    "ids_preserved": 156,
+    "outer_ui_and_anchors_unchanged": true,
+    "unrelated_metadata_unchanged": true,
+    "only_shared_icon_payload_and_13_consumer_state_patches": true
+  }
+}

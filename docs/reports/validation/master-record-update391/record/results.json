@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-15T09:20:20.126Z",
+  "results": [
+    {
+      "name": "Six Primary Tabs,one engine; initial table/data lazy; original Master Table and v1 storage preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "worker-team real Create/View/Edit/Duplicate/Delete + validation + isolated persistence + read-only Shared Table",
+      "status": "PASS"
+    },
+    {
+      "name": "bag real Create/View/Edit/Duplicate/Delete + validation + isolated persistence + read-only Shared Table",
+      "status": "PASS"
+    },
+    {
+      "name": "product real Create/View/Edit/Duplicate/Delete + validation + isolated persistence + read-only Shared Table",
+      "status": "PASS"
+    },
+    {
+      "name": "employee real Create/View/Edit/Duplicate/Delete + validation + isolated persistence + read-only Shared Table",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt real Create/View/Edit/Duplicate/Delete + validation + isolated persistence + read-only Shared Table",
+      "status": "PASS"
+    },
+    {
+      "name": "bom real Create/View/Edit/Duplicate/Delete + validation + isolated persistence + read-only Shared Table",
+      "status": "PASS"
+    },
+    {
+      "name": "Every requested field type has a real adapter; all6 configurations use a single renderer and isolated immutable schemas",
+      "status": "PASS"
+    },
+    {
+      "name": "Conditional visibility/required and raw boolean/multi-person/multi-select values are functional",
+      "status": "PASS"
+    },
+    {
+      "name": "Disabled/Read-only/auto ID guards survive programmatic adapter writes; calculated values cannot be forged",
+      "status": "PASS"
+    },
+    {
+      "name": "Integer/Decimal/Weight/Currency/Percentage validation and number presets preserve raw numeric data",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared Date Picker/Date Range validation and DateTime change persist correctly",
+      "status": "PASS"
+    },
+    {
+      "name": "Complex sections/tabs and read-only Related Table keep position across modes; custom slot and configured action run",
+      "status": "PASS"
+    },
+    {
+      "name": "Receipt and BOM use independent columns/calculations/summary; editable lines never modify Master Table",
+      "status": "PASS"
+    },
+    {
+      "name": "Images/Attachment reuse actual Shared Preview/permissions; local Upload persists real files and rejects oversize",
+      "status": "PASS"
+    },
+    {
+      "name": "Permissions lock UI and adapters; unsaved dialog preserves/cancels draft; Save Error retains draft for retry",
+      "status": "PASS"
+    },
+    {
+      "name": "Saving locks form; actual Local Storage failure and stale version rejection keep persisted data safe",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared field change reaches all6 engines; per-record schema override is isolated; two instances have independent drafts",
+      "status": "PASS"
+    },
+    {
+      "name": "Two Transaction instances keep unique accessibility IDs and independent raw line values",
+      "status": "PASS"
+    },
+    {
+      "name": "Page/module switches retain dirty record and table state without affecting original Master Table",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive6-tab list/forms/transaction overflow in both Sidebar states; geometry and footer remain usable",
+      "status": "PASS"
+    },
+    {
+      "name": "Loading/Empty/Not Found/Permission states; Reset affects only current adapter and preserves legacy v1",
+      "status": "PASS"
+    },
+    {
+      "name": "No runtime errors or missing icons; all original Master Table source/schema remain available",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

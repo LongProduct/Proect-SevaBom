@@ -1,0 +1,796 @@
+{
+  "purpose": "Header-only optical normalization; source Launcher exports retained",
+  "entries": [
+    {
+      "id": "recruitment",
+      "figmaNodeId": "30419:31460",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/2a830.svg",
+          "sha256": "2dea9f9811946272b83f0dbebf22cd8391da71ebbf607b3944c52999423bc61c"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/recruitment.svg",
+      "sha256": "403fc13f27d4cde7f423b0cd677da378ca43329a07daf6e0bae2c5b6de79e042"
+    },
+    {
+      "id": "people",
+      "figmaNodeId": "30419:31463",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/1ff68.svg",
+          "sha256": "4a82d782c6b608ce1b0729626f212b0d63997c8c86a8bf8ecdcb5857a3c6b348"
+        },
+        {
+          "path": "assets/launcher/v2/4dd09.svg",
+          "sha256": "6412f933fcaf0b57fff6a32f75b8764c04a70bbd05aa96e5a19b6416d5fe41d8"
+        },
+        {
+          "path": "assets/launcher/v2/6251d.svg",
+          "sha256": "48934f7909109c61e6534497fb74613fb967199cee04bb728f58f40bb2173ffa"
+        },
+        {
+          "path": "assets/launcher/v2/8bed1.svg",
+          "sha256": "75d530065531254469f9e18b8974e87fe409e6f1a7b6efc7a712c11f5227b21a"
+        },
+        {
+          "path": "assets/launcher/v2/6e29c.svg",
+          "sha256": "f71b886211d6aaba09b8c500cc662bcb8e2374b84d2d43d8980ac4100e2c764d"
+        },
+        {
+          "path": "assets/launcher/v2/18306.svg",
+          "sha256": "88bae939f5e1ea8e7be2abd61015ff3b93e0fad531cdabbf288822c3c0d630eb"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/people.svg",
+      "sha256": "b315b484c6a9653b9a16bc27836a3fa593674e2cd075c9f6bd0bb74ff5f2394e"
+    },
+    {
+      "id": "attendance",
+      "figmaNodeId": "30419:31492",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/37f13.svg",
+          "sha256": "48f97b6a4bf628174a15c38b2280771c22ca33e7c1c784df4b03ee3975cbb76d"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/attendance.svg",
+      "sha256": "c750847afbf397574dd048afeda0909f20ce2f5e8b440a8698f95b6c773ea1d2"
+    },
+    {
+      "id": "payroll",
+      "figmaNodeId": "30419:31477",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/db23c.svg",
+          "sha256": "7414976dfb441b30a5f9e8c653546ce327e1393bde5c9c329ed1c89f32b09a27"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/payroll.svg",
+      "sha256": "3b169f70f7f87f4bdffc7721fd6a53efab9cd8fe75918f887ad9cadd230afcdd"
+    },
+    {
+      "id": "project",
+      "figmaNodeId": "30419:31495",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/750d8.svg",
+          "sha256": "4545420f25bb6bd87ee7dea8b6918aced10cfa8b85a1d94a701146e93b690e8a"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/project.svg",
+      "sha256": "36c9b01c9b20e775d52e15c0ac38d2c0898986f83162537dbd432e79cf68aa00"
+    },
+    {
+      "id": "request",
+      "figmaNodeId": "30419:31498",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/f66ce.svg",
+          "sha256": "092d9670450caa8fc5b1871fc1d7801311af691ee686fea3c342a64007255392"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/request.svg",
+      "sha256": "e1717651becd3d99cff65073b4921e2a47dd90c2f6a4ff6371151730fe6f7ad9"
+    },
+    {
+      "id": "workflow",
+      "figmaNodeId": "30419:31501",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/08611.svg",
+          "sha256": "2b10081b9b0618eaabfe54973ed18f40eaad41311380087ace4481b265506174"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/workflow.svg",
+      "sha256": "682e1a71201f6c8bf912185f53f9eff6c711a9242acfea9e874d41119df4df4f"
+    },
+    {
+      "id": "process",
+      "figmaNodeId": "30419:31504",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/e5f63.svg",
+          "sha256": "c32e3ee78f785d2fc79356beb112d3022d618f3d8b6e71160f39b3d780b8bcf8"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/process.svg",
+      "sha256": "c401f3e91044444659e9ffdcec7c5e8412a3f7ddd6ee764fd696ea1d15b037ca"
+    },
+    {
+      "id": "message",
+      "figmaNodeId": "30419:31509",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/f2a6c.svg",
+          "sha256": "cf0db13c1f27f32a8290f635ddc83d40baaafe036dea2e4bdf741a43128b811d"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/message.svg",
+      "sha256": "33e0f7c934234f64306c723c2b3abcf2b5e56534dda77d835e60a8b24e54c461"
+    },
+    {
+      "id": "training",
+      "figmaNodeId": "30419:31512",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/1d6a1.svg",
+          "sha256": "b889057cdfcef4ab09140843c3cd4fb85ff8e56d843b3b78201d6eee2c3febcb"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/training.svg",
+      "sha256": "38d588d8d5a46f8725ef9071f8a733b72a18fd05595343a947534d1c8487ad85"
+    },
+    {
+      "id": "form",
+      "figmaNodeId": "30419:31515",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/0fd2a.svg",
+          "sha256": "7be412ee936982be40f7e29eef9ed35c99d66dbf97938f4fdd6a5df181fe4b8d"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/form.svg",
+      "sha256": "d17ea9c7ed379ac58157ef0867d1aee9dd16a5716071ac1c9f963f38eaaa09df"
+    },
+    {
+      "id": "inside",
+      "figmaNodeId": "30419:31518",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/cb2df.svg",
+          "sha256": "ea91c05b9df173d52729122bbe8d311fd887cec8bc807851dc087aa49870e175"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/inside.svg",
+      "sha256": "8badef94488eeb77132d0c9a90c4a1c3335cf55b5c2818a964d2dd6595fc6360"
+    },
+    {
+      "id": "booking",
+      "figmaNodeId": "30419:31534",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/636fc.svg",
+          "sha256": "f6ad799d5c3ccd8840d17fadb503430ac2e4acf1ddcb0169f5c5f3d72d8e34bd"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "mode": "reuse-original",
+      "asset": "assets/launcher/v2/636fc.svg",
+      "sourceArtboard": [
+        0,
+        0,
+        60,
+        60
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "figmaNodeId": "30419:31540",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/d3432.svg",
+          "sha256": "2da78ab8e19e7a76d68b6b45ed435f8c3cf4ddc2cfa68313c9d2f4e5decb74f0"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/manufacturing.svg",
+      "sha256": "c1895803f4ababb920f5e996e3140317b409b612592c3be91dcbda5b4f9ec376"
+    },
+    {
+      "id": "planning",
+      "figmaNodeId": "30419:31600",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/ac80d.svg",
+          "sha256": "fb861ef37a769397c775a10e06956dba6ce52b815ab2daa8be902295cad67302"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/planning.svg",
+      "sha256": "5876a37cb56655c47f5d87f03637b8f75cebd5573acfeea9f26ca0447102b0c7"
+    },
+    {
+      "id": "quality",
+      "figmaNodeId": "30419:31605",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/b16e5.svg",
+          "sha256": "763a656f49f8e0c8b3f3e289734a57ee67c6a16106433a65c35be848ce3a7b56"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/quality.svg",
+      "sha256": "a94b27d78fda0d000c594e957f7d19601f546b9f0f5057de17ff2f03bab1fce0"
+    },
+    {
+      "id": "bom",
+      "figmaNodeId": "30419:31582",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/01cad.svg",
+          "sha256": "4f7fe80adc0a88dbdeb760c25aa27abd5b9ea10da5a0612b9cc6627404f13cc4"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/bom.svg",
+      "sha256": "6f181d7b9e6c6cd3647edb4539c8be50d534da032cd3ea3f56a6330b196236ce"
+    },
+    {
+      "id": "purchase",
+      "figmaNodeId": "30419:31562",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/41b95.svg",
+          "sha256": "32e63bb5f0eac2a68f117b67d1786bdca23a650d5a9ea115a1cf97d48c87fb7f"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/purchase.svg",
+      "sha256": "e6937bb0392ed9aa7ec1d021aff35fe862c802c33b9f12e2096bfd38ec5c2a3d"
+    },
+    {
+      "id": "warehouse",
+      "figmaNodeId": "30419:31632",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/c3a83.svg",
+          "sha256": "9bb8148835432c06109af7acb017734c8907993a95fc9428e9bc5ca3fb714a88"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/warehouse.svg",
+      "sha256": "151bb5c02d8d9899918d951c11a8041110f2ca56cbfb1ce1fa5bd3523f1ee10b"
+    },
+    {
+      "id": "sales",
+      "figmaNodeId": "30419:31565",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/ab92f.svg",
+          "sha256": "b089d964c290a140bbc58ce50872faf70a5f3ac8d8c31b7c4140338ed455a3fe"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/sales.svg",
+      "sha256": "c2edcce2abbc82d88925b86f73f5fe04fc1c6680f917cf8634f66e991163bb55"
+    },
+    {
+      "id": "finance",
+      "figmaNodeId": "30419:31636",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/a17bb.svg",
+          "sha256": "f9062d16aae3ddc69e2a26135cfe1a6bcc68560a8eadcdf7f4e61aca122ed0d9"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "mode": "reuse-original",
+      "asset": "assets/launcher/v2/a17bb.svg",
+      "sourceArtboard": [
+        0,
+        0,
+        60,
+        60
+      ]
+    },
+    {
+      "id": "accounting",
+      "figmaNodeId": "30419:31651",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/86aa7.svg",
+          "sha256": "9e5ac411b180631a15503e74139dbd3893d6c0487bf779f0adf10dcd06207470"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "mode": "reuse-original",
+      "asset": "assets/launcher/v2/86aa7.svg",
+      "sourceArtboard": [
+        0,
+        0,
+        60,
+        60
+      ]
+    },
+    {
+      "id": "data",
+      "figmaNodeId": "30419:31592",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/880cf.svg",
+          "sha256": "fd5076c16f9f00bc9b69733b2ce4ac420bee4b1d264f44f6b3379ba2ffb1f9c7"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/data.svg",
+      "sha256": "38476ba09ca3f810be2a207fa71d72eeec6b55a3bb94cabb130a866517f6e13e"
+    },
+    {
+      "id": "system",
+      "figmaNodeId": "30419:31589",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/623d2.svg",
+          "sha256": "eb21b541ac9fe41018900fa828a36b7ce39e51b25005718fe3976e6fbc9dc5ec"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/system.svg",
+      "sha256": "64834c747e680c5694d410614c64c1513ea884d0411f176d2c9bfc1bb6b609e0"
+    },
+    {
+      "id": "manufacturing-execution",
+      "figmaNodeId": "30419:31546",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/bd2d9.svg",
+          "sha256": "d57f518396f3fd1a81e40667f8fd077af28295bc1cc804b75f133a5d8a17d879"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "sourceArtboard": [
+        12,
+        12,
+        60,
+        60
+      ],
+      "mode": "normalized-header",
+      "asset": "assets/launcher/header/manufacturing-execution.svg",
+      "sha256": "afb5e676725996ebeb2da8cd587340962db9f9bdb7d8c5cecf159a9868eac974"
+    },
+    {
+      "id": "component",
+      "figmaNodeId": "30424:1778",
+      "sources": [
+        {
+          "path": "assets/launcher/v2/d1781.svg",
+          "sha256": "396bdce1146913d3ac72ddbc59de3b65349e4168300f04671877276af3797f44"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "logicalArtboard": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "mode": "reuse-original",
+      "asset": "assets/launcher/v2/d1781.svg",
+      "sourceArtboard": [
+        0,
+        0,
+        60,
+        60
+      ]
+    },
+    {
+      "id": "logistics",
+      "mode": "reuse-original",
+      "asset": "assets/launcher/55b80.svg",
+      "sources": [
+        {
+          "path": "assets/launcher/55b80.svg",
+          "sha256": "3ff37197dfa3adf395b118654ebebaebeb3462e83ba8b03af0ef7c03be28794f"
+        }
+      ],
+      "headerFrame": [
+        32,
+        32
+      ],
+      "sourceArtboard": [
+        0,
+        0,
+        60,
+        60
+      ]
+    }
+  ]
+}

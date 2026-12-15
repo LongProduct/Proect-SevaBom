@@ -396,7 +396,7 @@ Evidence: `tests/shared-footer-update12.cjs`; [report](../reports/TABLE_FOOTER_U
 - [x] Date/status shortcuts use Advanced Filter Apply/Cancel; missing dates explicit.
 - [x] Component-only role/display controls stay in Demo Controls.
 - [x] Page business actions moved once, preserving original DOM/callback/guards.
-- [x] Shared Page Header56, padding12/0 (48 and 8/0 since Update 13), semantic H1 font16/24, Scope/actions32.
+- [x] Shared Page Header Hug/default48,padding8/0 (HOTFIX2026-12-15,one shared size rule), semantic H1 font16/24, Scope/actions32.
 - [x] Four optional-slot variants in Component Layout Test; title/scope gap12, actions gap8.
 - [x] Bag page Scope beside H1; existing permissions/draft/Apply and authorized data preserved.
 - [x] Selection Bar/Row Actions, 36px rows, shared tabs44/48 and spacing8 preserved.
@@ -657,3 +657,59 @@ HTML handoff export was required for this update.
 - [x] Demo All levels and Bags shared opt-in; baseline Status/Single Select styles preserved.
 
 [Fresh scoped verification](../reports/PRIORITY_CELL_UPDATE36_20261210.md).
+
+## UPDATE37 — Shared Icon System
+
+- [x] Existing icon API uses local Seva Line SVG / documented Rounded fallback.
+- [x] Registry records semantic/source/original/style/asset/hash; unknown names reject.
+- [x] Table/Toolbar/Header/Pagination/Sidebar retain their existing control geometry.
+- [x] Generic legacy helpers and Factory Monitor2 Lucide imports use the shared renderer.
+- [x] Decorative icons inherit state color and do not create focus targets or text glyphs.
+- [x] Existing Handoff D-17 reused; no new Icon Library/Showcase/Feature ID.
+
+## HOTFIX37.2 — interactive icon acceptance
+
+- Default/Hover Line; Active/Selected/Applied original Solid/Fill1.
+- Pin/unpin and Column Context Menu/Column Manager share the existing state.
+- Filter/Sort/Grouping, configured Columns and personal Saved Views retain Applied
+  style after closing; open trigger state clears on Cancel/Escape/outside close.
+- Disabled keeps its variant and uses the scoped Disabled color token.
+- App Launcher Solid24px; immediate actions stay Line; no geometry or data change.
+
+## HOTFIX37.3 — Icon visual validation
+
+- Target Toolbar icons retain16px frames /32px controls and default opacity1.
+- Neutral/950 default; explicit/semantic active/disabled/inverse color preserved.
+- Original Seva stroke width retained with non-scaling-stroke; Material fill shapes
+  unchanged. Frame and vector dimensions measured separately.
+- Line/Solid toggle and configuration behavior remain as HOTFIX37.2.
+
+
+## HOTFIX — Resize Handle Height (2026-12-14)
+
+- Full-cell7px handle: Single/Child36px; rowspan2 59px, including bottom border.
+- Validate native and56-column virtual headers, sticky scroll, hover line and lower-edge drag.
+- Shared handler/Auto Fit, group structure and36px rows remain unchanged.
+
+Fresh scoped checks:26/26 PASS; build PASS.
+[Measured geometry and coverage](../reports/RESIZE_HANDLE_HEIGHT_HOTFIX_20261214.md).
+
+## HOTFIX — Shared Cell Renderer Consistency (2026-12-15)
+
+- [x] Schema type / semanticType selects the renderer; labels do not; unknown types throw.
+- [x] No module supplies `renderCell` or Person / Tag / Checkbox markup.
+- [x] Same Person, Tag, Number, Date and Relation UI in Master Table, Record list, Record View and MES pages.
+- [x] Missing ID, missing name and empty Person values are not fabricated.
+- [x] Rows stay 36px; search, filter, copy and Expanded Preview use the same column type.
+
+[Contract](../components/SHARED_COMPONENTS.md#shared-cell-renderer-registry--hotfix-2026-12-15) ·
+[Report](../reports/SHARED_CELL_RENDERER_HOTFIX_20261215.md).
+
+## Row Actions by status (2026-12-15)
+
+- [x] Ended status or missing permission hides the action; a temporary lock disables it with a reason.
+- [x] 4 → 3 → 2 actions follow the display rules; column 76px and rows 36px stay the same.
+- [x] Destructive actions stay in More; buttons align right.
+- [x] List, Record View and adapter agree, including right after a status change is saved.
+
+`tests/row-action-status-standard.cjs` · [Standard](../components/SHARED_COMPONENTS.md#hide-or-disable-by-status--standard-2026-12-15)

@@ -471,6 +471,11 @@ window.SEVAGO_BAG_DATA=(()=>{
   for(const key of ['outWeight','carotWeight','scrapWeight','fragmentWeight','dustWeight','castingScrapCAS','castingScrapFCS','scrap24K','fragmentHPS','fragmentDCS','fragmentSHS','fragmentDFS','fragmentRFS','dustHPD','dustDCD','dustSPD','productionScrapPPS','totalOutWeight'])r[key]=+(i%7*.013*(1+schema.findIndex(c=>c.key===key)%5)).toFixed(3);
  });
  const priorityColumn=schema.find(c=>c.key==='priority');priorityColumn.tag={colorMap:{Cao:'red','Trung bình':'amber',Thấp:'green'}};
+ // Presentation only: the exact stored status values and the tones this page already used.
+ const statusTones={red:['Chờ hủy','Đã hủy','Thiếu nguyên liệu'],green:['Hoàn thành sản xuất','Hoàn thành'],blue:['Đang sản xuất','Đang thực hiện','Đang SETUP','Đang ON'],amber:['Chờ sản xuất','Chờ cấp nguyên vật liệu','Chờ nhập kho','Đánh giá kỹ thuật','Chờ lên kế hoạch','Chờ kiểm tra','Chờ điều phối','Chờ SETUP','Chờ ON','Chờ OUT']};
+ const statusColors=Object.fromEntries(Object.entries(statusTones).flatMap(([tone,values])=>values.map(v=>[v,tone])));
+ for(const key of ['status','execution'])schema.find(c=>c.key===key).tag={colorMap:statusColors};
+ for(const key of ['assignedTo','holder'])schema.find(c=>c.key===key).semanticType='employee';
  // Verified piece counts; presentation only. Weight/purity precision remains unverified.
  for(const key of ['plannedQuantity','actualQuantity','remainingQuantity'])schema.find(c=>c.key===key).numberFormat={preset:'INTEGER'};
  const repository={async list(){return records.map(r=>({...r}));},sites:sites.filter(s=>s.allowed),workshops,lines,workcenters,statuses,secondaryByPrimary,schema,authorized(r){return sites.some(s=>s.id===r.site&&s.allowed);},inScope(r,scope){return ['site','workshop','line','workcenter'].every(k=>!scope[k]||r[k]===scope[k]);},path(scope){return [['site',sites],['workshop',workshops],['line',lines],['workcenter',workcenters]].map(([key,items])=>items.find(x=>x.id===scope[key])?.name).filter(Boolean).join(' / ')||'Tất cả phạm vi sản xuất';}};

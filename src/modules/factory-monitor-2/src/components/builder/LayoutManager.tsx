@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Clock, Copy, Download, FilePlus, History, Layers, Pencil,
   Plus, Trash2, Upload, X,
-} from 'lucide-react';
+} from '../../shared-icons';
 import { LayoutDocument, LayoutStatus, newLayoutId } from './builderTypes';
 import { layoutStorage } from './layoutStorage';
 import { ensureExistingLayouts } from './existingLayouts';

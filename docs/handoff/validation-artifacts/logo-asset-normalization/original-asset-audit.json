@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "recruitment",
+    "file": "assets/launcher/v2/2a830.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "people",
+    "file": "assets/launcher/v2/1ff68.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "attendance",
+    "file": "assets/launcher/v2/37f13.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "payroll",
+    "file": "assets/launcher/v2/db23c.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "project",
+    "file": "assets/launcher/v2/750d8.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "request",
+    "file": "assets/launcher/v2/f66ce.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "workflow",
+    "file": "assets/launcher/v2/08611.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "process",
+    "file": "assets/launcher/v2/e5f63.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "message",
+    "file": "assets/launcher/v2/f2a6c.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "training",
+    "file": "assets/launcher/v2/1d6a1.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "form",
+    "file": "assets/launcher/v2/0fd2a.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "inside",
+    "file": "assets/launcher/v2/cb2df.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "booking",
+    "file": "assets/launcher/v2/636fc.svg",
+    "frame": [
+      60,
+      60
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "10": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "127": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "manufacturing",
+    "file": "assets/launcher/v2/d3432.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "planning",
+    "file": "assets/launcher/v2/ac80d.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "quality",
+    "file": "assets/launcher/v2/b16e5.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "bom",
+    "file": "assets/launcher/v2/01cad.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "purchase",
+    "file": "assets/launcher/v2/41b95.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "warehouse",
+    "file": "assets/launcher/v2/c3a83.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "sales",
+    "file": "assets/launcher/v2/ab92f.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "finance",
+    "file": "assets/launcher/v2/a17bb.svg",
+    "frame": [
+      60,
+      60
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "10": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "127": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "accounting",
+    "file": "assets/launcher/v2/86aa7.svg",
+    "frame": [
+      60,
+      60
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "10": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "127": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "data",
+    "file": "assets/launcher/v2/880cf.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "system",
+    "file": "assets/launcher/v2/623d2.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "manufacturing-execution",
+    "file": "assets/launcher/v2/bd2d9.svg",
+    "frame": [
+      84,
+      84
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 83,
+        "bottom": 83,
+        "width": 84,
+        "height": 84
+      },
+      "10": {
+        "left": 8,
+        "top": 8,
+        "right": 75,
+        "bottom": 75,
+        "width": 68,
+        "height": 68
+      },
+      "127": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 12,
+        "top": 12,
+        "right": 71,
+        "bottom": 71,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "component",
+    "file": "assets/launcher/v2/d1781.svg",
+    "frame": [
+      60,
+      60
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "10": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "127": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      }
+    }
+  },
+  {
+    "id": "logistics",
+    "file": "assets/launcher/55b80.svg",
+    "frame": [
+      60,
+      60
+    ],
+    "rects": {
+      "0": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "10": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "127": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      },
+      "254": {
+        "left": 0,
+        "top": 0,
+        "right": 59,
+        "bottom": 59,
+        "width": 60,
+        "height": 60
+      }
+    }
+  }
+]

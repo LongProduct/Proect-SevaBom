@@ -1,0 +1,6 @@
+PASS Checkbox/STT, Shift selection and header three states
+PASS Planned Order validation, confirmation and resulting record detail
+PASS Read-only table and frontend role simulation retained
+PASS Column drag: blue source, singleton full-height line, deferred reorder, cancellation
+PASS Empty / Loading / Error presentation and manual refresh retained
+PASS No JavaScript errors in business regression

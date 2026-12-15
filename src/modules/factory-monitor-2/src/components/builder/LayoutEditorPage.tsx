@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlignCenter, Clipboard, Copy, Eye, EyeOff, Grid, Info,
   Layers, Link, Maximize2, Monitor, Redo2, Save, Trash2, Undo2,
-} from 'lucide-react';
+} from '../../shared-icons';
 import { CanvasObject, LayoutDocument, newObjectId, newLayoutId } from './builderTypes';
 import { layoutStorage } from './layoutStorage';
 import { useEditorState } from './useEditorState';
@@ -361,6 +361,7 @@ export const LayoutEditorPage: React.FC<Props> = ({
 
           <button type="button" onClick={() => setSnapToGrid(v => !v)}
             title="Snap to Grid"
+            aria-pressed={snapToGrid}
             className={`h-7 px-2 flex items-center gap-1 rounded text-xs transition-colors ${
               snapToGrid ? 'bg-blue-50 border border-blue-300 text-blue-700' : 'hover:bg-slate-100 text-slate-600 border border-transparent'
             }`}>

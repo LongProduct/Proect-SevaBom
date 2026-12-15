@@ -1,0 +1,14 @@
+{
+  "local": {
+    "ids_preserved": 158,
+    "outer_bytes_unchanged": true,
+    "only_apps_asset_and_solid_color_rule_changed": true,
+    "unrelated_metadata_unchanged": true
+  },
+  "publish": {
+    "ids_preserved": 156,
+    "outer_bytes_unchanged": true,
+    "only_apps_asset_and_solid_color_rule_changed": true,
+    "unrelated_metadata_unchanged": true
+  }
+}

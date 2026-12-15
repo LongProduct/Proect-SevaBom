@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-15T03:34:45.941649+00:00",
+  "commit": "555243ba4932febffcfdaff30c7a225952519923",
+  "status": "built",
+  "error": {
+    "message": null
+  },
+  "testedArtifactPrefixMatches": true,
+  "bytesCompared": 350001,
+  "embeddedHash": "4d7866d365e5087dec4f0867fc256390effd700a6ef1e5c2ff85d529d74f1834"
+}

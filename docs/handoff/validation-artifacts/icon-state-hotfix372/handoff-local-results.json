@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-14T06:40:44.422Z",
+  "target": "docs/handoff/SEVAGO_COMPONENT_HANDOFF.html",
+  "results": [
+    {
+      "name": "All37 active variants have original source provenance, valid nonempty assets and hashes",
+      "pass": true
+    },
+    {
+      "name": "Shared API: default/hover Line; active/selected/applied original Solid; disabled retains style",
+      "pass": true
+    },
+    {
+      "name": "Material fallback uses official Fill0/Fill1 assets, with no simulated path fill",
+      "pass": true
+    },
+    {
+      "name": "Nested disabled icons use the Disabled token without changing Line/Solid or size",
+      "pass": true
+    },
+    {
+      "name": "Filter keeps Line on hover, Solid while open and returns to Line on Cancel",
+      "pass": true
+    },
+    {
+      "name": "Filter/Sort/Grouping remain active after Apply, without changing original handlers",
+      "pass": true
+    },
+    {
+      "name": "Column Management: active trigger, Solid visible Eye, disabled color and unchanged geometry",
+      "pass": true
+    },
+    {
+      "name": "Pin/unpin synchronizes Header, context menu and Column Management using Solid + Primary",
+      "pass": true
+    },
+    {
+      "name": "Saved Views selected row is Solid; personal view retains Applied and default restores Fill0",
+      "pass": true
+    },
+    {
+      "name": "Instant actions stay Line, App Launcher stays Solid24px, observer release is effective",
+      "pass": true
+    },
+    {
+      "name": "Sidebar selected icons use Solid/Fill1; unselected and chevrons retain existing style",
+      "pass": true
+    },
+    {
+      "name": "Responsive icons remain fixed; no console errors or runtime icon network dependency",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

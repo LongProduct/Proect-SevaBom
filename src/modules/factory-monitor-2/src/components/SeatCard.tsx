@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Cog, Plus } from 'lucide-react';
+import { Cog, Plus } from '../shared-icons';
 import {
   DisplayMode,
   Machine,

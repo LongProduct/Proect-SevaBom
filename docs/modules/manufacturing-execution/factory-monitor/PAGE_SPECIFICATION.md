@@ -148,3 +148,9 @@ HUMAN_ONLY demo runtime is limited to IN/ON/OFF/OUT per the reference; machine
 fixtures also cover SETUP and the unspecified-color states. `git diff --check`, JS
 syntax checks, supplied-reference byte comparison, shared/previous page SHA-256
 comparison and identical generated HTML comparison PASS.
+
+## Shared Cell Renderer — HOTFIX 2026-12-15
+
+Worker resource lists (Layout 1 and 2) merge code and name into one `Công nhân` Person
+Cell. Seat details use Person for worker, creator and modifier. Layout 1 dates use the
+shared Date / DateTime cell. Machine lists, filters, sorting and canvas are unchanged.

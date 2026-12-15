@@ -5,7 +5,7 @@ import {
   Search,
   Sliders,
   X,
-} from 'lucide-react';
+} from '../../shared-icons';
 import {
   Machine,
   PageMode,

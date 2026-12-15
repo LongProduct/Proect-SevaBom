@@ -1,6 +1,6 @@
 import { evaluateWorkstationExecution, WorkerExecutionAction } from '../../utils/workstationExecution';
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRightLeft, Cpu, MoreHorizontal, PackagePlus, Truck, UserMinus, UserPlus } from 'lucide-react';
+import { ArrowRightLeft, Cpu, MoreHorizontal, PackagePlus, Truck, UserMinus, UserPlus } from '../../shared-icons';
 import { DispatchPendingBag, Machine, Seat, Workcenter, Worker } from '../../types/mes';
 import {
   evaluateBagDispatchTarget, evaluateBagTransfer, evaluateMachineAssignment, evaluateWorkerAssignment,

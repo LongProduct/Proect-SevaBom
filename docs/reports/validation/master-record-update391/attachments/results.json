@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-15T09:15:17.419Z",
+  "results": [
+    {
+      "name": "Real Attachment scenario covers15 states;36px rows,26px thumbnails,16px icons,4px gaps,read-only cells",
+      "status": "PASS"
+    },
+    {
+      "name": "Adaptive prefix/+N responds to actual72/180/340/640px;source order and row density stay stable",
+      "status": "PASS"
+    },
+    {
+      "name": "Cell/+N opens320px List;name,size,order,internal scroll,no backdrop and ESC/trigger/outside close",
+      "status": "PASS"
+    },
+    {
+      "name": "File Search filters only the list and preserves original file order",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF/Excel/Word downloads are real original files with exact names and bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "Download All keeps original order and downloads only available permitted files",
+      "status": "PASS"
+    },
+    {
+      "name": "Image preview reuses the existing top-document Shared Image Modal and restores source focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Native PDF Preview uses shared modal/backdrop;Office/CAD preview stays explicitly unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "Video Preview loads only after click,starts paused,plays real media and cleans up on close",
+      "status": "PASS"
+    },
+    {
+      "name": "Loading,Broken Image,unknown source and denied view/preview/download have truthful states",
+      "status": "PASS"
+    },
+    {
+      "name": "Clipboard uses full permitted filenames;no object serialization,+N,icons or source URLs",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive390px uses Shared Portal without clipping;module switch closes attachment modal/list",
+      "status": "PASS"
+    },
+    {
+      "name": "Lazy thumbnail requests exclude full files;fresh permissions guard an already-open list",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

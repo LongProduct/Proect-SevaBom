@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ChevronRight, Eye, EyeOff, Lock, Unlock } from 'lucide-react';
+import { ChevronRight, Eye, EyeOff, Lock, Unlock } from '../../shared-icons';
 import { CanvasObject } from './builderTypes';
 import { OBJECT_CATALOG } from '../object-library';
 import { MACHINE_ELEMENT_TYPES, variantForElementType } from '../../utils/machineTypes';

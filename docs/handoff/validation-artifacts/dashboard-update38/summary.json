@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-14T09:22:13.962948+00:00",
+  "cases": {
+    "source-results.json": 9,
+    "icons-results.json": 11,
+    "resize-regression-results.json": 6,
+    "handoff-local-results.json": 6,
+    "handoff-publish-results.json": 6
+  },
+  "total": 38,
+  "build": "PASS",
+  "syntax": "PASS",
+  "diff_check": "PASS"
+}

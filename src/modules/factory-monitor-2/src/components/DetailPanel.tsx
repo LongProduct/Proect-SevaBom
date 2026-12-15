@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PersonCell } from '../shared-person-cell';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Boxes,
@@ -11,7 +12,7 @@ import {
   Layers,
   User,
   X,
-} from 'lucide-react';
+} from '../shared-icons';
 import {
   BagItem,
   Building,
@@ -452,10 +453,7 @@ export const DetailPanel: React.FC<DetailPanelProps> = ({
                   transition={{ duration: motionEnabled ? 0.2 : 0 }}
                   className="grid grid-cols-2 gap-y-1.5 gap-x-3"
                 >
-                  <dt className="text-slate-500">Họ và tên</dt>
-                  <dd className="font-medium text-slate-900 text-right">{worker.fullName}</dd>
-                  <dt className="text-slate-500">Mã nhân viên</dt>
-                  <dd className="font-mono-tabular text-slate-900 text-right">{worker.code}</dd>
+                  <dd className="col-span-2 text-slate-900"><PersonCell worker={worker} /></dd>
                   <dt className="text-slate-500">Trạng thái</dt>
                   <dd className="font-mono-tabular text-slate-900 text-right">{worker.status}</dd>
                   <dt className="text-slate-500">Đơn vị</dt>
@@ -535,11 +533,11 @@ export const DetailPanel: React.FC<DetailPanelProps> = ({
               <dt className="text-slate-500">Ngày tạo</dt>
               <dd className="font-mono-tabular text-slate-700 text-right">{seat.audit.createdAt}</dd>
               <dt className="text-slate-500">Người tạo</dt>
-              <dd className="text-slate-700 text-right truncate">{seat.audit.createdBy}</dd>
+              <dd className="text-slate-700 min-w-0 flex justify-end"><PersonCell value={seat.audit.createdBy} type="createdby" /></dd>
               <dt className="text-slate-500">Sửa gần nhất</dt>
               <dd className="font-mono-tabular text-slate-700 text-right">{seat.audit.updatedAt}</dd>
               <dt className="text-slate-500">Người sửa gần nhất</dt>
-              <dd className="text-slate-700 text-right truncate">{seat.audit.updatedBy}</dd>
+              <dd className="text-slate-700 min-w-0 flex justify-end"><PersonCell value={seat.audit.updatedBy} type="modifiedby" /></dd>
             </dl>
           </section>
         </div>
