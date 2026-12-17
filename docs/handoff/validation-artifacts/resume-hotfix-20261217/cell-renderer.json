@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-17T03:54:48.622Z",
+ "results": [
+  {
+   "name": "No page owns a Cell Renderer; schemas resolve through one registry and unknown types fail loudly",
+   "status": "PASS"
+  },
+  {
+   "name": "Master Record lists render Person, Email, Relation, Date, Number and Currency from Record fields",
+   "status": "PASS"
+  },
+  {
+   "name": "Person in Record list keeps search, filter, copy label and missing/empty fallbacks",
+   "status": "PASS"
+  },
+  {
+   "name": "Record View uses the same renderers; no field falls back to plain text",
+   "status": "PASS"
+  },
+  {
+   "name": "Calculated values refresh through the registry while editing; lines use it too",
+   "status": "PASS"
+  },
+  {
+   "name": "MES tables: Person, status tone, record link and unrounded weight come from Schema",
+   "status": "PASS"
+  },
+  {
+   "name": "Weighing keeps all weight digits and the unverified note",
+   "status": "PASS"
+  },
+  {
+   "name": "Factory resources show the shared Person Cell for workers only",
+   "status": "PASS"
+  },
+  {
+   "name": "No uncaught JavaScript errors",
+   "status": "PASS"
+  }
+ ]
+}

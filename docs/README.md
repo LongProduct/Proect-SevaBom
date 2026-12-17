@@ -78,3 +78,5 @@ Shared layout updates 2026-12-07: [Compact Toolbar 06](reports/MASTER_TABLE_TOOL
 - [Shared Toast hotfix](reports/SHARED_TOAST_HOTFIX_20261215.md): shared floating feedback, Master Record integration and focused Handoff publish.
 
 - [UPDATE39.1 Record verification](reports/MASTER_RECORD_UPDATE391_20261215.md): six configurations,28 form adapters, local CRUD and source protection.
+
+- [Shared hotfix recovery verification](reports/SHARED_HOTFIX_RESUME_20261217.md): fresh Cell Renderer and Page Header results; focused Handoff publication.

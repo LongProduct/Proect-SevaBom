@@ -1,0 +1,425 @@
+{
+ "hash": "9ee89df081b688b45adfeaf66089f7756c94dc7c7f717493ca4017a60f7da956",
+ "at": "2026-12-17T03:56:07.358Z",
+ "viewport": "1440 × 900px",
+ "items": {
+  "A-07": {
+   "rows": [
+    {
+     "label": "Page Header",
+     "target": "a:.sevago-page-header",
+     "w": 1204,
+     "h": 48,
+     "padding": "8px 0px",
+     "gap": "12px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Khối trái",
+     "target": "a:.sevago-page-header-left",
+     "w": 861.7,
+     "h": 32,
+     "padding": "0px",
+     "gap": "12px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Action Group",
+     "target": "a:.sevago-page-actions",
+     "w": 330.3,
+     "h": 32,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  },
+  "E-01": {
+   "rows": [
+    {
+     "label": "Container",
+     "target": "a:#hf-dashboard",
+     "w": 1220,
+     "h": 844,
+     "padding": "0px 8px 8px 8px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(245, 246, 247)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Page Header",
+     "target": "a:#hf-dashboard .sevago-page-header",
+     "w": 1204,
+     "h": 48,
+     "padding": "8px 0px",
+     "gap": "12px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Grid",
+     "target": "a:#hf-dashboard .sd-grid",
+     "w": 1204,
+     "h": 746,
+     "padding": "0px",
+     "gap": "12px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  },
+  "E-02": {
+   "rows": [
+    {
+     "label": "Filter",
+     "target": "a:#hf-dashboard .sd-filter",
+     "w": 567.4,
+     "h": 32,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Scope",
+     "target": "a:#hf-dashboard .bag-scope-trigger",
+     "w": 219.1,
+     "h": 32,
+     "padding": "4px 10px",
+     "gap": "8px",
+     "radius": "6px",
+     "font": "13px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(219, 220, 220)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Period",
+     "target": "a:#hf-dashboard [data-dashboard-period]",
+     "w": 165,
+     "h": 32,
+     "padding": "6px 8px",
+     "gap": "—",
+     "radius": "5px",
+     "font": "14px / normal / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(219, 220, 220)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Refresh",
+     "target": "a:#hf-dashboard [data-dashboard-refresh]",
+     "w": 32,
+     "h": 32,
+     "padding": "0px",
+     "gap": "6px",
+     "radius": "6px",
+     "font": "13px / 18px / 400",
+     "color": "rgb(115, 118, 118)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(228, 230, 230)",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Focus",
+     "target": "a:#hf-dashboard [data-dashboard-refresh]:focus",
+     "color": "rgb(115, 118, 118)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(228, 230, 230)",
+     "shadow": "—",
+     "outline": "2px rgb(49, 107, 255)",
+     "weight": "400",
+     "opacity": "1"
+    }
+   ]
+  },
+  "E-03": {
+   "rows": [
+    {
+     "label": "KPI",
+     "target": "a:#hf-dashboard .sd-kpi",
+     "w": 292,
+     "h": 148,
+     "padding": "16px",
+     "gap": "12px",
+     "radius": "8px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Icon",
+     "target": "a:#hf-dashboard .sd-kpi svg",
+     "w": 32,
+     "h": 32,
+     "padding": "6px",
+     "gap": "—",
+     "radius": "6px",
+     "font": "14px / 14px / 400",
+     "color": "rgb(0, 0, 0)",
+     "background": "rgb(245, 246, 247)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Hover",
+     "target": "a:#hf-dashboard .sd-kpi:hover",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(252, 253, 253)",
+     "border": "1px rgb(185, 206, 202)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    }
+   ]
+  },
+  "E-04": {
+   "rows": [
+    {
+     "label": "Chart Card",
+     "target": "a:#hf-dashboard [data-dashboard-widget=plan]",
+     "w": 697.3,
+     "h": 442,
+     "padding": "16px",
+     "gap": "—",
+     "radius": "8px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Bar",
+     "target": "a:#hf-dashboard .sd-bar-bin",
+     "w": 87.9,
+     "h": 246,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "3px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Status",
+     "target": "a:#hf-dashboard [data-dashboard-widget=execution]",
+     "w": 494.7,
+     "h": 340,
+     "padding": "16px",
+     "gap": "—",
+     "radius": "8px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Hover",
+     "target": "a:#hf-dashboard .sd-bar-bin:hover",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(230, 238, 237, 0.4)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    }
+   ]
+  },
+  "E-05": {
+   "rows": [
+    {
+     "label": "Progress Card",
+     "target": "a:#hf-dashboard [data-dashboard-widget=workshops]",
+     "w": 1204,
+     "h": 292,
+     "padding": "16px",
+     "gap": "—",
+     "radius": "8px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Progress Row",
+     "target": "a:#hf-dashboard .sd-workshop",
+     "w": 1170,
+     "h": 55,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Track",
+     "target": "a:#hf-dashboard .sd-progress-track",
+     "w": 202.6,
+     "h": 6,
+     "padding": "0px",
+     "gap": "—",
+     "radius": "8px",
+     "font": "12px / 18px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(237, 241, 240)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  },
+  "E-06": {
+   "rows": [
+    {
+     "label": "Action Card",
+     "target": "a:#hf-dashboard [data-dashboard-widget=actions]",
+     "w": 1204,
+     "h": 104,
+     "padding": "0px",
+     "gap": "12px",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Action Item",
+     "target": "a:#hf-dashboard .sd-action",
+     "w": 292,
+     "h": 104,
+     "padding": "16px",
+     "gap": "12px",
+     "radius": "8px",
+     "font": "13px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(255, 255, 255)",
+     "border": "1px rgb(229, 231, 235)",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": [
+    {
+     "label": "Hover",
+     "target": "a:#hf-dashboard .sd-action:hover",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(252, 253, 253)",
+     "border": "1px rgb(185, 206, 202)",
+     "shadow": "—",
+     "outline": "—",
+     "weight": "400",
+     "opacity": "1"
+    }
+   ]
+  },
+  "E-07": {
+   "rows": [
+    {
+     "label": "State Control",
+     "target": "a:#hf-dashboard .sd-handoff-state",
+     "w": 1204,
+     "h": 32,
+     "padding": "0px",
+     "gap": "8px",
+     "radius": "0px",
+     "font": "11px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgba(0, 0, 0, 0)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    },
+    {
+     "label": "Dashboard",
+     "target": "a:#hf-dashboard",
+     "w": 1220,
+     "h": 844,
+     "padding": "0px 8px 8px 8px",
+     "gap": "—",
+     "radius": "0px",
+     "font": "14px / 20px / 400",
+     "color": "rgb(48, 52, 52)",
+     "background": "rgb(245, 246, 247)",
+     "border": "—",
+     "shadow": "—",
+     "outline": "—"
+    }
+   ],
+   "states": []
+  }
+ }
+}

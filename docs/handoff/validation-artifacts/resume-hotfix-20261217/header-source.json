@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-17T03:54:56.969Z",
+  "target": "source",
+  "results": [
+    {
+      "name": "Shared rule: four variants default48px;8px padding,no fixed basis/min-height; taller content truly hugs80px",
+      "status": "PASS"
+    },
+    {
+      "name": "List/Create/View/Edit across six Record Types inherit48px and remain vertically centered",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing business List and Manufacturing Dashboard use shared Header48; Scope/Period/Refresh remain functional",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive Dashboard retains controls and hugs wrapped content in both Sidebar states; no clipping",
+      "status": "PASS"
+    },
+    {
+      "name": "No runtime errors;Global Header remains56px and source controls retain32px",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}
