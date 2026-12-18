@@ -1,7 +1,7 @@
 /* Record composition only. Existing Button/Input/Icon/Table systems remain the owners. */
 .mr-demo-page{height:100%;min-height:0;display:flex;flex-direction:column}.mr-demo-page [hidden],.sevago-record-layout [hidden]{display:none!important}
 .mr-demo-list{height:100%;min-height:0}
-.mr-demo-label{font-size:12px;color:#737676;white-space:nowrap}.mr-demo-tables,.mr-demo-table{height:100%;min-height:0;display:flex;flex:1;flex-direction:column}.mr-demo-page>.mr-demo-list>.sevago-data-panel{min-height:0}
+.mr-demo-label{font-size:12px;color:#737676;white-space:nowrap}.mr-demo-tables,.mr-demo-table{height:100%;min-height:0;display:flex;flex:1;flex-direction:column}.mr-demo-table{position:relative}.mr-demo-page>.mr-demo-list>.sevago-data-panel{min-height:0}
 .workspace>main.mr-demo-active{padding:0 8px 8px}
 .sevago-record-layout{height:100%;min-height:0;display:flex;flex-direction:column;color:var(--text,#303434);font:14px/20px Inter,Arial,sans-serif}
 .sevago-record-layout .sevago-page-header-left>.btn{width:32px;height:32px;flex:none;padding:0}.sevago-record-layout .sevago-page-header-left{gap:8px}
