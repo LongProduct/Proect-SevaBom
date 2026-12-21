@@ -1,3 +1,4 @@
+import { CheckField } from '../shared-fields';
 import { PhysicalElementView, PhysicalBenchView } from './PhysicalLayoutObjects';
 import { renderObjectSVG } from './builder/objectRenderer';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -1772,61 +1773,26 @@ export const FactoryCanvas2D: React.FC<FactoryCanvas2DProps> = ({
                       Lớp hiển thị (Layers)
                     </div>
                     <div className="space-y-1">
-                      <label className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-slate-50 cursor-pointer">
-                        <span className="text-slate-700">Mặt bằng vật lý</span>
-                        <input
-                          type="checkbox"
-                          checked={showPhysicalLayer}
-                          onChange={(e) => setShowPhysicalLayer(e.target.checked)}
-                          className="rounded border-slate-300"
-                        />
-                      </label>
-                      <label className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-slate-50 cursor-pointer">
-                        <span className="text-slate-700">Đường đi</span>
-                        <input
-                          type="checkbox"
-                          aria-label="Đường đi"
+                      <CheckField checked={showPhysicalLayer}
+                          onChange={(e) => setShowPhysicalLayer(e.target.checked)}>Mặt bằng vật lý</CheckField>
+                      <CheckField aria-label="Đường đi"
                           checked={showNavigationLayer}
-                          onChange={(e) => setShowNavigationLayer(e.target.checked)}
-                          className="rounded border-slate-300"
-                        />
-                      </label>
-                      <label className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-slate-50 cursor-pointer">
-                        <span className="text-slate-700">Khung Line / Workcenter</span>
-                        <input
-                          type="checkbox"
-                          checked={showResourceLayer}
-                          onChange={(e) => setShowResourceLayer(e.target.checked)}
-                          className="rounded border-slate-300"
-                        />
-                      </label>
-                      <label className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-slate-50 cursor-pointer">
-                        <span className="text-slate-700">Seat / Worker / Bag</span>
-                        <input
-                          type="checkbox"
-                          checked={showRuntimeLayer}
-                          onChange={(e) => setShowRuntimeLayer(e.target.checked)}
-                          className="rounded border-slate-300"
-                        />
-                      </label>
+                          onChange={(e) => setShowNavigationLayer(e.target.checked)}>Đường đi</CheckField>
+                      <CheckField checked={showResourceLayer}
+                          onChange={(e) => setShowResourceLayer(e.target.checked)}>Khung Line / Workcenter</CheckField>
+                      <CheckField checked={showRuntimeLayer}
+                          onChange={(e) => setShowRuntimeLayer(e.target.checked)}>Seat / Worker / Bag</CheckField>
                     </div>
                   </div>
 
                   <div className="border-t border-slate-100" />
 
                   {/* Heatmap Toggle */}
-                  <label className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-slate-50 cursor-pointer">
-                    <span className="flex items-center gap-1.5 text-slate-800 font-medium">
+                  <CheckField checked={effectiveHeatmapVisible}
+                      onChange={(e) => setShowWcHeatmap(e.target.checked)}><span className="flex items-center gap-1.5 text-slate-800 font-medium">
                       <Flame className="w-3.5 h-3.5 text-amber-600" />
                       Heatmap mật độ Bag (Demo)
-                    </span>
-                    <input
-                      type="checkbox"
-                      checked={effectiveHeatmapVisible}
-                      onChange={(e) => setShowWcHeatmap(e.target.checked)}
-                      className="rounded border-slate-300"
-                    />
-                  </label>
+                    </span></CheckField>
                 </div>
               )}
             </div>

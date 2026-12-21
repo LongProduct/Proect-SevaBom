@@ -1,3 +1,4 @@
+import { CheckField, TextBox } from '../../shared-fields';
 import { evaluateWorkstationExecution, WorkerExecutionAction } from '../../utils/workstationExecution';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRightLeft, Cpu, MoreHorizontal, PackagePlus, Truck, UserMinus, UserPlus } from '../../shared-icons';
@@ -189,21 +190,17 @@ export const SeatActions: React.FC<Props> = ({ seat, wc, worker, machine, worker
       {picker === 'MOVE_BAGS' && (
         <div className="max-h-28 overflow-y-auto mes-scroll border border-slate-100 rounded p-1 space-y-0.5">
           {seat.bags.map((b) => (
-            <label key={b.id} className="flex items-center gap-1.5 text-[11px] px-1 py-0.5 rounded hover:bg-slate-50">
-              <input type="checkbox" checked={bagSel.includes(b.id)}
-                onChange={() => setBagSel((cur) => (cur.includes(b.id) ? cur.filter((x) => x !== b.id) : [...cur, b.id]))} />
-              <span className="font-mono-tabular">{b.code}</span>
-              <span className="text-slate-500">{b.status}</span>
-            </label>
+            <CheckField key={b.id} checked={bagSel.includes(b.id)}
+                onChange={() => setBagSel((cur) => (cur.includes(b.id) ? cur.filter((x) => x !== b.id) : [...cur, b.id]))}><span className="font-mono-tabular">{b.code}</span>
+              <span className="text-slate-500">{b.status}</span></CheckField>
           ))}
         </div>
       )}
 
       {picker && (picker !== 'MOVE_BAGS' || bagSel.length > 0) && (
         <div className="space-y-1">
-          <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Lọc danh sách"
-            placeholder={picker === 'WORKER' ? 'Tìm mã / tên nhân viên…' : picker === 'MACHINE' ? 'Tìm mã máy…' : picker === 'QUEUE' ? 'Tìm Bag chờ…' : 'Tìm Seat đích…'}
-            className="w-full h-7 px-2 text-[11px] bg-slate-50 border border-slate-200 rounded" />
+          <TextBox kind="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Lọc danh sách"
+            placeholder={picker === 'WORKER' ? 'Tìm mã / tên nhân viên…' : picker === 'MACHINE' ? 'Tìm mã máy…' : picker === 'QUEUE' ? 'Tìm Bag chờ…' : 'Tìm Seat đích…'} />
           <ul className="max-h-52 overflow-y-auto mes-scroll divide-y divide-slate-100 border border-slate-100 rounded" data-testid="seat-action-candidates">
             {rows.slice(0, 40).map((r) => (
               <li key={r.id}>

@@ -22,6 +22,21 @@ Do not request a document again without checking the index and repository paths.
   section of the [Development Contract](docs/standards/DEVELOPMENT_CONTRACT.md).
   Reports, changelog and backups are historical evidence; do not load them by default.
 
+## Redesign references
+
+Every redesign reuses three foundations. **One Field Type — One Shared Component.
+Configure, Don't Rebuild.**
+
+- **Master Table Demo**: data tables and cells.
+- **Master Record Demo**: Create, Edit and Detail layout.
+- **Form Fields Demo** (`#/apps/component/form-fields-demo`): the official source for input
+  controls. Check it and follow the
+  [Form Fields Guideline](docs/standards/FORM_FIELDS_GUIDELINE.md) before designing or
+  coding any field, filter or picker. Use `SEVAGO_FORM_FIELDS`; no page-specific controls
+  or CSS overrides. Add a missing type to the shared engine and demo first.
+
+This does not authorize migrating existing modules or changing API, permission or business rules.
+
 ## Mandatory safeguards
 
 - Inspect Git status and create a safe checkpoint/backup before edits. Preserve all

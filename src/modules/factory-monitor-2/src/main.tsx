@@ -1,5 +1,8 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { startSharedFields } from './shared-fields';
 
-createRoot(document.getElementById('root')!).render(<App />);
+const root = document.getElementById('root')!;
+createRoot(root).render(<App />);
+startSharedFields(root);

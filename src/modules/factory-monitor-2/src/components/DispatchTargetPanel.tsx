@@ -474,7 +474,7 @@ export const DispatchTargetPanel: React.FC<DispatchTargetPanelProps> = ({
                       aria-label="Chọn máy gán vào Seat"
                       value={pickedMachineId}
                       onChange={(e) => setPickedMachineId(e.target.value)}
-                      className="w-full h-8 px-2 text-xs bg-slate-50 border border-slate-200 rounded text-slate-800"
+                      className="w-full"
                     >
                       <option value="">-- Chọn máy đủ điều kiện --</option>
                       {candidateMachines.map((m) => (
@@ -527,7 +527,7 @@ export const DispatchTargetPanel: React.FC<DispatchTargetPanelProps> = ({
                     aria-label="Chọn công nhân gán vào Seat"
                     value={pickedWorkerId}
                     onChange={(e) => setPickedWorkerId(e.target.value)}
-                    className="w-full h-8 px-2 text-xs bg-slate-50 border border-slate-200 rounded text-slate-800"
+                    className="w-full"
                   >
                     <option value="">-- Chọn công nhân --</option>
                     {candidateWorkers.map((w) => (

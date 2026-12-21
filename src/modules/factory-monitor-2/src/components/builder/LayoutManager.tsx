@@ -1,3 +1,4 @@
+import { TextBox } from '../../shared-fields';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Clock, Copy, Download, FilePlus, History, Layers, Pencil,
@@ -170,18 +171,15 @@ export const LayoutManager: React.FC<Props> = ({ sites, buildings, floors, onEdi
           <form onSubmit={handleCreate} className="px-5 py-4 border-b border-blue-100 bg-blue-50/50 shrink-0 space-y-3">
             <div className="text-xs font-semibold text-blue-900">Tạo Layout mới</div>
             <div className="grid grid-cols-3 gap-2">
-              <input
-                type="text"
+              <TextBox
                 value={newName}
                 onChange={e => setNewName(e.target.value)}
                 placeholder="Tên Layout..."
-                required
-                className="col-span-2 h-8 px-2 rounded border border-slate-300 bg-white text-xs"
+                required className="col-span-2"
               />
               <select
                 value={newFloorId}
                 onChange={e => setNewFloorId(e.target.value)}
-                className="h-8 px-2 rounded border border-slate-300 bg-white text-xs"
               >
                 {floors.map(f => <option key={f.id} value={f.id}>{buildingMap.get(f.buildingId)?.code} · {f.shortLabel} · {f.name}</option>)}
               </select>
@@ -190,12 +188,12 @@ export const LayoutManager: React.FC<Props> = ({ sites, buildings, floors, onEdi
               <label className="col-span-2 text-[10px] text-slate-600">
                 Canvas W (px)
                 <input type="number" value={newW} onChange={e => setNewW(Number(e.target.value))} min={800} max={5000}
-                  className="mt-0.5 w-full h-7 px-2 rounded border border-slate-300 bg-white text-xs font-mono-tabular" />
+                  className="mt-0.5 w-full" />
               </label>
               <label className="col-span-2 text-[10px] text-slate-600">
                 Canvas H (px)
                 <input type="number" value={newH} onChange={e => setNewH(Number(e.target.value))} min={500} max={3000}
-                  className="mt-0.5 w-full h-7 px-2 rounded border border-slate-300 bg-white text-xs font-mono-tabular" />
+                  className="mt-0.5 w-full" />
               </label>
             </div>
             <div className="flex justify-end gap-2">

@@ -27,6 +27,15 @@
 | Stable Field ID | Label | Existing Cell Type | Order | Format / Null / Precision |
 | --- | --- | --- | --- | --- |
 
+## Form Fields
+
+Map to [Form Fields Guideline](../standards/FORM_FIELDS_GUIDELINE.md). Omit if the page has no input.
+
+| Stable Field ID | Label | Sample ID / `type` | Data source | Required / Validation | Permission |
+| --- | --- | --- | --- | --- | --- |
+
+- Missing type or variant to add to the shared engine first:
+
 ## Filters
 
 - Search placeholder:

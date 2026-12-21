@@ -1,3 +1,4 @@
+import { TextBox } from '../shared-fields';
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, Search, X } from '../shared-icons';
 import {
@@ -187,13 +188,10 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
         {/* Shared Resource Filters */}
         <div className="flex items-center gap-2 shrink-0">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
+            <TextBox kind="search"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Tìm mã / tên..."
-              className="h-7 w-40 pl-7 pr-2 text-xs bg-white border border-slate-200 rounded focus:outline-none focus:border-blue-500"
+              placeholder="Tìm mã / tên..." className="w-40"
             />
           </div>
 
@@ -204,7 +202,6 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
               setLineFilter(e.target.value);
               setWcFilter('ALL');
             }}
-            className="h-7 px-2 text-xs bg-white border border-slate-200 rounded text-slate-700"
           >
             <option value="ALL">Line: Tất cả</option>
             <option value="NO_LINE">Ngoài Line</option>
@@ -219,7 +216,7 @@ export const ResourcePanel: React.FC<ResourcePanelProps> = ({
             aria-label="Lọc Workcenter nguồn lực"
             value={wcFilter}
             onChange={(e) => setWcFilter(e.target.value)}
-            className="h-7 px-2 text-xs bg-white border border-slate-200 rounded text-slate-700 max-w-[160px]"
+            className="max-w-[160px]"
           >
             <option value="ALL">WC: Tất cả</option>
             {workcenters.map((w) => (

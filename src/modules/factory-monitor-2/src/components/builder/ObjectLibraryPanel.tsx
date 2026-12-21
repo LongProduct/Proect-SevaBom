@@ -1,3 +1,4 @@
+import { TextBox } from '../../shared-fields';
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight, Search } from '../../shared-icons';
 import { CAPABILITY_LABEL, OBJECT_CATALOG, ObjectCatalogGroup, ObjectCatalogItem } from '../object-library';
@@ -53,13 +54,10 @@ export const ObjectLibraryPanel: React.FC<Props> = ({ onDragStart }) => {
       <div className="px-3 py-2 border-b border-slate-200 shrink-0">
         <div className="text-[11px] font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Object Library</div>
         <div className="relative">
-          <Search className="w-3 h-3 absolute left-2 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
+          <TextBox kind="search"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Tìm object..."
-            className="w-full h-7 pl-6 pr-2 rounded border border-slate-200 bg-slate-50 text-xs"
           />
         </div>
       </div>

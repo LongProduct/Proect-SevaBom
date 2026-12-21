@@ -49,11 +49,11 @@ legacy long instruction line, new summary bar or unnecessary nested wrapper.
 | Element | Current contract |
 | --- | --- |
 | Header | 56px; preserve launcher/header behavior |
-| Sidebar | 240px expanded / 64px collapsed |
-| Main content | padding 0 16px 16px, no extra nested padding |
+| Sidebar | 220px expanded / 56px collapsed |
+| Main content | padding 0 8px 8px, no extra nested padding |
 | Page Header / title | 48px, padding 8px 0, vertically centered; title 16px, #303434, shared weight/font; margin 0; Scope / actions 32px |
-| Primary tabs | shared 48px, hug content, underline active state |
-| Secondary tabs | only when required; 56px total, 12px padding, 32px buttons |
+| Primary tabs | shared 44px, hug content, underline active state |
+| Secondary tabs | only when required; 48px total, 8px padding, 32px buttons |
 | Absent tabs | no reserved space |
 | Toolbar | one shared row; left: filter, sort, group, fixed 320px search; right: columns, views, refresh, more |
 | Data rows and leaf headers | fixed 36px |
@@ -64,6 +64,15 @@ legacy long instruction line, new summary bar or unnecessary nested wrapper.
 
 Do not change design tokens, global CSS, toolbar/footer layout, shared header or
 sidebar for a page task. Current MASTER_LAYOUT.md governs remaining dimensions.
+
+### Form fields
+
+Any page with data entry, filters or pickers follows the
+[Form Fields Guideline](FORM_FIELDS_GUIDELINE.md). Before coding, map each field to a
+sample ID and `type` from Form Fields Demo and record it in the page specification. Use
+Master Record Demo for the Create, Edit and Detail layout. Report a missing type; add it to
+the shared engine and demo before the page uses it. Never add page-specific controls or
+CSS that changes a shared field.
 
 ## 4. Schema, sources and actions
 
@@ -113,9 +122,11 @@ capabilities are reported separately, not simulated by nonfunctional controls.
    alignment, adaptive fill, overflow, responsive sidebar/window changes.
 4. Verify exact schema/counts/tabs, long/null/decimal data, scope, search/filter/sort,
    checkbox versus range selection, read-only behavior, previews and action outcomes.
-5. Check state persistence, no data/view leakage and no JavaScript errors. Verify real
+5. For form fields, verify validation, keyboard, long content and popup alignment as listed
+   in the Form Fields Guideline.
+6. Check state persistence, no data/view leakage and no JavaScript errors. Verify real
    download contents if an export is added; do not claim PASS from code alone.
-6. Record PASS/FAIL/PARTIAL/MISSING/UNVERIFIED/N/A accurately. Report changed files,
+7. Record PASS/FAIL/PARTIAL/MISSING/UNVERIFIED/N/A accurately. Report changed files,
    fresh checks, demo assumptions and unresolved Production business rules. Historical
    results are not fresh verification.
 

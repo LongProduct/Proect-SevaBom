@@ -1,3 +1,4 @@
+import { CheckField } from '../../shared-fields';
 import React, { useMemo, useRef, useState } from 'react';
 import type { CanvasObject, LayoutDocument } from '../builder/builderTypes';
 import type { Machine, PhysicalElement, PhysicalElementType, Seat } from '../../types/mes';
@@ -101,7 +102,7 @@ export const MachineGridPlayground: React.FC = () => {
   const control = 'h-7 px-1.5 rounded border border-slate-200 bg-white text-xs w-full';
   const num = (label: string, value: number, set: (n: number) => void, min = 0, max = 400) => (
     <label className="flex flex-col gap-0.5 text-[11px] text-slate-600">{label}
-      <input aria-label={label} type="number" min={min} max={max} value={Math.round(value)} className={control}
+      <input aria-label={label} type="number" min={min} max={max} value={Math.round(value)} className="w-full"
         onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= min && n <= max) set(n); }} />
     </label>
   );
@@ -116,7 +117,7 @@ export const MachineGridPlayground: React.FC = () => {
       <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-3">
         <div className="space-y-2 p-3 rounded-md border border-slate-200 bg-white text-[11px]">
           <label className="flex flex-col gap-0.5 text-slate-600">Mẫu bố trí
-            <select aria-label="Mẫu bố trí" className={control} value="" onChange={(e) => {
+            <select aria-label="Mẫu bố trí" className="w-full" value="" onChange={(e) => {
               const pr = GRID_PRESETS.find((x) => x.id === e.target.value);
               if (pr) structure({ rows: pr.rows, cols: pr.cols, mirrorRows: Boolean(pr.mirrorRows), walkway: pr.walkway ?? { ...p.walkway, axis: 'none' } });
             }}>
@@ -129,16 +130,16 @@ export const MachineGridPlayground: React.FC = () => {
             {num('Khoảng cách dọc', p.gapY, (n) => structure({ gapY: n }))}
             {num('Xoay cụm (°)', grid.rotation, setRotation, 0, 359)}
             <label className="flex flex-col gap-0.5 text-slate-600">Người vận hành
-              <select aria-label="Vị trí người vận hành" className={control} value={p.operator} onChange={(e) => structure({ operator: e.target.value as OperatorSide })}>
+              <select aria-label="Vị trí người vận hành" className="w-full" value={p.operator} onChange={(e) => structure({ operator: e.target.value as OperatorSide })}>
                 <option value="left">Trái</option><option value="right">Phải</option><option value="top">Trên</option><option value="bottom">Dưới</option>
               </select></label>
           </div>
-          <label className="flex items-center gap-1.5"><input type="checkbox" aria-label="Tự động kích thước ô" checked={p.autoSize} onChange={(e) => structure({ autoSize: e.target.checked })} /> Auto Size theo máy</label>
+          <CheckField aria-label="Tự động kích thước ô" checked={p.autoSize} onChange={(e) => structure({ autoSize: e.target.checked })}>Auto Size theo máy</CheckField>
           {!p.autoSize && <div className="grid grid-cols-2 gap-2">{num('Rộng ô', p.cellW, (n) => structure({ cellW: n }), 16, 600)}{num('Cao ô', p.cellH, (n) => structure({ cellH: n }), 16, 600)}</div>}
-          <label className="flex items-center gap-1.5"><input type="checkbox" aria-label="Đảo hướng các dãy" checked={p.mirrorRows} onChange={(e) => structure({ mirrorRows: e.target.checked })} /> Đảo hướng dãy (Mirror Rows)</label>
+          <CheckField aria-label="Đảo hướng các dãy" checked={p.mirrorRows} onChange={(e) => structure({ mirrorRows: e.target.checked })}>Đảo hướng dãy (Mirror Rows)</CheckField>
           <div className="grid grid-cols-2 gap-2">
             <label className="flex flex-col gap-0.5 text-slate-600 col-span-2">Lối đi
-              <select aria-label="Lối đi" className={control} value={p.walkway.axis} onChange={(e) => structure({ walkway: { ...p.walkway, axis: e.target.value as WalkwayAxis } })}>
+              <select aria-label="Lối đi" className="w-full" value={p.walkway.axis} onChange={(e) => structure({ walkway: { ...p.walkway, axis: e.target.value as WalkwayAxis } })}>
                 <option value="none">Không</option><option value="row">Giữa các hàng</option><option value="col">Giữa các cột</option></select></label>
             {p.walkway.axis !== 'none' && <>{num('Sau mỗi', p.walkway.every, (n) => structure({ walkway: { ...p.walkway, every: n } }), 1, 24)}{num('Rộng lối đi', p.walkway.width, (n) => structure({ walkway: { ...p.walkway, width: n } }), 0, 400)}</>}
           </div>
@@ -157,7 +158,7 @@ export const MachineGridPlayground: React.FC = () => {
                   className={`px-2 py-1 rounded ${mode === m ? 'bg-white shadow-xs text-slate-900' : 'text-slate-600'}`}>{m === 'EDIT' ? 'Chỉnh sửa' : 'Giám sát'}</button>
               ))}
             </div>
-            <label className="flex items-center gap-1"><input type="checkbox" aria-label="Motion" checked={motion} onChange={(e) => setMotion(e.target.checked)} /> Motion</label>
+            <CheckField aria-label="Motion" checked={motion} onChange={(e) => setMotion(e.target.checked)}>Motion</CheckField>
             {mode === 'EDIT' && <>
               <span className="text-slate-400">|</span>
               {Array.from({ length: p.rows }, (_, r) => <button key={`r${r}`} type="button" aria-label={`Chọn hàng ${r + 1}`} className="px-1.5 py-0.5 rounded border border-slate-200 bg-white" onClick={() => setSel(cells.filter((c) => c.r === r).map((c) => c.id))}>H{r + 1}</button>)}
@@ -170,7 +171,7 @@ export const MachineGridPlayground: React.FC = () => {
           {mode === 'EDIT' && (
             <div className="flex flex-wrap items-end gap-1.5 text-[11px]">
               <label className="flex flex-col gap-0.5 text-slate-600 w-40">Loại máy
-                <select aria-label="Loại máy cho ô đã chọn" className={control} value={type} onChange={(e) => setType(e.target.value as PhysicalElementType)}>
+                <select aria-label="Loại máy cho ô đã chọn" className="w-full" value={type} onChange={(e) => setType(e.target.value as PhysicalElementType)}>
                   {MACHINE_ELEMENT_TYPES.map((t) => <option key={t} value={t}>{MACHINE_SHORT_NAME[t]}</option>)}</select></label>
               <button type="button" className="h-7 px-2 rounded bg-slate-900 text-white disabled:opacity-40" disabled={!sel.length} onClick={() => place(sel, type)}>Gán / thay máy</button>
               <button type="button" className="h-7 px-2 rounded border border-slate-200 bg-white disabled:opacity-40" disabled={!sel.length} onClick={() => run((d) => rotateCells(d, grid.id, sel, 90))}>Xoay máy 90°</button>

@@ -130,7 +130,7 @@ export const FactoryHeader: React.FC<FactoryHeaderProps> = ({
             id="scope-site"
             value={selectedSiteId}
             onChange={(e) => onChangeSite(e.target.value)}
-            className="h-8 px-2.5 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-800 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 max-w-[205px]"
+            className="max-w-[205px]"
           >
             <option value="ALL_SITES">Tất cả Site (SEVAGO · 3 Site)</option>
             {sites.map((s) => (
@@ -148,7 +148,7 @@ export const FactoryHeader: React.FC<FactoryHeaderProps> = ({
             id="scope-building"
             value={selectedBuildingId}
             onChange={(e) => onChangeBuilding(e.target.value)}
-            className="h-8 px-2.5 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-800 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 max-w-[205px]"
+            className="max-w-[205px]"
           >
             {buildings.map((b) => (
               <option key={b.id} value={b.id}>
@@ -194,7 +194,7 @@ export const FactoryHeader: React.FC<FactoryHeaderProps> = ({
             id="scope-unit"
             value={selectedUnitId}
             onChange={(e) => onChangeUnit(e.target.value)}
-            className="h-8 px-2.5 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-800 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 max-w-[215px]"
+            className="max-w-[215px]"
           >
             <option value="ALL_IN_SITE">
               {selectedSiteId === 'ALL_SITES'
@@ -215,7 +215,7 @@ export const FactoryHeader: React.FC<FactoryHeaderProps> = ({
             id="scope-line"
             value={selectedLineFilter}
             onChange={(e) => onChangeLineFilter(e.target.value)}
-            className="h-8 px-2.5 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-800 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 max-w-[190px]"
+            className="max-w-[190px]"
           >
             <option value="ALL">Line: Tất cả khu vực</option>
             <option value="NO_LINE">Ngoài Line (Trực thuộc Unit)</option>

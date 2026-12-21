@@ -1,3 +1,4 @@
+import { CheckField, TextBox } from '../../shared-fields';
 import React, { useMemo, useState } from 'react';
 import { renderLibraryObject } from './renderLibraryObject';
 import { WorkstationPlayground } from './WorkstationPlayground';
@@ -528,7 +529,6 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
                       setWcStatusIdx(Number(e.target.value));
                       setWcRuntimeState('active');
                     }}
-                    className="h-7 px-2 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-700"
                   >
                     {MES_PREVIEW_STATUSES.map((st, idx) => (
                       <option key={st.code} value={idx}>
@@ -541,7 +541,6 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
                     aria-label="Chế độ lớp Runtime"
                     value={wcRuntimeState}
                     onChange={(e) => setWcRuntimeState(e.target.value as ObjectInteractiveState)}
-                    className="h-7 px-2 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-700"
                   >
                     {ALL_STATES.map((st) => (
                       <option key={st.id} value={st.id}>
@@ -559,33 +558,12 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
                     <Layers className="w-3.5 h-3.5 text-slate-400" />
                     Hiển thị lớp:
                   </span>
-                  <label className="inline-flex items-center gap-1.5 text-slate-700 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={showPhysicalLayer}
-                      onChange={(e) => setShowPhysicalLayer(e.target.checked)}
-                      className="rounded border-slate-300"
-                    />
-                    <span>Physical Layer (Nền)</span>
-                  </label>
-                  <label className="inline-flex items-center gap-1.5 text-slate-700 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={showProductionLayer}
-                      onChange={(e) => setShowProductionLayer(e.target.checked)}
-                      className="rounded border-slate-300"
-                    />
-                    <span>Production Layer (Thiết bị/Bàn)</span>
-                  </label>
-                  <label className="inline-flex items-center gap-1.5 text-slate-700 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={showRuntimeLayer}
-                      onChange={(e) => setShowRuntimeLayer(e.target.checked)}
-                      className="rounded border-slate-300"
-                    />
-                    <span>Runtime Layer (Nhân sự/Bag/Trạng thái)</span>
-                  </label>
+                  <CheckField checked={showPhysicalLayer}
+                      onChange={(e) => setShowPhysicalLayer(e.target.checked)}>Physical Layer (Nền)</CheckField>
+                  <CheckField checked={showProductionLayer}
+                      onChange={(e) => setShowProductionLayer(e.target.checked)}>Production Layer (Thiết bị/Bàn)</CheckField>
+                  <CheckField checked={showRuntimeLayer}
+                      onChange={(e) => setShowRuntimeLayer(e.target.checked)}>Runtime Layer (Nhân sự/Bag/Trạng thái)</CheckField>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -1243,35 +1221,29 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1 col-span-2">
                 <span className="text-[11px] text-slate-500">Tên nhân sự (tính initials)</span>
-                <input
-                  type="text"
+                <TextBox
                   value={sample.sampleWorkerName}
                   onChange={(e) =>
                     setSample((prev) => ({ ...prev, sampleWorkerName: e.target.value }))
                   }
-                  className="w-full h-7 px-2 border border-slate-200 rounded text-xs text-slate-800"
                 />
               </label>
               <label className="space-y-1">
                 <span className="text-[11px] text-slate-500">Mã NV</span>
-                <input
-                  type="text"
+                <TextBox
                   value={sample.sampleWorkerCode}
                   onChange={(e) =>
                     setSample((prev) => ({ ...prev, sampleWorkerCode: e.target.value }))
                   }
-                  className="w-full h-7 px-2 border border-slate-200 rounded text-xs font-mono-tabular text-slate-800"
                 />
               </label>
               <label className="space-y-1">
                 <span className="text-[11px] text-slate-500">Mã Máy</span>
-                <input
-                  type="text"
+                <TextBox
                   value={sample.sampleMachineCode}
                   onChange={(e) =>
                     setSample((prev) => ({ ...prev, sampleMachineCode: e.target.value }))
                   }
-                  className="w-full h-7 px-2 border border-slate-200 rounded text-xs font-mono-tabular text-slate-800"
                 />
               </label>
               <label className="space-y-1">
@@ -1287,18 +1259,16 @@ export const ObjectLibraryPlayground: React.FC<ObjectLibraryPlaygroundProps> = (
                       sampleBagQty: Math.max(0, Number(e.target.value) || 0),
                     }))
                   }
-                  className="w-full h-7 px-2 border border-slate-200 rounded text-xs font-mono-tabular text-slate-800"
+                  className="w-full"
                 />
               </label>
               <label className="space-y-1">
                 <span className="text-[11px] text-slate-500">Mã Bag</span>
-                <input
-                  type="text"
+                <TextBox
                   value={sample.sampleBagCode}
                   onChange={(e) =>
                     setSample((prev) => ({ ...prev, sampleBagCode: e.target.value }))
                   }
-                  className="w-full h-7 px-2 border border-slate-200 rounded text-xs font-mono-tabular text-slate-800"
                 />
               </label>
             </div>

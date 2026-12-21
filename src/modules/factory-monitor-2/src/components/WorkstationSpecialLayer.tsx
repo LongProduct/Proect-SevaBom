@@ -18,7 +18,7 @@ export const SpecialWorkstationControls: React.FC<{object:CanvasObject; workers:
   return <div className="space-y-3 text-xs" data-testid="special-workstation-controls">
     <p className="text-amber-700">Mock demo · Chưa có đặc tả / mapping kho WIP và quyền sản xuất. Dữ liệu tại đây lưu riêng, không nhận Bag sản xuất.</p>
     {kind==='supervisor' ? (slots.length?slots:[{id:'legacy',index:1,supervisorId:String(cfg.supervisorId??'')}]).map(slot=><label key={slot.id} className="block">Người quản lý · M{String(slot.index).padStart(2,'0')}
-      <select aria-label={slot.index===1?'Người phụ trách':`Người phụ trách ${slot.index}`} disabled={!editable} value={slot.supervisorId??''} className="block w-full border rounded p-2 mt-1"
+      <select aria-label={slot.index===1?'Người phụ trách':`Người phụ trách ${slot.index}`} disabled={!editable} value={slot.supervisorId??''} className="block w-full mt-1"
         onChange={e=>{const next=slots.map(s=>s.id===slot.id?{...s,supervisorId:e.target.value||undefined}:s);onChange({...cfg,specialSlots:next,supervisorId:slot.index===1?e.target.value||undefined:cfg.supervisorId});}}>
         <option value="">Chưa gán</option>{workers.filter(w=>w.siteId===object.config?.siteId||!object.config?.siteId).map(w=><option key={w.id} value={w.id} disabled={w.isAbsentToday}>{w.fullName} · {w.code}</option>)}
       </select></label>) : <>

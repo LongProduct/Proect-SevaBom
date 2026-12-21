@@ -1,3 +1,4 @@
+import { TextBox } from '../shared-fields';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
@@ -133,10 +134,8 @@ export const SearchToolbar: React.FC<SearchToolbarProps> = ({
       {/* US-MS-03 Search Box */}
       <div className="flex items-center gap-2 flex-1 min-w-[280px] max-w-xl" ref={containerRef}>
         <div className="relative flex-1">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
+          <TextBox kind="search" clearLabel="Xóa tìm kiếm"
             ref={inputRef}
-            type="text"
             value={query}
             onFocus={() => {
               if (query.trim()) setDropdownOpen(true);
@@ -154,22 +153,7 @@ export const SearchToolbar: React.FC<SearchToolbarProps> = ({
             onKeyDown={handleInputKeyDown}
             placeholder="Tìm xuyên tầng: Line, WC, Seat, Công nhân, Máy, MO hoặc Bag (Ctrl+F)..."
             aria-label="Tìm kiếm xuyên tầng trên Layout nhà máy"
-            className="w-full h-8 pl-8 pr-8 text-xs bg-white border border-slate-200 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           />
-          {query && (
-            <button
-              type="button"
-              onClick={() => {
-                onClearSearch();
-                setDropdownOpen(false);
-                inputRef.current?.focus();
-              }}
-              aria-label="Xóa tìm kiếm"
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded text-slate-400 hover:text-slate-700"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
 
           {/* Dropdown Suggestions */}
           {dropdownOpen && query.trim().length > 0 && (
@@ -301,7 +285,6 @@ export const SearchToolbar: React.FC<SearchToolbarProps> = ({
           aria-label="Lọc theo chế độ thực thi"
           value={modeFilter}
           onChange={(e) => onChangeModeFilter(e.target.value as ModeFilterValue)}
-          className="h-8 px-2.5 text-[11px] font-medium bg-white border border-slate-200 rounded-md text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
         >
           <option value="ALL">Chế độ: Tất cả</option>
           <option value="HUMAN_ONLY">HUMAN_ONLY (Thủ công)</option>

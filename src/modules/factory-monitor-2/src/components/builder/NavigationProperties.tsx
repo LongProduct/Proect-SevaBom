@@ -1,3 +1,4 @@
+import { CheckField } from '../../shared-fields';
 import React, { useState } from 'react';
 import type { CanvasObject, LayoutDocument } from './builderTypes';
 import {
@@ -39,24 +40,24 @@ export const NavigationProperties: React.FC<{
         Đường đi · Navigation V2
       </h3>
       <label className="block">Loại đường đi
-        <select aria-label="Loại đường đi" className={control} value={p.kind}
+        <select aria-label="Loại đường đi" className="w-full" value={p.kind}
           onChange={(e) => { const k = e.target.value as NavKind; onUpdate({ typeId: NAV_ID_BY_KIND[k], config: { ...object.config, navigationVersion: 2, nav: { ...p, kind: k, arms: undefined } } }); }}>
           {NAV_LIBRARY.map((n) => <option key={n.kind} value={n.kind}>{n.name}</option>)}
         </select></label>
       <div className="grid grid-cols-2 gap-1.5 items-end">
         <label className="block">Chiều dài
-          <input aria-label="Chiều dài đường" type="number" min={8} max={9999} className={control} value={Math.round(object.w)}
+          <input aria-label="Chiều dài đường" type="number" min={8} max={9999} className="w-full" value={Math.round(object.w)}
             onChange={(e) => { const n = Number(e.target.value); if (n >= 8) onUpdate({ w: n }); }} /></label>
         <label className="block">Chiều rộng
-          <input aria-label="Chiều rộng đường" type="number" min={8} max={400} className={control} value={Math.round(width)} onChange={(e) => setWidth(Number(e.target.value))} /></label>
+          <input aria-label="Chiều rộng đường" type="number" min={8} max={400} className="w-full" value={Math.round(width)} onChange={(e) => setWidth(Number(e.target.value))} /></label>
       </div>
       {!isLinear(p.kind) && p.kind !== 'arrow' && p.kind !== 'entrance' && (
         <fieldset className="space-y-1">
           <legend className="text-slate-500">Nhánh nối</legend>
           <div className="grid grid-cols-4 gap-1">
             {(Object.keys(ARM_LABEL) as (keyof typeof ARM_LABEL)[]).map((k) => (
-              <label key={k} className="flex items-center gap-1"><input type="checkbox" aria-label={`Nhánh ${ARM_LABEL[k]}`} checked={p.arms[k]}
-                onChange={(e) => setNav({ arms: { ...p.arms, [k]: e.target.checked } })} />{ARM_LABEL[k]}</label>
+              <CheckField key={k} aria-label={`Nhánh ${ARM_LABEL[k]}`} checked={p.arms[k]}
+                onChange={(e) => setNav({ arms: { ...p.arms, [k]: e.target.checked } })}>{ARM_LABEL[k]}</CheckField>
             ))}
           </div>
         </fieldset>
@@ -64,7 +65,7 @@ export const NavigationProperties: React.FC<{
       {p.kind !== 'entrance' && (
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-1 items-end">
           <label className="block">Hướng mũi tên
-            <select aria-label="Hướng mũi tên" className={control} value={p.arrow} onChange={(e) => setNav({ arrow: e.target.value as NavArrow })}>
+            <select aria-label="Hướng mũi tên" className="w-full" value={p.arrow} onChange={(e) => setNav({ arrow: e.target.value as NavArrow })}>
               {(Object.keys(ARROW_LABEL) as NavArrow[]).map((a) => <option key={a} value={a}>{ARROW_LABEL[a]}</option>)}
             </select></label>
           <button type="button" className="h-7 px-2 rounded border border-slate-200 bg-white" disabled={p.arrow === 'none' || p.arrow === 'both'}
@@ -73,22 +74,22 @@ export const NavigationProperties: React.FC<{
       )}
       {p.kind === 'entrance' && (
         <label className="block">Loại lối
-          <select aria-label="Loại lối vào/ra" className={control} value={p.entrance ?? 'both'} onChange={(e) => setNav({ entrance: e.target.value as NavParams['entrance'] })}>
+          <select aria-label="Loại lối vào/ra" className="w-full" value={p.entrance ?? 'both'} onChange={(e) => setNav({ entrance: e.target.value as NavParams['entrance'] })}>
             <option value="in">Lối vào</option><option value="out">Lối ra</option><option value="both">Vào / ra</option>
           </select></label>
       )}
       <label className="block">Màu
-        <select aria-label="Màu đường đi" className={control} value={p.color} onChange={(e) => setNav({ color: e.target.value as NavColor })}>
+        <select aria-label="Màu đường đi" className="w-full" value={p.color} onChange={(e) => setNav({ color: e.target.value as NavColor })}>
           {(Object.keys(NAV_PALETTE) as NavColor[]).map((c) => <option key={c} value={c}>{NAV_PALETTE[c].label}</option>)}
         </select></label>
       {p.kind !== 'arrow' && p.kind !== 'entrance' && (
-        <label className="flex items-center gap-1.5"><input type="checkbox" aria-label="Đường tâm" checked={p.centerLine} onChange={(e) => setNav({ centerLine: e.target.checked })} /> Đường tâm nét đứt</label>
+        <CheckField aria-label="Đường tâm" checked={p.centerLine} onChange={(e) => setNav({ centerLine: e.target.checked })}>Đường tâm nét đứt</CheckField>
       )}
       <div className="pt-1 border-t border-slate-100 space-y-1">
         <div className="text-slate-500">Nguồn: <span className="text-slate-800" data-nav-source-label="">{SOURCE_LABEL[p.source]}</span></div>
         {p.note && <div className="text-[10px] text-slate-400">{p.note}</div>}
-        <label className="flex items-center gap-1.5"><input type="checkbox" aria-label="Tuyến demo" checked={p.source === 'demo'}
-          onChange={(e) => setNav({ source: e.target.checked ? 'demo' : p.source === 'demo' ? 'user' : p.source })} /> Đánh dấu tuyến demo (chưa xác minh)</label>
+        <CheckField aria-label="Tuyến demo" checked={p.source === 'demo'}
+          onChange={(e) => setNav({ source: e.target.checked ? 'demo' : p.source === 'demo' ? 'user' : p.source })}>Đánh dấu tuyến demo (chưa xác minh)</CheckField>
       </div>
       {p.kind !== 'arrow' && p.kind !== 'entrance' && (
         <div className="space-y-1">

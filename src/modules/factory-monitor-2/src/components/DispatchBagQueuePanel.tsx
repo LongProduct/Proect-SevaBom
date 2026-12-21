@@ -1,3 +1,4 @@
+import { CheckField, TextBox } from '../shared-fields';
 import React, { useMemo, useState } from 'react';
 import {
   CheckSquare,
@@ -171,9 +172,7 @@ export const DispatchBagQueuePanel: React.FC<DispatchBagQueuePanelProps> = ({
 
         {/* Search Input */}
         <div className="relative">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
+          <TextBox kind="search"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder={
@@ -181,7 +180,6 @@ export const DispatchBagQueuePanel: React.FC<DispatchBagQueuePanelProps> = ({
                 ? 'Tìm Bag, MO, sản phẩm...'
                 : 'Tìm mã NV, tên, mã máy...'
             }
-            className="w-full h-8 pl-8 pr-2.5 text-xs bg-slate-50 border border-slate-200 rounded-md text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-blue-500"
           />
         </div>
 
@@ -191,7 +189,7 @@ export const DispatchBagQueuePanel: React.FC<DispatchBagQueuePanelProps> = ({
               aria-label="Lọc theo công đoạn"
               value={operationFilter}
               onChange={(e) => setOperationFilter(e.target.value)}
-              className="w-full h-7 px-2 text-[11px] font-medium bg-white border border-slate-200 rounded text-slate-700 focus:outline-none focus:border-blue-500"
+              className="w-full"
             >
               <option value="ALL">Tất cả công đoạn</option>
               {allOperations.map((op) => (
@@ -202,15 +200,8 @@ export const DispatchBagQueuePanel: React.FC<DispatchBagQueuePanelProps> = ({
             </select>
 
             <div className="flex items-center justify-between gap-2 text-[11px]">
-              <label className="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={scopeOnly}
-                  onChange={(e) => setScopeOnly(e.target.checked)}
-                  className="rounded border-slate-300 text-blue-600"
-                />
-                <span>Theo tầng đang xem</span>
-              </label>
+              <CheckField checked={scopeOnly}
+                  onChange={(e) => setScopeOnly(e.target.checked)}>Theo tầng đang xem</CheckField>
 
               {filteredBags.length > 0 && (
                 <button

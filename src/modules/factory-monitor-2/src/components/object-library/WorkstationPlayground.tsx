@@ -1,3 +1,4 @@
+import { CheckField } from '../../shared-fields';
 import React,{useState} from 'react';
 import {CAPABILITY_LABEL,WORKSTATION_V2_CATALOG,WorkstationKind} from './WorkstationV2';
 import {WorkstationBase} from './WorkstationBase';
@@ -39,17 +40,17 @@ export const WorkstationPlayground:React.FC<{onAdd?:(value:WorkstationPreviewCon
   </button>)}</div>
   <div className="grid md:grid-cols-[260px_minmax(0,1fr)] gap-4">
    <div className="space-y-3 border rounded bg-white p-3">
-    <label className="text-xs block">Chế độ preview<select aria-label="Chế độ preview" value={mode} className="border rounded p-1 ml-2" onChange={e=>setMode(e.target.value as typeof mode)}><option value="EDIT">Edit</option><option value="MONITOR">Monitor</option><option value="DISPATCH">Dispatch</option></select></label>
+    <label className="text-xs block">Chế độ preview<select aria-label="Chế độ preview" value={mode} className="ml-2" onChange={e=>setMode(e.target.value as typeof mode)}><option value="EDIT">Edit</option><option value="MONITOR">Monitor</option><option value="DISPATCH">Dispatch</option></select></label>
     <p className="text-[10px] text-amber-700">Sandbox mock độc lập. Worker/Bag preview không ghi vào dữ liệu nhà máy.</p>
-    <label className="text-xs block">Rotation<input aria-label="Rotation preview" type="number" className="w-20 border rounded ml-2" value={root.rotation} onChange={e=>setLayout(updateCompositeGeometry(layout,[{id:root.id,rotation:Number(e.target.value)||0}]))}/></label>
-    <div className="grid grid-cols-2 gap-2 text-xs">{(['w','h'] as const).map(key=><label key={key}>{key==='w'?'Rộng':'Cao'}<input className="border rounded w-full" type="number" aria-label={key==='w'?'Rộng preview':'Cao preview'} value={Math.round(root[key])} onChange={e=>setLayout(updateCompositeGeometry(layout,[{id:root.id,[key]:Number(e.target.value)||1}]))}/></label>)}</div>
+    <label className="text-xs block">Rotation<input aria-label="Rotation preview" type="number" className="w-20 ml-2" value={root.rotation} onChange={e=>setLayout(updateCompositeGeometry(layout,[{id:root.id,rotation:Number(e.target.value)||0}]))}/></label>
+    <div className="grid grid-cols-2 gap-2 text-xs">{(['w','h'] as const).map(key=><label key={key}>{key==='w'?'Rộng':'Cao'}<input className="w-full" type="number" aria-label={key==='w'?'Rộng preview':'Cao preview'} value={Math.round(root[key])} onChange={e=>setLayout(updateCompositeGeometry(layout,[{id:root.id,[key]:Number(e.target.value)||1}]))}/></label>)}</div>
     {production?<>
      <CompositeWorkstationProperties object={root} layout={layout} liveSeats={live} onReplace={setLayout} onEditSeat={id=>setSelected(layout.objects.find(o=>o.id===id)?.businessRef?.id??null)}/>
      {chosen&&<div className="space-y-2 border-t pt-2 text-xs" data-testid="preview-seat-detail">
       <strong>{children.find(o=>o.businessRef?.id===selected)?.label} · {chosen.worker?'Nhân viên Demo':'Chưa gán'} · {chosen.bags} Bag · {chosen.status}</strong>
       {mode==='DISPATCH'&&<>
-       <label className="block"><input aria-label="Preview nhân viên" type="checkbox" checked={chosen.worker} disabled={chosen.worker&&chosen.bags>0&&chosen.status!=='OUT'} onChange={e=>change({worker:e.target.checked})}/> Preview nhân viên</label>
-       <label className="block">Bag Count<input aria-label="Preview Bag Count" type="number" min={0} max={20} value={chosen.bags} onChange={e=>change({bags:Math.max(0,Math.min(20,Number(e.target.value)||0))})} className="w-16 border rounded ml-2"/></label>
+       <CheckField aria-label="Preview nhân viên" checked={chosen.worker} disabled={chosen.worker&&chosen.bags>0&&chosen.status!=='OUT'} onChange={e=>change({worker:e.target.checked})}>Preview nhân viên</CheckField>
+       <label className="block">Bag Count<input aria-label="Preview Bag Count" type="number" min={0} max={20} value={chosen.bags} onChange={e=>change({bags:Math.max(0,Math.min(20,Number(e.target.value)||0))})} className="w-16 ml-2"/></label>
        <div className="flex gap-1">{['IN','ON','OFF','OUT'].map(s=><button type="button" key={s} className="border rounded px-2 py-1 disabled:opacity-30" disabled={!chosen.worker||!chosen.bags} onClick={()=>change({status:s})}>{s}</button>)}</div>
       </>}
      </div>}

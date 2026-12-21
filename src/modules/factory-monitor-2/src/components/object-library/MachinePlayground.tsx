@@ -1,3 +1,4 @@
+import { CheckField, TextBox } from '../../shared-fields';
 import React, { useMemo, useState } from 'react';
 import { MachineComponent } from '../MachineComponent';
 import { MachineV2Object, MACHINE_OVERLAY_COLOR } from './MachineV2';
@@ -76,14 +77,14 @@ export const MachinePlayground: React.FC = () => {
           <button key={s} type="button" aria-label={`Máy ${s}`} aria-pressed={status === s} className={btn(status === s)} style={activeStyle(status === s)} onClick={() => setStatus(s)}>{s}</button>
         ))}
         <button type="button" aria-label="Motion" aria-pressed={motion} className={btn(motion)} style={activeStyle(motion)} onClick={() => setMotion((v) => !v)}>{motion ? 'Ⅱ Motion: Bật' : '▷ Motion: Tắt'}</button>
-        <select aria-label="Chế độ hiển thị máy" value={mode} onChange={(e) => setMode(e.target.value as typeof mode)} className="h-9 px-3 rounded-md border border-[#d4dce4] bg-white text-sm">
+        <select aria-label="Chế độ hiển thị máy" value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
           <option value="monitor">Giám sát</option><option value="edit">Chỉnh sửa</option><option value="asset">Chỉ hình máy</option>
         </select>
-        <input aria-label="Tìm máy" placeholder="Tìm máy…" value={query} onChange={(e) => setQuery(e.target.value)} className="h-9 px-3 rounded-md border border-[#d4dce4] bg-white text-sm" />
+        <TextBox kind="search" aria-label="Tìm máy" placeholder="Tìm máy…" value={query} onChange={(e) => setQuery(e.target.value)} />
         <span className="text-slate-300">|</span>
-        <label className="text-xs flex items-center gap-1"><input aria-label="Preview người vận hành" type="checkbox" checked={worker} onChange={(e) => setWorker(e.target.checked)} /> Người vận hành</label>
+        <CheckField aria-label="Preview người vận hành" checked={worker} onChange={(e) => setWorker(e.target.checked)}>Người vận hành</CheckField>
         <label className="text-xs flex items-center gap-1">Bag
-          <input aria-label="Preview số Bag" type="number" min={0} max={99} value={bags} onChange={(e) => setBags(Math.max(0, Math.min(99, Number(e.target.value) || 0)))} className="w-14 h-8 px-2 rounded border border-[#d4dce4]" /></label>
+          <input aria-label="Preview số Bag" type="number" min={0} max={99} value={bags} onChange={(e) => setBags(Math.max(0, Math.min(99, Number(e.target.value) || 0)))} className="w-14" /></label>
       </div>
 
       <div className="flex flex-wrap gap-2" data-testid="machine-categories">
@@ -134,13 +135,13 @@ const CanvasCheck: React.FC<{ status: 'ON' | 'OFF'; motion: boolean; bags: numbe
       <summary className="px-4 py-3 cursor-pointer text-sm font-semibold">Kiểm tra trên Canvas · {MACHINE_V2_CATALOG.length} máy (xoay, kích thước, zoom)</summary>
       <div className="px-4 pb-4 space-y-3">
         <div className="flex flex-wrap gap-2 items-center text-xs">
-          <select aria-label="Machine mode" className={control} value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>{['MONITOR', 'DISPATCH', 'EDIT'].map((v) => <option key={v}>{v}</option>)}</select>
-          <select aria-label="Machine anchor side" className={control} value={side} onChange={(e) => setSide(e.target.value as OperatorAnchorSide)}>{OPERATOR_SIDES.map((v) => <option key={v}>{v}</option>)}</select>
-          <label>Rotation <input aria-label="Machine rotation" type="number" min={0} max={359} value={rotation} onChange={(e) => setRotation(Number(e.target.value))} className={`${control} w-16`} /></label>
-          <label>W <input aria-label="Machine width" type="number" min={32} max={150} value={width} onChange={(e) => setWidth(Math.max(32, Math.min(150, Number(e.target.value))))} className={`${control} w-16`} /></label>
-          <label>H <input aria-label="Machine height" type="number" min={32} max={150} value={height} onChange={(e) => setHeight(Math.max(32, Math.min(150, Number(e.target.value))))} className={`${control} w-16`} /></label>
-          <select aria-label="Machine zoom" className={control} value={scale} onChange={(e) => setScale(Number(e.target.value))}>{[0.25, 0.5, 1, 1.5].map((v) => <option key={v} value={v}>{v}×</option>)}</select>
-          <select aria-label="Machine semantic zoom" className={control} value={tier} onChange={(e) => setTier(e.target.value as SemanticZoomTier)}>{['SITE_OVERVIEW', 'UNIT_OVERVIEW', 'LINE_WC', 'SEAT_DETAIL'].map((v) => <option key={v}>{v}</option>)}</select>
+          <select aria-label="Machine mode" value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>{['MONITOR', 'DISPATCH', 'EDIT'].map((v) => <option key={v}>{v}</option>)}</select>
+          <select aria-label="Machine anchor side" value={side} onChange={(e) => setSide(e.target.value as OperatorAnchorSide)}>{OPERATOR_SIDES.map((v) => <option key={v}>{v}</option>)}</select>
+          <label>Rotation <input aria-label="Machine rotation" type="number" min={0} max={359} value={rotation} onChange={(e) => setRotation(Number(e.target.value))} className="w-16" /></label>
+          <label>W <input aria-label="Machine width" type="number" min={32} max={150} value={width} onChange={(e) => setWidth(Math.max(32, Math.min(150, Number(e.target.value))))} className="w-16" /></label>
+          <label>H <input aria-label="Machine height" type="number" min={32} max={150} value={height} onChange={(e) => setHeight(Math.max(32, Math.min(150, Number(e.target.value))))} className="w-16" /></label>
+          <select aria-label="Machine zoom" value={scale} onChange={(e) => setScale(Number(e.target.value))}>{[0.25, 0.5, 1, 1.5].map((v) => <option key={v} value={v}>{v}×</option>)}</select>
+          <select aria-label="Machine semantic zoom" value={tier} onChange={(e) => setTier(e.target.value as SemanticZoomTier)}>{['SITE_OVERVIEW', 'UNIT_OVERVIEW', 'LINE_WC', 'SEAT_DETAIL'].map((v) => <option key={v}>{v}</option>)}</select>
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-3">
           {MACHINE_V2_CATALOG.map((m, i) => (

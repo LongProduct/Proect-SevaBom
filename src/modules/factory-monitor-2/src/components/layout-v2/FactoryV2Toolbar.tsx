@@ -1,3 +1,4 @@
+import { TextBox } from '../../shared-fields';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
@@ -214,10 +215,8 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
         {/* Left: Search */}
         <div className="flex items-center gap-2 flex-1 min-w-[240px] max-w-md" ref={searchRef}>
           <div className="relative flex-1">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <TextBox kind="search" clearLabel="Xóa tìm kiếm"
               ref={inputRef}
-              type="text"
               value={query}
               onFocus={() => {
                 if (query.trim()) setSearchOpen(true);
@@ -234,22 +233,7 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
               onKeyDown={handleInputKeyDown}
               placeholder="Tìm Line, WC, Seat, NV, Máy, MO, Bag (Ctrl+F)..."
               aria-label="Tìm kiếm xuyên tầng"
-              className="w-full h-7 pl-8 pr-7 text-xs bg-white border border-slate-200 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             />
-            {query && (
-              <button
-                type="button"
-                onClick={() => {
-                  onClearSearch();
-                  setSearchOpen(false);
-                  inputRef.current?.focus();
-                }}
-                aria-label="Xóa tìm kiếm"
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
 
             {searchOpen && query.trim().length > 0 && (
               <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-md shadow-lg z-40 max-h-72 overflow-y-auto mes-scroll">
@@ -350,7 +334,6 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
             aria-label="Lọc theo trạng thái thực thi"
             value={statusFilter}
             onChange={(e) => onChangeStatusFilter(e.target.value as StatusFilterValue)}
-            className="h-7 px-2 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           >
             <option value="ALL">Trạng thái: Tất cả</option>
             <option value="ON">ON (Đang làm)</option>
@@ -382,7 +365,7 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
             </button>
 
             {advOpen && (
-              <div className="absolute right-0 top-full mt-1.5 w-76 bg-white border border-slate-200 rounded-lg shadow-lg p-3.5 z-40 space-y-3 text-xs">
+              <div data-ff-layer className="absolute right-0 top-full mt-1.5 w-76 bg-white border border-slate-200 rounded-lg shadow-lg p-3.5 z-40 space-y-3 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-slate-900">Bộ lọc nâng cao</span>
                   {activeAdvFilterCount > 0 && (
@@ -405,7 +388,7 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
                   <select
                     value={selectedUnitId}
                     onChange={(e) => onChangeUnit(e.target.value)}
-                    className="w-full h-8 px-2 text-xs bg-white border border-slate-200 rounded-md text-slate-800"
+                    className="w-full"
                   >
                     <option value="ALL_IN_SITE">Tất cả Xưởng trong phạm vi</option>
                     {units.map((u) => (
@@ -423,7 +406,7 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
                   <select
                     value={selectedLineFilter}
                     onChange={(e) => onChangeLineFilter(e.target.value)}
-                    className="w-full h-8 px-2 text-xs bg-white border border-slate-200 rounded-md text-slate-800"
+                    className="w-full"
                   >
                     <option value="ALL">Tất cả khu vực / Line</option>
                     <option value="NO_LINE">Ngoài Line (Trực thuộc Unit)</option>
@@ -442,7 +425,7 @@ export const FactoryV2Toolbar: React.FC<FactoryV2ToolbarProps> = ({
                   <select
                     value={modeFilter}
                     onChange={(e) => onChangeModeFilter(e.target.value as ModeFilterValue)}
-                    className="w-full h-8 px-2 text-xs bg-white border border-slate-200 rounded-md text-slate-800"
+                    className="w-full"
                   >
                     <option value="ALL">Tất cả chế độ</option>
                     <option value="HUMAN_ONLY">HUMAN_ONLY (Thủ công)</option>

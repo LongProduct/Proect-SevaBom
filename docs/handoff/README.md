@@ -8,6 +8,20 @@ directly in Chrome/Edge. All runtime, fonts, photos, icons, source excerpts and
 screenshots needed by the portal are embedded. No server/npm/Production API is needed.
 Print / Save PDF prints the selected section; use browser print settings for paper size.
 
+## F. Form Fields — 2026-12-21
+
+Component Handoff only: `F-01`–`F-12`, `FORM-01`–`FORM-03`. The demo mounts the real Form
+Fields Demo page. Local and live files embed different application versions, so patch each
+copy separately; do not use `publish.sh`, which overwrites live with the local file.
+
+```bash
+cd docs/handoff/tools/component
+python3 sync_form_fields.py FILE.html
+node measure-form-fields.cjs FILE.html /tmp/form.json
+python3 sync_form_fields.py FILE.html --measurements /tmp/form.json
+node ../../../../tests/form-fields-handoff.cjs FILE.html BEFORE.html
+```
+
 ## Focused Primary Tabs / Sidebar sync — 2026-12-14
 
 Primary Tabs remains44px with strip padding `0 12px`; Sidebar expanded width and

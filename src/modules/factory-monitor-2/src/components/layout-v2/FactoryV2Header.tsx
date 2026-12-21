@@ -158,13 +158,13 @@ export const FactoryV2Header: React.FC<FactoryV2HeaderProps> = ({
         <div
           role="group"
           aria-label="Phạm vi Site, Tòa nhà và Tầng"
-          className="inline-flex items-center border border-slate-200 rounded-md bg-slate-50/70 divide-x divide-slate-200 overflow-hidden"
+          className="inline-flex items-center gap-2"
         >
           <select
             aria-label="Chọn Site"
             value={selectedSiteId}
             onChange={(e) => onChangeSite(e.target.value)}
-            className="h-7 px-2 text-xs font-medium bg-transparent text-slate-800 hover:bg-white focus:outline-none max-w-[148px]"
+            className="max-w-[148px]"
           >
             <option value="ALL_SITES">Tất cả Site (3)</option>
             {sites.map((s) => (
@@ -178,7 +178,7 @@ export const FactoryV2Header: React.FC<FactoryV2HeaderProps> = ({
             aria-label="Chọn Tòa nhà"
             value={selectedBuildingId}
             onChange={(e) => onChangeBuilding(e.target.value)}
-            className="h-7 px-2 text-xs font-medium bg-transparent text-slate-800 hover:bg-white focus:outline-none max-w-[140px]"
+            className="max-w-[140px]"
           >
             {buildings.map((b) => (
               <option key={b.id} value={b.id}>
@@ -191,7 +191,7 @@ export const FactoryV2Header: React.FC<FactoryV2HeaderProps> = ({
             aria-label="Chọn Tầng hoặc Tổng quan"
             value={floorViewValue}
             onChange={(e) => handleFloorViewChange(e.target.value)}
-            className="h-7 px-2 text-xs font-medium bg-transparent text-slate-900 hover:bg-white focus:outline-none max-w-[155px]"
+            className="max-w-[155px]"
           >
             <option value="__SITE__">Tổng quan Site</option>
             <option value="__BUILDING__">Tổng quan Tòa nhà</option>

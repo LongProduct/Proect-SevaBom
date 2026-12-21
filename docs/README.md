@@ -9,6 +9,8 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 - [Page Redesign Standard](standards/PAGE_REDESIGN_STANDARD.md): PAGE_ONLY workflow.
 - [Master Layout](standards/MASTER_LAYOUT.md): authoritative layout geometry/verification.
 - [UI Specifications](standards/UI_SPECIFICATIONS.md): detailed UI behavior.
+- [Form Fields Guideline](standards/FORM_FIELDS_GUIDELINE.md): mandatory rules, inventory and
+  process for every input control in a redesign.
 - [Development Contract](standards/DEVELOPMENT_CONTRACT.md): preserved detailed development,
   isolation and compatibility policies formerly held in AGENTS.md. Read relevant sections.
 - [Page specification template](templates/PAGE_REDESIGN_TEMPLATE.md).
@@ -21,6 +23,8 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 ## Shared components and Master Table
 
 - [Shared Components](components/SHARED_COMPONENTS.md): composition/configuration APIs.
+- [Shared Form Fields](components/SHARED_COMPONENTS.md#shared-form-fields--2026-12-21) and
+  [Form Fields Demo](modules/component/form-fields-demo/PAGE_SPECIFICATION.md): form controls and overflow.
 - [App Launcher and icons](components/APP_LAUNCHER.md): Figma menu and icon registry.
 - [Master Table Checklist](master-table/MASTER_TABLE_CHECKLIST.md): feature acceptance/status.
 - [Master Table Playground](master-table/MASTER_TABLE_PLAYGROUND.md): test/demo scenarios.
@@ -80,3 +84,9 @@ Shared layout updates 2026-12-07: [Compact Toolbar 06](reports/MASTER_TABLE_TOOL
 - [UPDATE39.1 Record verification](reports/MASTER_RECORD_UPDATE391_20261215.md): six configurations,28 form adapters, local CRUD and source protection.
 
 - [Shared hotfix recovery verification](reports/SHARED_HOTFIX_RESUME_20261217.md): fresh Cell Renderer and Page Header results; focused Handoff publication.
+
+- [Form Fields Demo verification](reports/FORM_FIELDS_DEMO_20261221.md): field engine, overflow standard and Handoff group F.
+
+- [Dropdown position hotfix](reports/DROPDOWN_POSITION_HOTFIX_20261221.md): shared picker geometry and Handoff publish.
+
+- [Form Fields Guideline registration](reports/FORM_FIELDS_STANDARD_20261221.md): standards, catalog, Handoff cards and checks.

@@ -1,3 +1,4 @@
+import { TextBox } from '../shared-fields';
 import React, { useMemo, useState } from 'react';
 import {
   Building2,
@@ -365,7 +366,6 @@ export const BuilderPreviewMode: React.FC<BuilderPreviewModeProps> = ({
             value={activeBuilding?.id ?? ''}
             onChange={(e) => handleSelectBuilding(e.target.value)}
             aria-label="Chọn Tòa nhà trong Builder"
-            className="h-7 px-2 rounded bg-white border border-blue-200 text-xs font-medium text-slate-800"
           >
             {buildings.map((b) => (
               <option key={b.id} value={b.id}>
@@ -477,19 +477,15 @@ export const BuilderPreviewMode: React.FC<BuilderPreviewModeProps> = ({
                     Tạo cấu hình Tầng mới (Draft)
                   </div>
                   <div className="grid grid-cols-3 gap-1.5">
-                    <input
-                      type="text"
+                    <TextBox
                       value={newFloorShort}
                       onChange={(e) => setNewFloorShort(e.target.value)}
                       placeholder={`T${buildingFloors.length + 1}`}
-                      className="h-7 px-2 rounded border border-slate-300 bg-white text-xs font-mono-tabular"
                     />
-                    <input
-                      type="text"
+                    <TextBox
                       value={newFloorName}
                       onChange={(e) => setNewFloorName(e.target.value)}
-                      placeholder="Tên tầng..."
-                      className="col-span-2 h-7 px-2 rounded border border-slate-300 bg-white text-xs"
+                      placeholder="Tên tầng..." className="col-span-2"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -499,7 +495,7 @@ export const BuilderPreviewMode: React.FC<BuilderPreviewModeProps> = ({
                         type="number"
                         value={newFloorW}
                         onChange={(e) => setNewFloorW(Number(e.target.value))}
-                        className="mt-0.5 w-full h-7 px-2 rounded border border-slate-300 bg-white text-xs font-mono-tabular"
+                        className="mt-0.5 w-full"
                       />
                     </label>
                     <label className="text-[10px] text-slate-600">
@@ -508,7 +504,7 @@ export const BuilderPreviewMode: React.FC<BuilderPreviewModeProps> = ({
                         type="number"
                         value={newFloorH}
                         onChange={(e) => setNewFloorH(Number(e.target.value))}
-                        className="mt-0.5 w-full h-7 px-2 rounded border border-slate-300 bg-white text-xs font-mono-tabular"
+                        className="mt-0.5 w-full"
                       />
                     </label>
                   </div>
@@ -624,7 +620,7 @@ export const BuilderPreviewMode: React.FC<BuilderPreviewModeProps> = ({
                     <select
                       value={effFloorId}
                       onChange={(e) => handleAssignWcFloor(wc, e.target.value)}
-                      className="w-full h-7 px-2 rounded border border-slate-200 bg-slate-50 text-[11px] text-slate-800"
+                      className="w-full"
                     >
                       {buildingFloors.map((fl) => (
                         <option key={fl.id} value={fl.id}>

@@ -8,11 +8,7 @@
 .column-manager .cm-action{width:28px;min-width:28px;height:28px;min-height:28px}
 .column-manager .cm-action:hover,.column-manager .cm-expand:hover,.column-manager-menu button:hover{background:#edf3f2}
 .column-manager button:disabled{opacity:.35;cursor:default}
-.column-manager button:focus-visible,.column-manager input:focus-visible,.column-manager-menu :focus-visible{outline:2px solid #438c81;outline-offset:-2px}
-.column-manager .cm-search{position:relative;display:flex;align-items:center;margin:0}
-.column-manager .cm-search>[data-cm-icon]{position:absolute;left:8px;color:#788084;display:flex;pointer-events:none}
-.column-manager #column-query{width:100%;height:32px;min-height:32px;max-height:32px;padding:0 8px 0 30px;border:1px solid #d6dbdd;border-radius:5px;background:white;color:inherit;font:13px/20px Inter,Arial,sans-serif}
-.column-manager #column-query::-webkit-search-cancel-button{display:none}
+.column-manager button:focus-visible,.column-manager-menu :focus-visible{outline:2px solid #438c81;outline-offset:-2px}
 .column-manager .cm-count{font-size:12px;color:#697377;padding-top:8px;line-height:20px}
 .column-manager #column-list{flex:0 1 auto;min-height:0;max-height:none;margin:0;overflow:auto;padding:4px;border-top:1px solid #eceeef;border-bottom:1px solid #eceeef;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent}
 .column-manager #column-list:hover,.column-manager #column-list:focus-within{scrollbar-color:#b6c1be transparent}

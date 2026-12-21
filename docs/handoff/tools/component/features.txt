@@ -543,3 +543,27 @@ r Không tạo Shortcut Section ;; Tối đa một nguồn dữ liệu Bag ;; Ap
 e Bảng đã có search / filter ;; Quay lại Dashboard ;; Sidebar collapsed / mobile
 a Bộ lọc cũ được khôi phục khi bỏ context ;; Columns / Saved Views / Sort không bị thay ;; Không sửa Master Table Engine
 x dashboard ready
+
+@FORM-01|Form Fields|Validation & Formatting|P0|layout/no-tabs|
+d Kiểm tra bắt buộc, định dạng, giới hạn và kiểm tra tùy chỉnh; định dạng khi rời trường.
+f Bấm Kiểm tra dữ liệu ;; Trường lỗi đầu tiên nhận con trỏ ;; Sửa giá trị, lỗi tự hết
+r validate(value, row) trả chuỗi lỗi hoặc rỗng ;; getValue() trả giá trị gốc, không phải chuỗi đã định dạng ;; Không chặn nhập, chỉ báo lỗi
+e Trường ẩn, Disabled và Read-only không bị kiểm tra bắt buộc
+a Lỗi hiện dưới đúng trường và được trình đọc màn hình đọc ;; Không tự làm tròn hoặc tự sửa dữ liệu người dùng
+x formfields number fields
+
+@FORM-02|Form Fields|Adaptive Overflow & Full Value|P0|layout/no-tabs|FORM-01
+d Tự tính phần hiển thị theo độ rộng trường và cho xem nội dung đầy đủ.
+f Chọn độ dài nội dung ;; Kéo Độ rộng khung ;; Rê chuột, Tab hoặc chạm để xem đầy đủ
+r Một quy tắc +N dùng chung với Table Multi-tag Cell ;; Tooltip dùng được bằng chuột, bàn phím, cảm ứng
+e Popover đang mở thì không hiện Tooltip
+a +N đúng số giá trị bị ẩn ;; Cấp cuối của Tree Select luôn thấy ;; Số không bao giờ bị cắt
+x formfields selection overflow
+
+@FORM-03|Form Fields|Dependent & Dynamic Fields|P1|layout/no-tabs|FORM-01
+d Trường thay đổi theo giá trị của trường khác: ẩn, khóa, bắt buộc, đổi nguồn và tính toán.
+f Chọn Cơ sở ;; Chọn Phân xưởng theo Cơ sở ;; Đổi Cơ sở, Phân xưởng cũ bị xóa
+r dependsOn khai báo trường cha ;; compute chạy lại khi giá trị liên quan đổi
+e Trường cha trống: trường con bị khóa kèm hướng dẫn
+a Không giữ giá trị con không hợp lệ ;; Trường ẩn không chặn Lưu
+x formfields composite fields dynamic

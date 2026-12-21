@@ -962,3 +962,45 @@ remain unchanged.
 - List/Create/Detail/Edit/Dashboard inherit the same sizing and vertical alignment.
 - Taller/wrapped content grows naturally; preserve existing Dashboard filter wrapping.
 - Typography,Button32px,padding,gaps and interactions remain; Global Header56px unchanged.
+
+## Form Fields and Long Content Overflow — 2026-12-21
+
+Rules, inventory and process: [Form Fields Guideline](FORM_FIELDS_GUIDELINE.md).
+
+Wrapper: Label 12/18 weight 500 → 6px → Control → 6px → Helper Text or Validation 12/18.
+Control size M is 32px high: padding `0 8px`, gap 8px, radius 5px, border `#cfd4d3`, text 14/20.
+Form grid: columns from 264px, gap 16px / 24px. Touch icon targets are 28px.
+
+| Field | Too little room | Full content |
+| --- | --- | --- |
+| Text, Email, Code, Search | Scrolls horizontally while typing; ellipsis after blur | Tooltip |
+| Select, Reference, Person, Product, Bag | One line with ellipsis | Tooltip, dropdown |
+| Tree, Department, Cascading, Production Scope | Full path → first / … / last → … / last | Tooltip |
+| Multi Select, Multi Person, Multi-value | Whole chips then +N, same rule as Table Multi-tag | Tooltip, dropdown |
+| Number, Currency, Weight, Range, Calculated | `####`, never a cut number | Line below the field |
+| File, Attachment | Middle of the name; extension kept | Tooltip |
+| Textarea, Rich Text | Multi-line, scrolls inside | — |
+
+- A single-line control never wraps or grows, at any content length or container width.
+- Icon, Avatar, Clear, Chevron keep their size. An affix takes at most 40% of the field.
+- The tooltip appears only when content is really cut. Mouse, Tab and touch open it; Esc
+  closes it. Locked fields stay focusable for this reason.
+- Copy on a shortened field gives the full value.
+- Input Group stacks when its container is under 240px.
+
+## Dropdown position and alignment — 2026-12-21
+
+One rule in `src/shared-floating-popover.js` for Select, Multi Select, Searchable, Tree,
+Person, Multi Person, Department, Record, Product, Bag and Advanced Filter tag values.
+
+- Reference: the input control box (`data-popover-reference`), never the Field Wrapper or
+  the trigger inside it. Start edges match, no horizontal offset.
+- Width equals the rendered control width and follows it. Gap is 4px above or below.
+- Bottom-start by default; opens upwards when the lower side is too short. Keeps 8px from
+  the viewport and scrolls inside.
+- Follows scroll, resize and layout changes. It hides while its field is scrolled away.
+- Opening never moves or resizes the form.
+- Cascading may grow to the right for extra columns. Calendar, Time, Month, Color and
+  Production Scope keep their own width with the same start edge and gap.
+- Every option is one line. Avatar, image, text and check share one centre line and icons
+  never shrink; a cut option shows its full text on hover, touch or the keyboard-active row.

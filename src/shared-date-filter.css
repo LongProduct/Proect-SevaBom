@@ -19,12 +19,12 @@
 .advanced-filter .condition-row.single-condition{grid-template-columns:140px 112px minmax(0,1fr) 28px}
 .advanced-filter .condition-row.date-condition{grid-template-columns:24px minmax(0,1fr) 130px 28px}
 .advanced-filter .condition-row.date-condition.single-condition{grid-template-columns:minmax(0,1fr) 130px 28px}
-.advanced-filter .date-condition>.f-field{grid-row:1;grid-column:2}
-.advanced-filter .date-condition>.f-op{grid-row:1;grid-column:3}
+.advanced-filter .date-condition>:is(.f-field,[data-ff-for~=f-field]){grid-row:1;grid-column:2}
+.advanced-filter .date-condition>:is(.f-op,[data-ff-for~=f-op]){grid-row:1;grid-column:3}
 .advanced-filter .date-condition>.filter-delete{grid-row:1;grid-column:4}
 .advanced-filter .date-condition>.date-condition-value{grid-row:2;grid-column:2/-2;min-width:0}
-.advanced-filter .date-condition.single-condition>.f-field{grid-column:1}
-.advanced-filter .date-condition.single-condition>.f-op{grid-column:2}
+.advanced-filter .date-condition.single-condition>:is(.f-field,[data-ff-for~=f-field]){grid-column:1}
+.advanced-filter .date-condition.single-condition>:is(.f-op,[data-ff-for~=f-op]){grid-column:2}
 .advanced-filter .date-condition.single-condition>.filter-delete{grid-column:3}
 .advanced-filter .date-condition.single-condition>.date-condition-value{grid-column:1/-2}
 .date-filter-calendar{position:fixed;z-index:1100;box-sizing:border-box;width:280px;padding:8px;background:white;color:var(--text,#303434);border:1px solid var(--border,#dfe3e1);border-radius:6px;box-shadow:0 6px 24px #193e3014;overflow:auto}
@@ -40,6 +40,6 @@
 .date-calendar-days>button[aria-selected=true]{background:var(--primary,#07554b);color:white}
 .date-calendar-days>button:hover,.date-calendar-head>button:hover{background:#eaf3f0;color:#07554b}
 .date-filter-calendar button:focus-visible,.date-picker-control button:focus-visible{outline:2px solid var(--primary,#07554b);outline-offset:-2px}
-@media(max-width:520px){.advanced-filter .condition-row:not(.date-condition){grid-template-columns:24px minmax(0,1fr) 112px 28px}.advanced-filter .condition-row.single-condition:not(.date-condition){grid-template-columns:minmax(0,1fr) 112px 28px}.advanced-filter .condition-row:not(.date-condition)>.f-value,.advanced-filter .condition-row:not(.date-condition)>.filter-between,.advanced-filter .condition-row:not(.date-condition)>.condition-value{grid-row:2;grid-column:2/-2}.advanced-filter .single-condition:not(.date-condition)>.f-value,.advanced-filter .single-condition:not(.date-condition)>.filter-between,.advanced-filter .single-condition:not(.date-condition)>.condition-value{grid-column:1/-2}.advanced-filter .condition-row:not(.date-condition)>.filter-delete{grid-row:1;grid-column:-2}.date-value-fields{flex-wrap:wrap}.date-value-fields>label{min-width:110px}}
+@media(max-width:520px){.advanced-filter .condition-row:not(.date-condition){grid-template-columns:24px minmax(0,1fr) 112px 28px}.advanced-filter .condition-row.single-condition:not(.date-condition){grid-template-columns:minmax(0,1fr) 112px 28px}.advanced-filter .condition-row:not(.date-condition)>:is(.f-value,[data-ff-for~=f-value]),.advanced-filter .condition-row:not(.date-condition)>.filter-between,.advanced-filter .condition-row:not(.date-condition)>.condition-value{grid-row:2;grid-column:2/-2}.advanced-filter .single-condition:not(.date-condition)>:is(.f-value,[data-ff-for~=f-value]),.advanced-filter .single-condition:not(.date-condition)>.filter-between,.advanced-filter .single-condition:not(.date-condition)>.condition-value{grid-column:1/-2}.advanced-filter .condition-row:not(.date-condition)>.filter-delete{grid-row:1;grid-column:-2}.date-value-fields{flex-wrap:wrap}.date-value-fields>label{min-width:110px}}
 
 .advanced-filter .date-condition>.date-condition-value:empty{display:none}

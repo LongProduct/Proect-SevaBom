@@ -490,7 +490,7 @@ d Cơ chế định vị chung cho mọi popover của Toolbar và Page Header (
 n Nút kích hoạt → Khoảng cách 4px → Bảng nổi
 m Popover=t:.popover
 v Bottom Start (Toolbar) ;; Bottom End (Page Header) ;; Lật lên trên
-r Không che nút kích hoạt ;; Cách mép viewport 8px ;; Thiếu chỗ thì dịch ngang, lật hướng hoặc cuộn bên trong ;; Nút giữ trạng thái active khi mở
+r Không che nút kích hoạt ;; Cách mép viewport 8px ;; Thiếu chỗ thì dịch ngang, lật hướng hoặc cuộn bên trong ;; Nút giữ trạng thái active khi mở ;; Popup của trường nhập liệu lấy mốc theo khung Input Control (data-popover-reference), không theo Field Wrapper hay nút bên trong; Dropdown dùng matchWidth để rộng đúng bằng Input
 a Đúng ở mọi kích thước viewport ;; Bấm lại nút, bấm ngoài hoặc ESC đều đóng ;; Cuộn bên trong không bị giật về đầu
 x click t:#columns ;; spot t:#columns
 
@@ -661,3 +661,123 @@ v Default / Actual Unavailable / Zero Actual / Empty Period / Loading / Empty / 
 r aria-busy theo Loading/Refresh ;; Error có Thử lại ;; Empty có Icon/Title/Description và Action chọn phạm vi/thời gian ;; Information Tooltip chứa ghi chú kỹ thuật,portal4px/ESC/outside/no backdrop ;; Scope/calendar/tooltip/timer có cleanup khi đóng demo
 a Không tự refresh liên tục ;; Không tạo quyền giả ;; Loading/Empty/Error/Permission không lộ KPI cũ
 x dashboard ready
+
+@F-01|F. Form Fields|Form Fields: Component Inventory|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-form-fields.css
+d Bộ trường nhập liệu dùng chung cho Form Create, Edit và View. 8 nhóm, mỗi loại trường chọn bằng type trong cấu hình; không tạo component riêng chỉ vì khác nhãn hoặc nguồn dữ liệu.
+n Form → Field Wrapper → Control → Popover / Modal dùng chung
+m Form=a:#hf-form-fields .ff-form ;; Field=a:#hf-form-fields .ff-field ;; Control=a:#hf-form-fields .ff-control
+v Text Input ;; Number Input ;; Selection ;; Date & Time ;; Reference & Lookup ;; Upload & Media ;; Special Fields ;; Composite Fields
+r Tạo bằng SEVAGO_FORM_FIELDS.create({element, field, value, onChange}) hoặc form({element, fields, values, onChange}) ;; Cùng một hành vi thì dùng cùng một control: Record, Person, Product, Bag, Department đều là Picker với cấu hình khác ;; Gọi destroy() khi đóng Form
+e type không có trong danh sách sẽ báo lỗi khi tạo ;; Trang đang dùng Record Engine giữ control cũ cho đến khi có yêu cầu áp dụng
+a Đủ 8 nhóm và mọi loại trường thao tác được ;; Trang chỉ khai báo cấu hình, không viết HTML/CSS cho trường ;; Đóng Form không còn popover, timer hoặc camera đang chạy
+x formfields text fields
+
+@F-02|F. Form Fields|Field Wrapper|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-form-fields.css
+d Khung chung của mọi trường: nhãn, dấu bắt buộc, chú thích, vùng control, dòng hỗ trợ và thông báo kiểm tra.
+n Label → Required Indicator → Tooltip → Control Slot → Helper Text → Validation Message
+m Field=a:#hf-form-fields .ff-field ;; Label=a:#hf-form-fields .ff-label-text ;; Required=a:#hf-form-fields .ff-required ;; Tooltip Icon=a:#hf-form-fields .ff-info ;; Control (size M)=a:#hf-form-fields .ff-control ;; Icon đầu=a:#hf-form-fields .ff-lead ;; Helper Text=a:#hf-form-fields .ff-help
+v Có / không Label ;; Có / không Tooltip ;; Có / không Helper Text ;; bare: chỉ control, dùng trong nhóm
+r Control một dòng cao 32px (size M), padding 0 8px, gap 8px, radius 5px ;; Label 12/18, control 14/20, Helper và Validation 12/18 ;; Khi có lỗi, Validation thay Helper Text; control có viền đỏ và aria-invalid ;; Lỗi hiện sau khi rời trường hoặc khi Lưu, không hiện khi vừa mở Form
+e Nhãn dài xuống dòng, không đẩy control ;; Màn hình cảm ứng: icon trong control 28px
+a Khoảng cách nhãn – control – hỗ trợ là 6px ở mọi loại trường ;; Trình đọc màn hình đọc được nhãn, trạng thái bắt buộc và lỗi ;; Bấm Label đưa con trỏ vào control
+x formfields text fields email
+
+@F-03|F. Form Fields|Text Input|P0|layout/no-tabs|src/shared-form-fields.js
+d Nhập chữ một dòng, nhiều dòng, mật khẩu, email, điện thoại, tìm kiếm, mã và văn bản có định dạng.
+n Prefix / Icon → Input → Suffix → Bộ đếm → Clear / Eye / Copy
+m Text=a:#hf-form-fields [data-ff-type=text] .ff-control ;; Textarea=a:#hf-form-fields .ff-textarea ;; Rich Text=a:#hf-form-fields .ff-rich
+v Text ;; Textarea ;; Password ;; Email ;; Phone ;; Search ;; Code ;; Rich Text
+r Phone lưu số, hiển thị theo nhóm 4-3-3 sau khi rời trường ;; Code tự viết hoa và có nút sao chép ;; Rich Text chỉ giữ đậm, nghiêng, gạch chân và danh sách
+e Dán HTML có script hoặc ảnh: loại bỏ, chỉ giữ chữ và định dạng cho phép ;; Password không hiện nội dung trong Tooltip
+a Email và Phone sai định dạng báo lỗi đúng trường ;; Nút Clear chỉ hiện khi có giá trị ;; Textarea nhiều dòng, các loại còn lại cao 32px
+x formfields text fields
+
+@F-04|F. Form Fields|Number Input|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-number-format.js
+d Nhập số nguyên, thập phân, tiền, phần trăm, số lượng, khối lượng và khoảng số theo Shared Number Format.
+n Input căn phải → Đơn vị → Stepper / Clear
+m Integer=a:#hf-form-fields [data-ff-type=integer] .ff-control ;; Quantity=a:#hf-form-fields [data-ff-type=quantity] .ff-control ;; Đơn vị=a:#hf-form-fields .ff-suffix ;; Nút tăng giảm=a:#hf-form-fields [data-ff-type=quantity] .ff-icon-button
+v Integer ;; Decimal ;; Currency ;; Percentage ;; Quantity ;; Weight ;; Number Range
+r Dấu phẩy phân cách nghìn, dấu chấm thập phân ;; Khi nhập hiện số gốc, rời trường mới định dạng ;; Không tự làm tròn; thừa chữ số thập phân thì báo lỗi ;; Số vượt độ chính xác của JavaScript được giữ dạng chuỗi
+e Nhập 1.234,5: báo sai dấu, không đoán ;; Khoảng số có Từ lớn hơn Đến: báo lỗi
+a Mũi tên lên / xuống và Stepper tăng giảm đúng bước, dừng ở min / max ;; Giá trị trả về là số, không kèm dấu phẩy hoặc đơn vị
+x formfields number fields
+
+@F-05|F. Form Fields|Selection|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-floating-popover.js
+d Chọn từ danh sách: một, nhiều, có tìm kiếm, theo cây, theo cấp, Radio, Checkbox và Switch.
+n Trigger → Giá trị → Clear → Chevron ;; Dropdown → Tìm kiếm → Danh sách → Footer
+m Trigger=a:#hf-form-fields [data-ff-type=select] .ff-control ;; Chip=a:#hf-form-fields .cell-chip ;; Chevron=a:#hf-form-fields .ff-chevron ;; Radio / Checkbox=a:#hf-form-fields .ff-choice
+v Single Select ;; Multi Select ;; Searchable Select ;; Radio ;; Checkbox ;; Checkbox Group ;; Switch ;; Tree Select ;; Cascading Select
+r Dropdown thẳng mép trái và rộng đúng bằng Input Control, cách 4px, mở lên khi thiếu chỗ ;; Multi Select giữ Dropdown mở, bấm Xong để đóng ;; Lựa chọn bị khóa vẫn hiện nhưng không chọn được ;; Đủ trạng thái Loading, Empty, No Result, Lỗi có Thử lại
+e Kết quả tìm kiếm cũ về muộn: bỏ qua ;; Đổi trường cha: xóa giá trị con không còn hợp lệ
+a Mỗi option một dòng, tên dài có … và Tooltip; dấu đã chọn không co ;; ↑ ↓ Home End Enter Esc dùng được; đóng xong trả con trỏ về trigger ;; Tìm không cần gõ dấu ;; Bấm ra ngoài hoặc bấm lại trigger thì đóng
+x formfields selection fields
+
+@F-06|F. Form Fields|Date & Time|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-date-filter.js
+d Chọn ngày, khoảng ngày, giờ, ngày giờ, tháng, năm và thời lượng.
+n Input → Clear → Icon lịch / đồng hồ → Calendar / Bảng giờ
+m Date=a:#hf-form-fields [data-ff-type=date] .ff-control ;; Time=a:#hf-form-fields [data-ff-type=time] .ff-control ;; Month=a:#hf-form-fields [data-ff-type=month] .ff-control ;; Duration=a:#hf-form-fields [data-ff-type=duration] .ff-control
+v Date ;; Date Range ;; Time ;; DateTime ;; Month ;; Year ;; Duration
+r Giá trị ngày là YYYY-MM-DD, tháng YYYY-MM, giờ HH:mm, thời lượng là tổng phút ;; Dùng lại Calendar của Date Filter ;; Nhập 0915 tự thành 09:15
+e Từ ngày lớn hơn Đến ngày: báo lỗi ;; Phút lớn hơn 59: báo lỗi, không tự đổi
+a Nhập tay và chọn lịch cho cùng một giá trị ;; Lịch, bảng giờ, bảng tháng đóng bằng Esc và trả con trỏ về trường
+x formfields datetime fields
+
+@F-07|F. Form Fields|Reference & Lookup|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-person.js, src/modules/bags-scope.js
+d Chọn bản ghi liên quan: chứng từ, nhân viên, phòng ban, sản phẩm, bag và phạm vi sản xuất.
+n Avatar / Ảnh / Icon → Mã và tên → Clear → Chevron
+m Person=a:#hf-form-fields [data-ff-type=person] .ff-control ;; Avatar=a:#hf-form-fields .person-avatar ;; Product=a:#hf-form-fields [data-ff-type=product] .ff-control ;; Ảnh sản phẩm=a:#hf-form-fields .ff-thumb ;; Production Scope=a:#hf-form-fields .bag-scope-trigger
+v Record ;; Person ;; Multi Person ;; Department ;; Product ;; Bag ;; Production Scope
+r Person hiển thị Avatar + [Mã] - Họ tên theo SEVAGO_PERSON; trong Dropdown mỗi người một dòng, tên dài có … và Tooltip ;; Production Scope dùng lại control của trang Danh sách bag ;; load(q) nhận từ khóa và trả danh sách; selectedOptions giữ nhãn của giá trị đang chọn
+e Giá trị không còn trong nguồn: hiện mã gốc, không xóa âm thầm ;; Tải lỗi: hiện Thử lại
+a Tìm theo mã hoặc tên ;; Avatar, tên và dấu đã chọn thẳng hàng giữa ;; Avatar 24px, ảnh 24px không co khi trường hẹp
+x formfields reference fields
+
+@F-08|F. Form Fields|Upload & Media|P1|layout/no-tabs|src/shared-form-fields.js, src/shared-attachments.js, src/shared-image-preview.js
+d Chọn tệp, chọn ảnh, chụp ảnh và xem đính kèm.
+n Nút chọn → Danh sách tệp / Lưới ảnh → Ghi chú giới hạn → Lỗi
+m Vùng tải=a:#hf-form-fields .ff-upload ;; Nút chọn tệp=a:#hf-form-fields .ff-upload-add ;; Ảnh=a:#hf-form-fields .ff-image ;; Thêm ảnh=a:#hf-form-fields .ff-image-add
+v Single File ;; Multiple Files ;; Single Image ;; Multiple Images ;; Camera Capture ;; Attachment
+r Kiểm tra số lượng, dung lượng và loại tệp trước khi thêm ;; Tệp sai bị từ chối, tệp đúng trong cùng lần chọn vẫn được thêm ;; Ảnh mở bằng Shared Image Preview, tệp mở bằng Shared Attachments
+e Không có Camera hoặc bị từ chối quyền: báo rõ, vẫn chọn được ảnh từ máy
+a Kéo thả và chọn tệp cho cùng kết quả ;; Tên dài vẫn thấy phần mở rộng ;; Đóng cửa sổ chụp thì Camera tắt
+x formfields upload fields
+
+@F-09|F. Form Fields|Special Fields|P1|layout/no-tabs|src/shared-form-fields.js, src/shared-barcode-preview.js
+d Mã vạch, QR, màu, mã tự sinh, số kèm đơn vị, giá trị tính toán và chữ ký.
+n Icon / Ô màu → Input → Đơn vị / Copy / Xem mã
+m Barcode=a:#hf-form-fields [data-ff-type=barcode] .ff-control ;; Color=a:#hf-form-fields [data-ff-type=color] .ff-control ;; Ô màu=a:#hf-form-fields .ff-swatch ;; Unit=a:#hf-form-fields [data-ff-type=unit] .ff-control ;; Vùng ký=a:#hf-form-fields .ff-signature
+v Barcode ;; QR Code ;; Color ;; Auto-generated Code ;; Unit Input ;; Calculated ;; Signature
+r Barcode kiểm tra ký tự hợp lệ của Code 128 ;; Color lưu #RRGGBB ;; Calculated và mã tự sinh không cho nhập tay ;; Chữ ký vẽ bằng chuột, bút, cảm ứng hoặc gõ tên
+e Đổi đơn vị không tự quy đổi giá trị ;; Chữ ký ở trạng thái khóa chỉ hiển thị ảnh
+a Máy quét gõ phím kết thúc bằng Enter hoạt động ;; Xem mã mở đúng Shared Barcode Preview
+x formfields special fields
+
+@F-10|F. Form Fields|Composite Fields|P1|layout/no-tabs|src/shared-form-fields.js, src/shared-editable-lines.js
+d Ghép nhiều control: nhóm, tiền tố hậu tố, trường phụ thuộc, danh sách lặp, nhiều giá trị, bảng chi tiết và nhóm động.
+n Field Wrapper → Nhiều control con → Thêm / Xóa
+m Input Group=a:#hf-form-fields .ff-group ;; Dòng lặp=a:#hf-form-fields .ff-repeat-row ;; Multi-value=a:#hf-form-fields [data-ff-type=multivalue] .ff-control ;; Bảng chi tiết=a:#hf-form-fields .ff-table
+v Input Group ;; Prefix / Suffix ;; Dependent Fields ;; Repeatable ;; Multi-value ;; Editable Detail Table ;; Dynamic Form Section
+r Trường con dùng cùng Field Wrapper và cùng type như trường thường ;; visible, options, disabled, required, compute nhận hàm theo giá trị Form ;; Trường ẩn không được kiểm tra ;; Bảng chi tiết dùng lại Shared Editable Lines
+e Xóa đến số dòng tối thiểu: nút Xóa bị khóa ;; Dán nhiều mã cách nhau bằng dấu phẩy hoặc xuống dòng: tách và bỏ trùng ;; Khung dưới 240px: Input Group xếp dọc
+a Đổi trường cha xóa trường con không hợp lệ ;; Lỗi của dòng con hiện đúng ô
+x formfields composite fields
+
+@F-11|F. Form Fields|Form Field Variants & States|P0|layout/no-tabs|src/shared-form-fields.css
+d Trạng thái chung của mọi loại trường. Demo mở được từng trạng thái cho từng component.
+n Wrapper data-ff-state → Control → Popover
+m Default=a:#hf-form-fields [data-ffd-state=Default] .ff-control ;; Read-only=a:#hf-form-fields [data-ffd-state="Read-only"] .ff-control
+s Default=a:#hf-form-fields [data-ffd-state=Default] .ff-control ;; Hover=a:#hf-form-fields [data-ffd-state=Hover] .ff-control ;; Focus=a:#hf-form-fields [data-ffd-state=Focus] .ff-control ;; Filled=a:#hf-form-fields [data-ffd-state=Filled] .ff-control ;; Error=a:#hf-form-fields [data-ffd-state=Error] .ff-control ;; Disabled=a:#hf-form-fields [data-ffd-state=Disabled] .ff-control ;; Read-only=a:#hf-form-fields [data-ffd-state="Read-only"] .ff-control ;; Loading=a:#hf-form-fields [data-ffd-state=Loading] .ff-control
+v Default ;; Hover ;; Focus ;; Filled ;; Required ;; Error ;; Disabled ;; Read-only ;; Loading ;; Empty ;; No Result ;; Dropdown Open ;; Selected ;; Clear
+r Disabled: không dùng được lúc này. Read-only: chỉ xem ;; Cả hai vẫn nhận Focus để đọc và xem đầy đủ nội dung ;; Loading khóa trường và hiện vòng xoay
+a Chiều cao không đổi giữa các trạng thái ;; Trường khóa không mở Dropdown và không đổi giá trị ;; Không chỉ dùng màu để báo lỗi
+x formfields selection states
+
+@F-12|F. Form Fields|Form Field Long Content & Overflow|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-form-fields.css
+d Quy chuẩn khi nội dung dài hơn trường. Trường một dòng luôn cao 32px, không xuống dòng, không đẩy icon ra ngoài.
+n Icon / Avatar cố định → Nội dung co giãn → +N → Clear → Chevron cố định
+m Text=a:#hf-form-fields [data-ffd-overflow=select] .ff-control ;; Multi Select=a:#hf-form-fields [data-ffd-overflow=multiselect] .ff-control ;; Bộ đếm +N=a:#hf-form-fields .tag-count ;; Chevron=a:#hf-form-fields [data-ffd-overflow=select] .ff-chevron
+v Ngắn ;; Dài ;; Rất dài ;; Nhiều giá trị ;; Khung 140 – 640px
+r Text một dòng: cuộn ngang khi nhập, có … khi rời trường ;; Select, Reference, Person: rút gọn bằng … ;; Tree Select: giữ cấp đầu và cấp cuối, sau đó chỉ giữ cấp cuối ;; Multi Select: hiện các chip vừa chỗ và +N như Table Multi-tag Cell ;; Tên tệp: rút gọn phần giữa, giữ phần mở rộng ;; Số: không cắt; thiếu chỗ thì hiện #### và dòng Giá trị đầy đủ ;; Tooltip chỉ hiện khi nội dung thật sự bị rút gọn
+e Một chip dài hơn trường: rút gọn chip đó ;; Thay đổi độ rộng khung: tính lại ngay ;; Textarea và Rich Text giữ nhiều dòng
+a Cao đúng 32px với nội dung ngắn, dài, rất dài ở khung 140, 200, 280, 460px ;; Prefix, Suffix, Avatar, Clear, Chevron không co và không biến mất ;; Xem đầy đủ được bằng chuột, Tab và chạm; Esc để đóng ;; Trang không có thanh cuộn ngang ở 1440 và 768px
+x formfields selection overflow

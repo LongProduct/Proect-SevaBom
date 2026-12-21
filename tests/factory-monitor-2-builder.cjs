@@ -7,7 +7,7 @@ const snap=()=>f.evaluate(()=>window.SEVAGO_FM2_INSPECT());
 // Floor changes go through the in-page Floor Navigation (Site/Building/Floor selectors moved to the Global Header).
 const goFloor=async id=>{const label={'fl-hcm-a-g':'G','fl-hcm-a-1':'L1','fl-hcm-a-l2':'L2'}[id];await f.locator('[aria-label="Chọn tầng nhà máy"] button').evaluateAll((bs,l)=>bs.find(b=>b.innerText.split('\n')[0].trim()===l)?.click(),label);await f.waitForFunction(x=>window.SEVAGO_FM2_INSPECT().selectedFloorId===x,id);};
 const docs=()=>f.evaluate(()=>JSON.parse(localStorage.getItem('sevago_layout_builder_v1')));
-const input=label=>f.getByLabel(label,{exact:true});
+const input=label=>f.getByLabel(label,{exact:true}).and(f.locator(':not([data-ff-native])')),pick=label=>f.getByLabel(label,{exact:true}).and(f.locator('select'));
 // Position / Z / layer / ids moved to the collapsed "Nâng cao" section; mapping is collapsed by default.
 const advanced=async()=>{const d=f.getByTestId('properties-advanced');if(!(await d.evaluate(e=>e.open)))await d.locator(':scope > summary').click();};
 const openMapping=async()=>{const d=f.getByTestId('mapping-collapsible');if(!(await d.evaluate(e=>e.open)))await d.locator(':scope > summary').click();};
@@ -19,9 +19,9 @@ await test('Edit existing floor opens full objects; move/resize/rotate, undo/red
  const document=(await docs()).find(d=>d.floorId==='fl-hcm-a-g'&&d.id.startsWith('builtin:'));original=document.objects.find(o=>o.id===id);
  await f.getByRole('tab',{name:'Chỉnh sửa',exact:true}).click();assert.equal(await f.locator('[data-builder-object]').count(),document.objects.filter(o=>!o.operatorMachineId).length);
  await f.locator(`[data-builder-object="${id}"]`).dispatchEvent('click');await advanced();
- await input('X').fill(String(original.x+24));await input('X').blur();assert.equal(await input('X').inputValue(),String(original.x+24));
- await f.getByTitle('Undo (Ctrl+Z)',{exact:true}).click();await p.waitForTimeout(100);assert.equal(await input('X').inputValue(),String(original.x));
- await f.getByTitle('Redo (Ctrl+Y)',{exact:true}).click();await p.waitForTimeout(100);assert.equal(await input('X').inputValue(),String(original.x+24));
+ await input('X').fill(String(original.x+24));await input('X').blur();assert.equal(await input('X').inputValue().then(v=>v.replace(/,/g,'')),String(original.x+24));
+ await f.getByTitle('Undo (Ctrl+Z)',{exact:true}).click();await p.waitForTimeout(100);assert.equal(await input('X').inputValue().then(v=>v.replace(/,/g,'')),String(original.x));
+ await f.getByTitle('Redo (Ctrl+Y)',{exact:true}).click();await p.waitForTimeout(100);assert.equal(await input('X').inputValue().then(v=>v.replace(/,/g,'')),String(original.x+24));
  await input('Rộng').fill('50');await input('Rộng').blur();await input('Cao').fill('48');await input('Cao').blur();await input('Góc xoay (°)').fill('30');await input('Góc xoay (°)').blur();
  await f.getByRole('button',{name:'Lưu',exact:true}).click();modified=(await docs()).find(d=>d.id===document.id).objects.find(o=>o.id===id);assert.deepEqual([modified.x,modified.w,modified.h,modified.rotation],[original.x+24,50,48,30]);
  await f.getByRole('button',{name:'Giám sát',exact:true}).last().click();let s=(await snap()).seats.find(s=>s.id===seat.id);assert.equal(s.layoutGeometry.rotation,30);
@@ -34,7 +34,7 @@ await test('Library drop, draft-only mock master creation, Save and Reload prese
  await canvas.dispatchEvent('drop',{dataTransfer:transfer,clientX:pt.x,clientY:pt.y});assert.equal(await f.locator('[data-builder-object]').count(),countBefore+1);
  await input('Tên hiển thị').fill('QA mock production position');
  await openMapping();await f.getByText('Tạo vị trí sản xuất mock',{exact:true}).click();const unit=base.workcenters.find(w=>w.floorId==='fl-hcm-a-g').unitId;
- await input('Unit của vị trí mới').selectOption(unit);await input('Số Seat mới').fill('2');await f.getByRole('button',{name:'Tạo WC + Seat riêng',exact:true}).click();
+ await pick('Unit của vị trí mới').selectOption(unit);await input('Số Seat mới').fill('2');await f.getByRole('button',{name:'Tạo WC + Seat riêng',exact:true}).click();
  assert.equal((await snap()).seats.length,base.seats.length);assert.equal(await f.locator('[data-builder-object]').count(),countBefore+4);
  await f.getByRole('button',{name:'Lưu',exact:true}).click();let s=await snap();assert.equal(s.seats.length,base.seats.length+2);assert.equal(s.workcenters.length,base.workcenters.length+1);
  const custom=s.seats.filter(x=>x.id.startsWith('seat-builder-')&&!x.id.startsWith('seat-builder-workstation-'));assert.equal(custom.length,2);assert.notEqual(custom[0].id,custom[1].id);
@@ -44,7 +44,7 @@ await test('Library drop, draft-only mock master creation, Save and Reload prese
 await test('Save As preserves original; Cancel discards edits; mapping validates current floor; reference overlay works',async()=>{
  await f.getByRole('tab',{name:'Chỉnh sửa',exact:true}).click();await f.locator(`[data-builder-object="${id}"]`).dispatchEvent('click');
  await f.getByRole('button',{name:'Bản vẽ gốc',exact:true}).click();assert(await f.locator('[data-builder-reference]').isVisible());await f.waitForFunction(()=>{const e=document.querySelector('[data-builder-reference]');return !!e&&e.complete&&e.naturalWidth>0;},null,{timeout:10000});
- const types=await input('Loại mapping').locator('option').allTextContents();assert.deepEqual(types,['Đơn vị (Unit)','Line','Workcenter','Vị trí Seat']);
+ const types=await pick('Loại mapping').locator('option').allTextContents();assert.deepEqual(types,['Đơn vị (Unit)','Line','Workcenter','Vị trí Seat']);
  p.once('dialog',d=>d.accept('QA saved layout copy'));await f.getByRole('button',{name:'Lưu thành bản mới',exact:true}).click();
  const registry=await docs();const copy=registry.find(d=>d.name==='QA saved layout copy');assert(copy);assert.equal(registry.find(d=>d.id==='builtin:fl-hcm-a-g').objects.find(o=>o.id===id).rotation,30);
  await f.locator(`[data-builder-object="${id}"]`).dispatchEvent('click');await advanced();await input('X').fill('999');await input('X').blur();p.once('dialog',d=>d.accept());await f.getByRole('button',{name:'Hủy',exact:true}).click();assert.equal((await docs()).find(d=>d.id===copy.id).objects.find(o=>o.id===id).x,modified.x);
@@ -127,7 +127,7 @@ await test('Flexible Machine Grid V3.1: empty grid, rows/cols keep Cell ids, mix
  await input('Tên cụm').fill('Cụm QA');await input('Số hàng').fill('2');await input('Số cột').fill('3');
  const ids1=await cellIds();assert.equal(ids1.length,6);assert(ids0.slice(0,3).every(id=>ids1.includes(id)),'existing Cell ids kept when the grid changes');
  const rc=async(r,c)=>grid.locator(`[data-grid-cell-rc="${r}:${c}"]`).getAttribute('data-grid-cell');
- await panel.getByRole('button',{name:'Chọn hàng 1',exact:true}).click();await input('Loại máy cho ô đã chọn').selectOption('HTJ_CNC');
+ await panel.getByRole('button',{name:'Chọn hàng 1',exact:true}).click();await pick('Loại máy cho ô đã chọn').selectOption('HTJ_CNC');
  await panel.getByRole('button',{name:'Gán / thay máy',exact:true}).click();assert.equal(await grid.locator('[data-grid-cell-filled="true"]').count(),3);
  const cb=await grid.locator('[data-grid-cell-rc="1:0"]').evaluate(e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});await drop('laser-machine',cb.x,cb.y,128,41);
  assert.equal(await grid.locator('[data-grid-cell-filled="true"]').count(),4,'library machine dropped into a Cell');
@@ -185,7 +185,7 @@ await test('Machine Grid Playground: rows/cols, spacing, rotation, operator, wal
  assert.equal(await pg.locator('[data-grid-cell-rc="0:0"]').getAttribute('data-grid-cell-filled'),'false','drag a machine to an empty Cell moves it');
  await input('Số cột').fill('6');assert.equal(await pg.locator('[data-grid-cell]').count(),12);
  await input('Khoảng cách ngang').fill('30');await input('Xoay cụm (°)').fill('45');
- await input('Vị trí người vận hành').selectOption('left');await input('Lối đi').selectOption('row');
+ await pick('Vị trí người vận hành').selectOption('left');await pick('Lối đi').selectOption('row');
  assert.equal(await pg.locator('[data-grid-walkway]').count(),1);
  await pg.getByRole('button',{name:'Fill mock máy & người',exact:true}).click();
  await pg.getByRole('tab',{name:'Giám sát',exact:true}).click();
@@ -230,7 +230,7 @@ await test('Navigation Layer V2 in Edit: 8 library components; drop, resize widt
  const panel=f.getByTestId('navigation-properties');await panel.waitFor();
  await panel.getByRole('button',{name:'Nối với đường gần nhất',exact:true}).click();
  assert.match(await panel.locator('[data-nav-connections]').innerText(),/1 điểm nối/);
- await input('Chiều rộng đường').fill('60');await input('Hướng mũi tên').selectOption('both');await input('Màu đường đi').selectOption('blue');await input('Góc xoay (°)').fill('0');
+ await input('Chiều rộng đường').fill('60');await pick('Hướng mũi tên').selectOption('both');await pick('Màu đường đi').selectOption('blue');await input('Góc xoay (°)').fill('0');
  assert.equal(await f.locator(`[data-builder-object="${b}"] [data-nav-path]`).getAttribute('data-nav-arrow'),'both');
  await f.getByRole('button',{name:'Lưu',exact:true}).click();
  const active=await activeG();let doc=(await docs()).find(d=>d.id===active);const saved=doc.objects.find(o=>o.id===b);
@@ -285,7 +285,7 @@ await test('Supervisor Desk User Anchors: M01 by default, count + seating from P
  const group=f.locator('[data-management-group]').last();assert.deepEqual(await group.locator('[data-management-anchor]').evaluateAll(es=>es.map(e=>e.dataset.managementLabel)),['M01']);
  await input('Vị trí quản lý').fill('3');await input('Vị trí quản lý').blur();
  assert.deepEqual(await group.locator('[data-management-anchor]').evaluateAll(es=>es.map(e=>e.dataset.managementLabel)),['M01','M02','M03']);
- await input('Hướng ngồi quản lý').selectOption('left');assert.deepEqual([...new Set(await group.locator('[data-management-anchor]').evaluateAll(es=>es.map(e=>e.dataset.managementSide)))],['left']);
+ await pick('Hướng ngồi quản lý').selectOption('left');assert.deepEqual([...new Set(await group.locator('[data-management-anchor]').evaluateAll(es=>es.map(e=>e.dataset.managementSide)))],['left']);
  const rel=async()=>{const d=await group.evaluate(e=>e.parentElement.getBoundingClientRect());return group.locator('[data-management-anchor]').evaluateAll((es,d)=>es.map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.x-d.x),Math.round(r.y-d.y)];}),d);};
  const r0=await rel(),a0=await group.locator('[data-management-anchor]').first().boundingBox();
  await p.mouse.move(a0.x+22,a0.y+22);await p.mouse.down();await p.mouse.move(a0.x+80,a0.y+50,{steps:6});await p.mouse.up();
@@ -305,7 +305,7 @@ await test('Supervisor Desk User Anchors: M01 by default, count + seating from P
  await a.evaluate(e=>e.click());const dialog=f.getByRole('dialog',{name:'Workstation phụ trợ',exact:true});await dialog.waitFor();
  await dialog.getByTestId('management-anchor-detail').waitFor();assert.match(await dialog.getByTestId('management-scope').innerText(),/LINE|Lầu|Khu/);
  assert.equal(await dialog.getByRole('button',{name:/Gán máy/}).count(),0);assert.equal(await dialog.locator('select[aria-label*="máy" i]').count(),0,'no Machine picker');
- const w=(await snap()).workers.find(x=>!x.isAbsentToday&&x.siteId==='site-svg-hcm');await dialog.getByLabel('Người phụ trách',{exact:true}).selectOption(w.id);
+ const w=(await snap()).workers.find(x=>!x.isAbsentToday&&x.siteId==='site-svg-hcm');await dialog.getByLabel('Người phụ trách',{exact:true}).and(f.locator('select')).selectOption(w.id);
  await f.waitForFunction(([d,id])=>document.querySelector(`[data-management-anchor-runtime][data-special-workstation="${d}"]`)?.getAttribute('data-manager-id')===id,[deskL2,w.id]);
  assert.equal((await snap()).workers.find(x=>x.id===w.id).assignedSeatId,w.assignedSeatId,'production Seat assignment untouched');
  await dialog.getByLabel('Đóng Workstation phụ trợ',{exact:true}).click();await p.reload();await frame();await goFloor('fl-hcm-a-l2');

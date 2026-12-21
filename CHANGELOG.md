@@ -1,5 +1,42 @@
 # Changelog
 
+## Shared Form Fields on all running screens, 2026-12-21
+
+- Filters, dialogs, dashboard, production scope, both factory layouts and Master Record now
+  use the shared form fields: 32px, Inter 14px, dropdown 4px below the field.
+- Native values and events are kept; fields, data, validation and permissions are unchanged.
+- Choosing an option inside "Bộ lọc nâng cao" no longer closes that panel.
+- Report: `docs/reports/FORM_FIELDS_MIGRATION_20261221.md`.
+
+## Form Fields Demo registered as redesign standard, 2026-12-21
+
+- AGENTS, Page Redesign Standard and the page template now require the new Form Fields
+  Guideline: 57 samples with stable IDs, one shared component per field type.
+- Every picker option is one line with a full-text tooltip; copy on a shortened field gives
+  the full value.
+- Handoff shows a specification card and live demo buttons for each sample.
+- Page Redesign Standard: Sidebar, content padding and tab sizes corrected to Master Layout.
+
+## HOTFIX — Shared Dropdown position and alignment, 2026-12-21
+
+- Pickers opened 9px to the right with a 3px gap because the popup followed the inner
+  trigger. They now follow the input control: same left edge, same width, 4px gap.
+- Applies to every form picker, Production Scope and Advanced Filter tag values.
+- Person rows stay on one line with a full-name tooltip.
+- Fixed a script error when closing the Month or Year panel with Esc.
+
+## Form Fields Demo and overflow standard, 2026-12-21
+
+- Component → Form Fields Demo: 8 tabs (Text, Number, Selection, Date & Time, Reference,
+  Upload, Special, Composite), each with Component, Variants & States, Long Content &
+  Overflow and Demo Controls.
+- New shared engine `SEVAGO_FORM_FIELDS`: one Field Wrapper and one `type` per field. It
+  reuses the existing popover, calendar, number, person, attachment and barcode systems.
+- Overflow: single-line fields stay 32px; +N, compact path, file extension, full number
+  line, and a tooltip for mouse, keyboard and touch.
+- Handoff group F. Form Fields (`F-01`–`F-12`, `FORM-01`–`FORM-03`). Record Engine and
+  business modules are unchanged.
+
 ## Row Actions by status — standard, 2026-12-15
 
 - Actions that an ended status or role can never run are hidden; temporarily blocked ones

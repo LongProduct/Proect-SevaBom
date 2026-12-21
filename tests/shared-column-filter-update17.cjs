@@ -30,7 +30,7 @@ await test('Applying writes one shared condition: Advanced Filter row, filter co
  await only('ttOrder','Mới');s=await snap();assert.equal(s.config.filters.length,1,'no duplicate condition');await f.locator('#filter').click();assert.equal(await f.locator('.condition-row').count(),1);assert.equal(await f.locator('.f-op').inputValue(),'in');assert.deepEqual(await f.locator('.f-value').evaluate(e=>[...e.selectedOptions].map(o=>o.value)),['Mới']);await p.screenshot({path:path.join(out,'advanced-filter.png')});
 });
 await test('Editing, then deleting the condition in Advanced Filter updates the Column Filter',async()=>{
- await f.locator('.f-value option[value="Đã huỷ"]').click();assert.deepEqual(await f.locator('.f-value').evaluate(e=>[...e.selectedOptions].map(o=>o.value).sort()),['Mới','Đã huỷ'].sort());await f.locator('#apply-filters').click();assert.deepEqual((await on('ttOrder')).sort(),['Mới','Đã huỷ'].sort());await cancel();
+ await f.locator('.f-value').selectOption(['Mới','Đã huỷ']);assert.deepEqual(await f.locator('.f-value').evaluate(e=>[...e.selectedOptions].map(o=>o.value).sort()),['Mới','Đã huỷ'].sort());await f.locator('#apply-filters').click();assert.deepEqual((await on('ttOrder')).sort(),['Mới','Đã huỷ'].sort());await cancel();
  await f.locator('#filter').click();await f.locator('[data-remove-filter]').click();await f.locator('#apply-filters').click();assert.equal((await on('ttOrder')).length,(await list()).length);assert.equal(await icon('ttOrder').count(),0);await cancel();
 });
 await test('Several columns combine with AND; counts follow the other columns; clearing one column leaves the others',async()=>{

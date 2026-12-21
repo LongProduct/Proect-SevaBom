@@ -21,6 +21,8 @@ Current launcher/icon contract: [App Launcher and Application Icons](APP_LAUNCHE
 | Toolbar | `SEVAGO_UI.mountToolbar` | canonical tools, Advanced Filter shortcut bindings, feature visibility |
 | Native Column Header | same `SEVAGO_GRID` / `Column Structure` | Single36px or Group23px + Leaf36px; max2 levels |
 | Selection Bar | `SEVAGO_UI.mountSelection` + existing engine | copy label, selection label, actions |
+| Form Fields | `SEVAGO_FORM_FIELDS.create / form` | type, label, options/load, validation, states; [guideline](../standards/FORM_FIELDS_GUIDELINE.md) |
+| Floating Popover | `SEVAGO_FLOATING_POPOVER.mount / place` | anchor, reference, width, matchWidth, placement |
 | Grid + Footer + Pagination | existing `SEVAGO_GRID.create` | existing instance options / public controller |
 | Dialog/Popover/Tooltip/Checkbox | existing engine component system | public callbacks/renderers only |
 
@@ -1741,3 +1743,46 @@ Master Record list/view/lines, detail dialogs and factory resource panels call i
   canvas seats, pickers and dispatch cards are not data cells and keep their own UI.
 
 Acceptance: `tests/shared-cell-renderer-hotfix.cjs`.
+
+## Shared Form Fields — 2026-12-21
+
+`src/shared-form-fields.js` (`SEVAGO_FORM_FIELDS`): **type → shared control → Field Wrapper**.
+A different label or data source is configuration, never a new component. Mandatory rules and
+inventory: [Form Fields Guideline](../standards/FORM_FIELDS_GUIDELINE.md).
+
+```js
+const form = SEVAGO_FORM_FIELDS.form({element, fields: [
+  {key: 'owner', type: 'person', label: 'Phụ trách', required: true, load: q => search(q)},
+  {key: 'total', type: 'calculated', label: 'Tổng', compute: row => row.qty * row.price}
+], values, onChange: (values, key) => {}});
+form.validate(); form.getValue(); form.destroy();
+```
+
+| Property | Effect |
+| --- | --- |
+| `type`, `key`, `label`, `tooltip`, `help`, `placeholder`, `span: 2` | Identity and wrapper |
+| `required`, `disabled`, `readOnly`, `loading`, `visible` | Boolean, or a function of the form values inside `form()` |
+| `error`, `validate(value, row)`, `clearable` | Server error, custom rule, Clear button |
+| `options`, `load(q)`, `selectedOptions`, `multiple`, `searchable`, `tree` | Picker source and mode |
+| `numberFormat`, `min`, `max`, `step` | Shared Number Format configuration |
+| `maxFiles`, `maxBytes`, `accept` | Upload limits |
+| `fields`, `dependsOn`, `compute` | Composite, dependent and calculated fields |
+
+- `create({element, field, value, onChange, onError, bare})` mounts one field.
+- Values are raw: dates `YYYY-MM-DD`, month `YYYY-MM`, time `HH:mm`, duration in minutes,
+  numbers as Number, or an exact string beyond JavaScript precision. No automatic rounding.
+- An unknown `type` throws. Hidden and locked fields are not validated as required.
+- Always call `destroy()`; it closes popovers, timers, file readers and the camera.
+- Master Record keeps its own field registry until a separate rollout is requested.
+
+Sizing and overflow: [UI Specifications](../standards/UI_SPECIFICATIONS.md#form-fields-and-long-content-overflow--2026-12-21).
+
+### Floating Popover geometry — 2026-12-21
+
+`SEVAGO_FLOATING_POPOVER.mount({element, anchor, reference, width, matchWidth, …})`:
+`anchor` owns focus and `aria-expanded`; `reference` owns geometry. When omitted, the
+closest `[data-popover-reference]` is used, else the anchor. `matchWidth: true` uses the
+reference width; with `width`, a panel may extend right into free space. `place()` applies
+the same rule to a caller with its own lifecycle (Production Scope). Do not add offsets or
+widths per field. Acceptance: `tests/shared-dropdown-position.cjs`.
+[Rule](../standards/UI_SPECIFICATIONS.md#dropdown-position-and-alignment--2026-12-21).

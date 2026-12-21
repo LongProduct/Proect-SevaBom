@@ -15,9 +15,7 @@
 .sevago-attachment-list>header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;min-height:40px;padding:6px 12px;border-bottom:1px solid var(--border,#e4e6e6)}
 .sevago-attachment-list .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;height:28px;min-width:28px;padding:4px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
 .sevago-attachment-list .btn:hover{background:var(--surface,#f5f6f7)}.sevago-attachment-list .btn:disabled{opacity:.4;cursor:default}
-.attachment-search{display:flex;align-items:center;gap:4px;flex:none;min-height:32px;margin:8px 12px;border:1px solid var(--border,#e4e6e6);border-radius:4px;padding:0 6px}
-.attachment-search input{width:100%;min-width:0;height:30px;padding:0;border:0;background:transparent;outline:none;font:inherit;color:inherit}
-.attachment-search:focus-within{outline:2px solid var(--brand,#07554b);outline-offset:1px}
+label.attachment-search{flex:none;width:auto;margin:8px 12px}
 .attachment-files{min-height:0;max-height:360px;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px}
 .attachment-list-row{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--border,#e4e6e6)}
 .attachment-list-row:last-child{border-bottom:0}.attachment-list-media{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;color:var(--muted,#737676)}

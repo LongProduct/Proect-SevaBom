@@ -1,3 +1,4 @@
+import { CheckField, TextBox } from '../../shared-fields';
 import React, { useEffect, useMemo, useState } from 'react';
 import { CanvasObject, LayoutDocument } from './builderTypes';
 import { ExecutionMode, ProductionLine, ProductionUnit, Seat, Workcenter } from '../../types/mes';
@@ -83,46 +84,44 @@ const LegacyWorkstationConfigPanel:React.FC<Omit<React.ComponentProps<typeof Wor
   return (
     <section className="p-3 space-y-2 text-[11px] border-t border-slate-100" data-testid="workstation-config">
       <h3 className="font-semibold text-slate-700">Cấu hình bàn làm việc</h3>
-      <label className="block">Tên công đoạn<input aria-label="Tên công đoạn" className={control} value={name} onChange={(e) => setName(e.target.value)} /></label>
+      <label className="block">Tên công đoạn<TextBox aria-label="Tên công đoạn" value={name} onChange={(e) => setName(e.target.value)} /></label>
       <div className="grid grid-cols-2 gap-1.5">
         <label className="block">{kind === 'double' ? 'Seat mặt A' : 'Số Seat'}
-          <input aria-label="Số Seat mặt A" type="number" min={0} max={20} className={control} value={seatsA} onChange={(e) => setSeatsA(Number(e.target.value))} /></label>
+          <input aria-label="Số Seat mặt A" type="number" min={0} max={20} className="w-full" value={seatsA} onChange={(e) => setSeatsA(Number(e.target.value))} /></label>
         {kind === 'double' ? (
           <label className="block">Seat mặt B
-            <input aria-label="Số Seat mặt B" type="number" min={0} max={20} className={control} value={seatsB} onChange={(e) => setSeatsB(Number(e.target.value))} /></label>
+            <input aria-label="Số Seat mặt B" type="number" min={0} max={20} className="w-full" value={seatsB} onChange={(e) => setSeatsB(Number(e.target.value))} /></label>
         ) : (
           <label className="block">Hướng ngồi
-            <select aria-label="Hướng ngồi" className={control} value={facing} onChange={(e) => setFacing(e.target.value as 'A' | 'B')}>
+            <select aria-label="Hướng ngồi" className="w-full" value={facing} onChange={(e) => setFacing(e.target.value as 'A' | 'B')}>
               <option value="A">Mặt A (trước)</option><option value="B">Mặt B (sau)</option>
             </select></label>
         )}
       </div>
       <label className="block">Khoảng cách Seat (px, 0 = chia đều)
-        <input aria-label="Khoảng cách Seat" type="number" min={0} className={control} value={spacing} onChange={(e) => setSpacing(Number(e.target.value))} /></label>
+        <input aria-label="Khoảng cách Seat" type="number" min={0} className="w-full" value={spacing} onChange={(e) => setSpacing(Number(e.target.value))} /></label>
       <p className="text-[10px] text-slate-500">Kích thước & góc xoay chỉnh ở mục trên; vị trí Seat tính theo kích thước và hướng hiện tại.</p>
       {
         <div className="space-y-1.5 pt-1 border-t border-slate-100">
           <div className="font-semibold text-slate-700">Seat sản xuất ({positions.length}{generated.length ? ` · đang có ${generated.length}` : ''})</div>
           <label className="block">Workcenter
-            <select aria-label="Workcenter của bàn" className={control} value={wcId} onChange={(e) => setWcId(e.target.value)} disabled={Boolean(object.config?.workstationWcId)}>
+            <select aria-label="Workcenter của bàn" className="w-full" value={wcId} onChange={(e) => setWcId(e.target.value)} disabled={Boolean(object.config?.workstationWcId)}>
               <option value="">Tạo Workcenter mock mới…</option>
               {floorWcs.map((w) => <option key={w.id} value={w.id}>{w.name} · {w.code}</option>)}
             </select></label>
           {!wcId && (
             <>
-              <label className="block">Unit<select aria-label="Unit của Workcenter mới" className={control} value={unitId} onChange={(e) => { setUnitId(e.target.value); setLineId(''); }}>
+              <label className="block">Unit<select aria-label="Unit của Workcenter mới" className="w-full" value={unitId} onChange={(e) => { setUnitId(e.target.value); setLineId(''); }}>
                 <option value="">Chọn Unit…</option>{floorUnits.map((u) => <option key={u.id} value={u.id}>{u.name} · {u.code}</option>)}</select></label>
-              <label className="block">Line<select aria-label="Line của Workcenter mới" className={control} value={lineId} onChange={(e) => setLineId(e.target.value)}>
+              <label className="block">Line<select aria-label="Line của Workcenter mới" className="w-full" value={lineId} onChange={(e) => setLineId(e.target.value)}>
                 <option value="">Ngoài Line</option>{floorLines.filter((l) => l.unitId === unitId).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
-              <label className="block">Chế độ thực thi<select aria-label="Chế độ thực thi WC mới" className={control} value={mode} onChange={(e) => setMode(e.target.value as ExecutionMode)}>
+              <label className="block">Chế độ thực thi<select aria-label="Chế độ thực thi WC mới" className="w-full" value={mode} onChange={(e) => setMode(e.target.value as ExecutionMode)}>
                 <option value="HUMAN_ONLY">Thao tác tay (HUMAN_ONLY)</option><option value="HUMAN_MACHINE">Có máy (HUMAN_MACHINE)</option></select></label>
             </>
           )}
           <button type="button" className={`${control} bg-slate-900 text-white border-slate-900`} onClick={applySeats}>Tạo / cập nhật Seat</button>
           <details><summary className="cursor-pointer">Liên kết Seat hiện có</summary>
-            <div className="max-h-36 overflow-y-auto space-y-1">{linkable.map(s=><label className="block" key={s.id}>
-              <input type="checkbox" checked={linkIds.includes(s.id)} onChange={e=>setLinkIds(ids=>e.target.checked?[...ids,s.id]:ids.filter(id=>id!==s.id))}/> {s.code}
-            </label>)}</div>
+            <div className="max-h-36 overflow-y-auto space-y-1">{linkable.map(s=><CheckField key={s.id} checked={linkIds.includes(s.id)} onChange={e=>setLinkIds(ids=>e.target.checked?[...ids,s.id]:ids.filter(id=>id!==s.id))}>{s.code}</CheckField>)}</div>
             <button type="button" disabled={!linkIds.length} className={`${control} disabled:opacity-40`} onClick={()=>{
               const ids=[...new Set([...generated,...linkIds])];const seats=liveSeats.filter(s=>ids.includes(s.id));
               if(new Set(seats.map(s=>s.wcId)).size>1){setMsg({ok:false,text:'Liên kết từng nhóm Seat cùng Workcenter.'});return;}

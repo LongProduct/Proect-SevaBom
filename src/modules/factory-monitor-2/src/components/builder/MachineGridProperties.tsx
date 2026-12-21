@@ -1,3 +1,4 @@
+import { CheckField, TextBox } from '../../shared-fields';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { CanvasObject, LayoutDocument } from './builderTypes';
 import type { PhysicalElementType, ProductionLine, ProductionUnit, Seat, Workcenter } from '../../types/mes';
@@ -52,7 +53,7 @@ export const MachineGridProperties: React.FC<{
   const structure = (patch: Partial<MachineGridParams>, ok?: string) => run(() => updateGridStructure(layout, object.id, patch, liveSeats), ok);
   const num = (label: string, value: number, onCommit: (n: number) => void, min = 0, max = 999) => (
     <label className="block">{label}
-      <input aria-label={label} type="number" min={min} max={max} className={control} value={Math.round(value)}
+      <input aria-label={label} type="number" min={min} max={max} className="w-full" value={Math.round(value)}
         onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= min && n <= max) onCommit(n); }} />
     </label>
   );
@@ -68,11 +69,11 @@ export const MachineGridProperties: React.FC<{
     <section className="p-3 space-y-2 text-[11px] border-t border-slate-100" data-testid="machine-grid-properties">
       <h3 className="font-semibold text-slate-700">Cụm máy · Flexible Grid V3.1</h3>
       <label className="block">Tên cụm
-        <input aria-label="Tên cụm" className={control} value={object.displayName ?? ''} placeholder="Cụm máy"
+        <TextBox aria-label="Tên cụm" value={object.displayName ?? ''} placeholder="Cụm máy"
           onChange={(e) => onReplace({ ...layout, objects: layout.objects.map((o) => (o.id === object.id ? { ...o, displayName: e.target.value || undefined } : o)) })} />
       </label>
       <label className="block">Mẫu bố trí
-        <select aria-label="Mẫu bố trí" className={control} value="" onChange={(e) => {
+        <select aria-label="Mẫu bố trí" className="w-full" value="" onChange={(e) => {
           const preset = GRID_PRESETS.find((x) => x.id === e.target.value);
           if (preset) structure({ rows: preset.rows, cols: preset.cols, mirrorRows: Boolean(preset.mirrorRows), walkway: preset.walkway ?? { ...p.walkway, axis: 'none' } }, `Đã áp dụng ${preset.label}.`);
         }}>
@@ -90,7 +91,7 @@ export const MachineGridProperties: React.FC<{
       <details className="rounded border border-slate-100 bg-slate-50/50" data-testid="machine-grid-layout-options">
         <summary className="px-2 py-1 cursor-pointer font-medium text-slate-600">Bố trí nâng cao</summary>
         <div className="p-2 space-y-1.5">
-          <label className="flex items-center gap-1.5"><input type="checkbox" aria-label="Tự động kích thước ô" checked={p.autoSize} onChange={(e) => structure({ autoSize: e.target.checked })} /> Auto Size theo máy</label>
+          <CheckField aria-label="Tự động kích thước ô" checked={p.autoSize} onChange={(e) => structure({ autoSize: e.target.checked })}>Auto Size theo máy</CheckField>
           {!p.autoSize && (
             <div className="grid grid-cols-2 gap-1.5">
               {num('Rộng ô', p.cellW, (n) => structure({ cellW: n }), 16, 600)}
@@ -98,13 +99,13 @@ export const MachineGridProperties: React.FC<{
             </div>
           )}
           <label className="block">Vị trí người vận hành
-            <select aria-label="Vị trí người vận hành" className={control} value={p.operator} onChange={(e) => run(() => realignSeats(updateGridStructure(layout, object.id, { operator: e.target.value as OperatorSide }, liveSeats), object.id))}>
+            <select aria-label="Vị trí người vận hành" className="w-full" value={p.operator} onChange={(e) => run(() => realignSeats(updateGridStructure(layout, object.id, { operator: e.target.value as OperatorSide }, liveSeats), object.id))}>
               {(Object.keys(OPERATOR_LABEL) as OperatorSide[]).map((k) => <option key={k} value={k}>{OPERATOR_LABEL[k]}</option>)}
             </select></label>
-          <label className="flex items-center gap-1.5"><input type="checkbox" aria-label="Đảo hướng các dãy" checked={p.mirrorRows} onChange={(e) => run(() => realignSeats(updateGridStructure(layout, object.id, { mirrorRows: e.target.checked }, liveSeats), object.id))} /> Đảo hướng dãy (Mirror Rows)</label>
+          <CheckField aria-label="Đảo hướng các dãy" checked={p.mirrorRows} onChange={(e) => run(() => realignSeats(updateGridStructure(layout, object.id, { mirrorRows: e.target.checked }, liveSeats), object.id))}>Đảo hướng dãy (Mirror Rows)</CheckField>
           <div className="grid grid-cols-3 gap-1.5 items-end">
             <label className="block col-span-3">Lối đi
-              <select aria-label="Lối đi" className={control} value={p.walkway.axis} onChange={(e) => structure({ walkway: { ...p.walkway, axis: e.target.value as WalkwayAxis } })}>
+              <select aria-label="Lối đi" className="w-full" value={p.walkway.axis} onChange={(e) => structure({ walkway: { ...p.walkway, axis: e.target.value as WalkwayAxis } })}>
                 <option value="none">Không</option><option value="row">Giữa các hàng</option><option value="col">Giữa các cột</option>
               </select></label>
             {p.walkway.axis !== 'none' && <>
@@ -117,7 +118,7 @@ export const MachineGridProperties: React.FC<{
               <div className="text-slate-500">Khoảng cách riêng sau hàng</div>
               <div className="grid grid-cols-3 gap-1">
                 {Array.from({ length: p.rows - 1 }, (_, r) => (
-                  <input key={r} aria-label={`Khoảng cách sau hàng ${r + 1}`} type="number" min={0} max={600} className={control} value={p.rowGaps[r] ?? 0}
+                  <input key={r} aria-label={`Khoảng cách sau hàng ${r + 1}`} type="number" min={0} max={600} className="w-full" value={p.rowGaps[r] ?? 0}
                     onChange={(e) => { const n = Number(e.target.value); if (n >= 0) { const g = [...p.rowGaps]; while (g.length < p.rows - 1) g.push(0); g[r] = n; structure({ rowGaps: g }); } }} />
                 ))}
               </div>
@@ -162,7 +163,7 @@ export const MachineGridProperties: React.FC<{
         </div>
         <p className="text-[10px] text-slate-500">Click ô trên canvas khi cụm đang chọn (Shift để chọn nhiều) hoặc kéo máy từ thư viện thả vào ô.</p>
         <label className="block">Loại máy
-          <select aria-label="Loại máy cho ô đã chọn" className={control} value={type} onChange={(e) => setType(e.target.value as PhysicalElementType)}>
+          <select aria-label="Loại máy cho ô đã chọn" className="w-full" value={type} onChange={(e) => setType(e.target.value as PhysicalElementType)}>
             {MACHINE_ELEMENT_TYPES.map((t) => <option key={t} value={t}>{MACHINE_SHORT_NAME[t] ?? t}</option>)}
           </select></label>
         <div className="grid grid-cols-2 gap-1">
@@ -182,14 +183,14 @@ export const MachineGridProperties: React.FC<{
         <div className="p-2 space-y-1.5">
           <p className="text-[10px] text-slate-500">Tạo Seat trống (HUMAN_MACHINE) cho máy đã đặt trong ô đang chọn. Không tạo hay gán thiết bị thật; người, máy và Bag gán qua Điều phối.</p>
           <label className="block">Workcenter
-            <select aria-label="Workcenter của Seat máy" className={control} value={wcId} onChange={(e) => setWcId(e.target.value)}>
+            <select aria-label="Workcenter của Seat máy" className="w-full" value={wcId} onChange={(e) => setWcId(e.target.value)}>
               <option value="">Tạo Workcenter mock mới…</option>
               {floorWcs.map((w) => <option key={w.id} value={w.id}>{w.name} · {w.code}</option>)}
             </select></label>
           {!wcId && <>
-            <label className="block">Unit<select aria-label="Unit của WC máy mới" className={control} value={unitId} onChange={(e) => { setUnitId(e.target.value); setLineId(''); }}>
+            <label className="block">Unit<select aria-label="Unit của WC máy mới" className="w-full" value={unitId} onChange={(e) => { setUnitId(e.target.value); setLineId(''); }}>
               <option value="">Chọn Unit…</option>{floorUnits.map((u) => <option key={u.id} value={u.id}>{u.name} · {u.code}</option>)}</select></label>
-            <label className="block">Line<select aria-label="Line của WC máy mới" className={control} value={lineId} onChange={(e) => setLineId(e.target.value)}>
+            <label className="block">Line<select aria-label="Line của WC máy mới" className="w-full" value={lineId} onChange={(e) => setLineId(e.target.value)}>
               <option value="">Ngoài Line</option>{floorLines.filter((l) => l.unitId === unitId).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
           </>}
           <button type="button" className={`${control} disabled:opacity-40`} disabled={!sel.length}

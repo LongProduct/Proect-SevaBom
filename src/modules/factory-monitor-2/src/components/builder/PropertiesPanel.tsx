@@ -1,3 +1,4 @@
+import { TextBox } from '../../shared-fields';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ChevronRight, Eye, EyeOff, Lock, Unlock } from '../../shared-icons';
 import { CanvasObject } from './builderTypes';
@@ -34,7 +35,7 @@ function NumberInput({ label, value, onChange, min, max, step = 1 }: {
             onChange(clamped);
           }
         }}
-        className="h-7 w-full px-2 rounded border border-slate-200 bg-white text-xs font-mono-tabular"
+        className="w-full"
       />
     </label>
   );
@@ -44,11 +45,9 @@ function TextInput({ label, value, onChange }: { label: string; value: string; o
   return (
     <label className="flex flex-col gap-0.5">
       <span className="text-[10px] text-slate-500">{label}</span>
-      <input
-        type="text"
+      <TextBox
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="h-7 w-full px-2 rounded border border-slate-200 bg-white text-xs"
       />
     </label>
   );
@@ -153,7 +152,6 @@ export const PropertiesPanel: React.FC<Props> = ({ selected, onUpdate }) => {
                   aria-label="Loại máy"
                   value={src?.type}
                   onChange={e => updateOne(obj.id, { config: { ...obj.config, source: { ...(obj.config?.source as object), type: e.target.value } } })}
-                  className="h-7 px-2 rounded border border-slate-200 bg-white text-xs"
                 >
                   {MACHINE_ELEMENT_TYPES.map(t => <option key={t} value={t}>{ELEMENT_TYPE_NAME[t] ?? t}</option>)}
                 </select>
@@ -163,8 +161,7 @@ export const PropertiesPanel: React.FC<Props> = ({ selected, onUpdate }) => {
               <label className="flex flex-col gap-0.5">
                 <span className="text-[10px] text-slate-500">Loại máy</span>
                 <select aria-label="Loại máy" value={obj.typeId}
-                  onChange={e => updateOne(obj.id, { typeId: e.target.value })}
-                  className="h-7 px-2 rounded border border-slate-200 bg-white text-xs">
+                  onChange={e => updateOne(obj.id, { typeId: e.target.value })}>
                   {MACHINE_LIBRARY_IDS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
                 <span className="text-[10px] text-slate-400">Đổi hình máy, giữ nguyên ID và mapping.</span>
@@ -220,8 +217,7 @@ export const PropertiesPanel: React.FC<Props> = ({ selected, onUpdate }) => {
                   <label className="flex flex-col gap-0.5">
                     <span className="text-[10px] text-slate-500">Lớp</span>
                     <select value={obj.layer} aria-label="Lớp"
-                      onChange={e => updateOne(obj.id, { layer: e.target.value as CanvasObject['layer'] })}
-                      className="h-7 px-2 rounded border border-slate-200 bg-white text-xs">
+                      onChange={e => updateOne(obj.id, { layer: e.target.value as CanvasObject['layer'] })}>
                       <option value="PHYSICAL">Mặt bằng</option>
                       <option value="PRODUCTION">Sản xuất</option>
                       <option value="RUNTIME">Runtime</option>

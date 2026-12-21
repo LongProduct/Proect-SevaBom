@@ -51,3 +51,9 @@ separate form component. Demo permissions and mutations never reach business dat
 The existing Master Table Demo remains mounted, with its schema/scenarios unchanged.
 Shared Record components are not rolled out to business modules. Handoff sync is
 deferred until the user approves this UI, as explicitly required by UPDATE39.
+
+## Form Fields Demo — 2026-12-21
+
+Route: `#/apps/component/form-fields-demo`, third Sidebar item. The module default is
+unchanged. [Page specification](form-fields-demo/PAGE_SPECIFICATION.md). The page only
+demonstrates `SEVAGO_FORM_FIELDS`; no business module uses it yet.

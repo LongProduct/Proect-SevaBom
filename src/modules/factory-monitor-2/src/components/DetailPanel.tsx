@@ -1,3 +1,4 @@
+import { TextBox } from '../shared-fields';
 import React, { useState } from 'react';
 import { PersonCell } from '../shared-person-cell';
 import { AnimatePresence, motion } from 'motion/react';
@@ -276,12 +277,10 @@ export const DetailPanel: React.FC<DetailPanelProps> = ({
             </div>
 
             {seat.bags.length > 5 && (
-              <input
-                type="text"
+              <TextBox kind="search"
                 value={bagFilterText}
                 onChange={(e) => setBagFilterText(e.target.value)}
                 placeholder="Lọc mã Bag, MO hoặc tên sản phẩm..."
-                className="w-full h-7 px-2.5 text-[11px] bg-slate-50 border border-slate-200 rounded focus:outline-none focus:border-blue-500"
               />
             )}
 
