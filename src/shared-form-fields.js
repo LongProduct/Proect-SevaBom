@@ -15,7 +15,7 @@ window.SEVAGO_FORM_FIELDS=(()=>{
  // Type -> shared control + presentation defaults. A new label or data source is configuration, not a new type.
  const TYPES=Object.freeze({
   text:['text'],textarea:['textarea'],password:['text',{mode:'password'}],email:['text',{mode:'email',prefixIcon:'mail'}],phone:['text',{mode:'phone',prefixIcon:'phone'}],search:['text',{mode:'search',prefixIcon:'search'}],code:['text',{mode:'code'}],richtext:['richtext'],
-  integer:['number',{numberFormat:{preset:'INTEGER'}}],decimal:['number',{numberFormat:{decimalPlaces:2}}],currency:['number',{numberFormat:{preset:'CURRENCY_VND'}}],percentage:['number',{numberFormat:{preset:'PERCENTAGE',percentageScale:'percent'}}],quantity:['number',{numberFormat:{preset:'INTEGER'},stepper:true,min:0}],weight:['number',{numberFormat:{preset:'WEIGHT',unit:'g'}}],numberrange:['numberrange',{numberFormat:{decimalPlaces:2}}],
+  integer:['number',{numberFormat:{preset:'INTEGER'}}],decimal:['number',{numberFormat:{decimalPlaces:2}}],currency:['number',{numberFormat:{preset:'CURRENCY_VND'}}],percentage:['number',{numberFormat:{preset:'PERCENTAGE',percentageScale:'percent'}}],quantity:['number',{numberFormat:{semanticType:'quantity'},valueType:'number',stepper:true,min:0}],weight:['number',{numberFormat:{preset:'WEIGHT',unit:'g'}}],goldweight:['number',{numberFormat:{semanticType:'goldWeight'}}],goldpurity:['number',{numberFormat:{semanticType:'goldPurity',percentageScale:'percent'}}],customnumber:['number',{numberFormat:{semanticType:'customNumber'}}],numberrange:['numberrange',{numberFormat:{decimalPlaces:2}}],
   select:['picker'],multiselect:['picker',{multiple:true}],searchselect:['picker',{searchable:true}],treeselect:['picker',{tree:true,searchable:true}],cascader:['cascader'],radio:['choice'],checkboxgroup:['choice',{multiple:true}],checkbox:['toggle'],switch:['toggle',{role:'switch'}],
   date:['date'],daterange:['daterange'],time:['time'],datetime:['datetime'],month:['period'],year:['period',{unitOf:'year'}],duration:['duration'],
   record:['picker',{searchable:true,prefixIcon:'link'}],person:['picker',{searchable:true,person:true}],persons:['picker',{searchable:true,person:true,multiple:true}],department:['picker',{tree:true,searchable:true}],product:['picker',{searchable:true,media:true}],bag:['picker',{searchable:true,prefixIcon:'bag'}],scope:['scope'],
@@ -69,11 +69,13 @@ window.SEVAGO_FORM_FIELDS=(()=>{
  /* ---------- Values ---------- */
  const numberConfig=f=>({type:'number',numberFormat:f.numberFormat});
  const numeric=text=>{const p=NUM.parse(text);if(p.state!=='valid')return null;const n=Number(p.canonical);return NUM.parse(n).canonical===p.canonical?n:p.canonical;};// exact string when a JS number cannot hold it
- function numberError(f,v){
-  const p=NUM.parse(v);if(p.state!=='valid')return p.state==='invalid'?'Nhập số hợp lệ: dấu “,” ngăn hàng nghìn, dấu “.” cho phần thập phân.':'';
-  const places=NUM.resolve(numberConfig(f)).decimalPlaces;if(p.scale>places)return places?'Tối đa '+places+' chữ số thập phân. Giá trị không được tự làm tròn.':'Chỉ nhập số nguyên.';
-  if(f.min!=null&&NUM.compare(v,f.min)<0)return 'Giá trị tối thiểu: '+NUM.format(f.min,numberConfig(f));if(f.max!=null&&NUM.compare(v,f.max)>0)return 'Giá trị tối đa: '+NUM.format(f.max,numberConfig(f));return '';
- }
+ // STD-NUM-001: one validator (SEVAGO_NUMBER.validate). Field limits override the preset; required is checked by the form.
+ const numberSchema=f=>({type:'number',numberFormat:f.numberFormat,min:f.min,max:f.max,allowNegative:f.allowNegative});
+ function numberError(f,v){const r=NUM.validate(v,numberSchema(f));return r.valid?'':r.message;}
+ // Semantic presets keep the exact canonical decimal string; legacy fields keep their Number value (exact string only when a Number cannot hold it).
+ // STD-NUM-001 strict input (draft kept, nothing emitted) applies only to fields with a numeric semantic type.
+ const strictNumber=f=>{try{return Boolean(NUM.resolve(numberConfig(f)).semantic);}catch{return false;}};
+ const exactValue=f=>f.valueType==='string'||f.valueType!=='number'&&Boolean(NUM.resolve(numberConfig(f)).semantic);
  const options=f=>(f.options||[]).map(o=>typeof o==='object'?{...o,value:String(o.value??o.id),label:o.label??(o.person?PERSON.format(o.person):o.name??String(o.value??o.id))}:{value:String(o),label:String(o)});
  function flatten(items,parents=[],out=[]){for(const o of items){const path=[...parents,o.label];out.push({...o,value:String(o.value),path,depth:parents.length,branch:Boolean(o.children?.length)});if(o.children)flatten(o.children,path,out);}return out;}
  const typeOf=f=>f.type||'text',spec=f=>{const t=TYPES[typeOf(f)];if(!t)throw Error('Form Field Type chưa hỗ trợ: '+f.type);return t;};
@@ -157,10 +159,15 @@ window.SEVAGO_FORM_FIELDS=(()=>{
   mask.setAttribute('aria-hidden','true');mask.hidden=true;input.inputMode=unit.decimalPlaces?'decimal':'numeric';input.autocomplete='off';input.placeholder=f.placeholder||'';
   const show=()=>{const d=NUM.details(current,cfg);if(d.state==='valid'){const p=NUM.parse(current);input.value=p.scale>unit.decimalPlaces?p.canonical:d.number;}else if(!bad)input.value='';};
   input.onfocus=()=>{if(c.locked)return;mask.hidden=true;b.classList.remove('is-number-overflow');if(!bad&&!blank(current))input.value=NUM.parse(current).canonical??String(current);input.select();};
-  input.oninput=()=>{const p=NUM.parseDisplay(input.value,cfg);bad=p.state==='invalid';current=p.state==='valid'?numeric(p.canonical):null;onValue(current,bad);};
+  // Strict parse. A draft that breaks precision or the negative rule stays in the field with its error; nothing new is emitted.
+  input.oninput=()=>{if(!strictNumber(f)){const p=NUM.parseDisplay(input.value,cfg);bad=p.state==='invalid';delete input.dataset.ffDraft;current=p.state==='valid'?numeric(p.canonical):null;onValue(current,bad);return;}const p=NUM.parseInput(input.value,cfg);let draft=null;if(p.state==='valid'){const r=NUM.validate(p.canonical,numberSchema(f));if(!r.valid&&(r.code==='precision'||r.code==='negative'))draft=r.message;}
+   bad=p.state==='invalid'?true:draft||false;if(bad)input.dataset.ffDraft=bad===true?NUM.validate('x',numberSchema(f)).message:bad;else delete input.dataset.ffDraft;current=p.state==='valid'&&!draft?(exactValue(f)?p.canonical:numeric(p.canonical)):null;onValue(current,bad);};
   input.onblur=()=>{if(!c.locked){show();c.fit();}c.touch();};
   input.onkeydown=e=>{if(c.locked||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();step(e.key==='ArrowUp'?1:-1);};
-  function step(n){const places=unit.decimalPlaces,by=f.step||1;let next=Number((Number(current||0)+n*by).toFixed(places));if(f.min!=null)next=Math.max(f.min,next);if(f.max!=null)next=Math.min(f.max,next);if(!Number.isSafeInteger(Math.trunc(next)))return;bad=false;current=next;input.value=focused(input)?String(next):NUM.details(next,cfg).number;onValue(current,false);}
+  // Decimal-safe step (no float); clamps to min / max and to 0 when negatives are not allowed.
+  function step(n){delete input.dataset.ffDraft;const s=NUM.schema(numberSchema(f)),by=String(f.step??s.step??1),base=NUM.parse(current).state==='valid'?current:'0';let next=NUM.calc.add(base,NUM.calc.mul(n,by));
+   const low=s.min!=null?s.min:s.allowNegative===false?'0':null;if(low!=null&&NUM.compare(next,low)<0)next=NUM.parse(low).canonical;if(s.max!=null&&NUM.compare(next,s.max)>0)next=NUM.parse(s.max).canonical;
+   bad=false;current=exactValue(f)?next:numeric(next);input.value=focused(input)?NUM.parse(next).canonical:NUM.details(next,cfg).number;onValue(current,false);}
   show();const slot=el('span','ff-number-slot');slot.append(input,mask);b.append(slot);
   return {input,step,bad:()=>bad,text:()=>blank(current)?'':NUM.parse(current).scale>unit.decimalPlaces?NUM.parse(current).canonical+(unit.unit?' '+unit.unit:''):NUM.format(current,cfg),fit(){if(focused(input)&&!c.locked)return false;const over=clipped(input);mask.hidden=!over;b.classList.toggle('is-number-overflow',over);return over;}};
  }
@@ -342,7 +349,7 @@ window.SEVAGO_FORM_FIELDS=(()=>{
    if(f.tooltip){const b=iconButton('info','Giải thích · '+f.label,'ff-info');b.removeAttribute('title');b.setAttribute('aria-expanded','false');b.onclick=()=>{if(infoUI){infoUI();return;}const p=el('div','ff-tip ff-info-tip',f.tooltip);p.setAttribute('role','status');layer(b).append(p);const close=()=>{infoUI=null;pop.destroy();p.remove();},pop=SEVAGO_FLOATING_POPOVER.mount({element:p,anchor:b,width:260,kind:'form-tooltip',close});infoUI=close;};label.append(b);}}
   function paintMessage(text){shownError=text||'';message.textContent=shownError;message.hidden=!shownError;help.textContent=f.help||'';help.hidden=!f.help||Boolean(shownError);root.dataset.ffInvalid=String(Boolean(shownError));for(const n of c?.inputs||[])shownError?n.setAttribute('aria-invalid','true'):n.removeAttribute('aria-invalid');}
   const invalidText=()=>({number:numberError(f,'x'),numberrange:numberError(f,'x'),unit:numberError(f,'x'),time:'Nhập giờ hợp lệ từ 00:00 đến 23:59.',datetime:'Nhập giờ hợp lệ từ 00:00 đến 23:59.',duration:'Giờ và phút là số nguyên; phút từ 0 đến 59.'}[f.control]||'Giá trị không hợp lệ.');
-  function check(show=true){return c?.invalid?invalidText():validate(f,current)||(!f.disabled&&!f.readOnly&&ctl?.error?.(show))||(typeof f.validate==='function'&&!isEmpty(f,current)&&!f.disabled&&!f.readOnly?f.validate(current):'')||'';}
+  function check(show=true){return c?.invalid?(typeof c.invalid==='string'?c.invalid:invalidText()):validate(f,current)||(!f.disabled&&!f.readOnly&&ctl?.error?.(show))||(typeof f.validate==='function'&&!isEmpty(f,current)&&!f.disabled&&!f.readOnly?f.validate(current):'')||'';}
   function build(){
    life?.abort();c?.closePanel?.();life=new AbortController();slot.replaceChildren();root.dataset.ffType=typeOf(f);if(f.key)root.dataset.ffField=f.key;root.dataset.ffState=f.disabled?'disabled':f.readOnly?'readonly':f.loading?'loading':'default';f.forceState?root.dataset.ffForce=f.forceState:delete root.dataset.ffForce;root.classList.toggle('ff-wide',Boolean(f.span===2||composite.has(f.control)));
    c={f,id,labelId,describe:bare?f.describedBy||'':helpId+' '+errorId,root:slot,value:current,locked:Boolean(f.disabled||f.readOnly),inputs:[],signal:life.signal,invalid:false,closePanel:null,fit,commit(v){current=v;c.value=v;if(touched||shownError)paintMessage(f.error||check(false));onChange?.(v);},touch(){if(disposed||c.locked)return;touched=true;paintMessage(f.error||check(false));onError?.();}};
@@ -350,7 +357,7 @@ window.SEVAGO_FORM_FIELDS=(()=>{
   }
   build();
   return Object.freeze({element:root,getValue:()=>current,getField:()=>({...f}),focus:()=>ctl.focus?.(),open:()=>{if(ctl.open)ctl.open();else ctl.focus?.();},canOpen:()=>Boolean(ctl.open),fit,
-   setValue(v){current=v;touched=false;build();},update(patch,...next){f=resolve({...field,...f,...patch});if(next.length)current=next[0];build();},
+   setValue(v){const draft=root.querySelector('[data-ff-draft]');if(draft){root.dataset.ffExternalPending=JSON.stringify(v??null);paintMessage(draft.dataset.ffDraft+' Đã có giá trị mới từ hệ thống ('+(NUM.format(v,numberConfig(f))||'—')+'); bản nháp được giữ.');return;}delete root.dataset.ffExternalPending;current=v;touched=false;build();},/* STD-NUM-001 NUM-23: an external value never silently replaces a number draft. */update(patch,...next){f=resolve({...field,...f,...patch});if(next.length)current=next[0];build();},
    validate({show=true}={}){const e=check(show);if(show){touched=true;paintMessage(f.error||e);}return e;},error:()=>shownError,
    destroy(){if(disposed)return;disposed=true;c.closePanel?.();infoUI?.();life.abort();observer.disconnect();root.remove();}});
  }
@@ -388,7 +395,9 @@ window.SEVAGO_FORM_FIELDS=(()=>{
   function field(){
    const base={label:labelText(native),ariaLabel:labelText(native),disabled:native.matches(':disabled'),readOnly:Boolean(native.readOnly),ariaRequired:native.required||native.getAttribute('aria-required')==='true',describedBy:native.getAttribute('aria-describedby')||'',error:native.getAttribute('aria-invalid')==='true'?' ':'',placeholder:native.placeholder||'',clearable:false};
    if(select){const h=hint(),options=items().filter(o=>o!==h).map(o=>({value:o.value,label:o.textContent.trim()||'(Trống)',disabled:o.disabled}));Object.assign(base,{type:native.multiple?'multiselect':'select',options,placeholder:h?.textContent.trim(),clearable:native.multiple||Boolean(h&&!h.disabled),searchable:options.length>8,panelWidth:200});}
-   else if(number){const step=native.step==='any'?null:Number(native.step||1),places=step===null?10:NUM.parse(step).scale||0,limit=k=>native[k]===''?undefined:Number(native[k]);Object.assign(base,{type:'decimal',numberFormat:{decimalPlaces:places,trailingZero:false},step:step||1,min:limit('min'),max:limit('max')});}
+   else if(number){const step=native.step==='any'?null:Number(native.step||1),places=step===null?10:NUM.parse(step).scale||0,limit=k=>native[k]===''?undefined:Number(native[k]);Object.assign(base,{type:'decimal',numberFormat:{decimalPlaces:places,trailingZero:false},step:step||1,min:limit('min'),max:limit('max')});
+    // A screen may declare the STD-NUM-001 schema on the native input (data-number-format), e.g. Editable Lines.
+    if(native.dataset.numberFormat)try{const d=JSON.parse(native.dataset.numberFormat);Object.assign(base,{numberFormat:d.numberFormat,min:d.min,max:d.max,allowNegative:d.allowNegative,step:undefined});}catch{}}
    else base.type='datetime';
    return {...base,...configure?.(native,base)};
   }
@@ -397,6 +406,8 @@ window.SEVAGO_FORM_FIELDS=(()=>{
   const fire=name=>native.dispatchEvent(new win.Event(name,{bubbles:true}));
   function write(v){
    if(native.multiple)for(const o of native.options)o.selected=v.includes(o.value);else proto.set.call(native,number?v==null?'':NUM.parse(v).canonical??'':v);
+   // An invalid number draft is not an empty value: the screen can block saving (STD-NUM-001 §5).
+   if(number){const d=host.querySelector('[data-ff-draft]')?.dataset.ffDraft;if(d){native.dataset.ffDraftInvalid=d;native.setCustomValidity?.(d);}else{delete native.dataset.ffDraftInvalid;native.setCustomValidity?.('');}}
    const scope=native.getRootNode(),kind=native.tagName,id=native.id,place=[...scope.querySelectorAll(kind)].indexOf(native);last=sign();writing=true;changed=true;
    try{fire('input');if(select)fire('change');}finally{writing=false;}
    // The screen may redraw itself on change: keyboard focus continues on the same control.

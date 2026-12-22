@@ -34,6 +34,10 @@ Configure, Don't Rebuild.**
   [Form Fields Guideline](docs/standards/FORM_FIELDS_GUIDELINE.md) before designing or
   coding any field, filter or picker. Use `SEVAGO_FORM_FIELDS`; no page-specific controls
   or CSS overrides. Add a missing type to the shared engine and demo first.
+- **Numeric Standard** ([STD-NUM-001](docs/standards/SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md),
+  live page `#/apps/component/numeric-demo`): semantic type, unit, precision, strict input,
+  decimal-safe arithmetic and export for every numeric field. Never guess a unit, scale or
+  rounding rule; unverified business fields keep their current format.
 
 This does not authorize migrating existing modules or changing API, permission or business rules.
 
@@ -54,15 +58,22 @@ This does not authorize migrating existing modules or changing API, permission o
   runtime. Report actual fresh results and limitations; never present old reports as new.
 - No publish/deploy/messages beyond authorization. Pushing `main` publishes GitHub Pages.
 
-## Component Handoff synchronization
+## Component Handoff — Weekly Release
 
-For every UPDATE or HOTFIX affecting Master Layout, Shared Components, UI
-Specifications, Table Features or Interaction, synchronize the affected sections of
-[SEVAGO Component Handoff](https://longproduct.github.io/sevago-component-handoff/).
-Update UI Specification and the relevant interactive Component Demo/Variants;
-update the Feature Checklist when functionality changes. Preserve all existing
-Component/Feature IDs and anchor links; do not create duplicates. Change only the
-affected sections, using the handoff sources/build tools rather than hand-editing
-generated HTML. Verify the UI and interactions before publishing. After successful
-tests, synchronize the dedicated `LongProduct/sevago-component-handoff` GitHub Pages
-repository when access is available; do not publish unrelated project changes.
+Policy since 2026-12-22; it replaces the earlier rule to publish the Handoff right after
+each change. Details: [Weekly Release](docs/handoff/WEEKLY_RELEASE.md).
+
+- A new or changed Component or Guideline (Master Layout, Shared Components, UI
+  Specifications, Table Features, Interaction) updates source, Component Demo,
+  documentation and `CHANGELOG.md` in the project at once.
+- Test and accept it, then add it to the Ready for Release list in
+  [Weekly Release](docs/handoff/WEEKLY_RELEASE.md). Prepare the Handoff sync tools and tests.
+- **Do not publish or update [SEVAGO Component Handoff](https://longproduct.github.io/sevago-component-handoff/)
+  (`LongProduct/sevago-component-handoff`) on your own.** Publish only when the Product
+  Design Lead asks for a release (about once a week). A task that asks to "update the
+  Handoff" without a release request only prepares the Ready for Release entry.
+- Each release lists Version, Release Date, New Components, Improvements, Bug Fixes and
+  Breaking Changes (if any).
+- When publishing: preserve all Component/Feature IDs and anchors, no duplicates, change
+  only the affected sections with the handoff tools (never hand-edit generated HTML),
+  test first, verify the live page, and do not publish unrelated project changes.

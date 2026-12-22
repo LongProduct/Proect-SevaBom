@@ -1,5 +1,143 @@
 # Changelog
 
+## MES Kế hoạch sản xuất · full module (Mock), 2026-12-22
+
+- The `planning` shell placeholder becomes a working module (sidebar S139 + CR Wax, 19 implemented pages,
+  hidden Planning Space / Wax Planning Space routes, 4 "Chưa triển khai" pages with the missing basis).
+- Mock service `SEVAGO_PLANNING`: Demand (SO / Sample / Proto / Test / Rework / Recast, edit requests,
+  warnings, priority), Planned Order (create gate, decomposition, edit, cancel), MPS (CRUD, add / move PO,
+  submit / approve / reject, firming, reserve with idempotent retry), MO (Line check, split without qty loss,
+  cancel with dependencies, HTJ), MF Temp, Casting Order, configuration (EPIC 6) and read-only BOM / Routing.
+- Wax CR (S214–S246, US-WAX-01..04): X/Y fraction columns, PO Wax, manual and automatic wax plan,
+  Wax Planning Space with Line allocation (S246), Wax Order + MO Wax 1:1, sync code `WS-<SO>-NN`, released
+  SD, no duplicate on retry, ON/OFF toggle with reason ≥ 10 characters, version check and history.
+- One MRP engine (multi-level, wire formula, preview never changes stock) and one CRP engine (WC × Line,
+  shift 8h / 12h, Wax / Resin rules) reused by every screen.
+- Demo Controls: Super Admin (default, Data Scope ALL), Planner, TP.KHSX, Nhân viên P.Wax, Vai trò khác;
+  role persisted; data / empty / loading / error scenarios; failure injection; simulate approved SO; reset.
+- Shared components only (Data Page, Master Table, Master Record, dialogs, Form Fields, numeric format);
+  no shared component, layout or padding change. Component gaps CG-PLN-01..04 and 15 BA issues logged in
+  `docs/modules/planning/PAGE_SPECIFICATION.md`. Test: `tests/planning.cjs`. Handoff not updated.
+
+## HRM Attendance · Quản lý nhân sự phụ trách (US-05 redesign), 2026-12-22
+
+- Sidebar items "Danh sách quản lý" and "Danh sách nhân viên" are merged into one item, **Quản lý nhân sự
+  phụ trách**, at the same position (route `managers`; old route `employees` redirects). Other items unchanged.
+- One row per manager: Đơn vị, Số lượng nhân viên phụ trách (opens the employee list), Bắt buộc duyệt OT,
+  Chỉnh tay. Actions: Thêm quản lý, Thêm nhân viên, Bật / Tắt bắt buộc duyệt OT, Gỡ gán thủ công.
+- US-05 AC-01…AC-05 in the Mock: auto sync from HR profile and position flags, direct and indirect reports,
+  manual managers and assignments, override kept until a position or unit change, resignation revokes the
+  approver while keeping history. The OT form selects the mandatory approver (1 locked, 2 or more to choose,
+  0 blocks with the source message).
+- Shared components only; no layout, padding or shared component change. Existing manual link preserved.
+  Test: `tests/attendance-operations.cjs` (US-05 cases).
+
+## HRM Attendance · Demo role Super Admin, 2026-12-22
+
+- Demo Controls (Mock only) add "Super Admin (Toàn quyền)" as the default role: every existing function
+  permission, data scope ALL, on all 12 module pages. Business rules, validation and state checks still apply.
+- The demo role is one value for the whole module, stored in `localStorage`
+  (`sevago-attendance-demo-role-v1`) and kept across page changes and reloads. Lịch công chuẩn keeps its own
+  role list (plus Super Admin) and maps it: C&B / HR Admin ↔ HR Manager, Quản lý bộ phận ↔ Tổ trưởng,
+  Nhân viên → Không có quyền on that page.
+- Existing roles unchanged. No production permission, UI, layout or shared component changed.
+  Test: `tests/attendance-operations.cjs` (DEMO cases).
+
+## HRM Attendance · configuration pages, 2026-12-22
+
+- The 5 remaining configuration pages open real screens instead of "Chưa triển khai": Loại ca,
+  Ca làm việc, Chính sách tính công, Ngày Lễ / Tết, Chuyên cần. Sidebar structure, order, routes,
+  shell, header and padding unchanged; Lịch công chuẩn unchanged.
+- New Mock service `SEVAGO_ATTENDANCE_CONFIG` (`attendance-config-data.js`): Loại ca version
+  lifecycle (Nháp / Chờ hiệu lực / Đang áp dụng / Hết hiệu lực / Ngừng dùng, upgrade, publish,
+  cancel, lock-date check, calendar coverage), Ca làm việc (UC-01 validation, computed hours,
+  conditional delete) with generated read-only Thiết lập giờ chấm công, Ngày Lễ / Tết (overlap,
+  duty Loại ca, lock), read-only policy view, sample Chuyên cần tiers (never payroll money).
+- `SEVAGO_ATTENDANCE_OPS` engine now resolves Loại ca by work date and version, Ca làm việc and
+  Ngày Lễ / Tết from the configuration service; Lịch công chuẩn "Loại ca liên kết" reads it too.
+- New `attendance-config-page.js` plugs tab specs into the existing ops page controller (shared
+  Data Page, Master Table, Master Record, dialogs). No shared component changed.
+- Spec: `docs/modules/attendance/configuration/PAGE_SPECIFICATION.md`. Test:
+  `tests/attendance-configuration.cjs`. Report: `docs/reports/HRM_ATTENDANCE_CONFIGURATION_20261222.md`.
+
+## HRM Attendance · operational pages, 2026-12-22
+
+- Six sidebar pages now open real screens instead of "Chưa triển khai": Danh sách quản lý,
+  Danh sách nhân viên, Thai sản / con nhỏ, Phân ca / điều chỉnh ca / OT, Dữ liệu chấm công,
+  Bảng công / tổng hợp chấm công. Sidebar structure and order unchanged; extra screens are
+  primary tabs of the shared Data Page.
+- New separate Mock service `SEVAGO_ATTENDANCE_OPS` (`attendance-ops-data.js`): append-only raw
+  logs, UC-06.1 engine on Bảng 2, recalc scopes, manual edit/undo with audit, row lock vs period
+  close/reopen, requests (leave, trip, OT, forgot, supplement, maternity) with bulk create,
+  roster lifecycle and publish checks, shift transfer, RBAC/data scope, notifications with dedup.
+- New page controller `attendance-ops-page.js` configures shared Data Page, Master Table, Master
+  Record (Editable Lines for the roster grid), Form Fields and dialogs. No shared component changed.
+- Lịch công chuẩn and its tests are unchanged.
+- Spec: `docs/modules/attendance/operations/PAGE_SPECIFICATION.md`. Test:
+  `tests/attendance-operations.cjs`. Report: `docs/reports/HRM_ATTENDANCE_OPERATIONS_20261222.md`.
+
+## HRM Attendance · display name, 2026-12-22
+
+- Module `attendance` is shown as "Chấm công" (was "Sevago Attendance") in the Global Header
+  and App Switcher; description "Quản lý chấm công" so the App Switcher tooltip is not repeated.
+- Module key, URL, icon, layout, permissions and business logic unchanged. The browser tab
+  title is a single static title for the whole app; no module sets it, so it is unchanged.
+
+## HRM Attendance · UI fix, 2026-12-22
+
+- Content now uses the Master Layout class `sevago-data-content`: padding `0 8px 8px`
+  (was `0 16px 16px` from the shell default). Copied workspace and placeholder CSS removed.
+- Dialog reason and Demo Controls use `SEVAGO_FORM_FIELDS`; switch label no longer repeated.
+- Removed BA references (US, D-IDs), "Mock" labels and technical notes from the UI; input
+  help only on editable fields. Related table row numbers fixed (1…n).
+- Report: `docs/reports/HRM_STANDARD_CALENDAR_UI_FIX_20261222.md`.
+
+## HRM Attendance · Lịch công chuẩn (Phase 01), 2026-12-22
+
+- New module `attendance` (Sevago Attendance, HRM) with its sidebar. Only Lịch công chuẩn is
+  implemented; the other pages show "Chưa triển khai · Phase XX".
+- Lịch công chuẩn: Master Table list, full-page Create / Detail / Edit (Scheduled only) /
+  Nâng phiên bản (reason required), version history, cancel / deactivate / reactivate dialogs,
+  loading / empty / error / no-permission states. Weekly hours, exemption and rotation rules
+  per payroll period occurrence with a live preview. All data is Mock.
+- Shared, additive: `src/shell.js` registers a module definition that shares an ID with a
+  catalog entry; `SEVAGO_RECORD` accepts an optional `title(mode, record)`.
+- Spec: `docs/modules/attendance/standard-calendar/PAGE_SPECIFICATION.md`. Test:
+  `tests/attendance-standard-calendar.cjs`. Report: `docs/reports/HRM_STANDARD_CALENDAR_20261222.md`.
+
+## Component Handoff Weekly Release policy, 2026-12-22
+
+- The Component Handoff is no longer published after each change. Accepted Components and
+  Guidelines go to the Ready for Release list in `docs/handoff/WEEKLY_RELEASE.md`.
+- The Handoff is published only when the Product Design Lead asks for a release (about weekly),
+  with Version, Release Date, New Components, Improvements, Bug Fixes and Breaking Changes.
+- Updated: AGENTS.md, Development Contract, Page Redesign Standard, Form Fields Guideline,
+  STD-NUM-001 Phase 6, Handoff README, docs index. Nothing was published.
+
+## Numeric Components STD-NUM-001, 2026-12-22
+
+- Standard added: `docs/standards/SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md`.
+- `SEVAGO_NUMBER` 2.0: presets by semantic type (gold weight 4 decimals in L, gold purity
+  75.00%, quantity, VND, percentage, custom), strict input, exact decimal sums.
+  UPDATE30 presets keep their behaviour.
+- Form Fields: Gold Weight, Gold Purity, Custom Number. Too many decimals or a forbidden minus
+  stays in the field with an error and blocks saving; it is never rounded.
+- Editable Lines: fixed a bug where typing in a number cell removed the cell input.
+- Business fields are not migrated: units and precision are not yet confirmed by BA.
+- New page Component → Numeric Components. Handoff: H-01 to H-03, F-04 extended.
+- Report: `docs/reports/NUMERIC_STD_001_20261222.md`.
+
+## Shared Keyboard Shortcuts, 2026-12-22
+
+- One shortcut manager for all of SEVAGO. A key clicks the same Button as the mouse.
+- Buttons show a shortcut badge: F2 Thêm mới, F4 Chỉnh sửa, F8 Lưu, Esc Hủy/Đóng,
+  Ctrl/⌘+Enter Thêm dòng. Hidden on touch devices.
+- Keys do not run while typing (page keys), in a disabled or loading Button, without
+  permission, while a key is held, during IME, or outside an open dialog.
+- Master Table keeps its own keys; F2/F4 inside the table do not run page actions.
+- New page Component → Keyboard Shortcuts Demo.
+- Report: `docs/reports/KEYBOARD_SHORTCUTS_20261222.md`.
+
 ## Shared Form Fields on all running screens, 2026-12-21
 
 - Filters, dialogs, dashboard, production scope, both factory layouts and Master Record now

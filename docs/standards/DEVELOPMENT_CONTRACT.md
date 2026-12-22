@@ -66,6 +66,8 @@ Tests accept `SEVAGO_TEST_URL`. Use a free local port instead of stopping anothe
 Playwright test imports currently use the local development runtime; see docs for portability.
 Do not publish/deploy or send messages beyond user authorization. Existing GitHub Pages is
 served from `main` at repository root; pushing `main` changes the public prototype.
+The Component Handoff is published only in a Weekly Release requested by the Product Design
+Lead; see [Weekly Release](../handoff/WEEKLY_RELEASE.md).
 
 ## Adaptive width and density (global shared standard)
 

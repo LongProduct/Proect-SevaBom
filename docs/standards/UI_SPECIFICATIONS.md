@@ -729,6 +729,12 @@ All controls for experimenting with precision/units are Component-only; no busin
 Page receives a new precision action. XLSX stores numeric raw values + number masks,
 with documented text fallback for Excel precision limits.
 
+STD-NUM-001 (2026-12-22): fields that declare a numeric semantic type follow
+[the numeric standard](SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md): Lượng weights 4 fixed
+decimals, purity `75.00%`, unit in the column header for a single-unit column ("Tổng TL (L)").
+A value with more decimals than allowed is shown in full with a dotted underline (no rounding
+rule approved yet). No layout, size or colour token changed.
+
 ## Date & DateTime Filter — UPDATE34, 2026-12-10
 
 Date, DateTime, Created Time and Modified Time use a single Date Condition Filter
@@ -1004,3 +1010,11 @@ Person, Multi Person, Department, Record, Product, Bag and Advanced Filter tag v
   Production Scope keep their own width with the same start edge and gap.
 - Every option is one line. Avatar, image, text and check share one centre line and icons
   never shrink; a cut option shows its full text on hover, touch or the keyboard-active row.
+
+## Keyboard Shortcut Badge — 2026-12-22
+
+Badge inside the existing Button, after the label: 18px high, min 18px wide, 0 4px padding,
+3px radius, Inter 10px/500, 8px from the label. Primary `rgba(255,255,255,.16)` / white text;
+secondary `#eef0ef` / `#4f5655`. Disabled inherits the Button. Button height stays 32px. Icon-only:
+tooltip only. Overflow menu: badge right-aligned. Touch-only devices: hidden.
+Behaviour: [Shared Keyboard Shortcuts](../components/SHARED_COMPONENTS.md#shared-keyboard-shortcuts--2026-12-22).

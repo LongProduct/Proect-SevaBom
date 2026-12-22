@@ -2,15 +2,17 @@
 (()=>{
  if(!window.SEVAGO_PLAYGROUND)return;
  const workspace=document.querySelector('.workspace'),main=workspace.querySelector('main'),master=main.querySelector('[data-page-id=master-table-demo]');
- const pages={'master-record-demo':{create:section=>SEVAGO_RECORD_DEMO_PAGE.create({section})},'form-fields-demo':{create:section=>SEVAGO_FORM_FIELDS_DEMO_PAGE.create({section})}};
+ const pages={'master-record-demo':{create:section=>SEVAGO_RECORD_DEMO_PAGE.create({section})},'form-fields-demo':{create:section=>SEVAGO_FORM_FIELDS_DEMO_PAGE.create({section})},'shortcuts-demo':{create:section=>SEVAGO_SHORTCUTS_DEMO_PAGE.create({section})},'numeric-demo':{create:section=>SEVAGO_NUMERIC_DEMO_PAGE.create({section})}};
  for(const [id,p]of Object.entries(pages)){p.section=document.createElement('section');p.section.hidden=true;p.section.dataset.pageId=id;main.append(p.section);p.instance=null;}
  document.addEventListener('sevago:module-change',({detail:{id,page}})=>{
   if(id!=='component'){for(const p of Object.values(pages))p.instance?.deactivate();return}
-  const next=pages[page];main.classList.toggle('mr-demo-active',page==='master-record-demo');main.classList.toggle('ffd-active',page==='form-fields-demo');master.hidden=Boolean(next);
+  const next=pages[page];main.classList.toggle('mr-demo-active',page==='master-record-demo');main.classList.toggle('ffd-active',page==='form-fields-demo');main.classList.toggle('ksd-active',page==='shortcuts-demo');main.classList.toggle('nmd-active',page==='numeric-demo');master.hidden=Boolean(next);
   for(const p of Object.values(pages)){p.section.hidden=p!==next;if(p!==next)p.instance?.deactivate()}
   SEVAGO_PLAYGROUND.setPageActive(next?page:'master-table-demo');
   if(next){SEVAGO_MODULE.suspend();next.instance??=next.create(next.section);next.instance.activate()}else SEVAGO_MODULE.resume();
  });
+ window.SEVAGO_SHORTCUTS_DEMO=Object.freeze({snapshot:()=>pages['shortcuts-demo'].instance?.snapshot()||null});
+ window.SEVAGO_NUMERIC_DEMO=Object.freeze({snapshot:()=>pages['numeric-demo'].instance?.snapshot()||null,show:key=>pages['numeric-demo'].instance?.show(key),setValue:(k,v)=>pages['numeric-demo'].instance?.setValue(k,v),validate:()=>pages['numeric-demo'].instance?.validate(),tableApi:()=>pages['numeric-demo'].instance?.tableApi?.()||null});
  window.SEVAGO_RECORD_DEMO=Object.freeze({snapshot:()=>pages['master-record-demo'].instance?.snapshot()||null});
  window.SEVAGO_FORM_FIELDS_DEMO=Object.freeze({snapshot:()=>pages['form-fields-demo'].instance?.snapshot()||null,select:(tab,view='fields')=>pages['form-fields-demo'].instance?.select(tab,view)});
 })();

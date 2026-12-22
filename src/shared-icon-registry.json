@@ -107,7 +107,7 @@
     "reports": "report",
     "master-table-demo": "playground",
     "home": "home",
-    "master-record-demo": "file", "form-fields-demo": "edit"
+    "master-record-demo": "file", "form-fields-demo": "edit", "shortcuts-demo": "settings", "numeric-demo": "number"
   },
   "reactAliases": {
     "Activity": "activity",

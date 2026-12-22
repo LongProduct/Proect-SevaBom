@@ -57,3 +57,15 @@ deferred until the user approves this UI, as explicitly required by UPDATE39.
 Route: `#/apps/component/form-fields-demo`, third Sidebar item. The module default is
 unchanged. [Page specification](form-fields-demo/PAGE_SPECIFICATION.md). The page only
 demonstrates `SEVAGO_FORM_FIELDS`; no business module uses it yet.
+
+## Keyboard Shortcuts Demo — 2026-12-22
+
+Route: `#/apps/component/shortcuts-demo`, fourth Sidebar item. The module default is
+unchanged. [Page specification](shortcuts-demo/PAGE_SPECIFICATION.md). Master Record Demo
+and Form Fields Demo use the same shortcuts through the shared Record Engine.
+
+## Numeric Components — 2026-12-22
+
+Route: `#/apps/component/numeric-demo`, fifth Sidebar item. Acceptance page for
+[STD-NUM-001](../../standards/SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md).
+[Page specification](numeric-demo/PAGE_SPECIFICATION.md). Mock data only.

@@ -1,1 +1,1024 @@
-{"text":{"tab":"text","type":"text","control":"text","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"textarea":{"tab":"text","type":"textarea","control":"textarea","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"password":{"tab":"text","type":"password","control":"text","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"email":{"tab":"text","type":"email","control":"text","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"phone":{"tab":"text","type":"phone","control":"text","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"search":{"tab":"text","type":"search","control":"text","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"code":{"tab":"text","type":"code","control":"text","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"richtext":{"tab":"text","type":"richtext","control":"richtext","overflow":true,"states":["Default","Filled","Required","Error","Disabled","Read-only"]},"integer":{"tab":"number","type":"integer","control":"number","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Sai độ chính xác"]},"decimal":{"tab":"number","type":"decimal","control":"number","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Sai độ chính xác"]},"currency":{"tab":"number","type":"currency","control":"number","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Sai độ chính xác"]},"percentage":{"tab":"number","type":"percentage","control":"number","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Sai độ chính xác"]},"quantity":{"tab":"number","type":"quantity","control":"number","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Sai độ chính xác"]},"weight":{"tab":"number","type":"weight","control":"number","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Sai độ chính xác"]},"numberrange":{"tab":"number","type":"numberrange","control":"numberrange","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Sai độ chính xác"]},"select":{"tab":"selection","type":"select","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"multiselect":{"tab":"selection","type":"multiselect","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"searchselect":{"tab":"selection","type":"searchselect","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"radio":{"tab":"selection","type":"radio","control":"choice","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only","Empty"]},"checkbox":{"tab":"selection","type":"checkbox","control":"toggle","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only"]},"checkboxgroup":{"tab":"selection","type":"checkboxgroup","control":"choice","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only","Empty"]},"switch":{"tab":"selection","type":"switch","control":"toggle","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only"]},"treeselect":{"tab":"selection","type":"treeselect","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"cascader":{"tab":"selection","type":"cascader","control":"cascader","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Empty"]},"date":{"tab":"datetime","type":"date","control":"date","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"daterange":{"tab":"datetime","type":"daterange","control":"daterange","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"time":{"tab":"datetime","type":"time","control":"time","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"datetime":{"tab":"datetime","type":"datetime","control":"datetime","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"month":{"tab":"datetime","type":"month","control":"period","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"year":{"tab":"datetime","type":"year","control":"period","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"duration":{"tab":"datetime","type":"duration","control":"duration","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"record":{"tab":"reference","type":"record","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"person":{"tab":"reference","type":"person","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"persons":{"tab":"reference","type":"persons","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"department":{"tab":"reference","type":"department","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"product":{"tab":"reference","type":"product","control":"picker","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"bag":{"tab":"reference","type":"bag","control":"picker","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Selected + Clear","Loading","Loading trong Dropdown","Empty","No Result","Lỗi tải dữ liệu"]},"scope":{"tab":"reference","type":"scope","control":"scope","overflow":true,"states":["Default","Filled","Required","Error","Disabled","Read-only"]},"file":{"tab":"upload","type":"file","control":"upload","overflow":true,"states":["Default","Filled","Required","Error","Disabled","Read-only","Loading"]},"files":{"tab":"upload","type":"files","control":"upload","overflow":true,"states":["Default","Filled","Required","Error","Disabled","Read-only","Loading"]},"image":{"tab":"upload","type":"image","control":"upload","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only","Loading"]},"images":{"tab":"upload","type":"images","control":"upload","overflow":true,"states":["Default","Filled","Required","Error","Disabled","Read-only","Loading"]},"camera":{"tab":"upload","type":"camera","control":"upload","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only","Loading"]},"attachment":{"tab":"upload","type":"attachment","control":"upload","overflow":true,"states":["Default","Filled","Required","Error","Disabled","Read-only","Loading"]},"barcode":{"tab":"special","type":"barcode","control":"text","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"qrcode":{"tab":"special","type":"qrcode","control":"text","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"color":{"tab":"special","type":"color","control":"color","overflow":false,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"autocode":{"tab":"special","type":"autocode","control":"computed","overflow":true,"states":["Default","Filled","Disabled"]},"unit":{"tab":"special","type":"unit","control":"unit","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Sai độ chính xác"]},"calculated":{"tab":"special","type":"calculated","control":"computed","overflow":true,"states":["Default","Filled","Disabled"]},"signature":{"tab":"special","type":"signature","control":"signature","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only"]},"inputgroup":{"tab":"composite","type":"inputgroup","control":"group","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only"]},"affix":{"tab":"composite","type":"text","control":"text","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"multivalue":{"tab":"composite","type":"multivalue","control":"multivalue","overflow":true,"states":["Default","Hover","Focus","Filled","Required","Error","Disabled","Read-only","Clear"]},"dependent":{"tab":"composite","type":"fieldset","control":"fieldset","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only"]},"repeatable":{"tab":"composite","type":"repeatable","control":"repeatable","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only"]},"table":{"tab":"composite","type":"table","control":"table","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only"]},"dynamic":{"tab":"composite","type":"fieldset","control":"fieldset","overflow":false,"states":["Default","Filled","Required","Error","Disabled","Read-only"]}}
+{
+ "text": {
+  "tab": "text",
+  "type": "text",
+  "control": "text",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "textarea": {
+  "tab": "text",
+  "type": "textarea",
+  "control": "textarea",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "password": {
+  "tab": "text",
+  "type": "password",
+  "control": "text",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "email": {
+  "tab": "text",
+  "type": "email",
+  "control": "text",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "phone": {
+  "tab": "text",
+  "type": "phone",
+  "control": "text",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "search": {
+  "tab": "text",
+  "type": "search",
+  "control": "text",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "code": {
+  "tab": "text",
+  "type": "code",
+  "control": "text",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "richtext": {
+  "tab": "text",
+  "type": "richtext",
+  "control": "richtext",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "integer": {
+  "tab": "number",
+  "type": "integer",
+  "control": "number",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "decimal": {
+  "tab": "number",
+  "type": "decimal",
+  "control": "number",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "currency": {
+  "tab": "number",
+  "type": "currency",
+  "control": "number",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "percentage": {
+  "tab": "number",
+  "type": "percentage",
+  "control": "number",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "quantity": {
+  "tab": "number",
+  "type": "quantity",
+  "control": "number",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "weight": {
+  "tab": "number",
+  "type": "weight",
+  "control": "number",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "numberrange": {
+  "tab": "number",
+  "type": "numberrange",
+  "control": "numberrange",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "goldweight": {
+  "tab": "number",
+  "type": "goldweight",
+  "control": "number",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "goldpurity": {
+  "tab": "number",
+  "type": "goldpurity",
+  "control": "number",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "customnumber": {
+  "tab": "number",
+  "type": "customnumber",
+  "control": "number",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "select": {
+  "tab": "selection",
+  "type": "select",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "multiselect": {
+  "tab": "selection",
+  "type": "multiselect",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "searchselect": {
+  "tab": "selection",
+  "type": "searchselect",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "radio": {
+  "tab": "selection",
+  "type": "radio",
+  "control": "choice",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Empty"
+  ]
+ },
+ "checkbox": {
+  "tab": "selection",
+  "type": "checkbox",
+  "control": "toggle",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "checkboxgroup": {
+  "tab": "selection",
+  "type": "checkboxgroup",
+  "control": "choice",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Empty"
+  ]
+ },
+ "switch": {
+  "tab": "selection",
+  "type": "switch",
+  "control": "toggle",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "treeselect": {
+  "tab": "selection",
+  "type": "treeselect",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "cascader": {
+  "tab": "selection",
+  "type": "cascader",
+  "control": "cascader",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Empty"
+  ]
+ },
+ "date": {
+  "tab": "datetime",
+  "type": "date",
+  "control": "date",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "daterange": {
+  "tab": "datetime",
+  "type": "daterange",
+  "control": "daterange",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "time": {
+  "tab": "datetime",
+  "type": "time",
+  "control": "time",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "datetime": {
+  "tab": "datetime",
+  "type": "datetime",
+  "control": "datetime",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "month": {
+  "tab": "datetime",
+  "type": "month",
+  "control": "period",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "year": {
+  "tab": "datetime",
+  "type": "year",
+  "control": "period",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "duration": {
+  "tab": "datetime",
+  "type": "duration",
+  "control": "duration",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "record": {
+  "tab": "reference",
+  "type": "record",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "person": {
+  "tab": "reference",
+  "type": "person",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "persons": {
+  "tab": "reference",
+  "type": "persons",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "department": {
+  "tab": "reference",
+  "type": "department",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "product": {
+  "tab": "reference",
+  "type": "product",
+  "control": "picker",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "bag": {
+  "tab": "reference",
+  "type": "bag",
+  "control": "picker",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Selected + Clear",
+   "Loading",
+   "Loading trong Dropdown",
+   "Empty",
+   "No Result",
+   "Lỗi tải dữ liệu"
+  ]
+ },
+ "scope": {
+  "tab": "reference",
+  "type": "scope",
+  "control": "scope",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "file": {
+  "tab": "upload",
+  "type": "file",
+  "control": "upload",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Loading"
+  ]
+ },
+ "files": {
+  "tab": "upload",
+  "type": "files",
+  "control": "upload",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Loading"
+  ]
+ },
+ "image": {
+  "tab": "upload",
+  "type": "image",
+  "control": "upload",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Loading"
+  ]
+ },
+ "images": {
+  "tab": "upload",
+  "type": "images",
+  "control": "upload",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Loading"
+  ]
+ },
+ "camera": {
+  "tab": "upload",
+  "type": "camera",
+  "control": "upload",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Loading"
+  ]
+ },
+ "attachment": {
+  "tab": "upload",
+  "type": "attachment",
+  "control": "upload",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Loading"
+  ]
+ },
+ "barcode": {
+  "tab": "special",
+  "type": "barcode",
+  "control": "text",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "qrcode": {
+  "tab": "special",
+  "type": "qrcode",
+  "control": "text",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "color": {
+  "tab": "special",
+  "type": "color",
+  "control": "color",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "autocode": {
+  "tab": "special",
+  "type": "autocode",
+  "control": "computed",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Filled",
+   "Disabled"
+  ]
+ },
+ "unit": {
+  "tab": "special",
+  "type": "unit",
+  "control": "unit",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Sai độ chính xác"
+  ]
+ },
+ "calculated": {
+  "tab": "special",
+  "type": "calculated",
+  "control": "computed",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Filled",
+   "Disabled"
+  ]
+ },
+ "signature": {
+  "tab": "special",
+  "type": "signature",
+  "control": "signature",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "inputgroup": {
+  "tab": "composite",
+  "type": "inputgroup",
+  "control": "group",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "affix": {
+  "tab": "composite",
+  "type": "text",
+  "control": "text",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "multivalue": {
+  "tab": "composite",
+  "type": "multivalue",
+  "control": "multivalue",
+  "overflow": true,
+  "states": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only",
+   "Clear"
+  ]
+ },
+ "dependent": {
+  "tab": "composite",
+  "type": "fieldset",
+  "control": "fieldset",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "repeatable": {
+  "tab": "composite",
+  "type": "repeatable",
+  "control": "repeatable",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "table": {
+  "tab": "composite",
+  "type": "table",
+  "control": "table",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ },
+ "dynamic": {
+  "tab": "composite",
+  "type": "fieldset",
+  "control": "fieldset",
+  "overflow": false,
+  "states": [
+   "Default",
+   "Filled",
+   "Required",
+   "Error",
+   "Disabled",
+   "Read-only"
+  ]
+ }
+}

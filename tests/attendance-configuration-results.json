@@ -1,0 +1,163 @@
+{
+ "at": "2026-12-22T11:07:52.989Z",
+ "url": "http://127.0.0.1:5181",
+ "results": [
+  {
+   "name": "ST-AC Danh sách một dòng mỗi mã; phiên bản chờ hiển thị kèm; EXPIRED đọc đủ, không sửa/xóa",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-01 BR-01 Mã: in hoa không dấu ≤30, duy nhất; Tên bắt buộc ≤150",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-01 BR-02 Lịch công chuẩn phải bao phủ toàn bộ công ty; ALL không chọn cùng công ty lẻ",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-01 BR-03/BR-09 Block 1–1440; ngưỡng ≥0, 0 = không chặn; FIXED bắt buộc mốc giờ; hỗ trợ 24:00",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-02 TC Ngày hiệu lực thuộc kỳ đã khóa sổ → chặn tạo/áp dụng",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-02 Nâng cấp: ACTIVE → v+1 Nháp (sao chép), tối đa 1 bản Nháp, bản cũ vẫn dùng",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-02 TC-01 Đổi block 15→30 giữa kỳ mở: ngày trước hiệu lực dùng v1, từ ngày hiệu lực dùng v2; dòng công tính lại",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-02 TC Áp dụng ngày tương lai → Chờ hiệu lực, v cũ đóng valid_to; tối đa 1 bản chờ; hủy bản chờ mở lại valid_to",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-02 BR-02 Chặn bỏ công ty đang có Ca làm việc liên kết",
+   "status": "PASS"
+  },
+  {
+   "name": "ST AC Tắt OT đêm → engine không tách quỹ đêm; khung đêm lấy theo phiên bản (22→06, v3 21→05)",
+   "status": "PASS"
+  },
+  {
+   "name": "ST Ngừng dùng: chặn khi còn Ca đang hoạt động / có bản chờ; kích hoạt kiểm tra lại Lịch công chuẩn",
+   "status": "PASS"
+  },
+  {
+   "name": "ST RBAC: Tổ trưởng chỉ xem; Nhân viên / Không có quyền bị 403",
+   "status": "PASS"
+  },
+  {
+   "name": "UC-01 E1–E4: trùng mã, giờ hết ca ≤ vào ca (không qua đêm), nghỉ kết thúc trước bắt đầu, nghỉ chiều chồng nghỉ trưa",
+   "status": "PASS"
+  },
+  {
+   "name": "UC-01 Tự tính thời lượng: 8h (9/1/8), nửa ngày không nghỉ (4/0/4), 3 buổi 06–20 nghỉ 90p = 12.5h, ca đêm 22:00–06:00",
+   "status": "PASS"
+  },
+  {
+   "name": "BRD Dải chấm công tự sinh: liền mạch +1 giây, block theo Loại ca, trừ nghỉ giao nhau, ca đêm tách 00:00 và đánh dấu hôm sau",
+   "status": "PASS"
+  },
+  {
+   "name": "UC-01 Xóa có điều kiện: ca đã gán / có log bị chặn; ca mới xóa được; Ngừng/Kích hoạt theo Loại ca",
+   "status": "PASS"
+  },
+  {
+   "name": "7.3.16 Form: Đến ngày ≥ Từ ngày, chặn trùng khoảng ngày, bật switch phải chọn Loại ca, chặn kỳ khóa sổ",
+   "status": "PASS"
+  },
+  {
+   "name": "7.3.16 BR: switch tắt → Nghỉ Lễ (Holiday); Loại ca bắt buộc đi làm → Trực Lễ (C_Holiday tách riêng); xóa lễ tính lại ngày thường",
+   "status": "PASS"
+  },
+  {
+   "name": "Chính sách tính công: đọc đúng phiên bản Loại ca theo ngày, không bản sao; thứ tự xử lý UC-06.1 đủ 10 bước",
+   "status": "PASS"
+  },
+  {
+   "name": "Chuyên cần 12h (mẫu UC01): 13h + 3 lần trễ → 400,000; biên 12/24/36h và 1/2/3 lần",
+   "status": "PASS"
+  },
+  {
+   "name": "Chuyên cần 8h (mẫu UC01): quy đổi 8h/ngày theo bảng ảnh 0/1/2 ngày, 0/2/3 lần",
+   "status": "PASS"
+  },
+  {
+   "name": "Chuyên cần không phát sinh tiền: chính sách ở trạng thái Dữ liệu mẫu, Bảng công/Tổng hợp không có cột chuyên cần",
+   "status": "PASS"
+  },
+  {
+   "name": "UI 6 menu cấu hình: sidebar giữ thứ tự, 5 trang mới có Page Header + bảng dùng chung, không còn \"Chưa triển khai\"",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Loại ca: xem phiên bản ACTIVE chỉ có Nâng cấp/Ngừng dùng; Nâng cấp mở bản Nháp ở chế độ sửa; FIXED hiện mốc giờ",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Loại ca: sửa bản Nháp, Lưu khi block = 0 báo lỗi trường; Áp dụng qua hộp thoại xác nhận",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Ca làm việc: F2 mở form, Lưu trống báo lỗi bắt buộc; chi tiết có Thiết lập giờ chấm công (bảng chỉ đọc)",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Ngày Lễ / Tết: tạo kỳ lễ qua form, bật switch mới hiện Loại ca; kỳ khóa sổ chỉ xem",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Chính sách tính công: 2 tab chỉ xem, không có nút tạo; mở dòng → Loại ca chỉ xem, không có thao tác ghi",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Chuyên cần: danh sách Dữ liệu mẫu, không có nút tạo; chi tiết có bảng mức và thử nghiệm không dùng tính lương",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Phân quyền: Tổ trưởng chỉ xem (ẩn Thêm mới); Nhân viên thấy trạng thái 403",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Trạng thái: Không có dữ liệu, Lỗi + Thử lại trên Loại ca",
+   "status": "PASS"
+  },
+  {
+   "name": "Responsive 1280×720: 5 trang cấu hình không cuộn ngang, nút header trong khung",
+   "status": "PASS"
+  },
+  {
+   "name": "Responsive 1024×600: 5 trang cấu hình không cuộn ngang, nút header trong khung",
+   "status": "PASS"
+  },
+  {
+   "name": "ST-RBAC-SERVER",
+   "status": "NOT_RUN",
+   "detail": "Phân quyền server-side TIMEKEEPING_ADMIN / CB_LEAD: dự án chỉ có Mock frontend (vai trò giả lập trong Demo Controls)."
+  },
+  {
+   "name": "ST-00:00-JOB",
+   "status": "NOT_RUN",
+   "detail": "Job 00:00 chuyển SCHEDULED → ACTIVE chạy phía server; Mock chỉ mô phỏng khi đổi ngày Demo."
+  },
+  {
+   "name": "D02 Dải OT thủ công",
+   "status": "NOT_RUN",
+   "detail": "BRD/UC tự sinh và khóa sửa tay, US-02 cho thêm dải OT: chưa chốt nên không mở editor."
+  },
+  {
+   "name": "D06/D07 Chuyên cần tính tiền",
+   "status": "NOT_RUN",
+   "detail": "Bảng ca 8h mâu thuẫn mô tả (0/2/3 vs 0/3/4 lần), điều kiện bệnh/KL riêng: chưa có rule được duyệt."
+  },
+  {
+   "name": "D08 Pro-rata 3 Bộ / thử việc / bảo vệ",
+   "status": "NOT_RUN",
+   "detail": "Chưa có định nghĩa công thức từ BA/HR."
+  }
+ ]
+}

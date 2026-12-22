@@ -6,7 +6,7 @@ window.SEVAGO_BAG_PAGE=Object.freeze({create({section,state,data}){
  // Creation is not implemented by the Bag repository; never fall back to ERP creation/export.
  const createUnavailable='Chưa có luồng Thêm bag mới trong dự án. Chờ bổ sung nghiệp vụ tạo Bag.';
  const addBag=document.createElement('button');addBag.type='button';addBag.className='primary';addBag.id='manufacturing-execution-bags-primary-action';addBag.dataset.pageAction='primary';addBag.disabled=true;addBag.title=createUnavailable;addBag.setAttribute('aria-label','Thêm bag mới');addBag.setAttribute('aria-description',createUnavailable);
- const addLabel=document.createElement('span');addLabel.textContent='Thêm bag mới';addBag.append(SEVAGO_ICON.create({name:'plus',size:16,className:'ico'}),addLabel);
+ const addLabel=document.createElement('span');addLabel.textContent='Thêm bag mới';addBag.append(SEVAGO_ICON.create({name:'plus',size:16,className:'ico'}),addLabel);SEVAGO_SHORTCUTS.configure(addBag,{shortcut:'F2'});
  const layout=SEVAGO_UI.createDataPage({section,title:'Danh sách bag',pageHeader:{actions:[addBag]},
   compatibility:{page:'bag-page',panel:'bag-panel',primary:'bag-tabs',secondary:'bag-secondary-tabs',slot:'bag-grid-slot'},
   primaryTabs:{label:'Trạng thái Bag',attribute:'data-bag-status',items:['',...repository.statuses].map(key=>({key,label:key||'Tất cả'})),onChange(key){clearOverview();state.status=key;state.secondaryStatus='';layout.secondary.scrollLeft=0;updateData();}},

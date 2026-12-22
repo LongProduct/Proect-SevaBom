@@ -1,0 +1,32 @@
+/* HRM · Quản lý chấm công. Page and content spacing come from the Master Layout
+   (.sm-content.sevago-data-content, .sevago-config-page, Page Header, Master Table, Master Record).
+   This file only arranges the Lịch công chuẩn content inside shared sections; it adds no
+   page padding, header, field or footer style. */
+.att-cal-page{display:flex;flex-direction:column}
+.att-cal-list,.att-cal-detail{display:flex;flex-direction:column;flex:1;min-height:0}
+.att-cal-table{flex:1;min-height:0;display:flex;flex-direction:column}
+.att-cal-state{flex:1;display:flex;flex-direction:column;min-height:0}
+.att-cal-state .sr-empty-record{flex:1}
+.att-cal-total{margin-left:auto;font-size:14px;font-weight:500;line-height:24px;color:#303434;font-variant-numeric:tabular-nums}
+.att-cal-page .sr-section-heading{display:flex;align-items:center;gap:8px}
+.att-cal-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 16px}
+.att-cal-day{display:flex;flex-direction:column;gap:4px;min-width:0}
+.att-cal-day-label{color:#737676;font-size:13px;line-height:20px}
+.att-cal-day-value{font-size:14px;font-weight:500;line-height:20px;font-variant-numeric:tabular-nums}
+.att-cal-day-note{color:#737676;font-size:12px;line-height:16px;min-height:16px}
+.att-cal-rotation-top{display:grid;grid-template-columns:minmax(220px,auto) 1fr;gap:12px 24px;align-items:start}
+.att-cal-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:12px}
+.att-cal-rule{border:1px solid #e4e6e6;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.att-cal-rule h3{margin:0;font-size:14px;font-weight:500;line-height:20px}
+.att-cal-preview{background:#f5f6f7;border-radius:4px;padding:8px;font-size:13px;line-height:20px;color:#303434}
+.att-cal-preview p,.att-cal-rule p{margin:0}
+.att-cal-rotation-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;font-size:13px;line-height:20px}
+.att-cal-dialog-fields{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+@media (max-width:900px){.att-cal-rotation-top{grid-template-columns:1fr}}
+/* Operational pages: same arrangement as Lịch công chuẩn (flex fill only, no spacing/visual rules). */
+.att-ops-page{display:flex;flex-direction:column;min-height:0}
+.att-ops-list,.att-ops-detail{display:flex;flex-direction:column;flex:1;min-height:0}
+.att-ops-table{flex:1;min-height:0;display:flex;flex-direction:column}
+.att-ops-table[hidden],.att-ops-state[hidden]{display:none}
+.att-ops-state{flex:1;display:flex;flex-direction:column;min-height:0}
+.att-ops-state .sr-empty-record{flex:1}

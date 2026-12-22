@@ -1,0 +1,8 @@
+/* Kế hoạch sản xuất: structural flex plumbing only (same rules as the Chấm công module pages); no spacing, colour or type overrides. */
+.pln-page-host,.pln-page{display:flex;flex-direction:column;min-height:0}
+.pln-list,.pln-detail{display:flex;flex-direction:column;flex:1;min-height:0}
+.pln-table{flex:1;min-height:0;display:flex;flex-direction:column}
+.pln-table[hidden],.pln-state[hidden],.pln-list[hidden],.pln-detail[hidden]{display:none}
+.pln-state{flex:1;display:flex;flex-direction:column;min-height:0}
+.pln-state .sr-empty-record{flex:1}
+.pln-dialog-fields{display:flex;flex-direction:column;gap:12px;margin-top:12px}

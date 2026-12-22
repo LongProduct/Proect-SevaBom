@@ -44,8 +44,8 @@ const catalog=[
  ['data','Sevago Data','Dữ liệu hệ thống','Data Layer & System','addbc'],
  ['system','Hệ thống','Cài đặt hệ thống','Data Layer & System','d8cdc']
 ];
-catalog.forEach(([id,name,description,group,logo])=>register({id,name,description,group,icon:asset(logo),implemented:id===workspaceModule&&workspaceModule==='recruitment',color:group==='Platform & Info'?'#ff8045':'#2970ff'}));
-(window.SEVAGO_MODULE_DEFINITIONS||[]).forEach(register);
+const defined=new Set((window.SEVAGO_MODULE_DEFINITIONS||[]).map(d=>d.id));catalog.forEach(([id,name,description,group,logo])=>defined.has(id)?register(window.SEVAGO_MODULE_DEFINITIONS.find(d=>d.id===id)):register({id,name,description,group,icon:asset(logo),implemented:id===workspaceModule&&workspaceModule==='recruitment',color:group==='Platform & Info'?'#ff8045':'#2970ff'}));
+(window.SEVAGO_MODULE_DEFINITIONS||[]).filter(d=>!registry.has(d.id)).forEach(register);
 function shellDialog(title,body){
  if(!help){help=document.createElement('dialog');help.className='sevago-shell-dialog';document.body.append(help);help.addEventListener('click',e=>{if(e.target===help)help.close();});}
  help.innerHTML=`<h2>${escape(title)}</h2><p>${escape(body)}</p><button type="button">Đóng</button>`;$('button',help).onclick=()=>help.close();help.showModal();

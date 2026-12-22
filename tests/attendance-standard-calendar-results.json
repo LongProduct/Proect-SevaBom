@@ -1,0 +1,121 @@
+{
+ "at": "2026-12-22T11:08:34.798Z",
+ "url": "http://127.0.0.1:5181",
+ "results": [
+  {
+   "name": "CAL-LIST Master Table: Lịch công chuẩn title, Thêm mới F2, 11 data columns, 36px rows, read-only, search by code",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Master Layout: content 0 8px 8px như Master Table / Record Demo; không padding riêng; Header, Table, Section, Footer thẳng hàng",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Form Fields: switch/checkbox không lặp label; không hiển thị mã US / BR / D / FSD / Mock trên UI",
+   "status": "PASS"
+  },
+  {
+   "name": "TC01 Lịch cố định T2–T6 8h, T7/CN 0h → tổng tuần cơ sở 40.0h; TC07 hiệu lực tương lai → V1 Chờ hiệu lực; TC09 ngày 0h không tích miễn chấm công",
+   "status": "PASS"
+  },
+  {
+   "name": "TC02 Luân phiên CN: 4 lần → 2, 4; 5 lần → 2, 5; 8.0h; preview đúng và payload chỉ có rule đang bật",
+   "status": "PASS"
+  },
+  {
+   "name": "TC03 Luân phiên T7 và CN: hai card, tuần và giờ độc lập",
+   "status": "PASS"
+  },
+  {
+   "name": "TC04 Bật luân phiên không chọn thứ / thiếu lần ở một kịch bản → chặn lưu, lỗi đúng nhóm",
+   "status": "PASS"
+  },
+  {
+   "name": "TC05 Giờ âm hoặc > 24h, bỏ trống ngày hiệu lực → chặn lưu",
+   "status": "PASS"
+  },
+  {
+   "name": "TC06 Mã trùng khác hoa/thường → chặn lưu, chỉ rõ mã; mã có dấu/khoảng trắng bị từ chối",
+   "status": "PASS"
+  },
+  {
+   "name": "TC08 Ngày hiệu lực đã tới, kỳ mở → V1 Đang áp dụng ngay",
+   "status": "PASS"
+  },
+  {
+   "name": "TC15 Ngày hiệu lực thuộc kỳ đã khóa của một pháp nhân → chặn lưu, nêu ngày và pháp nhân",
+   "status": "PASS"
+  },
+  {
+   "name": "TC10 / TC23 Sửa Scheduled: mã và version khóa; T7 8h → 4h = 44.0h; đổi ngày về kỳ mở → Active",
+   "status": "PASS"
+  },
+  {
+   "name": "TC11 + Version Active, hiệu lực tương lai: lý do bắt buộc; V2 Chờ hiệu lực, V1 vẫn Đang áp dụng; Loại ca liên kết hiển thị",
+   "status": "PASS"
+  },
+  {
+   "name": "TC24 Đã có phiên bản Chờ hiệu lực → không tạo Scheduled thứ hai, dẫn tới bản đang chờ",
+   "status": "PASS"
+  },
+  {
+   "name": "TC13 Thu hẹp pháp nhân khi còn Loại ca liên kết → chặn và chỉ rõ mã Loại ca",
+   "status": "PASS"
+  },
+  {
+   "name": "TC14 Ngừng Active còn Loại ca liên kết → chặn, liệt kê liên kết; ngừng hợp lệ và kích hoạt lại",
+   "status": "PASS"
+  },
+  {
+   "name": "TC16 Hủy Scheduled → Đã hủy (không xóa); phiên bản Đang áp dụng giữ nguyên",
+   "status": "PASS"
+  },
+  {
+   "name": "TC17 Sửa trực tiếp Active / Archived qua API Mock → 403",
+   "status": "PASS"
+  },
+  {
+   "name": "TC20 Lỗi kết nối khi lưu → không ghi dữ liệu, giữ form và dữ liệu nhập; lưu lại thành công",
+   "status": "PASS"
+  },
+  {
+   "name": "TC21 Thay đổi ghi lịch sử (Audit Mock) và không sửa đè phiên bản cũ; chi tiết có Lịch sử phiên bản",
+   "status": "PASS"
+  },
+  {
+   "name": "TC22 Quản lý bộ phận: chỉ xem lịch đơn vị mình, không có Thêm mới / Sửa; không có quyền tính năng → access denied trong nội dung, giữ shell",
+   "status": "PASS"
+  },
+  {
+   "name": "CAL-STATE Empty và Error + Thử lại",
+   "status": "PASS"
+  },
+  {
+   "name": "Keyboard: F2 mở tạo mới, Esc thoát (xác nhận khi có thay đổi), F8 lưu",
+   "status": "PASS"
+  },
+  {
+   "name": "Responsive 1280×720: form không cuộn ngang trang, field 32px, footer không che trường cuối",
+   "status": "PASS"
+  },
+  {
+   "name": "Responsive 1024×600: form không cuộn ngang trang, field 32px, footer không che trường cuối",
+   "status": "PASS"
+  },
+  {
+   "name": "TC12",
+   "status": "NOT_RUN",
+   "detail": "Tách chặng V1/V2 giữa kỳ do Calendar Engine thực hiện; prototype không có Engine."
+  },
+  {
+   "name": "TC18",
+   "status": "NOT_RUN",
+   "detail": "Kỳ riêng pháp nhân / fallback tập đoàn do Module Kỳ lương cung cấp; Mock chỉ có khóa kỳ."
+  },
+  {
+   "name": "TC19",
+   "status": "NOT_RUN",
+   "detail": "Ngày lễ, năm nhuận do Module Công và Engine xử lý."
+  }
+ ]
+}

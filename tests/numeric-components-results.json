@@ -1,0 +1,98 @@
+{
+ "at": "2026-12-22T11:06:26.740Z",
+ "url": "http://127.0.0.1:5181",
+ "results": [
+  {
+   "name": "NUM-01 goldWeight 0, 1, 1.5 → 0.0000; 1.0000; 1.5000 (input blur and display)",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-02 1250.1234 and 1,250.1234 → display 1,250.1234, canonical 1250.1234",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-03 null / empty: display —, field empty, never 0",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-04 required empty is an error; required zero (min 0) is valid",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-05 -0.0012: error by default; adjustment field with allowNegative and min accepts it",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-06 1.12345 at precision 4: error, draft kept, no truncate / round / emit",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-07 12,34; 1..2; abc; 1e3; NaN; Infinity → invalid, not committed",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-08 paste 1,234.0000: canonical, field stays usable",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-09 goldPurity 75 (scale 0–100 declared) → 75.00 / 75.00%",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-10 quantity 1250 / 1.5; currency 12500000",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-11 min, max, required, disabled, readOnly: validation and permission, raw never changed",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-12 / NUM-13 decimal-safe totals in the Editable Detail Table: 0.1 + 0.2 = 0.3000; 12.3500 + 8.1200 = 20.4700",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-14 Master Table sort 2, 10, 100 and filter > 2 use the raw value",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-15 mixed UoM are never added",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-16 raw 1.123456 with display 4: raw kept, every digit shown and flagged (no approved rounding rule)",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-17 copy raw from the read-only Master Table; it refuses edit and paste; invalid paste in the Editable Table errors on that cell only",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-18 000123 is a Bag code: kept as the string 000123",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-19 rows with null and all-null columns: SUM skips missing values; all null stays —",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-20 MES 1024×600: no sideways page scroll, 32px fields, 36px rows, numbers and units fully readable, Tab moves between fields",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-21 fast typing, Tab / Enter / Esc in scope, paste, IME composition, submit with an invalid draft",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-22 Excel export: raw decimal values with the matching number format, no lost digits",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-23 external value change never silently overwrites a draft",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-24 legacy screens unchanged: Bag weights, Master Record Demo numbers, Form Fields Demo number types",
+   "status": "PASS"
+  }
+ ]
+}

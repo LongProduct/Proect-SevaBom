@@ -3,6 +3,10 @@
 Version 1.0 · original delivery 2026-12-02; Updates 01–08, 12–19 and 21 refreshed 2026-12-07.
 The handoff builders write documentation only.
 
+**Release policy (2026-12-22):** the Component Handoff is published only in a
+[Weekly Release](WEEKLY_RELEASE.md) requested by the Product Design Lead. The sync commands
+below prepare and test a release; they are not run against the live repository per change.
+
 Open [SEVAGO_Visual_Design_Functional_Handoff.html](SEVAGO_Visual_Design_Functional_Handoff.html)
 directly in Chrome/Edge. All runtime, fonts, photos, icons, source excerpts and
 screenshots needed by the portal are embedded. No server/npm/Production API is needed.
@@ -20,6 +24,15 @@ python3 sync_form_fields.py FILE.html
 node measure-form-fields.cjs FILE.html /tmp/form.json
 python3 sync_form_fields.py FILE.html --measurements /tmp/form.json
 node ../../../../tests/form-fields-handoff.cjs FILE.html BEFORE.html
+```
+
+Keyboard Shortcuts (2026-12-22, D-01, A-10, G-01…G-03, "Phím tắt" view) use the same flow:
+
+```bash
+python3 sync_keyboard_shortcuts.py FILE.html
+node measure-keyboard-shortcuts.cjs FILE.html /tmp/keys.json
+python3 sync_keyboard_shortcuts.py FILE.html --measurements /tmp/keys.json
+node ../../../../tests/keyboard-shortcuts-handoff.cjs FILE.html BEFORE.html
 ```
 
 ## Focused Primary Tabs / Sidebar sync — 2026-12-14

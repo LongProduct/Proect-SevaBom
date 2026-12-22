@@ -1,0 +1,105 @@
+{
+ "at": "2026-12-22T03:58:56.811Z",
+ "results": [
+  {
+   "name": "NUM-01 goldWeight pads 4 decimals and shows L",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-02 grouped and canonical",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-03 null / undefined / empty → — and never 0",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-04 required: empty error, zero valid",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-05 negative only when allowed",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-06 too many decimals is an error, never rounded",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-07 strict input rejects locale, double dot, text, exponent, NaN, Infinity, units",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-08 paste trims and accepts Excel grouping",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-09 goldPurity: scale must be declared; percent and ratio",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-10 quantity integer, VND 0 decimals",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-11 min / max / required from schema",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-12 / 13 decimal-safe add",
+   "status": "PASS"
+  },
+  {
+   "name": "Division needs approved precision and rounding policy",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-14 compare / sort / filter by value, not text",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-15 mixed units are never added",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-16 more digits than display: kept, flagged, not rounded unless a policy is set",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-18 numeric semantics come only from declared schema",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-19 null aggregation",
+   "status": "PASS"
+  },
+  {
+   "name": "NUM-22 Excel keeps every digit",
+   "status": "PASS"
+  },
+  {
+   "name": "Unit display none / short / full and header unit",
+   "status": "PASS"
+  },
+  {
+   "name": "All Lượng weight semantics share one preset shape",
+   "status": "PASS"
+  },
+  {
+   "name": "Custom precision must be explicit",
+   "status": "PASS"
+  },
+  {
+   "name": "Preset / semantic mismatch and bad options are rejected",
+   "status": "PASS"
+  },
+  {
+   "name": "Legacy UPDATE30 presets are unchanged",
+   "status": "PASS"
+  },
+  {
+   "name": "NumberDisplay markup: right aligned, raw title, excess flag",
+   "status": "PASS"
+  }
+ ]
+}

@@ -12,6 +12,7 @@ This file owns the rules, inventory and process. It does not repeat other source
 | Size, spacing, overflow | [Form Fields and Long Content Overflow](UI_SPECIFICATIONS.md#form-fields-and-long-content-overflow--2026-12-21) |
 | Popup geometry | [Dropdown position and alignment](UI_SPECIFICATIONS.md#dropdown-position-and-alignment--2026-12-21) |
 | Number format | [Numeric presentation](UI_SPECIFICATIONS.md#update30--numeric-presentation) |
+| Numeric standard | [STD-NUM-001](SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md), live page `#/apps/component/numeric-demo` |
 | Per-type specification | [Component Handoff](https://longproduct.github.io/sevago-component-handoff/), group F |
 
 ## 1. Three foundations
@@ -31,7 +32,7 @@ Scope: Create, Edit, Detail, Modal, Drawer, Filter, Picker, Configuration and Up
 4. Do not build a page-specific input, select, date picker, person picker or popup when a
    shared one exists. Do not override shared field CSS from a page.
 5. Missing type or variant: add it to the shared engine and Form Fields Demo, accept it
-   there, update the Handoff, then use it. Report the gap instead of working around it.
+   there, add it to the [Weekly Release](../handoff/WEEKLY_RELEASE.md) list, then use it. Report the gap instead of working around it.
 6. A UI redesign does not change API, permission, validation rules, workflow or real data.
 7. Read-only is for values people must read; Disabled is for actions unavailable now.
 
@@ -56,9 +57,15 @@ second sample of `F-05`.
 - States: Default, Hover, Focus, Filled, Required, Error, Disabled, Read-only; plus Loading,
   Empty, No Result, API Error with retry, Open, Selected and Clear where they apply.
 - Keyboard: Tab, arrows, Home, End, Enter, Esc. Closing a popup returns focus to its field.
+- Fields never bind shortcuts. While a field has focus, page keys (F2, F4) do not run; Esc
+  first leaves the field, then reaches the form. Form keys (F8) still run.
+  [Shared Keyboard Shortcuts](../components/SHARED_COMPONENTS.md#shared-keyboard-shortcuts--2026-12-22).
 - Label, required, error and help are linked for screen readers. Colour is never the only cue.
 - Copy on a shortened field gives the full value. Full content opens by hover, focus or touch.
 - Editable numbers are never rounded. Units and precision stay visible.
+- Gold Weight (`goldweight`), Gold Purity (`goldpurity`) and Custom Number (`customnumber`) parse strictly
+  ([STD-NUM-001](SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md) §6). Too many decimals or a
+  forbidden minus stay in the field as a draft with an error; saving is blocked until it is fixed.
 
 ## 5. Acceptance
 
@@ -73,8 +80,9 @@ touch, and 1440 / 1024 / 768px. Run `tests/form-fields-demo.cjs`,
 2. Show the state in Form Fields Demo and run section 5 plus adjacent regressions.
 3. Update the owning specification above and
    `docs/handoff/tools/component/form_fields_catalog.py`.
-4. Sync and publish the [Handoff](../handoff/README.md#f-form-fields--2026-12-21) with the same
-   source, then verify the live page. Report untested parts and assumptions.
+4. Prepare the [Handoff](../handoff/README.md#f-form-fields--2026-12-21) sync with the same source
+   and add the change to [Weekly Release](../handoff/WEEKLY_RELEASE.md). Publish only when the
+   Product Design Lead asks for a release. Report untested parts and assumptions.
 
 ## 7. Adoption status
 

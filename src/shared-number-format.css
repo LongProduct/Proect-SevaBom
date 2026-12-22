@@ -1,0 +1,6 @@
+/* NumberDisplay (STD-NUM-001). Inherits font, size and colour from its surface; only numeric alignment is shared. */
+.sevago-number{display:inline-block;max-width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.sevago-number[data-align=right]{display:block;text-align:right}
+.sevago-number[data-number-state=invalid],.sevago-number[data-number-state=invalid-config]{color:#b42318}
+/* More digits than the display precision and no approved rounding rule: every digit stays, marked for audit. */
+.sevago-number[data-number-precision=excess],.numeric[data-number-precision=excess]{text-decoration:underline dotted #8f5700;text-underline-offset:3px}

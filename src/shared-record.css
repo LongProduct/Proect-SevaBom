@@ -32,3 +32,4 @@
 @container record (max-width:480px){.sr-lines-summary>div{flex-direction:column;gap:4px}.sr-lines-summary{align-items:flex-start}.sr-form-grid{grid-template-columns:minmax(0,1fr)}.sr-full{grid-column:auto}}
 /* Read values use the Shared Cell Registry; only Record spacing lives here. */
 .sr-date-value{display:inline-flex;align-items:center;gap:6px}.sr-read-value.shared-cell-value:empty{display:none}.sevago-editable-lines td>.shared-cell-value{min-height:24px}
+.sevago-record-layout:focus{outline:none}

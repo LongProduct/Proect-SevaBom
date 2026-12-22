@@ -1,9 +1,9 @@
 /* Form Fields Demo page. Reuses the Shared Data Page shell; every field below is the shared control itself. */
 window.SEVAGO_FORM_FIELDS_DEMO_PAGE=Object.freeze({create({section}){
  const D=SEVAGO_FORM_FIELDS_DEMO_CONFIG,FF=SEVAGO_FORM_FIELDS,state={tab:'text',view:'fields'},views=new Map(),VIEWS=[['fields','Component'],['states','Variants & States'],['overflow','Long Content & Overflow'],['controls','Demo Controls']];let disposed=false;
- const el=(tag,className='',text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!=null)n.textContent=text;return n;},button=(label,name,primary)=>{const b=el('button',primary?'primary':'btn');b.type='button';b.append(SEVAGO_ICON.create({name,size:16}),document.createTextNode(label));return b;};
+ const el=(tag,className='',text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!=null)n.textContent=text;return n;},button=SEVAGO_RECORD.button;
  section.dataset.pageId='form-fields-demo';section.classList.add('sevago-config-page','ffd-page');
- const check=button('Kiểm tra dữ liệu','check',true),reset=button('Đặt lại','refresh');check.dataset.ffdCheck='';reset.dataset.ffdReset='';
+ const check=button('Kiểm tra dữ liệu','check',true,{shortcut:'F8',scope:'form',tooltip:'Kiểm tra dữ liệu của các field đang hiển thị'}),reset=button('Đặt lại','refresh');check.dataset.ffdCheck='';reset.dataset.ffdReset='';
  const layout=SEVAGO_UI.createDataPage({section,title:'Form Fields Demo',primaryTabs:{label:'Nhóm Form Fields',items:D.groups.map(g=>({key:g.id,label:g.label})),onChange:k=>select(k,state.view)},secondaryTabs:{label:'Nội dung Demo',onChange:k=>select(state.tab,k)},pageHeader:{actions:[{element:reset,priority:50},{element:check,primary:true,priority:100}]}});
  const note=el('span','ffd-mock','Dữ liệu Mock');layout.header.setScopeSelector(note);const body=el('div','ffd-body');layout.slot.append(body);
  const group=id=>D.groups.find(g=>g.id===id);

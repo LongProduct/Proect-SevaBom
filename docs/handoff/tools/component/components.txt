@@ -88,8 +88,8 @@ n Secondary → Primary → Overflow (…)
 m Nhóm=a:.sevago-page-actions ;; Secondary=a:.sevago-page-actions>.btn ;; Primary=a:.sevago-page-actions>.primary ;; Overflow=a:.sevago-page-action-overflow ;; Icon=a:.sevago-page-actions>.primary .sevago-icon
 s Primary · Default=a:.sevago-page-actions>.primary ;; Primary · Hover=a:.sevago-page-actions>.primary:hover ;; Secondary · Default=a:.sevago-page-actions>.btn ;; Secondary · Hover=a:.sevago-page-actions>.btn:hover
 v 0 Action: không có nhóm ;; 1: hiện trực tiếp ;; 2: Secondary → Primary ;; Từ 3: Secondary → Primary → Overflow ;; Responsive
-r Tối đa 2 nút trực tiếp và 1 Primary ;; Thứ tự theo priority của Page ;; Thiếu chỗ: Secondary vào Overflow trước ;; Rất hẹp: Primary cũng vào Overflow ;; Nút gốc giữ nguyên callback, quyền và disabled
-a Đúng thứ tự với 0 / 1 / 2 / 3 / 5 Action ;; Overflow luôn ngoài cùng bên phải ;; Callback chạy đúng một lần ;; Không xuống dòng
+r Tối đa 2 nút trực tiếp và 1 Primary ;; Thứ tự theo priority của Page ;; Thiếu chỗ: Secondary vào Overflow trước ;; Rất hẹp: Primary cũng vào Overflow ;; Nút gốc giữ nguyên callback, quyền và disabled ;; Primary Thêm mới gắn F2, Chỉnh sửa gắn F4; không chạy khi đang gõ hoặc khi focus trong Master Table ;; Trong Overflow, badge căn phải
+a Đúng thứ tự với 0 / 1 / 2 / 3 / 5 Action ;; Overflow luôn ngoài cùng bên phải ;; Callback chạy đúng một lần ;; Không xuống dòng ;; F2 / F4 chạy đúng action trên Page Header, kể cả khi action nằm trong Overflow
 x spot a:.sevago-page-actions
 
 @A-11|A. Master Layout & Header|Action Overflow Menu|P1|layout/header-5|src/shared-page-actions.js, src/shared-floating-popover.js
@@ -429,13 +429,13 @@ a Số lượng đúng ;; Bỏ chọn tất cả thì thanh biến mất
 x spot t:#selection-toolbar
 
 @D-01|D. Shared UI Components|Button|P0|layout/header-2|src/grid.css, src/shared-data-page.css
-d Nút dùng chung: Primary, Secondary và Icon.
-n Icon 16px (tùy chọn) → Label
+d Nút dùng chung: Primary, Secondary và Icon. Có thể gắn phím tắt: Leading Icon + Label + Shortcut Badge (2026-12-22).
+n Icon 16px (tùy chọn) → Label → Shortcut Badge (tùy chọn, cách Label 8px)
 m Primary=a:.sevago-page-actions>.primary ;; Secondary=a:.sevago-page-actions>.btn ;; Icon Button=t:#refresh-data
 s Primary · Default=a:.sevago-page-actions>.primary ;; Primary · Hover=a:.sevago-page-actions>.primary:hover ;; Primary · Focus=a:.sevago-page-actions>.primary:focus ;; Secondary · Default=a:.sevago-page-actions>.btn ;; Secondary · Hover=a:.sevago-page-actions>.btn:hover ;; Icon · Default=t:#refresh-data ;; Icon · Hover=t:#refresh-data:hover
-v Primary ;; Secondary ;; Icon only ;; Disabled
-r Cao 32px ;; Icon-only phải có aria-label và title ;; Disabled dùng thuộc tính disabled và nêu lý do trong title
-a Đủ 3 biến thể và trạng thái ;; Mỗi nhóm nghiệp vụ tối đa 1 Primary
+v Primary ;; Secondary ;; Icon only ;; Disabled ;; Có phím tắt (badge) ;; Icon có phím tắt (chỉ Tooltip)
+r Cao 32px ;; Icon-only phải có aria-label và title ;; Disabled dùng thuộc tính disabled và nêu lý do trong title ;; Phím tắt là thuộc tính của Button: shortcut, shortcutLabel, showShortcut, tooltip, aria-keyshortcuts ;; Phím tắt gọi đúng handler của click ;; Badge 18px, 10px/500, padding 0 4px, radius 3px; Button giữ 32px ;; Disabled / Loading: phím không chạy
+a Đủ 3 biến thể và trạng thái ;; Mỗi nhóm nghiệp vụ tối đa 1 Primary ;; Badge không làm đổi kích thước Button ;; Phím tắt và chuột cho cùng kết quả
 x spot a:.sevago-page-actions
 
 @D-02|D. Shared UI Components|Input và Select|P0|features/query|src/grid.css
@@ -693,10 +693,10 @@ a Email và Phone sai định dạng báo lỗi đúng trường ;; Nút Clear c
 x formfields text fields
 
 @F-04|F. Form Fields|Number Input|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-number-format.js
-d Nhập số nguyên, thập phân, tiền, phần trăm, số lượng, khối lượng và khoảng số theo Shared Number Format.
+d Nhập số nguyên, thập phân, tiền, phần trăm, số lượng, khối lượng, khoảng số và các loại số theo STD-NUM-001 (trọng lượng vàng, tuổi vàng, số tùy chỉnh) theo Shared Number Format.
 n Input căn phải → Đơn vị → Stepper / Clear
 m Integer=a:#hf-form-fields [data-ff-type=integer] .ff-control ;; Quantity=a:#hf-form-fields [data-ff-type=quantity] .ff-control ;; Đơn vị=a:#hf-form-fields .ff-suffix ;; Nút tăng giảm=a:#hf-form-fields [data-ff-type=quantity] .ff-icon-button
-v Integer ;; Decimal ;; Currency ;; Percentage ;; Quantity ;; Weight ;; Number Range
+v Integer ;; Decimal ;; Currency ;; Percentage ;; Quantity ;; Weight ;; Number Range ;; Gold Weight ;; Gold Purity ;; Custom Number
 r Dấu phẩy phân cách nghìn, dấu chấm thập phân ;; Khi nhập hiện số gốc, rời trường mới định dạng ;; Không tự làm tròn; thừa chữ số thập phân thì báo lỗi ;; Số vượt độ chính xác của JavaScript được giữ dạng chuỗi
 e Nhập 1.234,5: báo sai dấu, không đoán ;; Khoảng số có Từ lớn hơn Đến: báo lỗi
 a Mũi tên lên / xuống và Stepper tăng giảm đúng bước, dừng ở min / max ;; Giá trị trả về là số, không kèm dấu phẩy hoặc đơn vị
@@ -781,3 +781,66 @@ r Text một dòng: cuộn ngang khi nhập, có … khi rời trường ;; Sele
 e Một chip dài hơn trường: rút gọn chip đó ;; Thay đổi độ rộng khung: tính lại ngay ;; Textarea và Rich Text giữ nhiều dòng
 a Cao đúng 32px với nội dung ngắn, dài, rất dài ở khung 140, 200, 280, 460px ;; Prefix, Suffix, Avatar, Clear, Chevron không co và không biến mất ;; Xem đầy đủ được bằng chuột, Tab và chạm; Esc để đóng ;; Trang không có thanh cuộn ngang ở 1440 và 768px
 x formfields selection overflow
+
+@G-01|G. Keyboard Shortcuts|Keyboard Shortcuts & Navigation|P0|layout/no-tabs|src/shared-shortcuts.js, src/shared-shortcuts.css
+d Một bộ quản lý phím tắt cho toàn SEVAGO. Phím bấm vào đúng Button đang hiển thị, theo phạm vi Modal → Field → Table → Form → Page → Global.
+n Phím → Phạm vi đang active → Button đủ điều kiện → click() → cùng handler với chuột
+m Bảng phím tắt=a:#hf-shortcuts [data-ksd=list] table ;; Badge Primary=a:#hf-shortcuts [data-ksd=buttons] .primary>.sevago-kbd ;; Badge Secondary=a:#hf-shortcuts [data-ksd=buttons] .btn:not(.primary):not(:disabled)>.sevago-kbd
+s Badge · Primary=a:#hf-shortcuts [data-ksd=buttons] .primary>.sevago-kbd ;; Badge · Secondary=a:#hf-shortcuts [data-ksd=buttons] .btn:not(.primary):not(:disabled)>.sevago-kbd ;; Badge · Disabled=a:#hf-shortcuts [data-ksd=buttons] .btn:disabled>.sevago-kbd
+v Global ;; Page ;; Form ;; Table ;; Modal ;; Field
+r Một listener cho mỗi document; Button tự đăng ký bằng thuộc tính, tự hết khi bị gỡ ;; Đang gõ: phím của Page / Global không chạy ;; Disabled, Loading, không có quyền: không chạy ;; Giữ phím không lặp lại ;; Đang gõ tiếng Việt (IME) không chạy ;; Có hộp thoại mở: chỉ phím trong hộp thoại chạy ;; Esc đóng từng lớp, trả focus về chỗ mở ;; Phím của trình duyệt / hệ điều hành bị từ chối khi gán
+a F2, F4, F8, Esc, Ctrl/⌘ + Enter chạy đúng action ;; Không chạy khi đang gõ, khi Disabled, Loading hoặc không có quyền ;; Không lặp khi giữ phím, không chạy khi IME ;; Có Modal: phím trang không chạy ;; Master Table và Form Fields giữ nguyên phím riêng ;; Chuột và cảm ứng luôn dùng được
+x shortcuts list
+
+@G-02|G. Keyboard Shortcuts|Master Record / Bottom Action Bar|P0|layout/no-tabs|src/shared-record.js, src/shared-shortcuts.js
+d Thanh thao tác cố định cuối trang Master Record: Hủy [Esc] — Lưu [F8]. Bố cục Master Record giữ nguyên.
+n Page Header (Back + Title) → Nội dung → Bottom Action Bar: Hủy (Secondary, Esc) → Lưu (Primary, F8)
+m Bottom Action Bar=a:#hf-shortcuts .ksd-footer ;; Hủy=a:#hf-shortcuts .ksd-footer>.btn:not(.primary) ;; Lưu=a:#hf-shortcuts .ksd-footer>.primary ;; Badge Lưu=a:#hf-shortcuts .ksd-footer>.primary>.sevago-kbd
+s Lưu · Default=a:#hf-shortcuts .ksd-footer>.primary ;; Lưu · Hover=a:#hf-shortcuts .ksd-footer>.primary:hover ;; Hủy · Default=a:#hf-shortcuts .ksd-footer>.btn:not(.primary)
+v Create: Hủy [Esc] — Tạo mới [F8] ;; Edit: Hủy [Esc] — Lưu thay đổi [F8] ;; View: Chỉnh sửa [F4], Back [Esc] ;; Đang lưu: Loading, phím không chạy lại
+r F8 và Ctrl/⌘ + S cùng gọi Lưu; kiểm tra dữ liệu vẫn chạy trước ;; Esc trong field: rời field trước, Esc tiếp theo mới Hủy ;; Có thay đổi chưa lưu: Hủy hỏi xác nhận; Esc đóng hộp xác nhận, không rời trang ;; Phím chạy khi focus trong form hoặc ngoài mọi form ;; Không đổi bố cục Master Record đã nghiệm thu
+a F8 lưu và giữ validation ;; Esc rời field rồi hủy có xác nhận ;; Esc chỉ đóng hộp xác nhận ;; Loading không lưu hai lần ;; View: F4 mở Edit, Esc quay lại danh sách
+x shortcuts record ;; click a:#hf-shortcuts [data-ksd-create] ;; kscroll #hf-shortcuts .ksd-footer
+
+@G-03|G. Keyboard Shortcuts|Editable Table / Keyboard Interaction|P0|layout/no-tabs|src/shared-editable-lines.js, src/shared-shortcuts.js
+d Bảng dòng chi tiết có thể sửa: Thêm dòng [Ctrl/⌘ + Enter] khi focus trong bảng; Tab / Shift + Tab đi giữa các ô.
+n Tiêu đề bảng → Thêm dòng (Secondary, Ctrl/⌘ + Enter) → Bảng dòng → Thao tác xóa
+m Thêm dòng=a:#hf-shortcuts [data-ksd=table] [data-line-add] ;; Badge=a:#hf-shortcuts [data-ksd=table] [data-line-add]>.sevago-kbd ;; Dòng=a:#hf-shortcuts [data-ksd=table] tbody tr
+s Thêm dòng · Default=a:#hf-shortcuts [data-ksd=table] [data-line-add] ;; Thêm dòng · Hover=a:#hf-shortcuts [data-ksd=table] [data-line-add]:hover
+v Focus trong bảng: thêm dòng ;; Focus ngoài bảng: không thêm ;; Read-only: không có nút
+r Ctrl/⌘ + Enter chỉ chạy khi focus nằm trong bảng ;; Dòng mới nhận focus ở ô đầu ;; Tab / Shift + Tab, Enter giữ hành vi gốc của trường ;; Ctrl/⌘ + C / V giữ hành vi gốc ;; Khác Master Table: Master Table chỉ đọc, không thêm dòng
+a Ctrl/⌘ + Enter thêm đúng một dòng khi focus trong bảng ;; Không thêm khi focus ở field ngoài bảng ;; Focus chuyển vào dòng mới ;; Giữ phím không thêm nhiều dòng
+x shortcuts table
+
+@H-01|H. Numeric Components|Numeric Standard STD-NUM-001|P0|layout/no-tabs|src/shared-number-format.js, docs/standards/SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md
+d Một quy chuẩn số cho toàn SEVAGO: loại dữ liệu (semantic type), đơn vị, độ chính xác, cách nhập, hiển thị, tính toán và xuất Excel. Một engine dùng chung SEVAGO_NUMBER v2.0.
+n numberFormat.semanticType → Preset (precision, unit, min, step) → parseInput / validate → format / display → Table, Form, Excel
+m Bảng quy chuẩn=a:#hf-numeric [data-nmd-view=guide] table ;; Tab Guidelines=a:#hf-numeric [data-primary-tab=guide]
+s Tab đang chọn=a:#hf-numeric [data-primary-tab=guide]
+v Gold Weight ;; Metal Weight ;; Converted Stone Weight ;; Gold Equivalent 99.99 ;; Material Loss ;; Recovery Weight ;; Gold Purity ;; Quantity ;; Currency VND ;; Percentage ;; Custom Number
+r Trọng lượng theo Lượng: 4 chữ số thập phân, đơn vị TL / L ;; Tuổi vàng 2 chữ số, hiển thị 75.00% ;; Số lượng và VND: số nguyên ;; Custom: khai báo rõ 0–20 chữ số ;; Không đoán đơn vị hay độ chính xác từ tên cột ;; Không tự quy đổi đơn vị ;; Trường nghiệp vụ chưa được BA xác nhận giữ định dạng cũ
+e Giá trị nhiều chữ số hơn quy chuẩn: hiện đủ và gạch chân chấm, không làm tròn khi chưa có quy tắc ;; Khác đơn vị: không cộng
+a Một engine cho Input, Display, Table, Summary và Excel ;; Raw value không bị đổi ;; Preset cũ của UPDATE30 giữ nguyên hành vi
+x numeric guide
+
+@H-02|H. Numeric Components|Number Input & Number Display|P0|layout/no-tabs|src/shared-form-fields.js, src/shared-number-format.js, src/shared-number-format.css
+d Number Input và Number Display dùng preset theo semantic type. Nhập chặt: sai thì giữ bản nháp và báo lỗi, không làm tròn, không cắt bớt.
+n Label → Input căn phải → Đơn vị (L, %, ₫) → Clear / Stepper → Dòng lỗi
+m Gold Weight=a:#hf-numeric [data-ff-field=goldWeight] .ff-control ;; Gold Purity=a:#hf-numeric [data-ff-field=goldPurity] .ff-control ;; Quantity=a:#hf-numeric [data-ff-field=quantity] .ff-control
+s Gold Weight · Focus=a:#hf-numeric [data-ff-field=goldWeight] .ff-control:focusin
+v Default ;; Filled ;; Required ;; Error ;; Disabled ;; Read-only ;; Draft không hợp lệ
+r Focus: hiện số gốc không dấu phẩy ;; Blur / Enter: kiểm tra, thêm dấu phẩy và số 0 cuối ;; 12,34 / 1e3 / NaN / có chữ đơn vị: không hợp lệ ;; Quá số chữ số thập phân hoặc số âm khi không cho phép: giữ bản nháp, báo lỗi, không emit ;; Bắt buộc: 0 là giá trị hợp lệ ;; Hệ thống gửi giá trị mới khi đang có bản nháp: giữ bản nháp và báo
+e Dán " 1,234.0000 " → 1234 ;; -0.0012 chỉ hợp lệ ở trường cho phép âm
+a Bản nháp lỗi chặn Lưu ở Form và Editable Lines ;; Giá trị emit là chuỗi decimal canonical (Quantity vẫn là số)
+x numeric inputs
+
+@H-03|H. Numeric Components|Table Integration & Decimal Calculation|P0|layout/no-tabs|src/shared-number-format.js, src/shared-editable-lines.js, src/shared-cell-renderer.js
+d Bảng và phép tính dùng cùng engine: tổng chính xác, đơn vị trên tiêu đề cột, sort / filter / copy / Excel theo raw value.
+n Raw value → Cell số (căn phải, tabular) ;; Header "Tổng TL (L)" ;; Summary SUM chính xác ;; Editable Lines dùng Number Input dùng chung
+m Bảng tính toán=a:#hf-numeric [data-nmd-view=calc] table ;; Card=a:#hf-numeric [data-nmd-view=calc] .nmd-card
+s Bảng tính toán=a:#hf-numeric [data-nmd-view=calc] table
+v SUM bỏ qua null ;; Tất cả null: — ;; Khác đơn vị: không cộng ;; Chia: bắt buộc precision và quy tắc làm tròn
+r 0.1 + 0.2 = 0.3000 ;; 12.3500 + 8.1200 = 20.4700 ;; Master Table chỉ xem: copy raw, không sửa, không dán ;; Excel giữ mọi chữ số và định dạng số ;; Mã 000123 giữ là chữ
+e 1.123456 ở cột 4 chữ số: hiện đủ, gạch chân chấm, title ghi giá trị gốc
+a Sort 2, 10, 100 theo số; filter > 2 theo raw ;; Dán sai vào một ô Editable Lines chỉ ô đó lỗi
+x numeric calc

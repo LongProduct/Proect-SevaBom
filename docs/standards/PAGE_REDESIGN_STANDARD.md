@@ -81,6 +81,8 @@ STT/Checkbox and Actions come from the engine. Configure grouped headers only wh
 required. Use existing cell types/renderers: never add avatars to employee codes or
 convert identifier strings into numbers. Preserve leading zeroes, decimal precision,
 nulls, units and full values for copying/export. Do not invent units or round values.
+Numeric fields follow [STD-NUM-001](SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md): declare
+`numberFormat.semanticType` only when BA has confirmed the unit and precision; otherwise keep the current format.
 
 Keep status/authorization/Production scope in the page's source selection, independent
 of advanced AND/OR filtering. Business eligibility belongs to page callbacks. Toolbar
@@ -111,6 +113,10 @@ and bounded internal scrolling; it must not change row height. Multi-tags use sh
 adaptive overflow. Image/barcode previews use shared global modal components. Missing
 capabilities are reported separately, not simulated by nonfunctional controls.
 
+Keyboard shortcuts are Button properties of the shared manager, never page listeners:
+F2 create, F4 edit, F8 save, Esc close/cancel, Ctrl/⌘+Enter add line. Add one only when the
+action exists on screen. See [Shared Keyboard Shortcuts](../components/SHARED_COMPONENTS.md#shared-keyboard-shortcuts--2026-12-22).
+
 ## 7. Acceptance and delivery
 
 1. Run python3 build.py; never hand-edit generated index.html or
@@ -132,4 +138,5 @@ capabilities are reported separately, not simulated by nonfunctional controls.
 
 Update page documentation/checklist as appropriate. Shared specification updates
 require an actual authorized shared behavior change. Do not push/publish unless
-requested; main is the public GitHub Pages source.
+requested; main is the public GitHub Pages source. Accepted shared changes go to the
+[Weekly Release](../handoff/WEEKLY_RELEASE.md) list; the Handoff is not published per change.

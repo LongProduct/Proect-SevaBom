@@ -8,7 +8,7 @@ window.SEVAGO_CELL=(()=>{
  const iconNames=Object.freeze({number:'number',currency:'number',numbering:'number',formula:'number',person:'person',createdby:'person',modifiedby:'person',group:'users',date:'calendar',datetime:'clock',createdtime:'clock',modifiedtime:'clock',image:'image',images:'image',attachment:'file',url:'link',email:'mail',phone:'phone',barcode:'barcode',qrcode:'barcode',select:'tag',multiselect:'tag',relation:'link',oneway:'right',twoway:'link',lookup:'search',progress:'flow',rating:'star',location:'location',signature:'edit',flow:'flow',button:'external',checkbox:'check'});
  // Explicit Schema metadata only. A label is never used to guess a type.
  const semantics=Object.freeze({person:'person',employee:'person',worker:'person',owner:'person',assignee:'person',approver:'person',creator:'createdby',modifier:'modifiedby'});
- const fieldTypes=Object.freeze({textarea:'longtext',integer:'number',decimal:'number',weight:'number',percentage:'number',calculated:'number',radio:'select',switch:'checkbox',organization:'relation',reference:'relation','record-selector':'relation',persons:'person',readonly:'text','auto-id':'text',upload:'attachment'});
+ const fieldTypes=Object.freeze({textarea:'longtext',integer:'number',decimal:'number',weight:'number',goldweight:'number',goldpurity:'number',percentage:'number',calculated:'number',radio:'select',switch:'checkbox',organization:'relation',reference:'relation','record-selector':'relation',persons:'person',readonly:'text','auto-id':'text',upload:'attachment'});
  const tones=new Set(['red','amber','green','blue','neutral']);
  const empty=v=>v==null||v===''||Array.isArray(v)&&!v.length;
  const blank='<span class="empty-cell" aria-label="Trống">—</span>';
@@ -29,7 +29,8 @@ window.SEVAGO_CELL=(()=>{
  function number(v,c,mark=escape){
   const n=NUM().details(v,c),unit=n.config?.unit;let body=mark(n.text);
   if(n.state==='valid'&&c.type==='currency'&&unit){const u=`<small data-unit-position="${n.config.unitPosition}">${escape(unit)}</small>`;body=n.config.unitPosition==='before'?u+' '+mark(n.number):mark(n.number)+' '+u;}
-  return `<span class="numeric${c.type==='currency'?' currency':''}" data-number-state="${n.state}" title="${escape(n.error||String(v)+(c.valueNote?' · '+c.valueNote:''))}">${body}</span>`;
+  const excess=n.excessPrecision?' · Nhiều chữ số hơn quy chuẩn hiển thị '+n.config.decimalPlaces+'; chưa có quy tắc làm tròn được duyệt':'';
+   return `<span class="numeric${c.type==='currency'?' currency':''}" data-number-state="${n.state}"${n.excessPrecision?' data-number-precision="excess"':''} title="${escape(n.error||String(v)+excess+(c.valueNote?' · '+c.valueNote:''))}">${body}</span>`;
  }
  const chip=(s,cl='')=>`<span class="cell-chip ${cl}">${s}</span>`;
  // Read-only surfaces outside the grid have no preview host: same look, no dead button.

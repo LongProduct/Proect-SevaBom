@@ -1361,6 +1361,29 @@ No business precision editor is introduced. Component→Cell Types→Number Form
 provides14 presets,10 raw states and a real Column Configuration Playground.
 [Audit/mapping/testing](../reports/NUMBER_FORMAT_SYSTEM_UPDATE30_20261209.md).
 
+### STD-NUM-001 — Numeric Components v2.0, 2026-12-22
+
+Standard: [STD-NUM-001](../standards/SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md).
+`SEVAGO_NUMBER` (now `version:'2.0'`) stays the only engine; UPDATE30 presets and behaviour are unchanged.
+
+- Semantic presets: `GOLD_WEIGHT`, `METAL_WEIGHT`, `CONVERTED_STONE_WEIGHT`, `GOLD_EQUIVALENT_9999`,
+  `MATERIAL_LOSS`, `RECOVERY_WEIGHT` (4 decimals, unit TL/L), `GOLD_PURITY` (2 decimals, `75.00%`),
+  `QUANTITY`, `CURRENCY_VND`, `PERCENTAGE`, `CUSTOM`. Declared with `numberFormat.semanticType`
+  (`goldWeight`, `metalWeight`, `convertedStoneWeight`, `goldEquivalent9999`, `materialLoss`,
+  `recoveryWeight`, `goldPurity`, `quantity`, `currencyVND`, `percentage`, `customNumber`).
+  Options: `unitDisplay` none/short/full, `roundingPolicy` half-up/half-even.
+- `parseInput(text)` strict (no `12,34`, exponent, unit text, NaN/Infinity); `validate(value, column,
+  {required})` returns `{valid, code, message, canonical}`; required does not treat 0 as empty.
+- `calc.add/sub/mul/div/compare/sum` are decimal-string exact. `div` needs precision and a rounding
+  policy. `sum` skips null, returns `empty` when all are null and `mixed-unit` instead of adding units.
+- `display(value, column)` / `displayHTML` give the NumberDisplay span (right aligned, raw value in
+  `title`, `data-number-state`). `column(def)` with `unitInHeader` puts the unit in the header label.
+- Extra decimals on a semantic column are shown in full and flagged (`data-number-precision="excess"`),
+  never rounded until a rounding rule is approved. Excel keeps every digit. Summary SUM is exact.
+- Form Fields types `goldweight`, `goldpurity`, `customnumber`; `quantity` uses the quantity preset.
+  Invalid drafts stay in the field; Record submit and Editable Lines (`drafts()`) block saving.
+- Live page: Component → Numeric Components. Styles: `src/shared-number-format.css`.
+
 
 ## UPDATE31 — Performance / lifecycle contract (2026-12-09)
 
@@ -1642,6 +1665,11 @@ record.close(); record.resume(); record.destroy();
   visible/disabled predicates and optional callback. Core actions delegate to caller;
   extra actions delegate once to their own callback or `onAction`. Footer labels are
   configurable; default Cancel/Create/Save placement is retained.
+- Optional `config.title(mode, record)` (added 2026-12-22 for HRM Lịch công chuẩn) returns
+  the Page Header title, for example `CODE · name · V2`. If it is missing or returns an
+  empty value, the default title is used, so existing Record Types are unchanged.
+- An `onRelated` callback must return an object (at least `{destroy(){}}`), not `null`:
+  the engine calls `update`/`suspend` on every returned child.
 - `permissions` is an explicit caller-provided read/create/update/delete/duplicate
   profile; data adapters must also enforce their own rules. This frontend API is not
   a backend security boundary. Page/module switches preserve draft; Cancel/Back
@@ -1786,3 +1814,64 @@ reference width; with `width`, a panel may extend right into free space. `place(
 the same rule to a caller with its own lifecycle (Production Scope). Do not add offsets or
 widths per field. Acceptance: `tests/shared-dropdown-position.cjs`.
 [Rule](../standards/UI_SPECIFICATIONS.md#dropdown-position-and-alignment--2026-12-21).
+
+## Shared Keyboard Shortcuts — 2026-12-22
+
+`src/shared-shortcuts.js` (`SEVAGO_SHORTCUTS`) + `src/shared-shortcuts.css`. One manager for
+all of SEVAGO. A shortcut is a property of the existing Button, not a new Button. The key runs
+`button.click()`, so mouse, touch and keyboard share one handler, validation and confirmation.
+
+### Button properties
+
+| Attribute / `configure()` key | Meaning |
+| --- | --- |
+| `data-shortcut` / `shortcut` | Combo(s), space-separated: `F8 Mod+S`. `Mod` = Ctrl (Windows) / ⌘ (macOS). The first one is shown. |
+| `data-shortcut-label` / `shortcutLabel` | Badge text override. Default: `F2`, `Esc`, `Ctrl + Enter`, `⌘ + Enter`. |
+| `data-show-shortcut="false"` / `showShortcut` | Key works, badge hidden. Icon-only Buttons never show a badge; the key is in the tooltip. |
+| `data-tooltip` / `tooltip` | Tooltip base text; the shortcut is appended: `Lưu (F8)`. |
+| `data-shortcut-scope` / `scope` | `global`, `page`, `form`, `table`, `modal`, `field`. Inferred from ancestors when absent. |
+| `allowed` (configure only) | Function; `false` blocks the key with "Không có quyền thực hiện." Mouse permission stays with the page. |
+| `data-disabled-reason` | Reason reported when the Button is disabled. |
+
+`aria-keyshortcuts` is set automatically (`F8 Control+S` / `Meta+S`). `SEVAGO_RECORD.button(label,
+name, primary, options)` accepts the same options. Badge: 18px high, 10px/500 Inter, 4px horizontal
+padding, 3px radius, 8px from the label. Primary: white 16%; secondary: neutral `#eef0ef`.
+Disabled inherits the Button opacity. Button height and padding never change. Badges are hidden
+on touch-only devices (`hover:none` and `pointer:coarse`).
+
+### Mapping
+
+| Key | Action | Scope / where |
+| --- | --- | --- |
+| F2 | Thêm mới | Page Header primary |
+| F4 | Chỉnh sửa | Record View / Page action with one eligible row |
+| F8 (also Ctrl/⌘+S) | Lưu / Xác nhận | Master Record Bottom Action Bar, modal confirm |
+| Esc | Đóng / Hủy / Quay lại | Top layer first, then field (leave the field), form, record view |
+| Ctrl/⌘ + Enter | Thêm dòng | Editable Detail Table, focus inside the table |
+| Ctrl/⌘ + C / V | Copy / paste | Native; Master Table keeps its own copy |
+| Tab / Shift+Tab, Enter | Next/previous field, confirm value | Native, never bound |
+
+Reserved (rejected with a console warning): F1, F3, F5, F6, F7, F10, F11, F12, Alt+F4,
+Ctrl/⌘ + W/T/N/R/L/D/P/F/H/Q/Tab/C/V/X/A/Z, Tab, Enter, single characters.
+
+### Resolution rules
+
+- Priority Modal → Field → Table → Form → Page → Global; inside one scope the deepest root wins.
+  Two Buttons with one key in one scope: the first wins, `audit()` reports it.
+- An open dialog/popover/dropdown is the only active layer; keys outside it never run.
+- While typing in a field, Page/Global keys do not run; Table/Field keys need focus inside their root.
+- Not run: hidden, disabled, `aria-busy`/loading, no permission, key held (`repeat`), IME
+  composition (`isComposing`, keyCode 229), or an event already handled.
+- Esc in a field of a form with an Esc action leaves the field first; the next Esc acts.
+  Layers close one at a time and focus returns to the opener.
+- Master Table runs in its own iframe document: F2/F4 there do not reach the page. The table keeps
+  its arrows, copy, Tab exit and read-only message.
+
+### Lifecycle
+
+One `keydown` listener per document (`attach(doc)`; the main document is automatic). Candidates are
+read from the DOM at key time, so unmounted pages and closed modals need no unregister. A
+MutationObserver decorates new Buttons. `SEVAGO_MODAL_PORTAL` forwards dialog keys to the manager.
+Debug: `SEVAGO_SHORTCUTS.last()`, `audit(root)`, `resolve(combo)`.
+Demo: [Keyboard Shortcuts Demo](../modules/component/shortcuts-demo/PAGE_SPECIFICATION.md).
+Acceptance: `tests/keyboard-shortcuts.cjs`.

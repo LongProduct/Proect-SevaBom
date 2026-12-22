@@ -17,6 +17,8 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 
 ## Developer handoff
 
+- [Weekly Release](handoff/WEEKLY_RELEASE.md): Component Handoff release policy, Ready for Release list and release history.
+
 - [Visual Design & Functional Handoff](handoff/README.md): standalone visual specifications,
   independent interactive demos, measured evidence and known limitations.
 
@@ -25,6 +27,11 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 - [Shared Components](components/SHARED_COMPONENTS.md): composition/configuration APIs.
 - [Shared Form Fields](components/SHARED_COMPONENTS.md#shared-form-fields--2026-12-21) and
   [Form Fields Demo](modules/component/form-fields-demo/PAGE_SPECIFICATION.md): form controls and overflow.
+- [Shared Keyboard Shortcuts](components/SHARED_COMPONENTS.md#shared-keyboard-shortcuts--2026-12-22) and
+  [Keyboard Shortcuts Demo](modules/component/shortcuts-demo/PAGE_SPECIFICATION.md): Button shortcuts, scopes, mapping.
+- [Numeric Standard STD-NUM-001](standards/SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md),
+  [Shared Number Format v2.0](components/SHARED_COMPONENTS.md#std-num-001--numeric-components-v20-2026-12-22) and
+  [Numeric Components page](modules/component/numeric-demo/PAGE_SPECIFICATION.md): gold weight, purity, quantity, currency, percentage.
 - [App Launcher and icons](components/APP_LAUNCHER.md): Figma menu and icon registry.
 - [Master Table Checklist](master-table/MASTER_TABLE_CHECKLIST.md): feature acceptance/status.
 - [Master Table Playground](master-table/MASTER_TABLE_PLAYGROUND.md): test/demo scenarios.
@@ -38,6 +45,11 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 - [Master Record Demo](modules/component/master-record-demo/PAGE_SPECIFICATION.md): UPDATE39.1: one configured Record Engine, six Mock adapters, field variants and local CRUD.
 - [Module architecture](modules/MODULE_ARCHITECTURE.md): lifecycle and historical integration.
 - [Manufacturing Execution](modules/manufacturing-execution/README.md): page document index.
+- [HRM Attendance](modules/attendance/README.md): module pages and status.
+- [Lịch công chuẩn](modules/attendance/standard-calendar/PAGE_SPECIFICATION.md): Phase 01, Master Table + Master Record, versions, lifecycle, Mock.
+- [Chấm công · operational pages](modules/attendance/operations/PAGE_SPECIFICATION.md): logs, Bảng 2 engine, requests, roster, transfer, summary, period, RBAC, Mock.
+- [Chấm công · configuration pages](modules/attendance/configuration/PAGE_SPECIFICATION.md): Loại ca versions, Ca làm việc + generated ranges, Ngày Lễ / Tết, policy view, sample Chuyên cần, Mock.
+- [Kế hoạch sản xuất (MES)](modules/planning/README.md): module pages, Demo Controls; [specification](modules/planning/PAGE_SPECIFICATION.md) with Epic/US/CR mapping, gaps, BA issues, Mock.
 
 ## Reports and retained dependencies
 

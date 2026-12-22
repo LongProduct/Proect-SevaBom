@@ -1,0 +1,66 @@
+{
+ "at": "2026-12-22T11:06:09.371Z",
+ "url": "http://127.0.0.1:5181",
+ "results": [
+  {
+   "name": "Number: grouping, exact precision, limits, stepper and range",
+   "status": "PASS"
+  },
+  {
+   "name": "Text: formatting, password, code, sanitised Rich Text and validation",
+   "status": "PASS"
+  },
+  {
+   "name": "Menu, route, eight tabs and all requested types",
+   "status": "PASS"
+  },
+  {
+   "name": "Reference: person avatar, product image, bag status and Production Scope",
+   "status": "PASS"
+  },
+  {
+   "name": "Date and time: calendar, range error, typed time, month, year, duration",
+   "status": "PASS"
+  },
+  {
+   "name": "Special: symbols, colour, generated code, unit and signature",
+   "status": "PASS"
+  },
+  {
+   "name": "Composite: group, dependent, repeatable, multi-value, table and dynamic section",
+   "status": "PASS"
+  },
+  {
+   "name": "Upload: add, limits, wrong type, preview, remove, attachment list and camera",
+   "status": "PASS"
+  },
+  {
+   "name": "Demo Controls change properties and states live",
+   "status": "PASS"
+  },
+  {
+   "name": "Selection: keyboard, clear, multi, async search, no result, tree and cascade",
+   "status": "PASS"
+  },
+  {
+   "name": "States: every type renders its states; locked fields never change; loading, empty and retry",
+   "status": "PASS"
+  },
+  {
+   "name": "Reuse API: standalone form, schema functions, cleanup",
+   "status": "PASS"
+  },
+  {
+   "name": "Overflow behaviour: +N, compact path, tooltip by mouse, keyboard and touch",
+   "status": "PASS"
+  },
+  {
+   "name": "Overflow Desktop 1440",
+   "status": "PASS"
+  },
+  {
+   "name": "Overflow Tablet 768",
+   "status": "PASS"
+  }
+ ]
+}

@@ -1,20 +1,23 @@
 /* Form field adapters over existing controls, Number/Person/Date/Attachment systems. */
 window.SEVAGO_RECORD_FIELDS=(()=>{
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const numeric=new Set(['integer','decimal','weight','currency','percentage']);
+ const numeric=new Set(['integer','decimal','weight','currency','percentage','goldweight','goldpurity']);
  const multiple=new Set(['multiselect','persons']);
  const files=new Set(['image','attachment','upload']);
  const selectors=new Set(['select','multiselect','person','persons','organization','reference','record-selector']);
- const supported=Object.freeze(['text','longtext','textarea','email','integer','decimal','weight','currency','percentage','select','multiselect','radio','checkbox','switch','date','datetime','daterange','person','persons','organization','reference','record-selector','image','attachment','upload','readonly','calculated','auto-id']);
+ const supported=Object.freeze(['text','longtext','textarea','email','integer','decimal','weight','currency','percentage','goldweight','goldpurity','select','multiselect','radio','checkbox','switch','date','datetime','daterange','person','persons','organization','reference','record-selector','image','attachment','upload','readonly','calculated','auto-id']);
  const flag=(v,ctx,fallback=false)=>v===undefined?fallback:typeof v==='function'?Boolean(v(ctx.record,ctx)):Boolean(v);
  const options=(f,ctx)=>{const items=typeof f.options==='function'?f.options(ctx.record,ctx):f.options||[];return items.map(x=>typeof x==='object'?{...x,value:String(x.value??x.id),label:x.label??(x.person?SEVAGO_PERSON.format(x.person):x.name??x.value??x.id)}:{value:String(x),label:String(x)})};
  const readOnly=(f,ctx)=>ctx.mode==='view'||['readonly','calculated','auto-id'].includes(f.type)||flag(f.readOnly,ctx);
  const visible=(f,ctx)=>flag(f.visible,ctx,true);
  const empty=v=>v==null||v===''||Array.isArray(v)&&(!v.length||v.every(x=>x==null||x===''));
- const numberFormat=f=>f.numberFormat||({integer:{preset:'INTEGER'},decimal:{decimalPlaces:2},weight:{preset:'WEIGHT',unit:f.unit||'g'},currency:{preset:'CURRENCY_VND'},percentage:{preset:'PERCENTAGE',percentageScale:'percent'}}[f.type]);
+ const numberFormat=f=>f.numberFormat||({integer:{preset:'INTEGER'},decimal:{decimalPlaces:2},weight:{preset:'WEIGHT',unit:f.unit||'g'},currency:{preset:'CURRENCY_VND'},percentage:{preset:'PERCENTAGE',percentageScale:'percent'},goldweight:{semanticType:'goldWeight'},goldpurity:{semanticType:'goldPurity',percentageScale:'percent'}}[f.type]);
+  // STD-NUM-001 semantic fields validate with SEVAGO_NUMBER (precision, negative, min, max); legacy types keep their rules.
+  const semantic=f=>{const n=numberFormat(f);try{return n&&SEVAGO_NUMBER.resolve({type:'number',numberFormat:n}).semantic?n:null;}catch{return null;}};
  const dateTimeValid=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(v)&&SEVAGO_DATE_FILTER.valid(v.slice(0,10));
  function validate(f,v,ctx){if(!visible(f,ctx)||readOnly(f,ctx)||flag(f.disabled,ctx))return '';if(flag(f.required,ctx)&&(empty(v)||typeof v==='string'&&!v.trim()))return 'Trường này là bắt buộc.';if(empty(v))return '';
-  if(numeric.has(f.type)){if(typeof v!=='number'||!Number.isFinite(v)||Math.abs(v)>Number.MAX_SAFE_INTEGER)return 'Nhập số hợp lệ trong giới hạn chính xác.';if(f.type==='integer'&&!Number.isSafeInteger(v))return 'Nhập số nguyên hợp lệ.';if(f.min!=null&&v<f.min)return 'Giá trị tối thiểu: '+f.min;if(f.max!=null&&v>f.max)return 'Giá trị tối đa: '+f.max;if(f.precision!=null&&Math.abs(v*10**f.precision-Math.round(v*10**f.precision))>1e-6)return 'Tối đa '+f.precision+' chữ số thập phân.';}
+  if(numeric.has(f.type)&&semantic(f)){const r=SEVAGO_NUMBER.validate(v,{type:'number',numberFormat:semantic(f),min:f.min,max:f.max,allowNegative:f.allowNegative});return r.valid?'':r.message;}
+   if(numeric.has(f.type)){if(typeof v!=='number'||!Number.isFinite(v)||Math.abs(v)>Number.MAX_SAFE_INTEGER)return 'Nhập số hợp lệ trong giới hạn chính xác.';if(f.type==='integer'&&!Number.isSafeInteger(v))return 'Nhập số nguyên hợp lệ.';if(f.min!=null&&v<f.min)return 'Giá trị tối thiểu: '+f.min;if(f.max!=null&&v>f.max)return 'Giá trị tối đa: '+f.max;if(f.precision!=null&&Math.abs(v*10**f.precision-Math.round(v*10**f.precision))>1e-6)return 'Tối đa '+f.precision+' chữ số thập phân.';}
   if(f.maxLength&&String(v).length>f.maxLength)return 'Tối đa '+f.maxLength+' ký tự.';
   if(f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return 'Nhập địa chỉ email hợp lệ.';
   if(f.type==='date'&&!SEVAGO_DATE_FILTER.valid(v))return 'Ngày không hợp lệ.';
@@ -62,7 +65,7 @@ window.SEVAGO_RECORD_FIELDS=(()=>{
   element.addEventListener('error',e=>{if(e.target.matches?.('.person-avatar-photo'))e.target.hidden=true},{capture:true,signal:life.signal});
   // Record Schema -> look of the Shared Field. Values, rules and permissions stay with the Record.
   const sharedTypes={person:'person',persons:'persons',organization:'searchselect',reference:'record','record-selector':'record'};
-  function sharedField(native,base){const f=fieldMap.get(native.dataset.recordField);if(!f)return {};if(numeric.has(f.type)){const format=numberFormat(f),places=f.precision??SEVAGO_NUMBER.resolve({type:'number',numberFormat:format}).decimalPlaces;return {numberFormat:{...(format.unit?{unit:format.unit}:/CURRENCY_VND/.test(format.preset||'')?{unit:'₫'}:f.type==='percentage'?{unit:'%'}:{}),decimalPlaces:f.type==='integer'?0:Math.max(places,f.precision??10),trailingZero:false}};}
+  function sharedField(native,base){const f=fieldMap.get(native.dataset.recordField);if(!f)return {};if(numeric.has(f.type)&&semantic(f))return {numberFormat:semantic(f),allowNegative:f.allowNegative,min:f.min,max:f.max};if(numeric.has(f.type)){const format=numberFormat(f),places=f.precision??SEVAGO_NUMBER.resolve({type:'number',numberFormat:format}).decimalPlaces;return {numberFormat:{...(format.unit?{unit:format.unit}:/CURRENCY_VND/.test(format.preset||'')?{unit:'₫'}:f.type==='percentage'?{unit:'%'}:{}),decimalPlaces:f.type==='integer'?0:Math.max(places,f.precision??10),trailingZero:false}};}
    if(!sharedTypes[f.type])return {};const known=new Map(options(f,context()).map(o=>[o.value,o]));return {type:sharedTypes[f.type],options:base.options.map(o=>({...o,...(known.get(o.value)||{}),disabled:o.disabled}))};}
   paintFiles();const formFields=SEVAGO_FORM_FIELDS.watch(element,{configure:sharedField});return {setBusy(value){busy=value;for(const el of element.querySelectorAll('[data-record-files] button'))el.disabled=value||flag(fieldMap.get(el.closest('[data-record-files]').dataset.recordFiles).disabled,context())},close,destroy(){disposed=true;life.abort();readers.forEach(r=>r.abort());readers.clear();close();formFields.destroy();view?.destroy()}};
  }

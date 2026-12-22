@@ -1,0 +1,189 @@
+{
+ "at": "2026-12-22T11:07:17.854Z",
+ "url": "http://127.0.0.1:5181",
+ "results": [
+  {
+   "name": "TMK-01 Lịch 0h/OFF và CN luân phiên theo lần xuất hiện trong kỳ, đúng phiên bản",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-02 Phiên bản lịch theo ngày: ngày trước hiệu lực V2 dùng V1, kết quả quá khứ không đổi",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-03 Ca thường: chỉ trừ khoảng nghỉ giao thực tế (08:00–17:00, nghỉ 12–13 → 8h)",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-04/TMK-10 Ca đêm vắt qua Lễ tính trọn ngày D; nhóm trực Lễ ghi C_Holiday, nhóm nghỉ ghi Holiday",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-05 Thiếu Out → Quên CC, 0 log → KL + Quên CC, quẹt nhiều lần lấy sớm nhất; log gốc không đổi",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-06 Phép theo giờ và cả ngày không đếm trùng với công",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-07 Công tác thường cả ca và công tác đặc biệt theo giờ",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-08 OT chỉ tính khi có đơn đã xác nhận và giờ thực tế ngoài khung (E6)",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-09 Bổ sung FULL vs ACTUAL_HOURS khác nhau; quên chấm công được duyệt bù giờ",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-11 / US-07 Sửa tay: bắt buộc lý do, giá trị 0–24, chạy lại không ghi đè dòng sửa tay",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-12 Hoàn tác: cần lý do, bỏ qua dòng khóa, có audit",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-13 / US-08 Khóa + Tính công theo dòng chọn bỏ qua dòng khóa; NO_SHIFT chặn khóa",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-15 Phân ca trùng đơn vị/tuần bị chặn; bảng nháp cần tuần bắt đầu Thứ 2",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-16 Nghỉ giữa ca đêm và ca ngày dưới 12h chặn công bố",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-17 Bảng đã công bố chỉ đọc; điều chuyển ca tạm là lớp phủ, giữ ca gốc",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-19 Tổng hợp khớp chi tiết cùng kỳ và cùng phạm vi; nhãn Tạm tính",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-20 Ngoài phạm vi: nhân viên chỉ thấy dữ liệu của mình; thao tác bị từ chối 403",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-21 Chốt công: thiếu ca chặn chốt; kỳ chốt khóa đơn/tính công; mở lại cần lý do, dòng vẫn khóa",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-22 Thông báo: chống trùng theo khóa, lỗi gửi không hoàn tác dữ liệu",
+   "status": "PASS"
+  },
+  {
+   "name": "US-05 AC-01 Tự động đồng bộ nhân sự có chức vụ Quản lý / Duyệt OT; Bắt buộc duyệt OT khởi tạo theo chức vụ",
+   "status": "PASS"
+  },
+  {
+   "name": "US-05 AC-02 Bật/tắt Bắt buộc duyệt OT ghi cờ chỉnh tay; đồng bộ lại không ghi đè; Thêm quản lý ủy quyền cần lý do",
+   "status": "PASS"
+  },
+  {
+   "name": "US-05 Gán nhân viên thủ công: cần lý do, chặn trùng / nghỉ việc / chính mình; gỡ chỉ áp dụng cho gán thủ công; số lượng cập nhật",
+   "status": "PASS"
+  },
+  {
+   "name": "US-05 AC-03 Người duyệt OT bắt buộc: 1 người tự chọn và khóa; ≥2 người bắt buộc chọn trong danh sách hợp lệ",
+   "status": "PASS"
+  },
+  {
+   "name": "US-05 AC-04 Đơn vị chưa có người bắt buộc duyệt OT → chặn gửi đơn với cảnh báo nguồn",
+   "status": "PASS"
+  },
+  {
+   "name": "US-05 AC-05 Nghỉ việc thu hồi Bắt buộc duyệt OT, giữ lịch sử và đơn đã duyệt; đổi chức vụ / chuyển đơn vị gỡ override và khởi tạo lại",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Quản lý nhân sự phụ trách: một menu, route cũ chuyển hướng, nhấn số lượng mở đúng danh sách; Thêm nhân viên cập nhật số lượng",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Đăng ký OT: 1 người duyệt hợp lệ tự chọn và khóa; 0 người chặn lưu với cảnh báo AC-04",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Thêm quản lý qua hộp thoại dùng chung; vai trò chỉ xem không thấy thao tác ghi",
+   "status": "PASS"
+  },
+  {
+   "name": "UC-02 Đơn từ: bắt buộc trường, trùng ngày, chặn ngày khóa, xóa đơn OT đã xác nhận bị từ chối",
+   "status": "PASS"
+  },
+  {
+   "name": "UC-04 Đồng bộ máy: chỉ thêm log mới từ máy đang bật, bỏ quẹt đúp 60 giây",
+   "status": "PASS"
+  },
+  {
+   "name": "DEMO Super Admin là vai trò mặc định: đủ mọi quyền chức năng, phạm vi ALL, đồng nhất 11 màn hình",
+   "status": "PASS"
+  },
+  {
+   "name": "DEMO Vai trò giữ khi chuyển trang và tải lại; Lịch công chuẩn dùng cùng vai trò",
+   "status": "PASS"
+  },
+  {
+   "name": "DEMO Super Admin không bỏ qua Business Rules, Validation và điều kiện trạng thái",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Master Layout: 5 trang dùng sevago-data-content (0 8px 8px), Page Header, tab dùng chung, không lỗi",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Dữ liệu chấm công: 36px rows, Tính công theo dòng chọn qua thanh chọn",
+   "status": "PASS"
+  },
+  {
+   "name": "UI US-07 Sửa tay qua Master Record: Lưu khi thiếu lý do báo lỗi, có lý do thì lưu và chuyển Sửa tay",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Đơn nghỉ phép: F2 mở form, Lưu trống báo lỗi trường bắt buộc, Esc quay lại",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Phân ca: mở bảng nháp, mã ca sai bị chặn khi lưu; Công bố bị chặn khi nghỉ < 12h",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-23 Trạng thái: Không có dữ liệu, Lỗi + Thử lại, Không có quyền (403)",
+   "status": "PASS"
+  },
+  {
+   "name": "UI Demo Controls: đổi vai trò Nhân viên → Bảng công chỉ có dữ liệu của mình, ẩn Tính công",
+   "status": "PASS"
+  },
+  {
+   "name": "Responsive 1280×720: không cuộn ngang trang, tab và nút trong khung",
+   "status": "PASS"
+  },
+  {
+   "name": "Responsive 1024×600: không cuộn ngang trang, tab và nút trong khung",
+   "status": "PASS"
+  },
+  {
+   "name": "TMK-14",
+   "status": "NOT_RUN",
+   "detail": "Import Excel: Master Table chỉ có XLSX export, chưa có bộ đọc XLSX dùng chung (Component Gap CG-ATT-01)."
+  },
+  {
+   "name": "TMK-18",
+   "status": "NOT_RUN",
+   "detail": "Nhân viên chuyển đơn vị: cần lịch sử tổ chức từ Module Nhân sự; Mock chỉ có đơn vị hiện tại."
+  },
+  {
+   "name": "TMK-24",
+   "status": "NOT_RUN",
+   "detail": "Dữ liệu Winform cũ không có trong dự án."
+  }
+ ]
+}

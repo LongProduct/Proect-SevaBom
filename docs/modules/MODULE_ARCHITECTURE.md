@@ -9,6 +9,14 @@ keeps the original Recruitment ERP bootstrap for regression tests. The following
 earlier integration notes remain historical; current launcher/icon details live in
 [App Launcher](../components/APP_LAUNCHER.md).
 
+## HRM Attendance — 2026-12-22
+
+[Attendance](attendance/README.md) is the first business module that replaces a catalog
+entry with a full definition. `src/shell.js` registers a `SEVAGO_MODULE_DEFINITIONS` entry
+with the same ID as a catalog entry instead of the placeholder (the catalog order and the
+launcher count are unchanged). Its host uses `.att-workspace`; Manufacturing Execution
+classes and inspect helpers are not reused.
+
 ## Boundaries
 
 - Global Application Shell: `src/shell.js`, `src/shell.css`. Owns launcher, app registry, hash routing, global header identity and lifecycle navigation. No business records are read or copied into the shell.

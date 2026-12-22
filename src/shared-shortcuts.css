@@ -1,0 +1,7 @@
+/* Shortcut Badge on the shared Button: 18px, 10px Medium, 4px padding, 3px radius, 8px after the label.
+   The Button keeps its own height and padding; disabled and loading come from the Button. */
+.sevago-kbd{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;height:18px;min-width:18px;margin:0;padding:0 4px;border:0;border-radius:3px;background:#eef0ef;color:#4f5655;font:500 10px/18px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap;text-transform:none;box-shadow:none;pointer-events:none}
+:is(.primary,[data-header-action=primary])>.sevago-kbd{background:rgba(255,255,255,.16);color:#fff}
+.sevago-page-action-menu .sevago-kbd{margin-left:auto!important}
+/* Touch-only devices have no keyboard: the Button stays, the badge goes. */
+@media (hover:none) and (pointer:coarse){.sevago-kbd{display:none}}
