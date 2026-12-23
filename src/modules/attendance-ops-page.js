@@ -110,7 +110,7 @@ window.SEVAGO_ATTENDANCE_OPS_PAGE=Object.freeze({create({section,pageId}){
   rowActions:()=>reqActions(kind),selection:reqSelection(kind),open:r=>openRequest(kind,r.id,'view')};
 
  /* ---------- Tables ---------- */
- function headerButtons(key){const s=spec[key],out=[];if(s.period){paintPeriod();layout.header.setScopeSelector(periodHost)}else layout.header.setScopeSelector(null);
+ function headerButtons(key){const s=spec[key],out=[];if(s.period){paintPeriod();layout.header.setScopeSelector(periodHost)}else layout.header.setScopeSelector(s.scope?s.scope():null);
   for(const a of (allowed(s.perm)&&ui.scenario==='default'?s.header?.()||[]:[])){const b=SEVAGO_RECORD.button(a.label,a.icon,Boolean(a.primary),a.shortcut?{shortcut:a.shortcut}:undefined);b.dataset.attAction=a.id;b.onclick=()=>Promise.resolve(a.run()).catch(e=>toast(errText(e),'error'));out.push({element:b,primary:Boolean(a.primary),priority:a.primary?100:50})}
   out.push({element:controls,priority:10});layout.header.setActions(out)}
  function showState(kind,text,retry){notice.hidden=!kind;for(const m of mounts.values())m.hidden=Boolean(kind)||m.dataset.attTab!==tab;notice.replaceChildren();if(!kind)return;notice.dataset.state=kind;const box=document.createElement('div');box.className='sr-empty-record';box.append(SEVAGO_ICON.create({name:kind==='denied'?'lock':kind==='error'?'error':'description',size:28}));const h=document.createElement('h2');h.textContent=text;const p=document.createElement('p');p.textContent=kind==='denied'?'Vai trò hiện tại không có quyền truy cập chức năng này (403). Liên hệ quản trị để được cấp quyền.':kind==='error'?'Dữ liệu chưa tải được. Thử lại hoặc liên hệ quản trị.':'';box.append(h,p);if(retry){const b=SEVAGO_RECORD.button('Thử lại','refresh');b.dataset.attRetry='';b.onclick=retry;box.append(b)}notice.append(box)}
@@ -242,7 +242,7 @@ window.SEVAGO_ATTENDANCE_OPS_PAGE=Object.freeze({create({section,pageId}){
    sections:[{id:'general',title:'Thông tin điều chuyển',columns:2,fields:[{key:'transfer_type',label:'Loại điều chuyển',type:'radio',required:true,options:[{value:'TEMPORARY',label:'Ca tạm thời'},{value:'PERMANENT',label:'Ca chính (vĩnh viễn)'}]},{key:'shift_code',label:'Ca thay thế',type:'select',required:true,options:shiftOptions()},{key:'employees',label:'Nhân viên',type:'multiselect',required:true,span:2,options:empOptions()},{key:'effective_start_date',label:'Hiệu lực từ ngày',type:'date',required:true},{key:'effective_end_date',label:'Hiệu lực đến ngày',type:'date',required:r=>r.transfer_type==='TEMPORARY',visible:r=>r.transfer_type==='TEMPORARY'},{key:'reason_note',label:'Lý do',type:'textarea',span:2,maxLength:255}]}]};
   let overwrite=false;
   openRecord({schema,record:{transfer_type:'TEMPORARY',employees:[],effective_start_date:O.time.addDays(O.today(),1)},mode:'create',permissions:{create:O.can('transfer')},onSave:async d=>{let res;try{res=O.saveTransfer({...d},{overwrite})}catch(e){if(e.overlap&&!overwrite&&await dialogs.ask({title:'Trùng ca tạm',message:e.message+' Ghi đè: lệnh cũ được cắt ngắn hoặc thay thế.',confirmLabel:'Ghi đè'})){overwrite=true;res=O.saveTransfer({...d},{overwrite})}else throw e}
-   queueMicrotask(()=>{closeRecord();toast(`Đã tạo ${res.created.length} lệnh điều chuyển ca.${res.affected.length?' Đơn liên quan cần kiểm tra: '+res.affected.join(', ')+'.':''}`)});after();return d}})}
+   queueMicrotask(()=>{closeRecord();toast(`Đã tạo ${res.created.length} lệnh điều chuyển ca.${res.affected.length?' Đơn liên quan cần kiểm tra: '+res.affected.join(', ')+'.':''}`);if(res.warnings?.length)toast('Cảnh báo: '+res.warnings.join(' '),'warning')});after();return d}})}
  async function endTemporary(id){const t=O.transfers().find(x=>x.id===id);const v=await formDialog({title:'Kết thúc ca tạm '+id,message:t.employee_code+' · '+t.shift_code+' · '+dmy(t.effective_start_date)+' – '+dmy(t.effective_end_date),fields:[{key:'end',label:'Ngày kết thúc thực tế',type:'date',required:true,value:O.today()}],confirmLabel:'Kết thúc'});if(!v)return;try{O.endTemporary(id,v.end);toast('Đã kết thúc ca tạm '+id+'.');after()}catch(e){toast(errText(e),'error')}}
  async function cancelTransfer(id){if(!await dialogs.ask({title:'Hủy lệnh '+id+'?',message:'Lệnh chuyển sang Đã hủy; dữ liệu chấm công liên quan được tính lại theo ca trước đó.',confirmLabel:'Hủy lệnh',danger:true}))return;try{O.cancelTransfer(id);toast('Đã hủy lệnh '+id+'.');after()}catch(e){toast(errText(e),'error')}}
 
@@ -285,7 +285,7 @@ window.SEVAGO_ATTENDANCE_OPS_PAGE=Object.freeze({create({section,pageId}){
  controls.onclick=()=>demoControls().catch(e=>toast(errText(e),'error'));
 
  // Configuration pages contribute their own tab specifications and record openers.
- const ext=CFG_PAGE?CP.build({T,N,I,Dt,DT,S,B,dmy,toast,errText,dialogs,openRecord,closeRecord,after,ui,today:()=>O.today(),editor:()=>editor}):null;if(ext)Object.assign(spec,ext.spec);
+ const ext=CFG_PAGE?CP.build({T,N,I,Dt,DT,S,B,dmy,toast,errText,dialogs,openRecord,closeRecord,after,ui,relatedTable,reload:k=>reload(k),today:()=>O.today(),editor:()=>editor}):null;if(ext)Object.assign(spec,ext.spec);
  const ready=show(tabsFor[0][0]);
  return {ready,
   activate(){active=true;section.hidden=false;if(editor)return;reload()},

@@ -10,7 +10,7 @@
    {id:'shift-types',label:'Loại ca'},
    {id:'shifts',label:'Ca làm việc'},
    {id:'policies',label:'Chính sách tính công'},
-   {id:'holidays',label:'Ngày Lễ / Tết'},
+   {id:'holidays',label:'Ngày lễ & Làm bù'},
    {id:'diligence',label:'Chuyên cần'}]},
   {id:'managers',label:'Quản lý nhân sự phụ trách'},
   {id:'maternity',label:'Thai sản, con nhỏ'},

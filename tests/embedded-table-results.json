@@ -1,0 +1,150 @@
+{
+ "generated": "2026-12-23T10:39:55.738Z",
+ "url": "http://127.0.0.1:5174",
+ "results": [
+  {
+   "name": "ET-01 Menu: Embedded Table Demo added, existing Component menus kept, 12 demo tabs",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-02 Every demo mounts through the shared engine (one iframe engine per table, no page errors)",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-03 Read-only hugs content: header + 6 × 36px rows, no toolbar, no footer, no outer padding",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-04 Numeric standard: gold weight 4 decimals, purity 2, quantity integer, VND integer, null —, right aligned",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-05 Summary: sums only same-unit columns (L 4 decimals, quantity, VND); mixed-unit column has no total",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-06 Pagination policy: few rows no footer; auto 10/20/50 with footer; no-pagination scrolls inside maxHeight; custom sizes",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-07 Editable: add with shared Form Fields, duplicate code blocked, edit, delete with confirm, emits rows",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-08 Editable: required field validation and read-only switch hides add/edit/delete",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-09 Row actions follow role and row status (viewer hides edit/delete; DONE disables delete)",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-10 UI states: loading, empty (no CTA), empty with permitted CTA, no search results, API error → retry, invalid, disabled, selected strip",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-11 Product Detail: Master Record + products in the section heading (no duplicate title), images, gold total, preview, history",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-12 Dialog context: table mounts inside the shared dialog and is destroyed on close",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-13 Independent state: two tables on one page keep their own search, page and selection",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-14 Large data 2,000 rows + toolbar search/sort, wide table h+v scroll with pinned column",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-15 Responsive: 1024×600, tablet 768×1024, collapsed sidebar, narrow section — no page overflow, no layout oscillation",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-16 Resizing the container re-fits without layout shift of rows; page scroll unaffected",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-17 Keyboard: arrow navigation and Enter opens the editor on an editable table",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-18 Tabs: existing 10 kept, two new tabs right after Product Detail Table, full order",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-19 Product Edit: Master Record Edit layout (Back, title, sections, sticky Hủy/Lưu), identity fields read-only, same product columns, lookup bar, read-only history",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-20 Product Edit: Lookup add from Master Data (+ duplicate kept as a separate row), inline qty edit, invalid qty blocked, total row updates",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-21 Product Edit permissions: identity / system / Master Data cells never editable; attributes follow the Demo role; Read-only role = Detail view",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-22 Product Edit: row changes stay in the draft; Hủy asks to discard; F8 Page-level Save persists and returns to Detail",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-23 Pattern A Inline Editing: type-to-edit, Tab / Shift+Tab / Enter navigation, Delete clears, Null “—” and Zero 0.0000, Total Row + computed amount",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-24 Pattern A Copy & Paste from Excel: block lands from the active cell, invalid / locked cells skipped and reported; read-only blocks edits",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-25 Pattern A 1 / 10 / 50 / 200 rows: same component, 36px rows, totals recomputed, document save clears draft",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-26 Pattern B Inline Add Row: add focuses the first input, Tab through cells, Tab past the last cell adds the next row, validation per cell / row, delete row",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-27 Pattern C Lookup & Add · Bộ mẫu: required lookup, Thêm mẫu with SL, duplicate not merged, separate qty / weight / note / action columns, Import mẫu preview",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-28 Pattern D Drawer Entry: right drawer, empty Esc closes at once, validation, computed TL kim loại, no 99.99 conversion, Total Row, dirty dismiss asks and restores",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-29 Pattern E Continuous Entry: Thêm & tiếp tục keeps chosen fields only, resets weights, focuses the next input; Thêm vào bảng closes",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-30 Pattern F Schedule: Drawer validation (Đến ngày ≥ Từ ngày); same data in Repeatable Form; edits sync back to the table",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-31 Pattern G Bulk Import: preview with valid / error / duplicate rows and per-column errors; only valid rows added, existing rows untouched",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-32 Drawer overflow + keyboard and 1024 × 600: drawer body scrolls, footer stays visible, focus stays inside; pages do not overflow",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-33 Long text + images in Product Edit: long note truncates in a 36px cell and edits in a textarea; image cell opens Image Preview; Sửa chi tiết manages images",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-34 Visual Container: white Section, bordered + rounded Table Container holding header / rows / summary / scroll, Data Entry Area only for Lookup, empty keeps headers; Master Table unchanged",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-35 Context defaults: Create/Edit hide Search/Filter/Sort/Group/Columns/Pagination, compact empty, search/filter states only when enabled; Read-only also without pagination",
+   "status": "PASS"
+  },
+  {
+   "name": "ET-36 Lean defaults: no selection / bulk bar / pin control / pagination in any context, STT kept, Selected optional; Barcode Entry adds rows and rejects unknown / duplicate codes",
+   "status": "PASS"
+  }
+ ]
+}

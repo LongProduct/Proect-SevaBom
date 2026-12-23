@@ -1,5 +1,5 @@
 /* Deterministic, page-owned Layout JSON and runtime fixtures. No live API. */
-window.SEVAGO_FACTORY_DEMO=()=>{
+window.SEVAGO_FACTORY_DEMO=(options={})=>{
  const sites=[{id:'site-1',code:'SITE-01',name:'Nhà máy demo 01'},{id:'site-2',code:'SITE-02',name:'Nhà máy demo 02'},{id:'site-empty',code:'SITE-03',name:'Nhà máy demo trống'}];
  const units=[],lines=[],workcenters=[],seats=[],workers=[],machines=[],bags=[];const states=['IN','SETUP','ON','OFF','OUT','PAUSE','PLUGIN','PENDING'];
  for(let s=1;s<=2;s++)for(let u=0;u<3;u++){
@@ -17,6 +17,17 @@ window.SEVAGO_FACTORY_DEMO=()=>{
   }
   workers.push({id:`unassigned-worker-${unitId}`,siteId,unitId,lineId:null,wcId:null,seatId:null,code:`NV-NEW-${s}${u}`,name:`Nhân sự Demo chưa gán ${s}-${u+1}`,resourceStatus:'AVAILABLE',waitingDispatch:true,idleSince:'2026-11-30T07:30:00',grade:'Chưa có dữ liệu',absent:false});
   machines.push({id:`unassigned-machine-${unitId}`,siteId,unitId,lineId:null,wcId:null,seatId:null,code:`MC-NEW-${s}${u}`,name:`Máy Demo chưa gán ${s}-${u+1}`,resourceStatus:'AVAILABLE',waitingDispatch:true,idleSince:'2026-11-30T07:45:00',assetStatus:'ACTIVE',group:'Demo',hoursLabel:'Chưa có dữ liệu'});
+ }
+ // Layout Nhà máy V1.5 review fixtures (options.extended): empty Unit, Seat with several parent Bags,
+ // long codes/names in an outside-Line WC, an unassigned Seat. The legacy V1 fixture is unchanged without it.
+ if(options.extended){
+  units.push({id:'u-1-empty',siteId:'site-1',code:'UNIT-14',name:'Xưởng mới · chưa cấu hình Layout',x:2340,y:0,w:400,h:590});
+  const host=units.find(u=>u.id==='u-1-2'),wc={id:'wc-1-2-long',unitId:host.id,siteId:'site-1',lineId:null,code:'WC-133-DANHBONG-XIMA-KHU-B-CA-DEM',name:'Đánh bóng & xi mạ hoàn thiện sản phẩm cao cấp khu B (ca đêm)',executionMode:'HUMAN_ONLY',parent_type:'UNIT',parent_id:host.id,x:host.x+35,y:90+2*240,w:680,h:120};workcenters.push(wc);
+  [['S01','Vị trí đánh bóng tay khách hàng VIP số 01'],['S02','Vị trí dự phòng chưa gán nhân sự']].forEach(([code,name],n)=>{const seat={id:`seat-1-2-long-${n}`,siteId:'site-1',unitId:host.id,lineId:null,wcId:wc.id,code:`${wc.code}_${code}`,name,executionMode:'HUMAN_ONLY',configurationStatus:'ACTIVE',x:wc.x+15+n*220,y:wc.y+40,w:210,h:68,workerId:null,machineId:null,createdAt:'2026-12-20',createdBy:'Quản trị demo',modifiedAt:'2026-12-22',modifiedBy:'Quản trị demo'};
+   if(!n){const worker={id:'worker-1-long',siteId:'site-1',unitId:host.id,lineId:null,wcId:wc.id,seatId:seat.id,code:'NV-10999',name:'Nguyễn Hoàng Bảo Ngọc Minh Thư (Demo tên dài)',resourceStatus:'BUSY',waitingDispatch:false,idleSince:null,grade:'Bậc demo 3',absent:false};workers.push(worker);seat.workerId=worker.id;
+    bags.push({id:'bag-seat-1-2-long-0',seatId:seat.id,parentId:null,code:'DEMO-BAG-1-LONG-0001-KHACH-HANG-VIP',mo:'MO-1003',product:'Nhẫn cưới đôi kim cương lab 6ly khắc tên (demo)',group:'Nhóm demo',type:'Bag mẹ',status:'ON',quantity:2,elapsed:'00:41:00',onSetup:'00:12:00',pause:'00:00:00',pending:'00:00:00'});}
+   seats.push(seat);});
+  const many=seats.find(r=>r.id==='seat-1-0-0-0');['SETUP','PAUSE','ON'].forEach((status,i)=>bags.push({id:`bag-${many.id}-extra-${i}`,seatId:many.id,parentId:null,code:`DEMO-BAG-1EXTRA-${i+1}`,mo:'MO-1001',product:'Sản phẩm demo nhiều Bag '+(i+1),group:'Nhóm demo',type:'Bag mẹ',status,quantity:5+i,elapsed:'00:0'+(5+i)+':00',onSetup:'00:05:00',pause:i===1?'00:03:00':'00:00:00',pending:'00:00:00'}));
  }
  // Persist local coordinates: Seat -> WC; WC -> Line or Unit; Line -> Unit.
  for(const seat of seats){const parent=workcenters.find(r=>r.id===seat.wcId);seat.x-=parent.x;seat.y-=parent.y;}

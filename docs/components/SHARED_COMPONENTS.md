@@ -18,10 +18,12 @@ Current launcher/icon contract: [App Launcher and Application Icons](APP_LAUNCHE
 | Page / title / tabs | `SEVAGO_UI.createDataPage` | title, pageHeader, tab keys/labels/callbacks, optional tabs |
 | Data-module lifecycle | `SEVAGO_UI.defineDataModule` | pages, independent sources, selectRows callbacks |
 | Table host | `SEVAGO_UI.createTable` → `SEVAGO_GRID_HOST.create` | schema, source, config, toolbar, actions |
+| Embedded Data Table | `SEVAGO_UI.createTable(el,{mode:'embedded'})` = `SEVAGO_EMBEDDED_TABLE.create` → same `createTable` | Section Header, hug height, pagination policy, states, editable rows; [§ Embedded Data Table](#embedded-data-table--embedded-mode-2026-12-23) |
 | Toolbar | `SEVAGO_UI.mountToolbar` | canonical tools, Advanced Filter shortcut bindings, feature visibility |
 | Native Column Header | same `SEVAGO_GRID` / `Column Structure` | Single36px or Group23px + Leaf36px; max2 levels |
 | Selection Bar | `SEVAGO_UI.mountSelection` + existing engine | copy label, selection label, actions |
 | Form Fields | `SEVAGO_FORM_FIELDS.create / form` | type, label, options/load, validation, states; [guideline](../standards/FORM_FIELDS_GUIDELINE.md) |
+| Common Selection Dialog (Draft) | `SEVAGO_SELECTION_DIALOG.open / select` | list / table / tree, single / multiple, domain presets, local or server data; [specification](SELECTION_DIALOG.md) |
 | Floating Popover | `SEVAGO_FLOATING_POPOVER.mount / place` | anchor, reference, width, matchWidth, placement |
 | Grid + Footer + Pagination | existing `SEVAGO_GRID.create` | existing instance options / public controller |
 | Dialog/Popover/Tooltip/Checkbox | existing engine component system | public callbacks/renderers only |
@@ -157,6 +159,9 @@ Additional composition options:
 | `selection` | Copy label and configured selection business actions |
 | `additionalActions` | Optional right-side actions `{id,label,run(api)}` |
 | `compatibility` | Retain legacy grouped-header selector hooks when true |
+| `mode: 'embedded'` | Embedded Mode of the same engine (section composition) — see [Embedded Data Table](#embedded-data-table--embedded-mode-2026-12-23) |
+| `pageSizes`, `pageSize` | Engine page-size choices (positive integers and/or `'all'`) and the initial size; default `[50,100,'all']` / 50 unchanged (2026-12-23) |
+| `stateText` | `{empty|error:{title,message,action:false|label}}` replaces the default state copy; default text unchanged (2026-12-23) |
 
 `schema` entries keep existing `{key,label,type,width,hidden,group}`. `type` selects the
 existing shared cell display; see [Cell Renderer Registry](#shared-cell-renderer-registry--hotfix-2026-12-15).
@@ -1665,6 +1670,11 @@ record.close(); record.resume(); record.destroy();
   visible/disabled predicates and optional callback. Core actions delegate to caller;
   extra actions delegate once to their own callback or `onAction`. Footer labels are
   configurable; default Cancel/Create/Save placement is retained.
+- Record tabs (`.sr-record-tabs`, Create / Edit / Detail) are Standard Tabs, not Buttons: height 44px, padding and
+  typography unchanged, `border-radius:0`; the active tab has Brand text (#07554B) and its own straight indicator
+  `::after` (2px, full tab width, radius 0). No inset shadow / border-bottom that follows a rounded Button (fix
+  2026-12-23, Draft / Pending Review; `tests/record-tab-indicator.cjs`). Primary Tabs keep their straight
+  `.tab` underline; Secondary Tabs remain the intentional 32px pill buttons.
 - Optional `config.title(mode, record)` (added 2026-12-22 for HRM Lịch công chuẩn) returns
   the Page Header title, for example `CODE · name · V2`. If it is missing or returns an
   empty value, the default title is used, so existing Record Types are unchanged.
@@ -1875,3 +1885,147 @@ MutationObserver decorates new Buttons. `SEVAGO_MODAL_PORTAL` forwards dialog ke
 Debug: `SEVAGO_SHORTCUTS.last()`, `audit(root)`, `resolve(combo)`.
 Demo: [Keyboard Shortcuts Demo](../modules/component/shortcuts-demo/PAGE_SPECIFICATION.md).
 Acceptance: `tests/keyboard-shortcuts.cjs`.
+
+## Embedded Data Table — Embedded Mode, 2026-12-23
+
+**One Table Engine – One Cell Library – Multiple Table Modes.** Page Mode is the Master Data
+Table (`SEVAGO_UI.createTable`). Embedded Mode is the same engine placed inside a Create / Edit /
+Detail page, a Master Record section, a Form Section or a Dialog/Drawer. There is no second
+engine: `src/shared-embedded-table.js` composes `createTable` → `SEVAGO_GRID_HOST` → `SEVAGO_GRID`
+and owns only the section composition. Cells (`SEVAGO_CELL`), numbers (`SEVAGO_NUMBER`,
+STD-NUM-001), Image Preview, Summary Row, Row Actions, Search, Filter, Sort, Group, Column
+Management, copy, resize, pinning, keyboard and virtualization are the engine's own.
+Live demo: Component → **Embedded Table Demo** (`#/apps/component/embedded-table-demo`).
+
+```js
+const table=await SEVAGO_UI.createTable(container,{mode:'embedded',      // or SEVAGO_EMBEDDED_TABLE.create(container,{...})
+ id:'order-items',schema,primaryKey:'code',data:rows,                     // every createTable option still applies
+ summary:{showSummary:true,scope:'all',label:'Tổng cộng',columns:{qty:'sum',gold:'sum'}},
+ rowActions:[{id:'open',label:'Xem'}],onOpenRecord:row=>{},stateText:{error:{title,message,action}},
+ embedded:{title:'Danh sách sản phẩm',count:true,actions:[{id,label,icon,primary,visible,disabled,run(controller)}],
+  headingTarget:null,          // an existing heading (e.g. Master Record .sr-section-heading): count + actions go there, no second title
+  toolbar:false,               // true | {features:{...}}; Embedded defaults date/status/views/export = false
+  context:undefined,           // 'create' | 'edit' | 'readonly' (inferred); headerMenu, emptyText optional
+  selection:false,             // row checkbox / select all / bulk bar; STT stays
+  pagination:undefined,        // default false in every context; 'auto' = 10/20/50, footer only when rows exceed one page | false (all rows, scroll) | {pageSizes,pageSize}
+  maxHeight:null,              // px cap; pagination:false defaults to 560
+  minHeight:null,state:'normal',readOnly:false,disabled:false,onRetry(controller){},
+  editable:{fields,createRow,validateRow(row,others,{mode}),validate(rows),canCreate,canUpdate,canDelete,itemLabel,addLabel,onChange(rows)}}});
+```
+
+| Area | Behaviour |
+| --- | --- |
+| Section Header | Title left (ellipsis), record count chip (`shown/total` while searching), business actions right via `SEVAGO_RECORD.button`. Without title/actions/editable no header is rendered. `headingTarget` reuses the host section's own title — never a duplicate title between header and toolbar. |
+| Layout | Width 100% of the container; height hugs header + rows + summary + scrollbar (+ toolbar / footer when shown); optional `maxHeight` then vertical scroll inside the table. Engine `.content` padding is 0 in this mode; no wrapper card, border, shadow or margin. Rows stay 36px; minimum column width and adaptive widths are the engine's. |
+| Toolbar | Off by default in every context (see Context Defaults). `toolbar:true` shows Search, Filter, Sort, Group, Column Settings, Refresh, More; Saved Views and Export only when `features` enables them. |
+| Pagination | Off by default (`false`: all rows, internal scroll). Optional `'auto'` (10/20/50) hides the footer while all rows fit one page; `false` shows all rows with internal scroll; object for custom sizes. Uses the shared Pagination through the additive engine options `pageSizes` / `pageSize` (default 50 / 100 / Tất cả unchanged for Page Mode). |
+| States | `setState('normal'|'loading'|'empty'|'error')` → engine `setDisplayState`; No Search Results is the engine's. The state body is sized for a small section (min 152px, grows to fit its content). Empty has no CTA by default; a create CTA appears only in the Section Header when `editable.canCreate` allows it. Error retry calls `embedded.onRetry`. Text is configurable through the additive engine option `stateText`. |
+| Selection | Off by default (`embedded.selection:false`: STT only, no checkbox / bulk bar). When enabled: engine selection (row number = STT) and floating selection bar; in Embedded Mode the bar gets its own 48px strip under the rows instead of covering them. |
+| Editable | Rows are owned by the controller. Add (Section Header), Edit / Delete (row actions, Enter / double click opens edit), bulk delete (selection action). Editing uses `SEVAGO_FORM_FIELDS.form` in the shared Record dialog; the dialog stays open on field errors or `validateRow` errors. `validate()` runs row + table rules and lists messages under the Section Header. `readOnly` hides editing but keeps copy / preview / navigation; `disabled` makes the table inert. |
+| Permissions | `visible` / `disabled` / `permission` rules of the shared Row Actions; header actions accept `visible` / `disabled` functions. No permission model is added. |
+| Numeric | Columns declare `numberFormat:{semanticType}` (goldWeight 4 decimals, goldPurity 2, quantity integer, currencyVND integer). Null shows “—”, zero gold weight 0.0000; unit in the header. Summary is configured only for same-unit columns. |
+
+Controller: `{id, element, iframe, api, getRows, setRows, setState, setReadOnly, setDisabled,
+validate, refit, addRow, editRow, snapshot, destroy}`. `api` is the engine controller
+(`suspend` / `resume` work with Master Record `related` sections and module lifecycles).
+
+Extension boundaries: the engine itself stays read-only (Page Mode unchanged); Embedded Mode edits
+through Form Fields — in a dialog, a drawer or (v1.1) one Form Fields control placed over the cell.
+Do not copy the engine, add cell markup or override engine CSS from a module.
+Tests: `tests/embedded-table.cjs` (ET-01 … ET-36).
+
+### Visual Container Standard (2026-12-23) — Draft · Pending Review
+
+Two presentation variants of the one Table Core (no duplicated core, cell renderer or interaction):
+**Advanced Data Table — Page-level** (Master Table; unchanged) and **Embedded Data Table — Section-level**.
+
+Structure: Section Container → Section Header (title, count, actions) → Data Entry Area (optional) →
+Table Container (column header, rows, Summary Row, pagination, toolbar when enabled, horizontal scroll).
+
+| Element | Rule |
+| --- | --- |
+| Section Container | `.sevago-embedded-table`, white background, no padding, no shadow. Inside a Master Record / Form Section it reuses that section's white card (no second card). |
+| Table Container | `.sevago-embedded-body`: 1px `var(--border)` (#e4e6e6), radius 8px (`--embedded-radius`, the Form Section value — no CSS radius token exists), `overflow:hidden` so sticky columns and scroll keep the radius; header, rows (36px), summary and footer live in the engine frame inside it. The container height hugs content; the border is outside that height. |
+| Data Entry Area | `.sevago-embedded-lookup`: rendered only for `entryMode:'lookup'` / `'barcode'` (Lookup Select or scan field + Quantity + Add [+ Import]); `var(--surface)` (#f5f6f7), 1px border, 8px radius, 12px padding; hidden when read-only / disabled. |
+| Conditional | Read-only: no Data Entry Area, no Add / Delete without permission. Inline: Cell Editor, no Data Entry Area. Drawer: Add in the Section Header, no empty entry area. |
+| Empty State | Table Container and column headers stay; Compact Embedded Empty State (see Context Defaults below). |
+
+### Context Defaults — Create / Edit / Read-only (2026-12-23) — Draft · Pending Review
+
+Core principle: an Embedded Table is a child table for display, data entry, statistics and totals inside a
+Form, Detail Page or Business Transaction — **not a small Advanced Data Table**. Embedded Mode does **not**
+inherit row selection, bulk actions, toolbar, header-menu or pagination features by default.
+`embedded.context: 'create' | 'edit' | 'readonly'` (inferred when omitted: `editable` and not `readOnly` /
+`disabled` → `edit`, otherwise `readonly`). Every optional feature stays available through configuration;
+nothing is removed from the engine.
+
+| Feature | Create | Edit | Read-only | Enable with |
+| --- | --- | --- | --- | --- |
+| Row Selection checkbox, Select All, Multi-select, Selected Row Highlight, Floating Bulk Action Toolbar, Selected Record Counter, Bulk Copy / Bulk Actions | Off | Off | Off | `embedded.selection:true` (+ `selection.actions`; editable tables add “Xóa dòng đã chọn”) |
+| STT (row number) | On | On | On | engine; with selection off the STT cell never toggles selection and the header shows “STT” |
+| Search, Filter / Advanced Filter, Sorting, Group By, Saved Views, Column Settings, Refresh, Export | Off | Off | Off | `embedded.toolbar:{features:{search,filter,sort,group,views,columns,refresh,export}}` |
+| Column header menu (sort / filter / group / hide / pin), Pin Column Control / pin indicator, right-click, drag reorder | Off | Off | Off | `embedded.headerMenu:true` (on automatically when the toolbar enables sort / filter / group / columns) |
+| Pagination | Off (rows scroll inside `maxHeight`, default 560) | Off | Off | `embedded.pagination:'auto'` or `{pageSizes,pageSize}` |
+| Inline Editing / Inline Add Row / Lookup & Add / Barcode Entry / Drawer / Continuous Entry | per `editable.entryMode` + `canCreate` / `canUpdate` | same | — | `editable` |
+| Delete Row, Import, Paste, Validation | per permission / `allowImport` / `allowPaste` / rules | same | — | `editable` |
+| Copy Cell Value, Full Content Preview, Image Preview, Shared Cell Renderers | On | On | On | engine |
+| Total Row, Row Detail Action | per configuration | same | same | `summary` (same-unit columns only) / `rowActions` |
+
+Read-only shows only Section Title, Record Count, header, STT, rows (shared renderers, copy, preview) and the
+optional Total Row / Row Detail Action. Layout: height hugs content, no strip reserved for a disabled
+selection bar or pagination footer, no outer padding; rows stay 36px.
+
+- `Mod+F` does not open a table search unless Search is enabled. Search stays inside the Lookup Select /
+  Master Data picker of the Data Entry Area.
+- **Compact Embedded Empty State**: column headers + Table Container (border, radius) kept; one short line,
+  no icon, no CTA (Add stays in the Section Header), body 72px. Text: `embedded.emptyText`, otherwise
+  “Chưa có {editable.itemLabel} nào được thêm” (Create / Edit) or “Chưa có dữ liệu” (Read-only).
+- **No Search Results** only when Search is enabled and a keyword is applied (engine state, “Xóa tìm kiếm”).
+  **No Filter Results** only when filters are enabled and active: “Không có dòng phù hợp bộ lọc” + hidden-row
+  count + “Xóa bộ lọc”. Neither appears in the default Create / Edit configuration.
+- Controller `snapshot()` adds `context`, `features {selection, search, headerMenu, pagination, toolbar}` and
+  `emptyKind ('' | 'empty' | 'no-search' | 'no-filter')`. Tests ET-35, ET-36.
+
+### Data Entry (v1.1, 2026-12-23) — Draft · Pending Handoff
+
+One Base Embedded Table; the entry pattern is configuration (`editable.entryMode`), never a second
+table component. Rows are the draft of the parent document: **row level** = Thêm vào bảng / Cập nhật
+dòng / Thêm & tiếp tục / cell commit / paste / import; **document level** = Hủy / Lưu chứng từ of the
+host (Master Record sticky footer or the page's own save). Nothing is persisted by the table.
+
+```js
+embedded:{editable:{
+ fields,                       // SEVAGO_FORM_FIELDS fields shared by cell editor, dialog and drawer (validationSchema)
+ entryMode:'dialog',           // 'dialog' (default, v1.0 behaviour) | 'inline' | 'lookup' | 'barcode' | 'drawer' | 'none'
+ inline,                       // in-cell editing; default true for 'inline' / 'lookup'
+ rowEditor,                    // Row Action "Sửa": 'dialog' | 'drawer' | false (default drawer for 'drawer', dialog for 'dialog')
+ canCreate, canUpdate, canDelete,  // aliases allowAddRow / allowEdit / allowDelete; boolean or (row)=>boolean
+ allowPaste:false, allowImport:false, tabAddsRow:true, duplicateKey:row=>key,
+ createRow, compute(row), validateRow(row, others, {mode}) → '' | message | {key: message}, validate(rows),
+ lookup:{label, field:{type:'product'|'searchselect', options}, quantity (false = no quantity field), onDuplicate:'separate'|'reject', quantityLabel, defaultQuantity, addLabel, resolve(value), toRow(option, qty)},
+ drawer:{title, editTitle, fields:[keys], continuous:false, keep:[keys], keepDefault:[keys]},
+ import:{label, title, columns:[keys], toRow(row) → patch | {error}},
+ itemLabel, addLabel, editLabel, onChange(rows, {dirty})}}
+```
+
+| Area | Behaviour |
+| --- | --- |
+| Inline cell editing | Editable cell = field present, `inline!==false`, not `compute`, not `readOnly` / `disabled` for the row, `canUpdate`, table not read-only. Start: type (replace), Enter, F2, double click. Enter / Shift+Enter commit + next / previous row; Tab / Shift+Tab commit + next / previous editable cell (past the last cell of the last row adds a row when `entryMode:'inline'` and creation is allowed); Esc cancels; Delete / Backspace clears; a click elsewhere commits. Pickers commit on choose. Invalid input keeps the editor open with the Form Fields message. Row stays 36px; the editor is the unchanged shared control over the cell. Read-only cells (identity, system status, Master Data) never open an editor; Enter there moves down. |
+| Validation | Field rules from Form Fields (required, STD-NUM-001 precision / sign / range, length, pattern) + `validateRow` + `validate`. Live for touched rows, full on `validate()` (document save). Invalid cells are outlined red (title = message); row messages mark the STT cell; messages list under the Section Header (first 6 + count). |
+| Copy & Paste | Copy is the engine's. Paste (TSV from Excel / Sheets, quoted cells supported) lands from the active cell; extra lines add rows when creation is allowed. Locked / non-editable / invalid cells are skipped and reported in a toast + `snapshot().lastPaste`. |
+| Lookup & Add | Lookup Select (required) + Quantity + “Thêm” (Mod+Enter, Enter in quantity) + optional Import. Each add is a new row; an existing match is reported, never merged. |
+| Barcode Entry | `entryMode:'barcode'` uses the same Data Entry Area with one scan field (Form Fields text, barcode icon). A scanner's Enter (or typed code + Enter) → `lookup.resolve` → one row (default quantity, or the quantity field when configured); focus stays in the scan field. Unknown code or (with `onDuplicate:'reject'`) an existing code: error under the scan field, text selected, no row added. Inline editing on by default. |
+| Drawer Entry | Shared Modal Portal docked right (100dvh, ≤ 480px, slide-in), Record dialog header/footer, Form Fields form, row-level actions Hủy · [Thêm & tiếp tục] · Thêm vào bảng / Cập nhật dòng (Mod+Enter, Mod+Shift+Enter). Esc / backdrop / X close at once when nothing changed; otherwise the system confirmation (Record dialog) and “keep editing” restores the values. |
+| Continuous Entry | `drawer.continuous`: after each add the form resets; only the fields the user ticks in “Giữ lại cho dòng tiếp theo” (`keep`, default `keepDefault`) are carried; weights, quantities and identities are always entered again; focus goes to the first field to enter. |
+| Bulk Import | Paste from Excel or a CSV / TSV file → Xem trước (Embedded preview table: Dòng, Kết quả Hợp lệ / Lỗi / Trùng, values, Lỗi theo cột) → “Thêm n dòng” adds valid rows only (duplicates optional, as new rows). Header row auto-detected. Existing rows are never overwritten. `.xlsx` is not read (no Shared Import parser): the dialog says so. |
+| Dirty / unsaved | `isDirty()`, `markSaved()`, `data-embedded-dirty` (count chip shows “· chưa lưu”), `beforeunload` warning while dirty. Hosts combine it with their own dirty state for Hủy / Back. |
+| Keyboard bridge | F8, Mod+S and Mod+Enter pressed inside the table frame are forwarded to the host page so the documented Save / Add shortcuts work while a cell is active. |
+| Numeric | Values stay canonical (STD-NUM-001): quantity integer, gold weight 4 dp, purity 2 dp, VND integer; `compute` uses `SEVAGO_NUMBER.calc` (decimal-safe). No conversion formula is applied without an approved rule. |
+
+Controller additions: `isDirty, markSaved, getErrors, editCell(id,key), commitEdit, cancelEdit,
+pasteText(text,{at}), openDrawer(rowId?), openImport({text}), lookupAdd(value,qty)`; snapshot adds
+`entryMode, inline, rowEditor, dirty, editing, drawerOpen, invalidCells, lastPaste, lastImport`.
+Engine (additive): `api.focusCell(id,key)`. Statics: `SEVAGO_EMBEDDED_TABLE.parseTable`, `.parseValue`,
+`.entryModes`, `version:'1.1'`. Live demo: Embedded Table Demo → *Product Detail Table – Edit* and
+*Data Entry Patterns* (A Inline Editing, B Inline Add Row, C Lookup & Add, D Drawer Entry,
+E Continuous Entry, F Repeatable Form / Schedule, G Bulk Import).

@@ -2,6 +2,10 @@
 
 ## Module / Page / Scope
 
+> **UI V1.5 (2026-12-23, review):** cùng route này hiện hiển thị UI V1.5 — xem
+> [LAYOUT_V1_5.md](LAYOUT_V1_5.md). UI Phase 1 bên dưới vẫn giữ nguyên và bật lại bằng
+> `localStorage['sevago-factory-layout-ui']='v1'`.
+
 Manufacturing Execution / Thực thi sản xuất, `factory-layout`, title Layout nhà máy.
 Existing sidebar/menu/route retained: `#/apps/manufacturing-execution/factory-layout`.
 PAGE_ONLY, 2D UI foundation. The explicit monitor brief replaces the table-only body

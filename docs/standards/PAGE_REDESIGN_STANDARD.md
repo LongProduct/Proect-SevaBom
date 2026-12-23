@@ -74,6 +74,13 @@ Master Record Demo for the Create, Edit and Detail layout. Report a missing type
 the shared engine and demo before the page uses it. Never add page-specific controls or
 CSS that changes a shared field.
 
+### Selection (Draft)
+
+Choose every multi-selection with the
+[Common Selection Pattern Guideline](SELECTION_PATTERN_GUIDELINE.md) (Draft · Pending Handoff): Multi-select
+Dropdown for field-level values, the shared Multi-selection Dialog for task-level object selection, opened from a
+Form Field Trigger or an Embedded Table Trigger. Record the pattern per field in the page specification.
+
 ## 4. Schema, sources and actions
 
 Maintain requested business labels/order, stable field IDs and original record IDs.

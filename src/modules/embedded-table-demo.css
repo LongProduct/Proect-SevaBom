@@ -1,0 +1,17 @@
+/* Embedded Table Demo page only: showcase layout. Tables, cells, fields, buttons and states are the shared ones. */
+.workspace>main.etd-active{padding:0 8px 8px}.etd-page{height:100%;min-height:0;display:flex;flex-direction:column}.etd-page [hidden]{display:none!important}.etd-mock{font-size:12px;color:#5f6666;white-space:nowrap}
+.etd-body{flex:1;min-height:0;overflow:auto;padding:16px;box-sizing:border-box}.etd-view{display:flex;flex-direction:column;gap:16px;min-width:0}
+.etd-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px;border:1px solid #e4e6e6;border-radius:6px;background:#fff}.etd-card>h2{margin:0;font-size:14px;line-height:20px;font-weight:600;color:#303434}
+.etd-hint{margin:0;font-size:12px;line-height:18px;color:#5f6666}.etd-ok{font-size:12px;color:#07554b}.etd-bad{font-size:12px;color:#b42318}
+.etd-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}.etd-role{max-width:360px}.etd-role>*{flex:1}.etd-switch{min-width:180px}
+.etd-view.etd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));align-items:start}
+.etd-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;min-width:0}.etd-split>*{min-width:0}
+.etd-narrow{width:360px;max-width:100%}
+.etd-resizable{resize:horizontal;overflow:hidden;width:70%;min-width:320px;max-width:100%;padding-right:12px;padding-bottom:12px;box-sizing:border-box;border-right:1px dashed #c8cccc}
+.etd-dialog-table{width:min(880px,78vw)}
+.etd-body.etd-fill{display:flex;flex-direction:column;overflow:hidden;padding:0}.etd-body.etd-fill>.etd-view:not([hidden]){flex:1;min-height:0}.etd-record-host{height:100%}.etd-record{flex:1;min-height:0;height:100%}
+/* Product Detail Table – Edit + Data Entry Patterns (demo showcase only). */
+.etd-edit-host{display:flex;flex-direction:column;min-height:0}.etd-edit-host>.etd-record{flex:1;min-height:0}
+.etd-edit-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;padding:8px 16px;border-bottom:1px solid #e4e6e6;background:#fff}.etd-edit-role{width:280px;max-width:100%}.etd-edit-bar .etd-hint{flex:1;min-width:240px}
+.etd-doc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid #e4e6e6}.etd-doc-bar>span{margin-right:auto}.etd-doc-bar button{height:32px;padding:6px 12px;gap:8px}
+.etd-row>.ff-field{min-width:180px}

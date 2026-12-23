@@ -32,6 +32,10 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 - [Numeric Standard STD-NUM-001](standards/SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md),
   [Shared Number Format v2.0](components/SHARED_COMPONENTS.md#std-num-001--numeric-components-v20-2026-12-22) and
   [Numeric Components page](modules/component/numeric-demo/PAGE_SPECIFICATION.md): gold weight, purity, quantity, currency, percentage.
+- **Embedded Data Table (2026-12-23):** [Embedded Mode API](components/SHARED_COMPONENTS.md#embedded-data-table--embedded-mode-2026-12-23) ·
+  [Embedded Table Demo page](modules/component/embedded-table-demo/PAGE_SPECIFICATION.md): detail tables inside Create / Edit / Detail, Master Record sections and dialogs.
+- **Common Selection Pattern (2026-12-23, Draft):** [guideline — Dropdown vs Dialog, triggers](standards/SELECTION_PATTERN_GUIDELINE.md) ·
+  [Selection Dialog API](components/SELECTION_DIALOG.md) · [Selection Components playground](modules/component/README.md#selection-components--2026-12-23).
 - [App Launcher and icons](components/APP_LAUNCHER.md): Figma menu and icon registry.
 - [Master Table Checklist](master-table/MASTER_TABLE_CHECKLIST.md): feature acceptance/status.
 - [Master Table Playground](master-table/MASTER_TABLE_PLAYGROUND.md): test/demo scenarios.
@@ -48,8 +52,10 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 - [HRM Attendance](modules/attendance/README.md): module pages and status.
 - [Lịch công chuẩn](modules/attendance/standard-calendar/PAGE_SPECIFICATION.md): Phase 01, Master Table + Master Record, versions, lifecycle, Mock.
 - [Chấm công · operational pages](modules/attendance/operations/PAGE_SPECIFICATION.md): logs, Bảng 2 engine, requests, roster, transfer, summary, period, RBAC, Mock.
+- [Chấm công · Hoán đổi ngày làm bù (7.3.18)](modules/attendance/configuration/SWAP_SPECIFICATION.md): tab of Ngày lễ & Làm bù, hard/soft validation, lifecycle, engine B3 layer, Mock.
 - [Chấm công · configuration pages](modules/attendance/configuration/PAGE_SPECIFICATION.md): Loại ca versions, Ca làm việc + generated ranges, Ngày Lễ / Tết, policy view, sample Chuyên cần, Mock.
 - [Kế hoạch sản xuất (MES)](modules/planning/README.md): module pages, Demo Controls; [specification](modules/planning/PAGE_SPECIFICATION.md) with Epic/US/CR mapping, gaps, BA issues, Mock.
+- [Hệ thống · Phân quyền](modules/system/README.md): module status; [Tạo bộ quyền](modules/system/permission/role-create/PAGE_SPECIFICATION.md) (Draft / Pending Review): Master Record Create, Permission Builder, assignees, Mock.
 
 ## Reports and retained dependencies
 

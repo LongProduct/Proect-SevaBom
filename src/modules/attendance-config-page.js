@@ -7,10 +7,10 @@ window.SEVAGO_ATTENDANCE_CONFIG_PAGE=Object.freeze({
   'shift-types':{title:'Loại ca',tabs:[['types','Loại ca']]},
   shifts:{title:'Ca làm việc',tabs:[['shifts','Ca làm việc']]},
   policies:{title:'Chính sách tính công',tabs:[['policy','Theo Loại ca'],['priority','Thứ tự xử lý']]},
-  holidays:{title:'Ngày Lễ / Tết',tabs:[['holidays','Ngày Lễ / Tết']]},
+  holidays:{title:'Ngày lễ & Làm bù',tabs:[['holidays','Ngày lễ / Tết'],['swaps','Hoán đổi ngày làm việc']]},
   diligence:{title:'Chuyên cần',tabs:[['diligence','Chính sách chuyên cần']]}}),
  build(x){
-  const C=SEVAGO_ATTENDANCE_CONFIG,{T,N,I,Dt,DT,S,B,dmy,toast,errText,dialogs,openRecord,closeRecord,after,ui}=x;
+  const C=SEVAGO_ATTENDANCE_CONFIG,O=SEVAGO_ATTENDANCE_OPS,{T,N,I,Dt,DT,S,B,dmy,toast,errText,dialogs,openRecord,closeRecord,after,ui,relatedTable}=x;
   const UNIT=[{value:'MINUTES',label:'Phút'},{value:'HOURS',label:'Giờ'}];
   const ACTION={CREATE:'Tạo mới',UPDATE:'Cập nhật',UPGRADE_VERSION:'Nâng cấp phiên bản',PUBLISH_VERSION:'Áp dụng phiên bản',DEACTIVATE:'Ngừng dùng',REACTIVATE:'Kích hoạt'};
   const SHIFT_TONES={'Đang áp dụng':'green','Ngừng hoạt động':'neutral'};
@@ -156,6 +156,51 @@ window.SEVAGO_ATTENDANCE_CONFIG_PAGE=Object.freeze({
   async function deleteHoliday(id){const h=C.holiday(id);if(!await dialogs.ask({title:'Xóa kỳ lễ '+h.code+'?',message:'Ngày công từ '+dmy(h.from)+' đến '+dmy(h.to)+' trong kỳ mở được tính lại như ngày thường.',confirmLabel:'Xóa',danger:true}))return;
    try{C.deleteHoliday(id);if(x.editor())closeRecord();after();toast('Đã xóa kỳ lễ '+h.code+'.')}catch(e){fail(e)}}
 
+  /* ---------- Hoán đổi ngày làm việc (7.3.18) ---------- */
+  const empLabel=e=>{const u=O.unit(e.unit)||{};return e.code+' · '+e.name+' · '+(e.legal_entity||'')+' · '+(u.division||'')+' · '+(u.department||'')};
+  const exceptionRows=codes=>(codes||[]).map(c=>{const e=O.employee(c),u=e&&O.unit(e.unit)||{};return {id:c,employee_code:c,employee_name:e?.name||'',company:u.legal?O.LEGAL[u.legal]:'',division:u.division||'',department:u.department||''}});
+  const swapSections=mode=>forMode(mode,[
+   {id:'general',title:'Thông tin đợt hoán đổi',columns:2,fields:[
+    {key:'name',label:'Tên đợt hoán đổi',type:'text',required:true,maxLength:200,span:2},
+    ro('status_label','Trạng thái',{system:true}),ro('created_by','Người tạo',{system:true}),{key:'created_at',label:'Thời gian tạo',type:'datetime',readOnly:true,system:true},ro('updated_by','Người cập nhật',{system:true}),
+    {key:'note',label:'Ghi chú',type:'textarea',span:2,maxLength:500}]},
+   {id:'dates',title:'Cặp ngày hoán đổi',columns:2,fields:[
+    {key:'off_date',label:'Ngày nghỉ bù',type:'date',required:true,help:'Công chuẩn gốc > 0h'},
+    {key:'work_date',label:'Ngày làm bù',type:'date',required:true,help:'Công chuẩn gốc = 0h'}]},
+   {id:'scope',title:'Đối tượng áp dụng',columns:2,fields:[
+    {key:'shift_type_codes',label:'Loại ca áp dụng',type:'multiselect',required:true,span:2,searchable:true,options:r=>C.swapTypeOptions(r)},
+    {key:'exceptions',label:'Nhân sự ngoại lệ không áp dụng',type:'multiselect',span:2,searchable:true,visible:(r,c)=>c.mode!=='view',options:()=>O.employees().map(e=>({value:e.code,label:empLabel(e)}))}]},
+   ...(mode==='view'?[
+    {id:'exceptions',title:'Nhân sự ngoại lệ không áp dụng',related:{key:'exception_rows',title:'Nhân sự ngoại lệ không áp dụng',empty:'Không có nhân sự ngoại lệ.',columns:[T('employee_code','MSNV',110),T('employee_name','Họ và tên',180),T('company','Công ty',200),T('division','Khối',160),T('department','Phòng ban',220)]}},
+    {id:'history',title:'Lịch sử thao tác',related:{key:'history_rows',title:'Lịch sử thao tác',columns:[DT('at','Thời gian',170),T('by','Người thao tác',150),T('action_label','Hành động',130),T('changes','Nội dung thay đổi',360),T('warning','Kết quả xác nhận cảnh báo',280)]}}]:[])]);
+  const swapEditable=s=>Boolean(s&&C.canEdit()&&s.raw_status==='ACTIVE'&&!s.locked);
+  const swapReason=s=>!C.canEdit()?deny():s.raw_status==='DELETED'?'Chỉ xem · Đợt hoán đổi đã xóa đăng ký.':s.locked?'Chỉ xem · Có ngày thuộc kỳ công đã khóa sổ.':'';
+  // Shared dialog listing affected requests (AC-04 / AC-07); never edits or cancels them.
+  async function conflictDialog(rows,{title,message,confirmLabel,cancelLabel,danger}){let table=null;
+   const ok=await dialogs.ask({title,message,confirmLabel,danger,init:d=>{const body=d.querySelector('.sr-dialog-content');if(cancelLabel)d.querySelector('.dialog-footer [data-modal-close]').textContent=cancelLabel;if(rows.length&&relatedTable)table=relatedTable(body,rows,{key:'swap-conflicts',title:'Đơn từ bị ảnh hưởng',columns:[T('employee','Nhân sự',200),T('request_id','Mã đơn',120),T('kind_label','Loại đơn',140),Dt('date','Ngày'),T('status','Trạng thái đơn',140)]})}});
+   Promise.resolve(table).then(t=>t?.destroy?.());return ok}
+  const remindToast=dates=>{if(dates?.length)setTimeout(()=>toast('Nhắc HR: chạy lại [Tính công] cho ngày '+dates.map(dmy).join(', ')+' để đồng bộ Bảng dữ liệu chấm công.','warning'),50)};
+  const notifiedText=n=>n?' Đã gửi thông báo tới '+n+' nhân sự có đơn liên quan và quản lý trực tiếp.':'';
+  function openSwap(id,mode='view'){const blank={name:'',off_date:null,work_date:null,shift_type_codes:[],exceptions:[],note:''};const s=id?C.swap(id):blank;if(id&&!s){toast('Không tìm thấy đợt hoán đổi.','error');return}
+   if(!id&&!C.canEdit()){toast(deny(),'error');return}
+   const can=id?swapEditable(s):C.canEdit();if(mode!=='create'&&!can)mode='view';
+   const record={...s,status_label:s.status||'',exception_rows:exceptionRows(s.exceptions),history_rows:id?C.swapHistory(id):[]};
+   const schema={id:id?'attendance-swap':'attendance-swap-new',recordType:'attendance-swap',label:'Hoán đổi ngày làm việc',layout:'standard',title:(m,r)=>m==='create'?'Thêm hoán đổi ngày':(m==='edit'?'Chỉnh sửa · ':'')+r.name,labels:{create:'Lưu hoán đổi',save:'Lưu hoán đổi'},onEdit:()=>openSwap(id,'edit'),sections:swapSections(mode),
+    actions:id?[{id:'edit',label:'Sửa',icon:'edit',permission:'update',primary:true,priority:100},{id:'remove',label:'Xóa đăng ký',icon:'delete',permission:'act',priority:10,run:()=>deleteSwap(id)}]:[],
+    validate:r=>mode==='view'?{}:C.validateSwap(r,id)};
+   openRecord({schema,record,mode,permissions:{create:C.canEdit(),update:can,act:can,hidden:[...(can?[]:['update','act']),'duplicate','delete'],reason:id?swapReason(s):''},
+    onSave:async d=>{const payload={...d,id};let res;
+     try{res=C.saveSwap(payload)}catch(e){if(!e.soft)throw e;
+      if(!await conflictDialog(e.conflicts,{title:'Cảnh báo: đơn từ bị ảnh hưởng',message:e.message+' Hệ thống không tự động xóa hoặc sửa các đơn này; nhân sự và quản lý trực tiếp sẽ nhận thông báo để chủ động hủy hoặc điều chỉnh.',confirmLabel:'Xác nhận vẫn lưu',cancelLabel:'Quay lại chỉnh sửa'}))throw Object.assign(Error('Chưa lưu · Đã quay lại chỉnh sửa.'),{fields:{}});
+      res=C.saveSwap(payload,{confirm:true})}
+     later(()=>{openSwap(res.id);toast((id?'Đã lưu ':'Đã tạo ')+'đợt hoán đổi "'+res.name+'" · Đang áp dụng.'+notifiedText(res.notified));remindToast(res.remind)});after();return d}})}
+  async function deleteSwap(id){const s=C.swap(id);let conflicts;try{conflicts=C.swapDeleteCheck(id)}catch(e){fail(e);return}
+   const ok=await conflictDialog(conflicts,{title:'Xóa đăng ký "'+s.name+'"?',message:(conflicts.length?'Có '+conflicts.length+' đơn từ phát sinh trong Ngày nghỉ bù / Ngày làm bù của nhóm áp dụng. Hệ thống không tự động xóa hay sửa các đơn này. ':'')+'Đợt hoán đổi chuyển sang Đã xóa (lưu vết); lịch gốc được khôi phục khi chạy Tính công.',confirmLabel:'Xác nhận xóa đăng ký',danger:true});if(!ok)return;
+   try{const r=C.deleteSwap(id,{confirm:true});if(x.editor())closeRecord();after();toast('Đã xóa đăng ký đợt hoán đổi "'+r.name+'".'+notifiedText(r.notified));remindToast(r.remind)}catch(e){fail(e)}}
+  // Năm filter (AC-01) in the shared Page Header scope slot; Loại ca and Trạng thái use the table filters.
+  const yearHost=document.createElement('div');yearHost.className='att-ops-period';let yearUI=null;ui.swapYear??='';
+  const yearScope=()=>{yearUI?.destroy?.();yearHost.replaceChildren();yearUI=SEVAGO_FORM_FIELDS.create({element:yearHost,bare:true,field:{key:'year',label:'Năm',type:'select',placeholder:'Tất cả năm',options:C.swapYears().map(y=>({value:y,label:'Năm '+y}))},value:ui.swapYear||null,onChange:v=>{ui.swapYear=v||'';x.reload?.('swaps')}});return yearHost};
+
   /* ---------- Chuyên cần (sample only) ---------- */
   function openDiligence(id){const p=C.listDiligence().find(r=>r.id===id);if(!p){toast('Không tìm thấy chính sách.','error');return}
    const unit=p.absence_unit==='HOURS'?'giờ':'ngày';
@@ -197,6 +242,14 @@ window.SEVAGO_ATTENDANCE_CONFIG_PAGE=Object.freeze({
      {id:'edit',label:'Chỉnh sửa',icon:'edit',visible:r=>C.canEdit()&&!r.locked,run:r=>openHoliday(r.id,'edit')},
      {id:'delete',label:'Xóa',icon:'delete',destructive:true,visible:r=>C.canEdit()&&!r.locked,run:r=>deleteHoliday(r.id)}]}),
     open:r=>openHoliday(r.id)},
+   swaps:{perm:view,search:'Tìm tên đợt hoán đổi...',pinned:['name'],scope:yearScope,
+    columns:[T('name','Tên đợt hoán đổi',280),Dt('off_date','Ngày nghỉ bù',130),Dt('work_date','Ngày làm bù',130),T('types_label','Loại ca áp dụng',240),I('exceptions_count','Ngoại lệ (SL NV)',140),S('status','Trạng thái',Object.keys(C.SWAP_TONES),C.SWAP_TONES)],
+    rows:()=>C.listSwaps().filter(r=>!ui.swapYear||r.years.includes(ui.swapYear)),
+    header:()=>C.canEdit()?[{id:'create',label:'Thêm hoán đổi ngày',icon:'add',primary:true,shortcut:'F2',run:()=>openSwap(null,'create')}]:[],
+    rowActions:()=>({maxPrimary:1,items:[{id:'open',label:'Xem'},
+     {id:'edit',label:'Sửa',icon:'edit',visible:r=>swapEditable(r),run:r=>openSwap(r.id,'edit')},
+     {id:'delete',label:'Xóa đăng ký',icon:'delete',destructive:true,visible:r=>swapEditable(r),run:r=>deleteSwap(r.id)}]}),
+    open:r=>openSwap(r.id)},
    policy:{perm:view,search:'Tìm mã hoặc tên loại ca...',pinned:['code'],
     columns:[T('code','Loại ca',130),T('name','Tên loại ca',200),T('version','Phiên bản hiệu lực',150),Dt('effective_date','Hiệu lực từ'),T('calendar','Lịch công chuẩn',220),T('interval','Block quy đổi',120),T('late','Đi trễ / về sớm',260),T('ot_day','OT ban ngày',300),T('ot_weekend','OT nghỉ cuối tuần',150),T('ot_holiday','OT Lễ/Tết',130),T('ot_night','OT ban đêm',220),T('leave','Phép tháng',110),I('shifts','Số ca đang áp dụng',150)],
     rows:()=>C.policyRows(),
@@ -210,5 +263,5 @@ window.SEVAGO_ATTENDANCE_CONFIG_PAGE=Object.freeze({
     rows:()=>C.listDiligence(),
     rowActions:()=>({maxPrimary:1,items:['open']}),
     open:r=>openDiligence(r.id)}};
-  return {spec,api:{openType,openTypeCreate,upgradeType,publishType,removeVersion,openShift,openShiftCreate,deleteShift,setShiftStatus,openHoliday,deleteHoliday,openDiligence}};
+  return {spec,api:{openType,openTypeCreate,upgradeType,publishType,removeVersion,openShift,openShiftCreate,deleteShift,setShiftStatus,openHoliday,deleteHoliday,openSwap,deleteSwap,openDiligence}};
  }});

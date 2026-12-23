@@ -123,7 +123,7 @@ await test('Chuyên cần không phát sinh tiền: chính sách ở trạng th�
 
 /* ---------- UI (shared Data Page / Master Table / Master Record) ---------- */
 await test('UI 6 menu cấu hình: sidebar giữ thứ tự, 5 trang mới có Page Header + bảng dùng chung, không còn "Chưa triển khai"',async()=>{await open();
- const labels=await p.evaluate(()=>[...document.querySelectorAll('.att-workspace nav a, .att-workspace nav button')].map(n=>n.textContent.trim()).filter(Boolean));const want=['Lịch công chuẩn','Loại ca','Ca làm việc','Chính sách tính công','Ngày Lễ / Tết','Chuyên cần'];
+ const labels=await p.evaluate(()=>[...document.querySelectorAll('.att-workspace nav a, .att-workspace nav button')].map(n=>n.textContent.trim()).filter(Boolean));const want=['Lịch công chuẩn','Loại ca','Ca làm việc','Chính sách tính công','Ngày lễ & Làm bù','Chuyên cần'];
  const idx=want.map(w=>labels.indexOf(w));assert(idx.every(i=>i>=0),JSON.stringify(labels));assert.deepEqual([...idx].sort((a,b)=>a-b),idx);
  for(const pg of ['shift-types','shifts','policies','holidays','diligence']){await go(pg);const s=await p.evaluate(pg=>{const sec=document.querySelector(`[data-att-page="${pg}"]`);return {pad:getComputedStyle(document.querySelector('.att-content')).padding,title:sec.querySelector('.sevago-page-title')?.textContent,grid:Boolean(sec.querySelector('.att-ops-table:not([hidden]) iframe')),empty:Boolean(sec.querySelector('.sm-empty'))}},pg);
   assert.equal(s.pad,'0px 8px 8px');assert(s.title,pg);assert(s.grid,pg+' table');assert(!s.empty,pg+' placeholder');}

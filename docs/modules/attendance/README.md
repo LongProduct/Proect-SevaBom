@@ -22,6 +22,7 @@ Module ID `attendance` · group HRM · route `#/apps/attendance/<page>` · defau
 | `tests/attendance-standard-calendar.cjs` | E2E TC01…TC24 + layout/keyboard/state checks |
 | `tests/attendance-operations.cjs` | TMK-01…TMK-24 + UC/US checks on the Mock engine and shared UI |
 | `tests/attendance-configuration.cjs` | US-ST-01/02, UC-01, 7.3.16, policy view, sample Chuyên cần + shared UI checks |
+| `tests/attendance-swap.cjs` | 7.3.18 Hoán đổi ngày làm bù: AC-01…07, TC-01…09, engine, permissions, shared UI |
 
 The shell catalog already listed `attendance` ("Chấm công"). `src/shell.js` now registers a
 module definition with the same ID instead of the placeholder entry.
@@ -35,7 +36,7 @@ module definition with the same ID instead of the placeholder entry.
 | Cấu hình chấm công | [Loại ca](configuration/PAGE_SPECIFICATION.md#loại-ca) | — | Implemented (Mock) |
 | Cấu hình chấm công | [Ca làm việc](configuration/PAGE_SPECIFICATION.md#ca-làm-việc) | — | Implemented (Mock); Thiết lập giờ chấm công generated, read-only |
 | Cấu hình chấm công | [Chính sách tính công](configuration/PAGE_SPECIFICATION.md#chính-sách-tính-công) | Theo Loại ca · Thứ tự xử lý | Read-only view of the owners; **not production-ready** (D01) |
-| Cấu hình chấm công | [Ngày Lễ / Tết](configuration/PAGE_SPECIFICATION.md#ngày-lễ--tết) | — | Implemented (Mock) |
+| Cấu hình chấm công | Ngày lễ & Làm bù: [Ngày lễ / Tết](configuration/PAGE_SPECIFICATION.md#ngày-lễ--tết), [Hoán đổi ngày làm việc](configuration/SWAP_SPECIFICATION.md) | Ngày lễ / Tết · Hoán đổi ngày làm việc | Implemented (Mock); 7.3.18 added 2026-12-23 |
 | Cấu hình chấm công | [Chuyên cần](configuration/PAGE_SPECIFICATION.md#chuyên-cần) | — | Sample policies only, no money; **not production-ready** (D06–D09) |
 | — | [Quản lý nhân sự phụ trách](operations/PAGE_SPECIFICATION.md#quản-lý-nhân-sự-phụ-trách-us-05-redesign-2026-12-22) | — | Implemented (Mock); replaces Danh sách quản lý + Danh sách nhân viên, old route `employees` redirects |
 | — | Thai sản, con nhỏ | — | Implemented (Mock) |

@@ -26,6 +26,9 @@
  ];
  const pages=sidebar.flatMap(item=>[{id:item.id,name:item.label},...(item.children||[]).map(child=>({id:child.id,name:child.label}))]);
  const mounted=new WeakMap();
+ // Layout Nhà máy: UI V1.5 is the default on the existing route. Internal rollback flag (no menu/route):
+ // localStorage 'sevago-factory-layout-ui' = 'v1' mounts the untouched legacy V1 page after reload.
+ const factoryLayoutUI=()=>{let flag='';try{flag=localStorage.getItem('sevago-factory-layout-ui')||'';}catch{}return flag==='v1'||!window.SEVAGO_FACTORY_MONITOR_V15_PAGE?SEVAGO_FACTORY_MONITOR_PAGE:SEVAGO_FACTORY_MONITOR_V15_PAGE;};
  document.addEventListener('sevago:module-change',e=>{for(const host of document.querySelectorAll('.me-workspace')){const ctx=mounted.get(host);if(e.detail.id!==id){ctx?.overview?.deactivate();ctx?.bags?.deactivate();ctx?.weighing?.deactivate();ctx?.rejections?.deactivate();ctx?.returns?.deactivate();ctx?.factory?.deactivate();ctx?.factory2?.deactivate();}}});
  const definition={id,name:'Thực thi sản xuất',englishName:'Manufacturing Execution',description:'Manufacturing Execution',group:'Vận hành sản xuất',color:'#13A879',icon:SHELL_ASSETS['manufacturing-execution'],launcherIcon:SHELL_ASSETS['manufacturing-execution-launcher'],iconSize:44,implemented:true,defaultPage:'home',launcherPage:'home',route:`#/apps/${id}/home`,sidebar,pages,
   mount({state,data,navigate}){
@@ -54,7 +57,7 @@
    if(page==='bag-weighing'){if(!ctx.weighing)ctx.weighing=SEVAGO_BAG_WEIGHING_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.weighing.activate();}else ctx.weighing?.deactivate();
    if(page==='print-rejections'){if(!ctx.rejections)ctx.rejections=SEVAGO_PRINT_REJECTIONS_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.rejections.activate();}else ctx.rejections?.deactivate();
    if(page==='returns'){if(!ctx.returns)ctx.returns=SEVAGO_RETURNS_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.returns.activate();}else ctx.returns?.deactivate();
-   if(page==='factory-layout'){if(!ctx.factory)ctx.factory=SEVAGO_FACTORY_MONITOR_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.factory.activate();}else ctx.factory?.deactivate();
+   if(page==='factory-layout'){if(!ctx.factory)ctx.factory=factoryLayoutUI().create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.factory.activate();}else ctx.factory?.deactivate();
    if(page==='factory-layout-2'){if(!ctx.factory2)ctx.factory2=SEVAGO_FACTORY_MONITOR_2_PAGE.create({section:ctx.containers.get(page),state:ctx.state.pages[page],data:ctx.data.pages[page]});ctx.factory2.activate();}else ctx.factory2?.deactivate();
    ctx.state.activePage=page;ctx.nav.setActive(page);ctx.nav.restore();if(previous!==page)ctx.content.scrollTop=ctx.state.pages[page]?.scrollTop||0;
   }

@@ -6,6 +6,7 @@
 - [Print rejections page specification/report](print-rejections/PRINT_REJECTIONS_PAGE.md).
 - [Return management specification](return-management/PAGE_SPECIFICATION.md).
 - [Factory Monitor Phase 1](factory-monitor/PAGE_SPECIFICATION.md).
+- [Layout Nhà máy — UI V1.5 (review)](factory-monitor/LAYOUT_V1_5.md).
 - [Layout nhà máy 2 — full mock demo](factory-monitor/FACTORY_LAYOUT_2.md).
 
 Shared implementation/geometry comes from [Page Redesign Standard](../../standards/PAGE_REDESIGN_STANDARD.md),

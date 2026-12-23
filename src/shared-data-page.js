@@ -109,6 +109,8 @@
  }
  const gridPresentationCSS='.toolbar #create{white-space:nowrap}.floating-selection #selection-count{display:flex;gap:6px;align-items:center}.floating-selection #selection-count::before{content:"";width:18px;height:18px;display:inline-block;background:center/18px 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%2718%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2307554b%27 stroke-width=%271.6%27%3E%3Cpath d=%27m5 12 4 4L19 6%27/%3E%3C/svg%3E")}.floating-selection #copy-codes{font-size:13px}.floating-selection #copy-codes .ico{display:inline-block}.grid-footer{white-space:nowrap}.grid-state p{max-width:360px}';
  async function createTable(container,options){
+  // Embedded Mode: same engine, section composition (src/shared-embedded-table.js).
+  if(options?.mode==='embedded')return SEVAGO_EMBEDDED_TABLE.create(container,options);
   const config={...options.config},schema=options.schema;
   if(!config.columns&&(options.defaultPinnedColumns||options.defaultHiddenColumns||options.defaultColumnOrder||options.defaultColumnWidths)){
    const order=[...new Set([...(options.defaultColumnOrder||[]),...schema.map(c=>c.key)])];
@@ -169,6 +171,6 @@
   document.addEventListener('sevago:module-change',e=>{if(e.detail.id===definition.id)return;for(const ctx of contexts.values()){if(ctx.active)ctx.mounted.get(ctx.active)?.table?.api.suspend();if(ctx.slot){ctx.slot.hide?.();(ctx.slot.element||ctx.slot).hidden=true;}}});
   return Object.freeze(module);
  }
- window.SEVAGO_UI=Object.freeze({version:'1.0',DEFAULT_TOOL_ORDER,defineDataModule,createTable,createDataPage,createPageHeader,mountToolbar,mountColumnGroups,mountSelection});
+ window.SEVAGO_UI=Object.freeze({version:'1.0',DEFAULT_TOOL_ORDER,defineDataModule,createTable,createEmbeddedTable:(container,options)=>SEVAGO_EMBEDDED_TABLE.create(container,options),createDataPage,createPageHeader,mountToolbar,mountColumnGroups,mountSelection});
 
 })();

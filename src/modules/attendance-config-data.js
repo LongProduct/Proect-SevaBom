@@ -73,7 +73,14 @@ window.SEVAGO_ATTENDANCE_CONFIG=(()=>{
   const diligence=[
    {id:'CC-12H',code:'CC-12H',name:'Chuyên cần ca 12h (mẫu UC01)',shift_type_codes:['LCA-SX-02','LCA-BV-01'],absence_unit:'HOURS',status:'SAMPLE',tiers:[{amount:900000,absence:12,late:1},{amount:600000,absence:24,late:2},{amount:400000,absence:36,late:3}]},
    {id:'CC-08H',code:'CC-08H',name:'Chuyên cần ca 8h (mẫu UC01)',shift_type_codes:['LCA-VP-01','LCA-SX-01'],absence_unit:'DAYS',status:'SAMPLE',tiers:[{amount:800000,absence:0,late:0},{amount:500000,absence:1,late:2},{amount:300000,absence:2,late:3}]}];
-  return {types,shifts,holidays,diligence,audit:[]};
+  // 7.3.18: Mock rows. SW-1 = TC-01 example (kỳ đã khóa sổ → chỉ xem); SW-3 = soft-deleted history.
+  const W=(id,name,off,work,types,exceptions,status,o={})=>({id,name,off_date:off,work_date:work,shift_type_codes:types,exceptions,note:'',status,created_by:'C&B Admin',created_at:'2026-08-10T09:00:00',updated_by:'C&B Admin',updated_at:'2026-08-10T09:00:00',...o});
+  const swaps=[
+   W('SW-1','Làm bù nghỉ Lễ Quốc khánh 02/09/2026','2026-08-31','2026-08-29',['LCA-VP-01'],[],'ACTIVE',{note:'Khối Văn phòng làm bù Thứ 7 29/08, nghỉ bù Thứ 2 31/08.'}),
+   W('SW-2','Hoán đổi ngày làm việc dịp Tết Dương lịch 2027','2027-01-04','2027-01-09',['LCA-VP-01'],['NV002'],'ACTIVE',{note:'Nghỉ liền Thứ 6 01/01 → Thứ 2 04/01; làm bù Thứ 7 09/01.',created_at:'2026-12-10T09:00:00',updated_at:'2026-12-10T09:00:00'}),
+   W('SW-3','Hoán đổi 26/12 – 28/12 (hủy kế hoạch)','2026-12-28','2026-12-26',['LCA-VP-01'],[],'DELETED',{created_at:'2026-12-05T09:00:00',updated_at:'2026-12-08T10:00:00',deleted_by:'C&B Admin',deleted_at:'2026-12-08T10:00:00'})];
+  for(const s of swaps)s.history=[...(s.status==='DELETED'?[{at:s.deleted_at,by:s.deleted_by,action:'DELETE',changes:'Trạng thái: Đang áp dụng → Đã xóa',warning:'Không có đơn bị ảnh hưởng'}]:[]),{at:s.created_at,by:s.created_by,action:'CREATE',changes:'',warning:'Không có đơn bị ảnh hưởng'}];
+  return {types,shifts,holidays,diligence,swaps,audit:[]};
  }
  function reset(){state=seed();seq=100}
  const audit=e=>state.audit.unshift({id:++seq,at:now(),by:actor(),...e});
@@ -206,8 +213,79 @@ window.SEVAGO_ATTENDANCE_CONFIG=(()=>{
  const listHolidays=()=>{guardView();return state.holidays.map(h=>({...clone(h),days:Math.round((new Date(h.to)-new Date(h.from))/864e5)+1,duty_label:h.has_duty_types?h.duty_types.join(', '):'Không',locked:Boolean(lockedDays(h.from,h.to))})).sort((a,b)=>b.from.localeCompare(a.from))};
  const engineHoliday=date=>{const h=state.holidays.find(x=>date>=x.from&&date<=x.to);return h?{code:h.code,name:h.name,from:h.from,to:h.to,duty_types:h.has_duty_types?[...h.duty_types]:[]}:null};
 
+ /* ---------- Hoán đổi ngày làm việc (7.3.18): collective day-specific override ---------- */
+ const SWAP_STATUS={ACTIVE:'Đang áp dụng',DELETED:'Đã xóa'},SWAP_TONES={'Đang áp dụng':'green','Đã xóa':'neutral'};
+ const SWAP_ACTION={CREATE:'Tạo mới',UPDATE:'Sửa',DELETE:'Xóa đăng ký'};
+ // AC-04 (tạo / sửa): Nghỉ phép, Công tác, OT, Về sớm. AC-07 (xóa đăng ký): + Quên chấm công, Bổ sung chấm công.
+ // The Mock has no separate "Về sớm" request kind; early leave is a computed column only (BA gap).
+ const SAVE_KINDS=['leave','trip','ot'],DELETE_KINDS=['leave','trip','ot','forgot','supplement'];
+ const OPEN_REQ=['Chờ duyệt','Đã duyệt','Chờ xác nhận','Đã xác nhận'];
+ const typeName=code=>representative(code)?.name||code;
+ const hoursText=h=>h==null?'chưa có lịch':(Math.round(h*100)/100)+'h';
+ function typeStandard(code,date){if(!date)return null;const v=resolveType(code,date);if(!v)return null;const s=OPS()?.standardFor(v.standard_calendar_code,date);return s?{hours:s.hours,calendar:v.standard_calendar_code}:null}
+ // AC-02: option label shows the original standard hours of both dates.
+ const swapTypeOptions=(r={})=>codes().map(representative).filter(v=>['ACTIVE','SCHEDULED'].includes(v.status)).map(v=>{const a=typeStandard(v.code,r.off_date),b=typeStandard(v.code,r.work_date);const parts=[];if(r.off_date)parts.push('Nghỉ bù '+dmy(r.off_date).slice(0,5)+': '+hoursText(a?.hours));if(r.work_date)parts.push('Làm bù '+dmy(r.work_date).slice(0,5)+': '+hoursText(b?.hours));return {value:v.code,label:v.code+' · '+v.name+' · '+v.company_ids.map(companyLabel).join(', ')+(parts.length?' — '+parts.join(' · '):'')}});
+ const swapLocked=s=>{const l=lockDate();return Boolean(l&&[s.off_date,s.work_date].some(d=>d&&d<=l))};
+ function validateSwap(d,id){const e={},name=String(d.name||'').trim(),types=d.shift_type_codes||[];
+  if(!name)e.name='Vui lòng nhập Tên đợt hoán đổi.';else if(name.length>200)e.name='Tên đợt hoán đổi tối đa 200 ký tự.';
+  if(d.note&&String(d.note).length>500)e.note='Ghi chú tối đa 500 ký tự.';
+  if(!d.off_date)e.off_date='Vui lòng chọn Ngày nghỉ bù.';if(!d.work_date)e.work_date='Vui lòng chọn Ngày làm bù.';
+  if(!types.length)e.shift_type_codes='Chọn ít nhất 1 Loại ca áp dụng.';else{const bad=types.filter(c=>!['ACTIVE','SCHEDULED'].includes(typeStatus(c)));if(bad.length)e.shift_type_codes='Loại ca không còn hoạt động: '+bad.join(', ')+'.'}
+  const unknown=(d.exceptions||[]).filter(c=>!OPS()?.employee(c));if(unknown.length)e.exceptions='Không tìm thấy nhân sự: '+unknown.join(', ')+'.';
+  if(e.off_date||e.work_date)return e;
+  if(d.off_date===d.work_date){e.work_date='Ngày làm bù phải khác Ngày nghỉ bù.';return e}
+  const L={off_date:'Ngày nghỉ bù',work_date:'Ngày làm bù'},l=lockDate();
+  for(const k of ['off_date','work_date']){const h=state.holidays.find(x=>d[k]>=x.from&&d[k]<=x.to);
+   if(h)e[k]=L[k]+' '+dmy(d[k])+' trùng Ngày Lễ '+h.name+' ('+h.code+'). Hoán đổi không tạo hoặc thay thế ngày Lễ.';
+   else if(l&&d[k]<=l)e[k]=L[k]+' '+dmy(d[k])+' thuộc kỳ công đã khóa sổ (đến '+dmy(l)+').'}
+  // BR-03: every selected Loại ca (its own company scope and calendar): Nghỉ bù > 0h, Làm bù = 0h.
+  if(types.length&&!e.shift_type_codes){const m=[];for(const c of types){const a=typeStandard(c,d.off_date),b=typeStandard(c,d.work_date);
+   if(!a)m.push(typeName(c)+' chưa có phiên bản / Lịch công chuẩn hiệu lực ngày '+dmy(d.off_date)+'.');else if(!(a.hours>0))m.push('Ngày nghỉ bù '+dmy(d.off_date)+' không phải ngày làm việc (yêu cầu Công chuẩn > 0h; '+typeName(c)+' đang là 0h).');
+   if(!b)m.push(typeName(c)+' chưa có phiên bản / Lịch công chuẩn hiệu lực ngày '+dmy(d.work_date)+'.');else if(b.hours>0)m.push('Ngày làm bù '+dmy(d.work_date)+' không phải ngày nghỉ (yêu cầu Công chuẩn = 0h; '+typeName(c)+' đang là '+hoursText(b.hours)+').')}
+   if(m.length)e.shift_type_codes=m.join(' ')}
+  // AC-03: no overlap with another Đang áp dụng swap sharing a Loại ca.
+  if(!e.off_date&&!e.work_date&&!e.shift_type_codes){const dates=[d.off_date,d.work_date];const o=state.swaps.find(s=>s.id!==id&&s.status==='ACTIVE'&&s.shift_type_codes.some(c=>types.includes(c))&&[s.off_date,s.work_date].some(x=>dates.includes(x)));
+   if(o){const k=[o.off_date,o.work_date].includes(d.off_date)?'off_date':'work_date';e[k]='Chồng lấn với đợt hoán đổi đang áp dụng "'+o.name+'" ('+dmy(o.off_date)+' ↔ '+dmy(o.work_date)+') có cùng Loại ca.'}}
+  return e}
+ const swapPick=d=>({name:String(d.name).trim(),off_date:d.off_date,work_date:d.work_date,shift_type_codes:[...(d.shift_type_codes||[])],exceptions:[...new Set(d.exceptions||[])],note:String(d.note||'')});
+ // Affected employees = Loại ca at that date − ngoại lệ (BR-02), evaluated now.
+ const population=(s,date)=>(OPS()?.employeesByShiftTypes(s.shift_type_codes||[],date)||[]).filter(c=>!(s.exceptions||[]).includes(c));
+ function swapConflicts(s,kinds){const O=OPS();if(!O)return [];const out=[];
+  for(const date of [s.off_date,s.work_date]){const pop=new Set(population(s,date));for(const k of kinds)for(const r of O.requests(k))if(pop.has(r.employee_code)&&OPEN_REQ.includes(r.status)&&(r.date?r.date===date:date>=r.from_date&&date<=r.to_date))
+   out.push({id:r.id+'@'+date,request_id:r.id,employee_code:r.employee_code,employee_name:r.employee_name,employee:r.employee_code+' · '+r.employee_name,kind:k,kind_label:O.KIND[k],date,day_role:date===s.off_date?'Ngày nghỉ bù':'Ngày làm bù',status:r.status,leave_type:r.leave_type||null})}
+  return out}
+ function notifyConflicts(s,conflicts,deleting){const O=OPS();if(!O)return 0;let n=0;const by=new Map();for(const c of conflicts){if(!by.has(c.employee_code))by.set(c.employee_code,[]);by.get(c.employee_code).push(c)}
+  for(const [emp,list] of by){const mgr=O.employee(emp)?.direct_manager,leaveOff=list.some(c=>c.kind==='leave'&&c.day_role==='Ngày nghỉ bù'&&c.status==='Đã duyệt');
+   const text=(deleting?'Đợt hoán đổi "'+s.name+'" đã bị xóa đăng ký; lịch gốc được khôi phục khi Tính công. ':'Đợt hoán đổi "'+s.name+'" ('+dmy(s.off_date)+' nghỉ bù ↔ '+dmy(s.work_date)+' làm bù) ảnh hưởng đơn của bạn. ')+'Đơn: '+list.map(c=>c.request_id+' ('+c.kind_label+', '+dmy(c.date)+')').join(', ')+'. Vui lòng chủ động hủy hoặc điều chỉnh.'+(leaveOff?' Hủy Đơn Nghỉ phép đã duyệt rơi vào Ngày nghỉ bù để hoàn lại quỹ phép năm.':'');
+   if(O.notify('NTF-SWAP',{audience:'Nhân viên '+emp+(mgr?', Quản lý trực tiếp '+mgr:'')+(deleting?', C&B':''),dedup:'swap:'+s.id+':'+s.history.length+':'+emp,text,link:'#/apps/attendance/holidays'}))n++}
+  return n}
+ const remindFor=dates=>dates.filter(Boolean).filter(d=>d<=today()).sort();
+ function saveSwap(d,{confirm=false}={}){guardEdit();const old=d.id?state.swaps.find(s=>s.id===d.id):null;if(d.id&&!old)throw fail('Không tìm thấy đợt hoán đổi.');
+  if(old&&old.status!=='ACTIVE')throw fail('Đợt hoán đổi đã xóa đăng ký; chỉ xem.');if(old&&swapLocked(old))throw fail('Đợt hoán đổi có ngày thuộc kỳ công đã khóa sổ; chỉ xem.');
+  const e=validateSwap(d,d.id);if(Object.keys(e).length)throw fail('Kiểm tra các trường chưa hợp lệ trước khi lưu.',e);
+  const next=swapPick(d),conflicts=swapConflicts(next,SAVE_KINDS);
+  if(conflicts.length&&!confirm)throw Object.assign(fail('Có '+conflicts.length+' đơn từ đã tạo rơi vào Ngày nghỉ bù / Ngày làm bù.'),{soft:true,conflicts});
+  const before=old?[old.off_date,old.work_date]:[];let s;const at=now(),warning=conflicts.length?'Xác nhận vẫn lưu · '+conflicts.length+' đơn bị ảnh hưởng':'Không có đơn bị ảnh hưởng';
+  if(old){s=old;const changes=diff(old,next);Object.assign(s,next,{updated_by:actor(),updated_at:at});s.history.unshift({at,by:actor(),action:'UPDATE',changes,warning})}
+  else{s={id:'SW-'+(++seq),...next,status:'ACTIVE',created_by:actor(),created_at:at,updated_by:actor(),updated_at:at};s.history=[{at,by:actor(),action:'CREATE',changes:'',warning}];state.swaps.push(s)}
+  audit({action:old?'UPDATE_SWAP':'CREATE_SWAP',swap:s.id,warning});const notified=notifyConflicts(s,conflicts,false);
+  return {...clone(s),conflicts,notified,remind:[...new Set(remindFor([s.off_date,s.work_date,...before]))]}}
+ function swapDeleteCheck(id){guardEdit();const s=state.swaps.find(x=>x.id===id);if(!s)throw fail('Không tìm thấy đợt hoán đổi.');if(s.status!=='ACTIVE')throw fail('Đợt hoán đổi đã xóa đăng ký.');if(swapLocked(s))throw fail('Đợt hoán đổi có ngày thuộc kỳ công đã khóa sổ; không thể xóa đăng ký.');return swapConflicts(s,DELETE_KINDS)}
+ function deleteSwap(id,{confirm=false}={}){const conflicts=swapDeleteCheck(id),s=state.swaps.find(x=>x.id===id);
+  if(conflicts.length&&!confirm)throw Object.assign(fail('Có '+conflicts.length+' đơn từ phát sinh trong 2 ngày hoán đổi.'),{soft:true,conflicts});
+  const at=now(),warning=conflicts.length?'Xác nhận xóa đăng ký · '+conflicts.length+' đơn bị ảnh hưởng':'Không có đơn bị ảnh hưởng';
+  s.status='DELETED';s.deleted_by=actor();s.deleted_at=at;s.updated_by=actor();s.updated_at=at;s.history.unshift({at,by:actor(),action:'DELETE',changes:'Trạng thái: Đang áp dụng → Đã xóa',warning});
+  audit({action:'DELETE_SWAP',swap:id,warning});const notified=notifyConflicts(s,conflicts,true);return {...clone(s),conflicts,notified,remind:remindFor([s.off_date,s.work_date])}}
+ const swapRow=s=>({id:s.id,name:s.name,off_date:s.off_date,work_date:s.work_date,shift_type_codes:[...s.shift_type_codes],types_label:s.shift_type_codes.map(typeName).join(', '),exceptions_count:(s.exceptions||[]).length,status:SWAP_STATUS[s.status],raw_status:s.status,locked:swapLocked(s),note:s.note,years:[...new Set([s.off_date.slice(0,4),s.work_date.slice(0,4)])],created_by:s.created_by,created_at:s.created_at,updated_by:s.updated_by,updated_at:s.updated_at});
+ const listSwaps=()=>{guardView();return state.swaps.map(swapRow).sort((a,b)=>b.off_date.localeCompare(a.off_date))};
+ const swap=id=>{const s=state.swaps.find(x=>x.id===id);return s?{...clone(s),...swapRow(s)}:null};
+ const swapHistory=id=>(state.swaps.find(x=>x.id===id)?.history||[]).map((h,i)=>({id:id+'#'+i,...h,action_label:SWAP_ACTION[h.action]||h.action}));
+ // Engine lookup (BR-01/BR-02): day-specific layer; ignores Đã xóa; exceptions keep the original calendar.
+ const engineSwap=(date,typeCode,emp)=>{const s=state.swaps.find(s=>s.status==='ACTIVE'&&(s.off_date===date||s.work_date===date)&&s.shift_type_codes.includes(typeCode)&&!(s.exceptions||[]).includes(emp));return s?{id:s.id,name:s.name,role:s.off_date===date?'OFF':'WORK',pair:s.off_date===date?s.work_date:s.off_date}:null};
+ const swapYears=()=>[...new Set(state.swaps.flatMap(s=>[s.off_date.slice(0,4),s.work_date.slice(0,4)]))].sort().reverse();
+
  /* ---------- Chính sách tính công: read-only view of the owners (D01) ---------- */
- const PRIORITY=[['LOCKED / MANUAL_OVERRIDE','Dữ liệu chấm công (khóa công, sửa tay)'],['Thay thế ca (ca tạm)','Điều chỉnh ca'],['Thai sản (TS)','Thai sản, con nhỏ'],['Ngày Lễ / Tết','Ngày Lễ / Tết'],['Nghỉ phép hưởng lương (P, PĐX, B, CĐ, BHXH, Nghỉ bù)','Nghỉ phép'],['Miễn chấm công / Công tác','Lịch công chuẩn · Công tác'],['Nghỉ không lương (KL)','Nghỉ phép'],['Log máy + Bổ sung / Quên chấm công','Dữ liệu máy chấm công · Quên / Bổ sung chấm công'],['Con nhỏ 1h / Về sớm','Thai sản, con nhỏ'],['Thiết lập giờ chấm công','Ca làm việc · Loại ca']];
+ const PRIORITY=[['LOCKED / MANUAL_OVERRIDE','Dữ liệu chấm công (khóa công, sửa tay)'],['Xác lập ca: Đơn Thay thế ca cá nhân → Hoán đổi ngày làm việc tập thể → Ca tạm → Phân ca → Ca chính','Đơn Thay thế ca · Ngày lễ & Làm bù · Điều chỉnh ca · Phân ca'],['Thai sản (TS)','Thai sản, con nhỏ'],['Ngày Lễ / Tết','Ngày Lễ / Tết'],['Nghỉ phép hưởng lương (P, PĐX, B, CĐ, BHXH, Nghỉ bù)','Nghỉ phép'],['Miễn chấm công / Công tác','Lịch công chuẩn · Công tác'],['Nghỉ không lương (KL)','Nghỉ phép'],['Log máy + Bổ sung / Quên chấm công','Dữ liệu máy chấm công · Quên / Bổ sung chấm công'],['Con nhỏ 1h / Về sớm','Thai sản, con nhỏ'],['Thiết lập giờ chấm công','Ca làm việc · Loại ca']];
  const priority=()=>{guardView();return PRIORITY.map(([rule,owner],i)=>({id:'P'+(i+1),order:i+1,rule,owner}))};
  function policyRows(date){guardView();const d=date||today();return codes().map(code=>{const v=resolveType(code,d);if(!v)return null;return {id:code,code,name:v.name,version:'v'+v.version,effective_date:v.effective_date,calendar:calendarName(v.standard_calendar_code),interval:intervalLabel(v),late:'Dải đi trễ / về sớm theo block '+intervalLabel(v),ot_day:otSummary(v),ot_weekend:(v.min_day_ot_weekend?'≥'+v.min_day_ot_weekend+(v.min_day_ot_weekend_unit==='HOURS'?'h':'p'):'Không chặn ngưỡng'),ot_holiday:(v.min_day_ot_holiday?'≥'+v.min_day_ot_holiday+(v.min_day_ot_holiday_unit==='HOURS'?'h':'p'):'Không chặn ngưỡng'),ot_night:nightSummary(v),leave:v.monthly_leave_hours+'h / tháng',shifts:state.shifts.filter(s=>s.shift_type_code===code&&s.status==='ACTIVE').length}}).filter(Boolean)}
 
@@ -230,5 +308,6 @@ window.SEVAGO_ATTENDANCE_CONFIG=(()=>{
   listShifts,getShift,validateShift,createShift,updateShift,setShiftStatus,deleteShift,hoursOf,ranges,
   listHolidays,holiday:id=>clone(state.holidays.find(h=>h.id===id)),validateHoliday,saveHoliday,deleteHoliday,
   priority,policyRows,listDiligence,diligence:id=>clone(state.diligence.find(p=>p.id===id)),evaluate,trial,
+  SWAP_STATUS,SWAP_TONES,listSwaps,swap,swapHistory,swapYears,swapTypeOptions,validateSwap,saveSwap,swapDeleteCheck,deleteSwap,swapConflicts:(d,mode)=>swapConflicts(swapPick({name:'',...d}),mode==='delete'?DELETE_KINDS:SAVE_KINDS),swapPopulation:(d,date)=>population(d,date),typeStandard,engineSwap,
   engineShiftType,engineShift,engineShifts,engineHoliday,linkedForCalendar,audit:()=>clone(state.audit),promote});
 })();

@@ -1,0 +1,70 @@
+{
+ "generated": "2026-12-23T04:46:57.315Z",
+ "url": "http://127.0.0.1:5174",
+ "results": [
+  {
+   "name": "FL15-01 Same menu/route opens UI V1.5; no V1.5 menu; title, tabs and header actions",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-02 Five KPIs match the dataset for Site, Unit and an empty Unit",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-03 Overview: Line card opens the map on that Line; the Bản đồ tab shows the whole valid scope",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-04 WC outside Line: own group, no Line assigned; long codes keep the full value in title",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-05 Search (debounce, accent-insensitive, MO prefix, Bag code), highlight + select, no result, Escape reset",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-06 Status + resource filters combine; count n / total; hidden selected Seat closes inspector; no-results + reset",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-07 Inspector: Bag (n) with parent/child, Nguồn lực, Thông tin; switch Seat; X restores focus; Bag modal",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-08 Zoom −/+/Fit, drag pan, minimap; state kept across tabs and page switch",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-09 Idle lists (V1 rule) from Overview; resource Seat link locates the Seat on the map",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-10 States: API error + retry (read only), disconnected banner, empty Site, no page permission",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-11 Roles (demo): monitor-only cannot enter Chỉnh sửa; manager opens read-only structure and returns to Giám sát",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-12 Refresh keeps a valid selection; a scope change during refresh is not overwritten (stale response)",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-13 5-level scope: Site resets dependents; Line → WC → Seat chain; Seat select opens it",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-14 Responsive 1920×1080, 1440×900, tablet 768×1024, MES 1024×600: no page overflow; narrow = overlay panels",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-15 Keyboard: Tab to a Seat, Enter opens inspector, Esc closes and returns focus",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-16 Rollback: the internal flag mounts the legacy V1 UI on the same route; Layout Nhà máy 2 untouched",
+   "status": "PASS"
+  }
+ ]
+}

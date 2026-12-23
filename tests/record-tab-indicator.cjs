@@ -1,0 +1,23 @@
+/* Shared Master Record tabs: straight 2px active indicator (radius 0), not a rounded Button underline.
+   node tests/record-tab-indicator.cjs (SEVAGO_TEST_URL) */
+const {chromium}=require('/Users/longho04157/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const URL=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:5173',results=[];
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});const p=await browser.newPage({viewport:{width:1440,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+async function test(name,fn){try{await fn();assert.deepEqual(errors,[]);results.push({name,status:'PASS'});console.log('PASS',name);}catch(e){results.push({name,status:'FAIL',detail:e.stack});console.log('FAIL',name,e.message.slice(0,500));}}
+const tabs=()=>p.evaluate(()=>[...document.querySelectorAll('.sr-record-tabs [data-record-tab]')].filter(n=>n.offsetParent).map(n=>{const cs=getComputedStyle(n),a=getComputedStyle(n,'::after'),r=n.getBoundingClientRect(),ar=n.parentElement.getBoundingClientRect();
+ return {on:n.getAttribute('aria-selected')==='true',h:Math.round(r.height),pad:cs.padding,font:cs.fontSize+'/'+cs.lineHeight,radius:[cs.borderTopLeftRadius,cs.borderTopRightRadius,cs.borderBottomLeftRadius,cs.borderBottomRightRadius].join(' '),shadow:cs.boxShadow,color:cs.color,
+  after:a.content==='none'?null:{h:a.height,w:Math.round(parseFloat(a.width)),radius:a.borderBottomLeftRadius+' '+a.borderBottomRightRadius,bg:a.backgroundColor,pos:a.position,bottom:a.bottom},w:Math.round(r.width),bottomGap:Math.round(ar.bottom-r.bottom)};}));
+function check(list,label){assert.ok(list.length>=2,label+' tabs');const on=list.filter(t=>t.on);assert.equal(on.length,1,label+' one active');
+ for(const t of list){assert.equal(t.h,44,label+' height 44');assert.equal(t.radius,'0px 0px 0px 0px',label+' no Button radius');assert.equal(t.shadow,'none',label+' no inset underline');assert.equal(t.font,'14px/20px',label+' typography');if(!t.on)assert.equal(t.after,null,label+' inactive has no indicator');}
+ const a=on[0];assert.equal(a.color,'rgb(7, 85, 75)',label+' active text brand');assert.deepEqual(a.after,{h:'2px',w:a.w,radius:'0px 0px',bg:'rgb(7, 85, 75)',pos:'absolute',bottom:'0px'},label+' straight 2px indicator, full tab width');}
+try{
+await test('RT-01 Create (Tạo bộ quyền): straight 2px indicator, radius 0, height / padding / typography kept',async()=>{await p.goto(URL+'/#/apps/system/role-create');await p.waitForTimeout(1800);const t=await tabs();check(t,'create');assert.equal(t[0].pad,'0px 16px');
+ await p.locator('.prm-role-create [data-record-tab=permissions]').click();await p.waitForTimeout(500);check(await tabs(),'create switched');});
+await test('RT-02 Detail and Edit (Master Record Demo · BOM): same indicator in view and edit modes',async()=>{await p.goto(URL+'/#/apps/component/master-record-demo');await p.waitForTimeout(2500);await p.locator('[data-primary-tab="bom"]:visible').click();await p.waitForTimeout(1500);
+ const f=await (await p.locator('main iframe:visible').first().elementHandle()).contentFrame();await f.locator('tr.record-row td.data-cell').first().dblclick();await p.waitForTimeout(1500);check(await tabs(),'detail');
+ await p.keyboard.press('F4');await p.waitForTimeout(1200);check(await tabs(),'edit');});
+await test('RT-03 Primary Tabs keep their straight underline; Secondary pill tabs unchanged',async()=>{await p.goto(URL+'/#/apps/component/form-fields-demo');await p.waitForTimeout(2500);
+ const r=await p.evaluate(()=>{const on=[...document.querySelectorAll('.sevago-primary-tabs .tab')].find(n=>n.offsetParent&&(n.classList.contains('active')||n.getAttribute('aria-selected')==='true'));const s=[...document.querySelectorAll('.sevago-secondary-tabs [role=tab],.sevago-secondary-tabs button')].find(n=>n.offsetParent);const a=getComputedStyle(on),b=s&&getComputedStyle(s);return {radius:a.borderBottomLeftRadius,bb:a.borderBottomWidth,h:Math.round(on.getBoundingClientRect().height),pill:b?.borderTopLeftRadius,ph:s?Math.round(s.getBoundingClientRect().height):0};});
+ assert.deepEqual(r,{radius:'0px',bb:'2px',h:44,pill:'6px',ph:32});});
+}finally{fs.writeFileSync(path.join(__dirname,'record-tab-indicator-results.json'),JSON.stringify({generated:new Date().toISOString(),url:URL,results},null,1));await browser.close();const failed=results.filter(r=>r.status!=='PASS');console.log(`\n${results.length-failed.length}/${results.length} PASS`);process.exitCode=failed.length?1:0;}
+})();

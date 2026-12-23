@@ -1,7 +1,7 @@
 /* Shared top-document native dialog lifecycle. Content remains feature-owned. */
 window.SEVAGO_MODAL_PORTAL=(()=>{
  let active=null;
- return Object.freeze({create({className,labelledBy,html,onKeyDown,onClose}){
+ return Object.freeze({create({className,labelledBy,html,onKeyDown,onClose,beforeClose}){
  const dialog=document.createElement('dialog');dialog.className='sevago-global-modal '+className;dialog.setAttribute('aria-labelledby',labelledBy);dialog.innerHTML=html;document.body.append(dialog);
  let session=null,closeTimer;
  function finish(){
@@ -19,11 +19,13 @@ window.SEVAGO_MODAL_PORTAL=(()=>{
  }
  function close(immediate=false){if(!session)return;if(immediate){finish();return;}if(dialog.classList.contains('is-closing'))return;dialog.classList.add('is-closing');closeTimer=setTimeout(finish,matchMedia('(prefers-reduced-motion: reduce)').matches?0:180);}
 
- dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+ // beforeClose (optional): user-initiated close (Esc, backdrop, [data-modal-close]) asks first; return false to keep it open.
+ const request=()=>{if(beforeClose?.()===false)return;close();};
+ dialog.addEventListener('cancel',e=>{e.preventDefault();request();});
  let backdropDown=false;const outside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
  dialog.addEventListener('pointerdown',e=>backdropDown=e.target===dialog&&outside(e));
- dialog.addEventListener('click',e=>{if(e.target.closest('[data-modal-close]'))close();else if(backdropDown&&e.target===dialog&&outside(e))close();backdropDown=false;});
- dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();close();}else{onKeyDown?.(e);
+ dialog.addEventListener('click',e=>{if(e.target.closest('[data-modal-close]'))request();else if(backdropDown&&e.target===dialog&&outside(e))request();backdropDown=false;});
+ dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();request();}else{onKeyDown?.(e);
    // Keys stop at the modal; its own Buttons still answer their shortcuts (Modal scope).
    window.SEVAGO_SHORTCUTS?.handle(e);}});
  const controller=Object.freeze({element:dialog,close,closeForDocument(owner){if(session?.owner===owner)close(true);},open({sourceCell}){

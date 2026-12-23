@@ -134,6 +134,14 @@ window.SEVAGO_ATTENDANCE_OPS=(()=>{
   const perm=state.transfers.filter(t=>t.employee_code===code&&t.transfer_type==='PERMANENT'&&['APPROVED','COMPLETED'].includes(t.status)&&date>=t.effective_start_date).sort((a,b)=>b.effective_start_date.localeCompare(a.effective_start_date))[0];
   if(perm)return {code:perm.shift_code,source:'Ca chính',ref:perm.id};
   const e=employee(code);return e?.main_shift?{code:e.main_shift,source:'Ca chính'}:null}
+ function swapFor(code,date,eff){
+  const p=state.requests.find(r=>r.kind==='shift_swap'&&r.employee_code===code&&r.status==='Đã duyệt'&&(r.from_date===date||r.replacement_date===date));
+  if(p)return {kind:'personal',role:p.from_date===date?'OFF':'WORK',pair:p.from_date===date?p.replacement_date:p.from_date,ref:p.id,badge:'Thay thế ca'};
+  const c0=eff?.code||employee(code)?.main_shift,t=c0&&shift(c0)?.type,c=t&&CFG()?.engineSwap?.(date,t,code);
+  return c?{kind:'collective',role:c.role,pair:c.pair,ref:c.id,name:c.name,badge:c.role==='OFF'?'Nghỉ bù':'Làm bù'}:null}
+ // 7.3.18 BR-02: evaluated at calculation time (new hires and shift-type moves are covered automatically).
+ function employeesByShiftTypes(types,date){return EMPLOYEES.filter(e=>date>=e.join_date&&!(e.resign_date&&date>e.resign_date)).filter(e=>{const eff=effectiveShift(e.code,date),c=eff?.code||e.main_shift,t=c&&shift(c)?.type;return Boolean(t&&types.includes(t))}).map(e=>e.code)}
+ const swapNotice=(c,x,code)=>{const sw=code&&CFG()?.engineSwap?.(x,shift(code)?.type,c);return sw?`${c} · ${x.split('-').reverse().join('/')}: thuộc đợt hoán đổi "${sw.name}" (${sw.role==='OFF'?'Ngày nghỉ bù':'Ngày làm bù'}); khi tính công Hoán đổi tập thể được ưu tiên.`:null};
  // Khung ca chuẩn hiệu lực: from Start, accumulate standard minutes skipping configured breaks (BR-04).
  function effectiveWindow(sh,stdMin){const start=hm(sh.start);const breaks=sh.breaks.map(([a,b])=>{let x=hm(a),y=hm(b);if(x<start)x+=1440,y+=1440;return [x,y]}).sort((a,b)=>a[0]-b[0]);const segs=[];let t=start,left=stdMin;for(const b of breaks){if(left<=0)break;if(b[0]>t){const take=Math.min(left,b[0]-t);segs.push([t,t+take]);left-=take;t+=take}if(left>0&&t>=b[0]&&t<b[1])t=b[1]}if(left>0)segs.push([t,t+left]);return {segs,breaks,start,end:segs.length?segs[segs.length-1][1]:start}}
  const approved=(kind,code,date)=>state.requests.filter(r=>r.kind===kind&&r.employee_code===code&&['Đã duyệt','Đã xác nhận'].includes(r.status)&&(r.date?r.date===date:date>=r.from_date&&date<=r.to_date));
@@ -142,12 +150,19 @@ window.SEVAGO_ATTENDANCE_OPS=(()=>{
  /* One employee × one work day. Returns null when no row exists (before join / after resign, UC-06.1 E9). */
  function compute(code,date){
   const e=employee(code);if(!e||date<e.join_date||(e.resign_date&&date>e.resign_date))return null;
-  const u=unit(e.unit),period=periodOf(date),eff=effectiveShift(code,date),badges=[],warnings=[];
-  const base={id:code+'|'+date,employee_code:code,employee_name:e.name,legal_entity:ORG.legal[u.legal],legal_code:u.legal,unit_id:e.unit,division_name:u.division,department_name:u.department,section_name:u.section,team_name:u.team,position_title:e.position,join_date:e.join_date,resign_date:e.resign_date,work_date:date,day_of_week:dayLabel(date),period_id:period?.id||null,check_in:null,check_out:null,applied_badges:badges,no_shift:false,...BLANK()};
+  const u=unit(e.unit),period=periodOf(date),badges=[],warnings=[];let eff=effectiveShift(code,date);
+  // UC-06.1 B3 + 7.3.18: Đơn Thay thế ca cá nhân → Hoán đổi tập thể (Loại ca trừ ngoại lệ, đè Ca tạm / Phân ca cùng Loại ca) → Ca tạm → Phân ca → Ca chính.
+  const swap=swapFor(code,date,eff);
+  if(swap?.role==='WORK'){const src=effectiveShift(code,swap.pair);const c=src?.code||e.main_shift;if(c)eff={code:c,source:eff?.source||src?.source||'Ca chính',ref:eff?.ref}}
+  if(swap)badges.push(swap.badge);
+  const base={id:code+'|'+date,employee_code:code,employee_name:e.name,legal_entity:ORG.legal[u.legal],legal_code:u.legal,unit_id:e.unit,division_name:u.division,department_name:u.department,section_name:u.section,team_name:u.team,position_title:e.position,join_date:e.join_date,resign_date:e.resign_date,work_date:date,day_of_week:dayLabel(date),period_id:period?.id||null,check_in:null,check_out:null,applied_badges:badges,no_shift:false,swap_ref:swap?.ref||null,...BLANK()};
   const finish=(r,nature)=>{r.day_nature=nature;r.total_work_hours=Math.round((r.tc_hours+r.business_trip_hours+r.c_holiday_hours)*100)/100;r.warning_note=warnings.join('; ');return r};
   if(!eff||(!eff.code&&!eff.off)){warnings.push('Thiếu phân ca');return finish({...base,applied_shift_code:null,shift_source:null,shift_type_name:null,effective_window:null,standard_hours:null,calendar_version:null,no_shift:true},'NO_SHIFT')}
   if(eff.off){return finish({...base,applied_shift_code:null,shift_source:eff.source,shift_type_name:null,effective_window:null,standard_hours:0,calendar_version:null},'DAY_OFF')}
-  const sh=shift(eff.code),type=sh&&shiftType(sh.type,date);if(!sh||!type){warnings.push(sh?'Thiếu Loại ca hiệu lực':'Thiếu phân ca');return finish({...base,applied_shift_code:eff.code,shift_source:eff.source,shift_type_name:null,effective_window:null,standard_hours:null,calendar_version:null,no_shift:true},'NO_SHIFT')}const st=standardFor(type.calendar,date,period);
+  const sh=shift(eff.code),type=sh&&shiftType(sh.type,date);if(!sh||!type){warnings.push(sh?'Thiếu Loại ca hiệu lực':'Thiếu phân ca');return finish({...base,applied_shift_code:eff.code,shift_source:eff.source,shift_type_name:null,effective_window:null,standard_hours:null,calendar_version:null,no_shift:true},'NO_SHIFT')}let st=standardFor(type.calendar,date,period);
+  // Ngày nghỉ bù: Công chuẩn = 0h. Ngày làm bù: Công chuẩn của ngày được hoán đổi (pair), khung giờ theo Ca của ngày đó; không tạo ngày Lễ.
+  if(swap?.role==='OFF')st={hours:0,exempt:false,version:st?.version||type.calendar};
+  else if(swap?.role==='WORK'){const t2=shiftType(sh.type,swap.pair)||type,s2=standardFor(t2.calendar,swap.pair,periodOf(swap.pair));st=s2?{...s2,exempt:false}:null}
   if(eff.source==='Ca tạm')badges.push('Ca tạm');
   if(!st){warnings.push('Thiếu lịch công chuẩn hiệu lực');return finish({...base,applied_shift_code:sh.code,shift_source:eff.source,shift_type_name:type.name,standard_hours:null,calendar_version:null},'NO_SHIFT')}
   const stdMin=Math.round(st.hours*60),win=effectiveWindow(sh,stdMin);
@@ -310,7 +325,8 @@ window.SEVAGO_ATTENDANCE_OPS=(()=>{
   for(const t of created)refreshRange(t.employee_code,t.effective_start_date,t.effective_end_date||today());
   const affected=state.requests.filter(r=>['leave','ot'].includes(r.kind)&&emps.includes(r.employee_code)&&datesOf(r).some(x=>x>=d.effective_start_date&&x<=(d.effective_end_date||'9999-12-31'))).map(r=>r.id);
   for(const t of created)notify('NTF-BASIC',{audience:'Nhân viên, C&B',dedup:'transfer:'+t.id,text:'Điều chuyển ca '+t.shift_code+' cho '+t.employee_code+' từ '+t.effective_start_date+'.'});
-  audit({action:'Điều chuyển ca',count:created.length});return {created:created.map(clone),affected}}
+  const warnings=[];if(d.transfer_type==='TEMPORARY')for(const t of created)for(let x=t.effective_start_date;x<=(t.effective_end_date||t.effective_start_date);x=addDays(x,1)){const w=swapNotice(t.employee_code,x,t.shift_code);if(w)warnings.push(w)}
+  audit({action:'Điều chuyển ca',count:created.length});return {created:created.map(clone),affected,warnings}}
  function refreshRange(code,from,to){for(let x=from;x<=to&&x<=today();x=addDays(x,1)){const k=key(code,x),row=state.rows[k];if(row&&(row.lock_status==='LOCKED'||row.data_source_mode==='MANUAL_OVERRIDE'))continue;const next=compute(code,x);if(next){const p=periodOf(x);state.rows[k]={...(row||{lock_status:'ACTIVE',data_source_mode:'AUTO'}),...next,updated_at:now(),updated_by:'System Engine'};if(p&&p.status==='Chưa áp dụng')delete state.rows[k]}}}
  function endTemporary(id,end){const t=state.transfers.find(x=>x.id===id);guard('transfer',[t.employee_code]);if(t.transfer_type!=='TEMPORARY'||t.status!=='APPROVED')throw Error('Chỉ kết thúc ca tạm đang áp dụng.');if(!end||end<t.effective_start_date)throw Object.assign(Error('Ngày kết thúc thực tế không hợp lệ.'),{fields:{end:'Ngày kết thúc phải từ ngày bắt đầu trở đi.'}});const old=t.effective_end_date||today();t.effective_end_date=end;t.status='COMPLETED';refreshRange(t.employee_code,end>old?old:end,end>old?end:old);audit({action:'Kết thúc ca tạm',transfer:id});return clone(t)}
  function cancelTransfer(id){const t=state.transfers.find(x=>x.id===id);guard('transfer',[t.employee_code]);if(t.status!=='APPROVED')throw Error('Chỉ hủy lệnh đang áp dụng.');for(let x=t.effective_start_date;x<=(t.effective_end_date||t.effective_start_date);x=addDays(x,1))if(lockedDay(t.employee_code,x))throw Error('Lệnh có ngày đã khóa công.');t.status='CANCELLED';refreshRange(t.employee_code,t.effective_start_date,t.effective_end_date||today());audit({action:'Hủy điều chuyển',transfer:id});return clone(t)}
@@ -322,12 +338,12 @@ window.SEVAGO_ATTENDANCE_OPS=(()=>{
  function createRoster(d){if(!can('roster'))throw deny();const e={};if(!d.name)e.name='Nhập tên bảng phân ca.';if(!d.unit)e.unit='Chọn đơn vị.';if(!d.week_start)e.week_start='Chọn tuần.';else if(new Date(d.week_start+'T00:00:00').getDay()!==1)e.week_start='Tuần bắt đầu từ Thứ 2.';if(Object.keys(e).length)throw Object.assign(Error('Kiểm tra các trường chưa hợp lệ trước khi lưu.'),{fields:e});
   const members=unitMembers(d.unit);if(!members.length)throw Object.assign(Error('Đơn vị không có nhân sự trong phạm vi quản lý.'),{fields:{unit:'Không có nhân sự thuộc phạm vi.'}});
   const prev=d.copy_previous&&state.rosters.filter(r=>r.unit===d.unit&&r.week_start===addDays(d.week_start,-7))[0];
-  const cells={};for(const m of members){cells[m.code]={};weekDays(d.week_start).forEach((x,i)=>{cells[m.code][x]=prev?.cells[m.code]?.[addDays(prev.week_start,i)]??''})}
+  const cells={};for(const m of members){cells[m.code]={};weekDays(d.week_start).forEach((x,i)=>{cells[m.code][x]=prev?.cells?.[m.code]?.[addDays(prev.week_start,i)]??''})}
   const r={id:'BPC-'+String(++seq),code:'BPC-'+d.unit.replace('U-','')+'-'+d.week_start.replace(/-/g,''),name:d.name,week_start:d.week_start,unit:d.unit,status:'DRAFT',cells,created_by:actor(),updated_at:now()};if(state.rosters.some(x=>x.code===r.code||(x.unit===r.unit&&x.week_start===r.week_start)))throw Object.assign(Error('Đơn vị đã có bảng phân ca cho tuần này.'),{fields:{week_start:'Đã có bảng phân ca '+r.code+'.'}});state.rosters.unshift(r);audit({action:'Tạo bảng phân ca',roster:r.id});return clone(r)}
  function saveRosterCells(id,cells,name){const r=state.rosters.find(x=>x.id===id);if(!can('roster'))throw deny();if(r.status!=='DRAFT'){if(name&&name!==r.name){r.name=name;r.updated_at=now();return clone(r)}throw Error('Bảng đã công bố: thay đổi ca qua Điều chuyển ca.')}for(const [c,days] of Object.entries(cells)){if(!r.cells[c])continue;for(const [x,v] of Object.entries(days))if(x in r.cells[c])r.cells[c][x]=v||''}if(name)r.name=name;r.updated_at=now();return clone(r)}
  // Publish checks (UC-SH-01): one main shift/person/day across rosters, rest ≥ 12h, >6 consecutive days, empty cells.
  function rosterCheck(id){const r=state.rosters.find(x=>x.id===id),errors=[],warnings=[];for(const [c,days] of Object.entries(r.cells)){const list=weekDays(r.week_start);
-   for(const x of list){if(!days[x])continue;const other=state.rosters.find(o=>o.id!==r.id&&o.status!=='DRAFT'&&o.cells[c]&&o.cells[c][x]);if(other)errors.push(`${c} · ${x.split('-').reverse().join('/')}: đã có ca trong ${other.code}.`);if(lockedDay(c,x))errors.push(`${c} · ${x.split('-').reverse().join('/')}: ngày đã khóa công.`)}
+   for(const x of list){if(!days[x])continue;{const w=swapNotice(c,x,days[x]);if(w)warnings.push(w)}const other=state.rosters.find(o=>o.id!==r.id&&o.status!=='DRAFT'&&o.cells[c]&&o.cells[c][x]);if(other)errors.push(`${c} · ${x.split('-').reverse().join('/')}: đã có ca trong ${other.code}.`);if(lockedDay(c,x))errors.push(`${c} · ${x.split('-').reverse().join('/')}: ngày đã khóa công.`)}
    for(let i=1;i<list.length;i++){const a=shift(days[list[i-1]]),b=shift(days[list[i]]);if(!a||!b)continue;const endA=(a.overnight?hm(a.end)+1440:hm(a.end)),startB=1440+hm(b.start);if(startB-endA<720)errors.push(`${c}: nghỉ giữa ${a.code} (${list[i-1].split('-').reverse().join('/')}) và ${b.code} dưới 12h.`)}
    const worked=list.filter(x=>days[x]).length;if(worked===7)warnings.push(`${c}: làm việc 7 ngày liên tục (hơn 6 ngày).`);const empty=list.filter(x=>!days[x]).length;if(empty)warnings.push(`${c}: ${empty} ngày để trống (nghỉ).`)}
   return {errors,warnings}}
@@ -404,7 +420,7 @@ window.SEVAGO_ATTENDANCE_OPS=(()=>{
   rosters,roster:id=>rosters().find(r=>r.id===id)||null,createRoster,saveRosterCells,publishRoster,deleteRoster,rosterCheck,weekDays,
   managerList,managerOf,managerEmployees,addManager,setOtRequired,assignEmployees,unassignEmployee,setManager,otApprovers,NO_APPROVER,simulateHrChange,simulatePositionChange,positions:()=>clone(POSITIONS),managed:c=>managed(c),
   logs,devices:()=>clone(state.devices),syncDevices,setDeviceSync,
-  summary,notifications:()=>clone(state.notifications),runForgotAlerts,audit:()=>clone(state.audit),
+  summary,notifications:()=>clone(state.notifications),notify:(event,o)=>clone(notify(event,o)),employeesByShiftTypes,swapFor:(c,d)=>clone(swapFor(c,d,effectiveShift(c,d))),runForgotAlerts,audit:()=>clone(state.audit),
   addLog(p){state.logs.push({log_id:state.logs.length+1,created_at:now(),...p})},addRequest(r){state.requests.unshift({status:'Đã duyệt',source:'Thủ công',created_by:'Test',created_at:now(),...r})},addHoliday(h){HOLIDAYS.push(h)},
   time:{rel,at,hm,fmtMin,addDays,dayKey}})
 })();

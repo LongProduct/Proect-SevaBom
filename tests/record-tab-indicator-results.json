@@ -1,0 +1,18 @@
+{
+ "generated": "2026-12-23T10:41:12.889Z",
+ "url": "http://127.0.0.1:5174",
+ "results": [
+  {
+   "name": "RT-01 Create (Tạo bộ quyền): straight 2px indicator, radius 0, height / padding / typography kept",
+   "status": "PASS"
+  },
+  {
+   "name": "RT-02 Detail and Edit (Master Record Demo · BOM): same indicator in view and edit modes",
+   "status": "PASS"
+  },
+  {
+   "name": "RT-03 Primary Tabs keep their straight underline; Secondary pill tabs unchanged",
+   "status": "PASS"
+  }
+ ]
+}

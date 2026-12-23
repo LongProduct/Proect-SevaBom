@@ -47,7 +47,7 @@ second sample of `F-05`.
 | `F-04` Number Input | Integer (`integer`), Decimal (`decimal`), Currency (`currency`), Percentage (`percentage`), Quantity (`quantity`), Weight (`weight`), Number Range (`numberrange`) |
 | `F-05` Selection | Single Select (`select`), Multi Select (`multiselect`), Searchable Select (`searchselect`), Radio (`radio`), Checkbox (`checkbox`), Checkbox Group (`checkboxgroup`), Switch (`switch`), Tree Select (`treeselect`), Cascading Select (`cascader`) |
 | `F-06` Date & Time | Date Picker (`date`), Date Range (`daterange`), Time Picker (`time`), DateTime (`datetime`), Month / Year Picker (`month`, `year`), Duration (`duration`) |
-| `F-07` Reference & Lookup | Record (`record`), Person (`person`), Multi Person (`persons`), Department (`department`), Product (`product`), Bag (`bag`), Production Scope (`scope`) |
+| `F-07` Reference & Lookup | Record (`record`), Person (`person`), Multi Person (`persons`), People Picker trigger (`peoplepicker`, Draft), Entity Picker trigger (`entitypicker`, Draft), Department (`department`), Product (`product`), Bag (`bag`), Production Scope (`scope`) |
 | `F-08` Upload & Media | Single File (`file`), Multiple Files (`files`), Single Image (`image`), Multiple Images (`images`), Camera Capture (`camera`), Attachment (`attachment`) |
 | `F-09` Special Fields | Barcode (`barcode`), QR Code (`qrcode`), Color Picker (`color`), Auto-generated Code (`autocode`), Unit Input (`unit`), Calculated Field (`calculated`), Signature (`signature`) |
 | `F-10` Composite Fields | Input Group (`inputgroup`), Prefix / Suffix (`text`), Dependent Fields (`fieldset`), Repeatable Fields (`repeatable`), Multi-value Fields (`multivalue`), Editable Detail Table (`table`), Dynamic Form Section (`fieldset`) |
@@ -99,3 +99,11 @@ touch, and 1440 / 1024 / 768px. Run `tests/form-fields-demo.cjs`,
   page popover that must own its dropdown lists. `sourceOf(node)` returns the native element.
 - React (Factory Monitor 2): use `TextBox` and `CheckField` from `shared-fields.tsx`.
 - Check with `node tests/form-fields-migration.cjs` (1440, 1024 and 768px).
+
+## 8. Form Field Trigger (Draft, 2026-12-23)
+
+`peoplepicker` / `entitypicker` (or any picker with `selection`) keep the picker look — chips + “+N”, or
+`display:'count'` → “Đã chọn n …” — but open the shared
+[Common Selection Dialog](../components/SELECTION_DIALOG.md) instead of a dropdown panel (`aria-haspopup="dialog"`).
+`selection` takes the dialog options (`dataSource`, `filters`, `isItemDisabled`, `entityType`…); the field value is the
+list of confirmed IDs. When to use it: [Common Selection Pattern Guideline](SELECTION_PATTERN_GUIDELINE.md).

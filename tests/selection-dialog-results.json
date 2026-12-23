@@ -1,0 +1,118 @@
+{
+ "generatedAt": "2026-12-23T10:45:35.310Z",
+ "url": "http://127.0.0.1:5174",
+ "results": [
+  {
+   "name": "SD-01 Component › Selection Components: 7 pattern tabs and every requested case with a real action",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-02 Layout: shared Record dialog, 960×640, dual panel, fixed header / footer, independent scroll, size unchanged by selection, Person Cell, no multi-select dropdown",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-03 Interaction: left ↔ right sync, search / filter keep selection, stable IDs without duplicates, Xác nhận returns IDs",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-04 Preselected + Hủy restores the state at open; reopening shows the confirmed selection",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-05 Unconfirmed changes: Esc, backdrop and × warn; Tiếp tục chọn keeps them, Bỏ thay đổi closes without result",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-06 Select All scopes: results vs search / filter vs eligible, disabled rows skipped, page scope + all results on server data",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-07 Disabled items: lock + reason, not selectable by click, keyboard or bulk",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-08 Single Selection: one panel, radio rows, Chọn disabled until a choice, returns one ID",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-09 Organization Tree Picker: expand / collapse, search keeps ancestors, independent node selection, disabled branch",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-10 Product Table Picker: column header, 36px rows, selection kept across search / filter",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-11 Min / Max + review: below min blocks confirm, max blocks more, review shows count and change before confirming",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-12 Empty state and no search results (reset clears search and filters)",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-13 Loading / API Error / Retry and server pagination keeping the selection",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-14 Large dataset 10 / 200 / 1.500 / 2.000 / 5.000: virtual list, open + search + select all timings",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-15 Responsive 700×640: panels stack, dialog fits the viewport, footer visible",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-16 Keyboard: arrows move, Space toggles, Ctrl+Enter confirms; Modal Portal keeps keys inside the dialog",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-17 Multi-select Dropdown (field-level): placeholder, chips +N, search / no results, disabled option, loading, API error + retry, 2.000 stress — never opens a dialog",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-18 Form Field Trigger: chips / +N / count, click opens the Selection Dialog with the current IDs, confirm updates the draft, Hủy keeps it, required, read-only, entity, 2.000 stress",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-19 Embedded Table Trigger: “+ Thêm …” opens the dialog, rows land in the lean Embedded Table, reopen preselected, remove row, no checkbox / bulk, 2.000 stress capped height",
+   "status": "PASS"
+  },
+  {
+   "name": "SD-20 Chọn Pattern: rule table + one live Dropdown and one live Form Field Trigger side by side",
+   "status": "PASS"
+  }
+ ],
+ "perf": [
+  {
+   "records": 10,
+   "openMs": 62,
+   "searchMs": 15,
+   "selectAllMs": 48
+  },
+  {
+   "records": 200,
+   "openMs": 44,
+   "searchMs": 11,
+   "selectAllMs": 45
+  },
+  {
+   "records": 1500,
+   "openMs": 69,
+   "searchMs": 18,
+   "selectAllMs": 60
+  },
+  {
+   "records": 2000,
+   "openMs": 65,
+   "searchMs": 17,
+   "selectAllMs": 55
+  },
+  {
+   "records": 5000,
+   "openMs": 85,
+   "searchMs": 24,
+   "selectAllMs": 68
+  }
+ ]
+}

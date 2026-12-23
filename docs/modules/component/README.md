@@ -69,3 +69,22 @@ and Form Fields Demo use the same shortcuts through the shared Record Engine.
 Route: `#/apps/component/numeric-demo`, fifth Sidebar item. Acceptance page for
 [STD-NUM-001](../../standards/SEVAGO_Gold_Weight_and_Numeric_Formatting_Guidelines.md).
 [Page specification](numeric-demo/PAGE_SPECIFICATION.md). Mock data only.
+
+## Embedded Table Demo — 2026-12-23
+
+Route: `#/apps/component/embedded-table-demo`, sixth Sidebar item. Showcase of the
+[Embedded Data Table](../../components/SHARED_COMPONENTS.md#embedded-data-table--embedded-mode-2026-12-23)
+(Embedded Mode of the one Table Engine). [Page specification](embedded-table-demo/PAGE_SPECIFICATION.md).
+Mock data only; no business module is migrated. Pending Product Design review.
+
+## Selection Components — 2026-12-23
+
+Route: `#/apps/component/selection-dialog-demo` (route ID kept), seventh Sidebar item “Selection Components”.
+Playground of the [Common Selection Pattern](../../standards/SELECTION_PATTERN_GUIDELINE.md), 7 tabs: Chọn Pattern
+(rule table + live Dropdown vs Form Field Trigger) · Multi-select Dropdown (chưa chọn, ít, nhiều +N, tìm kiếm, không có
+kết quả, disabled, Loading, API Error, Long Content, 2.000) · Multi-selection Dialog (single / multiple, mở lại, Hủy,
+chọn tất cả theo phạm vi, bỏ chọn toàn bộ, không đủ điều kiện, min / max + review, rỗng, không có kết quả, Loading /
+API Error / phân trang, 10–5.000 bản ghi, responsive) · People Picker (Long Content, 2.000) · Entity Picker (chức danh,
+cây tổ chức, bảng sản phẩm / vật tư) · Form Field Trigger (bắt buộc, ít, +N, số lượng, entity, khóa, API Error, Long
+Content, Read-only, 2.000) · Embedded Table Trigger (người dùng, chức danh mở lại, Long Content, 2.000). Every card is
+interactive; mock data only. Test: `tests/selection-dialog.cjs`. Status: Draft / Pending Handoff.

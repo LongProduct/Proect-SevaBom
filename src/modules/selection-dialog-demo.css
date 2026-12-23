@@ -1,0 +1,17 @@
+/* Selection Components demo page only: card layout. The dialog, buttons and fields are the shared ones. */
+.workspace>main.sdd-active{padding:0 8px 8px}.sdd-page{height:100%;min-height:0;display:flex;flex-direction:column}.sdd-page [hidden]{display:none!important}.sdd-mock{font-size:12px;color:#5f6666;white-space:nowrap}
+.sdd-body{flex:1;min-height:0;overflow:auto;padding:16px;box-sizing:border-box}
+.sdd-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;align-content:start}
+.sdd-view[data-sdd-view=table]{grid-template-columns:minmax(0,1fr)}
+.sdd-wide{grid-column:1/-1}
+.sdd-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px;border:1px solid #e4e6e6;border-radius:8px;background:#fff}
+.sdd-card h2{margin:0;font-size:14px;line-height:20px;font-weight:600;color:#303434}
+.sdd-hint{margin:0;font-size:13px;line-height:20px;color:#5f6666}
+.sdd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.sdd-actions button{height:32px;padding:5px 12px}
+.sdd-size{max-width:220px}
+.sdd-result{margin:0;font-size:12px;line-height:18px;color:#737676;overflow-wrap:anywhere}.sdd-result.is-set{color:#07554b}
+.sdd-card>.btn{align-self:flex-start}
+.sdd-rules{overflow:auto;border:1px solid #e4e6e6;border-radius:8px}
+.sdd-rules table{width:100%;border-collapse:collapse;font-size:13px;line-height:20px;color:#303434}
+.sdd-rules th,.sdd-rules td{white-space:normal;overflow:visible;text-overflow:clip;height:auto;padding:8px 12px;border-bottom:1px solid #e4e6e6;text-align:left;vertical-align:top}
+.sdd-rules th{background:#f3f3f6;font-weight:500}.sdd-rules tr:last-child td{border-bottom:0}.sdd-rules td:first-child{font-weight:500;white-space:nowrap}

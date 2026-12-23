@@ -25,7 +25,7 @@ search, filter, sort, group, pagination, export, selection actions, row actions,
 
 ## Business rules implemented in the Mock engine
 
-- **Effective shift (UC-06.1 B3):** Ca tạm → published roster → permanent transfer → main shift;
+- **Effective shift (UC-06.1 B3):** Đơn Thay thế ca cá nhân (SHIFT_SWAP, approved) → Hoán đổi ngày làm việc tập thể ([7.3.18](../configuration/SWAP_SPECIFICATION.md)) → Ca tạm → published roster → permanent transfer → main shift;
   no shift → row `NO_SHIFT` with warning "Thiếu phân ca" (E3).
 - **Standard hours:** resolved per date from Lịch công chuẩn versions (`SEVAGO_ATTENDANCE_CALENDAR_DATA`),
   including rotation by occurrence in the payroll period; never hard-coded.

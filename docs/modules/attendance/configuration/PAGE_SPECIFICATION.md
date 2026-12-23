@@ -16,7 +16,7 @@ operational pages.
 | Loại ca | — | Thêm mới (F2) | `attendance-config-page.js` → `spec.types` |
 | Ca làm việc | — | Thêm mới (F2) | `spec.shifts` |
 | Chính sách tính công | Theo Loại ca · Thứ tự xử lý | — (read-only) | `spec.policy`, `spec.priority` |
-| Ngày Lễ / Tết | — | Thêm mới (F2) | `spec.holidays` |
+| Ngày lễ & Làm bù (route `holidays`) | Ngày lễ / Tết · Hoán đổi ngày làm việc | Thêm mới (F2) · Thêm hoán đổi ngày (F2) | `spec.holidays`, `spec.swaps` ([7.3.18](SWAP_SPECIFICATION.md)) |
 | Chuyên cần | — | — (sample, read-only) | `spec.diligence` |
 
 Data: `SEVAGO_ATTENDANCE_CONFIG` (`attendance-config-data.js`), session-only. Role comes from the ops Mock:
@@ -71,6 +71,9 @@ Read-only view of the owners (D01 — no second editor, no copied rule store):
 
 ## Ngày Lễ / Tết
 
+Since 2026-12-23 the sidebar item is **Ngày lễ & Làm bù** and this list is its first tab **Ngày lễ / Tết**;
+the second tab is [Hoán đổi ngày làm việc (7.3.18)](SWAP_SPECIFICATION.md). Behaviour below is unchanged.
+
 List and record: Mã kỳ lễ (unique), Tên ngày lễ, Từ ngày, Đến ngày (inclusive, same day allowed),
 switch "Có Loại ca bắt buộc đi làm vào ngày Lễ này?" (default off) and Loại ca bắt buộc đi làm (required when on).
 Overlapping ranges and ranges inside the locked period are blocked; locked holidays are view only. Saving or
@@ -96,7 +99,7 @@ D06–D09 are approved.
 
 - D01 policy menu = read-only view; D02 no range editor; D03 late grace 59 s kept from the engine; D04 shift
   edits do not rewrite computed days; D05 C_Holiday kept separate; D06–D09 Chuyên cần sample only; D10 7.3.18
-  not built.
+  built on 2026-12-23 ([spec](SWAP_SPECIFICATION.md), BA points D19–D23).
 - **D16** US-ST-02 BR-09 says "không dùng DRAFT" while AC-06 and the lifecycle matrix use DRAFT: implemented
   with DRAFT per the matrix.
 - **D17** `company_id` added to Ca làm việc to enforce BR-08 / AC-02 (company removal check); confirm the field.
@@ -105,4 +108,4 @@ D06–D09 are approved.
 
 ## Tests
 
-`tests/attendance-configuration.cjs` — see `docs/reports/HRM_ATTENDANCE_CONFIGURATION_20261222.md`.
+`tests/attendance-configuration.cjs`, `tests/attendance-swap.cjs` (7.3.18) — see `docs/reports/HRM_ATTENDANCE_CONFIGURATION_20261222.md`.

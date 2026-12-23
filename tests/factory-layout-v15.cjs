@@ -1,0 +1,91 @@
+/* Layout Nhà máy UI V1.5 on the existing route (Thực thi sản xuất → Layout Nhà máy).
+   node tests/factory-layout-v15.cjs   (SEVAGO_TEST_URL, SEVAGO_TEST_OUT) */
+const {chromium}=require('/Users/longho04157/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const URL=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:5173',out=process.env.SEVAGO_TEST_OUT||'/tmp/factory-layout-v15',results=[];fs.mkdirSync(out,{recursive:true});
+const ROUTE='/#/apps/manufacturing-execution/factory-layout';
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});let p,r,errors=[];
+async function open(viewport={width:1440,height:900},init){if(p)await p.context().close();const c=await browser.newContext({viewport});p=await c.newPage();errors=[];
+ p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errors.push(m.text());});if(init)await p.addInitScript(init);
+ await p.goto(URL+ROUTE);await p.waitForFunction(()=>window.SEVAGO_FACTORY_MONITOR_INSPECT?.()?.ready);await p.waitForTimeout(300);r=p.locator('[data-me-page=factory-layout]');}
+const snap=()=>p.evaluate(()=>SEVAGO_FACTORY_MONITOR_INSPECT());const wait=ms=>p.waitForTimeout(ms);
+const toMap=async()=>{await r.locator('[data-primary-tab=map]').click();await wait(200);};
+const select=async(sel,value)=>{await r.locator(sel).selectOption(value);await wait(150);};
+async function test(name,fn){try{await fn();assert.deepEqual(errors,[]);results.push({name,status:'PASS'});console.log('PASS',name);}catch(e){results.push({name,status:'FAIL',detail:e.stack});console.log('FAIL',name,e.message.slice(0,500));await p?.screenshot({path:path.join(out,name.split(' ')[0]+'.png')}).catch(()=>{});}}
+// Expected counts are computed from the same fixture, never hard-coded from screenshots.
+const expected=(unit='')=>p.evaluate(unit=>{const d=SEVAGO_FACTORY_DEMO({extended:true}),inU=r=>r.siteId==='site-1'&&(!unit||r.unitId===unit);const seats=d.seats.filter(inU),ids=new Set(seats.map(s=>s.id));return {seats:seats.length,workcenters:d.workcenters.filter(inU).length,workers:d.workers.filter(inU).length,machines:d.machines.filter(inU).length,parentBags:d.bags.filter(b=>ids.has(b.seatId)&&!b.parentId).length};},unit);
+try{
+await test('FL15-01 Same menu/route opens UI V1.5; no V1.5 menu; title, tabs and header actions',async()=>{await open();const s=await snap();assert.equal(s.ui,'1.5');assert.equal(s.view,'overview');
+ assert.match(p.url(),/#\/apps\/manufacturing-execution\/factory-layout$/);const menu=await p.locator('.me-workspace [data-sidebar-page]').evaluateAll(n=>n.map(x=>x.getAttribute('aria-label')));
+ assert.ok(menu.includes('Layout Nhà máy')&&menu.includes('Layout Nhà máy 2'));assert.equal(menu.filter(x=>/1\.5|V1\.5/i.test(x)).length,0);assert.equal(await p.locator('[data-sidebar-page=factory-layout][aria-current=page],[data-sidebar-page=factory-layout].active').count()>=1,true);
+ assert.equal(await r.locator('h1').innerText(),'Layout Nhà máy');assert.deepEqual(await r.locator('[data-primary-tab]').allInnerTexts(),['Tổng quan','Bản đồ']);
+ const actions=await r.locator('.sevago-page-header button').allInnerTexts();assert.ok(actions.some(x=>x.includes('Chỉnh sửa'))&&actions.some(x=>x.includes('Toàn màn hình')),actions.join('|'));});
+await test('FL15-02 Five KPIs match the dataset for Site, Unit and an empty Unit',async()=>{await open();const k=()=>r.locator('.fm15-kpi strong').allInnerTexts().then(v=>v.map(Number));
+ let e=await expected();assert.deepEqual(await k(),[e.workcenters,e.seats,e.workers,e.machines,e.parentBags]);
+ await r.locator('[data-tree=unit][data-target=u-1-1]').click();await wait(200);e=await expected('u-1-1');assert.deepEqual(await k(),[e.workcenters,e.seats,e.workers,e.machines,e.parentBags]);
+ await r.locator('[data-tree=unit][data-target=u-1-empty]').click();await wait(200);assert.deepEqual(await k(),[0,0,0,0,0]);assert.match(await r.locator('.fm15-overview').innerText(),/Xưởng chưa có Production Line \/ Workcenter/);});
+await test('FL15-03 Overview: Line card opens the map on that Line; the Bản đồ tab shows the whole valid scope',async()=>{await open();
+ await r.locator('[data-card=line][data-id=line-1-0] [data-open-map]').click();await wait(300);let s=await snap();assert.equal(s.view,'map');assert.equal(s.scope.line,'line-1-0');assert.equal(s.rendered.seats,12);assert.equal(await r.locator('.fm15-line.is-outside').count(),0);
+ await r.locator('[data-primary-tab=overview]').click();await toMap();s=await snap();assert.equal(s.scope.line,'');assert.equal(s.rendered.seats,(await expected()).seats);assert.equal(s.rendered.uniqueSeats,s.rendered.seats);});
+await test('FL15-04 WC outside Line: own group, no Line assigned; long codes keep the full value in title',async()=>{await open();await r.locator('[data-tree=unit][data-target=u-1-2]').click();await toMap();
+ const g=r.locator('.fm15-line.is-outside');assert.equal(await g.count(),1);assert.match(await g.locator('.fm15-group-head').innerText(),/Ngoài Production Line/);assert.equal(await g.locator('[data-wc]').count(),3);
+ assert.equal(await r.locator('.fm15-line:not(.is-outside)').count(),0);assert.equal(await r.locator('[data-wc=wc-1-2-long] header span[title]').getAttribute('title'),'WC-133-DANHBONG-XIMA-KHU-B-CA-DEM · Đánh bóng & xi mạ hoàn thiện sản phẩm cao cấp khu B (ca đêm)');
+ await r.locator('[data-seat="seat-1-2-long-1"]').click();await wait(200);assert.match(await r.locator('.fm15-insp-summary').innerText(),/Người vận hành\s+—/);assert.match(await r.locator('.fm15-insp-summary').innerText(),/Tổng Bag mẹ\s+0/);assert.match(await r.locator('.fm15-insp-body').innerText(),/Chưa có Bag tại Seat/);});
+await test('FL15-05 Search (debounce, accent-insensitive, MO prefix, Bag code), highlight + select, no result, Escape reset',async()=>{await open();await toMap();const q=r.locator('[data-search]');
+ await q.fill('nhan su demo 1-1');await wait(400);assert.ok((await snap()).searchResults>0);await q.press('Enter');await wait(300);let s=await snap();assert.equal(s.highlighted.length,1);assert.equal(s.selected,s.highlighted[0]);assert.equal(s.inspectorOpen,true);
+ await q.fill('MO-100');await wait(400);assert.ok((await snap()).searchResults>=1);await q.fill('DEMO-BAG-1EXTRA-2');await wait(400);await q.press('Enter');await wait(300);assert.equal((await snap()).selected,'seat-1-0-0-0');
+ await q.fill('KHONG-TON-TAI');await wait(400);assert.match(await r.locator('.fm15-results').innerText(),/Không có kết quả/);
+ await p.keyboard.press('Escape');await wait(100);await p.keyboard.press('Escape');await wait(200);s=await snap();assert.equal(s.highlighted.length,0);assert.equal(s.inspectorOpen,false);});
+await test('FL15-06 Status + resource filters combine; count n / total; hidden selected Seat closes inspector; no-results + reset',async()=>{await open();await toMap();
+ await r.locator('[data-seat="seat-1-0-0-3"]').click();await wait(200);assert.equal((await snap()).inspectorOpen,true);
+ await select('[data-status-filter]','ON');let s=await snap();assert.equal(s.inspectorOpen,false,'OUT seat no longer matches');const total=s.counts.seats;assert.equal(await r.locator('[data-result-total]').innerText(),`${s.rendered.matching} / ${total} vị trí`);assert.ok(s.rendered.matching>0&&s.rendered.matching<total);
+ await select('[data-resource-filter]','HUMAN_MACHINE');const both=(await snap()).rendered.matching;assert.ok(both<s.rendered.matching);
+ await select('[data-status-filter]','PLUGIN');await select('[data-resource-filter]','HUMAN_ONLY');assert.equal((await snap()).state,'no-results');
+ await r.locator('.fm15-state [data-fm=reset-filters]').click();await wait(200);s=await snap();assert.equal(s.state,'');assert.equal(s.rendered.matching,total);assert.equal(s.rendered.uniqueSeats,s.rendered.seats);});
+await test('FL15-07 Inspector: Bag (n) with parent/child, Nguồn lực, Thông tin; switch Seat; X restores focus; Bag modal',async()=>{await open();await toMap();
+ await r.locator('[data-seat="seat-1-0-0-0"]').click();await wait(200);assert.equal(await r.locator('[data-insp-tab=bags]').innerText(),'Bag (4)');assert.equal(await r.locator('.fm15-insp-body .fm15-bag').count(),4);
+ await r.locator('[data-seat="seat-1-0-0-1"]').click();await wait(200);assert.equal((await snap()).selected,'seat-1-0-0-1');assert.match(await r.locator('.fm15-bag-group summary').innerText(),/1 Bag con/);
+ await r.locator('[data-bag-open]').first().click();await p.locator('.fm-bag-modal[open],dialog.fm-bag-modal').first().waitFor();assert.match(await p.locator('.fm-bag-modal [data-bag-body]').innerText(),/Mã MO/);await p.keyboard.press('Escape');await wait(250);assert.equal((await snap()).inspectorOpen,true,'Esc closes the modal first');
+ await r.locator('[data-insp-tab=resources]').click();assert.match(await r.locator('.fm15-insp-body').innerText(),/Người vận hành[\s\S]*Máy/);
+ await r.locator('[data-insp-tab=info]').click();const info=await r.locator('.fm15-insp-body').innerText();for(const k of ['Site','Xưởng','Line','Workcenter','Seat','Lịch sử Master Data'])assert.ok(info.includes(k),k);
+ await r.locator('.fm15-inspector [data-fm=close-inspector]').click();await wait(150);assert.equal((await snap()).inspectorOpen,false);assert.equal(await p.evaluate(()=>document.activeElement?.dataset.seat),'seat-1-0-0-1');assert.equal((await snap()).scope.unit,'');});
+await test('FL15-08 Zoom −/+/Fit, drag pan, minimap; state kept across tabs and page switch',async()=>{await open();await toMap();await r.locator('[data-fm=zoom-in]').click();assert.equal((await snap()).zoom,1.1);await r.locator('[data-fm=zoom-out]').click();await r.locator('[data-fm=zoom-out]').click();assert.equal((await snap()).zoom,.9);
+ await r.locator('[data-fm=fit]').click();const z=(await snap()).zoom;assert.ok(z>=.5&&z<=1);const c=r.locator('.fm15-canvas');const box=await c.boundingBox();
+ await r.locator('[data-fm=zoom-in]').click();await p.mouse.move(box.x+box.width-30,box.y+box.height-120);await p.mouse.down();await p.mouse.move(box.x+box.width-200,box.y+box.height-300,{steps:6});await p.mouse.up();assert.ok(await c.evaluate(n=>n.scrollTop>0||n.scrollLeft>0),'pan scrolls');
+ assert.equal(await r.locator('.fm15-minimap').isVisible(),true);const zoom=(await snap()).zoom;
+ await r.locator('[data-primary-tab=overview]').click();await toMap();assert.equal((await snap()).zoom,zoom);
+ await p.locator('[data-sidebar-page=bags]').click();await wait(400);await p.locator('[data-sidebar-page=factory-layout]').click();await wait(400);const s=await snap();assert.equal(s.view,'map');assert.equal(s.zoom,zoom);});
+await test('FL15-09 Idle lists (V1 rule) from Overview; resource Seat link locates the Seat on the map',async()=>{await open();await r.locator('[data-open-resource="0"]').click();await wait(200);
+ assert.equal((await snap()).resourceTab,0);const rows=await r.locator('.fm15-resource tbody tr').count();assert.equal(rows,await p.evaluate(()=>SEVAGO_FACTORY_DEMO({extended:true}).workers.filter(w=>w.siteId==='site-1'&&w.waitingDispatch&&w.resourceStatus==='AVAILABLE').length));
+ await r.locator('.fm15-resource [data-locate-seat]').first().click();await wait(300);const s=await snap();assert.equal(s.view,'map');assert.ok(s.selected);assert.equal(s.inspectorOpen,true);
+ for(let i=1;i<5;i++){await r.locator(`[data-resource-tab="${i}"]`).click();await wait(100);assert.ok(await r.locator('.fm15-resource-content').isVisible());}});
+await test('FL15-10 States: API error + retry (read only), disconnected banner, empty Site, no page permission',async()=>{await open();await r.locator('.fm15-demo summary').click();
+ await select('[data-scenario]','error');assert.equal((await snap()).state,'error');assert.equal(await r.locator('.fm15-kpis').isVisible(),false);await r.locator('[data-fm=retry]').click();await wait(80);assert.equal((await snap()).state,'loading');await wait(500);let s=await snap();assert.equal(s.state,'');assert.equal(s.mutationsEnabled,false);
+ await select('[data-scenario]','disconnected');assert.equal(await r.locator('[data-banner=disconnected]').isVisible(),true);await r.locator('[data-fm=reconnect]').click();assert.equal((await snap()).connected,true);
+ await select('[data-scenario]','empty');s=await snap();assert.equal(s.counts.seats,0);assert.match(await r.locator('.fm15-overview').innerText(),/Site chưa có khu vực/);
+ await select('[data-scenario]','no-permission');s=await snap();assert.equal(s.state,'no-permission');assert.match(await r.locator('.fm15-state').innerText(),/Không có quyền xem trang/);assert.equal(await r.locator('.fm15-kpis').isVisible(),false);assert.equal(await p.locator('.me-workspace [data-sidebar-page]').count()>0,true,'shell kept');
+ await select('[data-scenario]','normal');assert.equal((await snap()).state,'');});
+await test('FL15-11 Roles (demo): monitor-only cannot enter Chỉnh sửa; manager opens read-only structure and returns to Giám sát',async()=>{await open();await r.locator('.fm15-demo summary').click();
+ await select('[data-role]','monitor');assert.equal(await r.locator('.sevago-page-header [data-mode=builder]').isDisabled(),true);await select('[data-role]','manager');
+ await r.locator('.sevago-page-header [data-mode=builder]').click();await wait(200);let s=await snap();assert.equal(s.mode,'builder');assert.equal(await r.locator('[data-banner=builder]').isVisible(),true);assert.equal(await r.locator('.sevago-primary-tabs').isVisible(),false);assert.match(await r.locator('.fm15-seat').first().innerText(),/ACTIVE/);
+ await r.locator('.sevago-page-header [data-mode=monitor]').click();await wait(200);s=await snap();assert.equal(s.mode,'monitor');});
+await test('FL15-12 Refresh keeps a valid selection; a scope change during refresh is not overwritten (stale response)',async()=>{await open();await toMap();await r.locator('[data-seat="seat-1-0-1-0"]').click();await wait(150);
+ await r.locator('[data-fm=refresh]').click();await wait(60);assert.equal((await snap()).state,'loading');await wait(500);let s=await snap();assert.equal(s.selected,'seat-1-0-1-0');assert.equal(s.state,'');
+ await r.locator('[data-fm=refresh]').click();await r.locator('[data-tree=unit][data-target=u-1-1]').click();await wait(600);s=await snap();assert.equal(s.scope.unit,'u-1-1');assert.equal(s.selected,null);assert.equal(s.rendered.seats,(await expected('u-1-1')).seats);});
+await test('FL15-13 5-level scope: Site resets dependents; Line → WC → Seat chain; Seat select opens it',async()=>{await open();await toMap();await select('[data-scope=lineId]','line-1-0');await select('[data-scope=wcId]','wc-1-0-1');assert.equal((await snap()).rendered.seats,6);
+ await select('[data-scope=seatId]','seat-1-0-1-2');let s=await snap();assert.equal(s.rendered.seats,1);assert.equal(s.selected,'seat-1-0-1-2');
+ await select('[data-scope=siteId]','site-2');s=await snap();assert.deepEqual([s.scope.unit,s.scope.line,s.scope.wc,s.scope.seat,s.selected],['','','','',null]);assert.ok(s.rendered.seats>0);assert.equal(await r.locator('[data-seat^="seat-1-"]').count(),0,'no other-site data');});
+await test('FL15-14 Responsive 1920×1080, 1440×900, tablet 768×1024, MES 1024×600: no page overflow; narrow = overlay panels',async()=>{
+ for(const vp of [{width:1920,height:1080},{width:1440,height:900},{width:768,height:1024},{width:1024,height:600}]){await open(vp);await toMap();await r.locator('[data-seat="seat-1-0-0-1"]').click();await wait(250);
+  const o=await p.evaluate(()=>({doc:document.documentElement.scrollWidth-innerWidth,main:(m=>m.scrollWidth-m.clientWidth)(document.querySelector('.fm15-main'))}));assert.ok(o.doc<=0,JSON.stringify({vp,o}));
+  const insp=await r.locator('.fm15-inspector').evaluate(n=>getComputedStyle(n).position);assert.equal(insp,vp.width<1280?'absolute':'static',JSON.stringify(vp));
+  if(vp.width<=1100)assert.equal((await snap())&&await r.locator('.fm15-scope').isVisible(),false,'scope collapsed by default');
+  assert.equal(await r.locator('[data-search]').isVisible(),true);await p.screenshot({path:path.join(out,`map-${vp.width}x${vp.height}.png`)});
+  if(vp.width<1280){await r.locator('.fm15-backdrop').click({position:{x:10,y:10}});await wait(150);assert.equal((await snap()).inspectorOpen,false,'backdrop closes overlay');}}});
+await test('FL15-15 Keyboard: Tab to a Seat, Enter opens inspector, Esc closes and returns focus',async()=>{await open();await toMap();await r.locator('[data-seat="seat-1-0-0-2"]').focus();await p.keyboard.press('Enter');await wait(200);assert.equal((await snap()).selected,'seat-1-0-0-2');
+ await p.keyboard.press('Escape');await wait(150);assert.equal((await snap()).inspectorOpen,false);assert.equal(await p.evaluate(()=>document.activeElement?.dataset.seat),'seat-1-0-0-2');
+ assert.match(await r.locator('[data-seat="seat-1-0-0-2"]').getAttribute('aria-label'),/Seat WC-111_S03 · OFF · 1 Bag mẹ/,'status not by colour only');});
+await test('FL15-16 Rollback: the internal flag mounts the legacy V1 UI on the same route; Layout Nhà máy 2 untouched',async()=>{await open(undefined,()=>localStorage.setItem('sevago-factory-layout-ui','v1'));const s=await snap();assert.equal(s.ui,undefined);assert.ok(await r.locator('.fm-scope').isVisible());assert.equal(await r.getAttribute('class').then(c=>/fm-page/.test(c)),true);assert.equal(await r.locator('.fm15-root').count(),0);
+ await p.evaluate(()=>localStorage.removeItem('sevago-factory-layout-ui'));await p.locator('[data-sidebar-page=factory-layout-2]').click();await wait(800);assert.equal(await p.locator('[data-me-page=factory-layout-2] .fm15-root').count(),0);assert.equal(await p.locator('[data-me-page=factory-layout-2] iframe').count()>=1,true);});
+}finally{fs.writeFileSync(path.join(__dirname,'factory-layout-v15-results.json'),JSON.stringify({generated:new Date().toISOString(),url:URL,results},null,1));await browser.close();
+ const failed=results.filter(x=>x.status!=='PASS');console.log(`\n${results.length-failed.length}/${results.length} PASS`);process.exitCode=failed.length?1:0;}
+})();

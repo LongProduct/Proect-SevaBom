@@ -1,5 +1,137 @@
 # Changelog
 
+## Common Selection Pattern Standard, 2026-12-23 (Guideline + Improvement, Draft / Pending Handoff, GLOBAL_SHARED)
+
+- New guideline `docs/standards/SELECTION_PATTERN_GUIDELINE.md`: Multi-select Dropdown (field-level) vs
+  Multi-selection Dialog (task-level), People / Entity Picker, Form Field Trigger vs Embedded Table Trigger, inventory
+  and migration proposal for Chấm công / Kế hoạch sản xuất. Referenced from PAGE_REDESIGN_STANDARD.
+- Form Fields: types `peoplepicker` / `entitypicker` and option `selection` (Form Field Trigger: chips / +N /
+  `display:'count'`, opens the shared Selection Dialog). Existing types unchanged.
+- `SEVAGO_SELECTION_DIALOG.embeddedAction` (Embedded Table Trigger); Tạo bộ quyền uses it (behaviour unchanged).
+- Component › “Selection Components” (was Selection Dialog Demo, same route): 7 tabs, all states, 2.000 stress.
+- Tests: selection-dialog 20/20. Handoff not published.
+
+## Common Selection Dialog v1.0, 2026-12-23 (New Component, Draft / Pending Review, GLOBAL_SHARED)
+
+- `SEVAGO_SELECTION_DIALOG` (`src/shared-selection-dialog.js/.css`): Base Selection Dialog on the shared Modal Portal
+  and Record dialog surface; variants list / table / tree, single / multiple, presets user / employee / follower /
+  jobTitle / department / product / material / entity; Person Cell, Form Fields search + filters, shared checkbox,
+  Loading; virtual lists; select-all scopes page / results / eligible (+ server "all results" when the API allows);
+  disabled items, min / max, review before confirm, unconfirmed-change warning on Esc / backdrop / ×.
+- `SEVAGO_MODAL_PORTAL.create` gains an optional `beforeClose()` hook (additive; existing dialogs unchanged).
+- Component › Selection Dialog Demo (16 cases). First migration: Phân quyền › Tạo bộ quyền (User / Job Title Picker);
+  the page-level dual-panel dialog of the previous update is removed.
+- Tests: selection-dialog 16/16, permission-role-create 11/11. Handoff not published.
+
+## Hệ thống · Phân quyền — Tạo bộ quyền update, 2026-12-23 (Draft / Pending Review, PAGE_ONLY)
+
+- 2 tabs: Thông tin chung (Thông tin bộ quyền, Người dùng, Chức danh) and Thiết lập phân quyền (unchanged).
+  Draft keys / payload unchanged; the former tab Đối tượng áp dụng is removed.
+- Dual-panel Selection Dialog (search, Phòng ban filter, checkboxes, bulk of shown results, selected list,
+  Xác nhận (n)) replaces the small multi-select popup. No shared Common Selection Dialog exists yet: composed on
+  the page from Modal Portal + Form Fields; proposed for promotion to a shared component.
+- Assignee Embedded Tables capped at 360px with internal scroll. Tests: permission-role-create 11/11.
+
+## Shared Master Record tabs · straight active indicator, 2026-12-23 (Bug Fix, Draft / Pending Review)
+
+- Cause: `.sr-record-tabs` tabs are `<button>` elements that inherit the global Button `border-radius:6px`; the active
+  underline was an inset `box-shadow`, so it curved with the rounded corners.
+- Fix in `src/shared-record.css` only: tabs `border-radius:0`, active indicator is an independent `::after` line
+  (2px, full tab width, radius 0, Brand #07554B). Height 44px, padding, typography and behaviour unchanged.
+  Applies to every Master Record Create / Edit / Detail (Master Record Demo, Tạo bộ quyền, module records).
+- Primary Tabs (`.tab`, already radius 0) and Secondary pill tabs are unchanged. Test `tests/record-tab-indicator.cjs`.
+
+## Hệ thống · Phân quyền — Tạo bộ quyền, 2026-12-23 (Draft / Pending Review, PAGE_ONLY)
+
+- Module `system` (same launcher metadata) with AS-IS sidebar Người dùng / Chức danh / Phân quyền › Quản lý bộ quyền;
+  only Tạo bộ quyền is redesigned, other pages show “Chưa triển khai”, the roles page keeps the F2 entry point.
+- Tạo bộ quyền: Master Record Create (Back, 3 tabs, sticky Hủy / Lưu with summary), Permission Builder split layout
+  (16 apps, search, selected-only, expand / collapse, tri-state, counts, Data Scope 4 values), assignees in lean
+  Embedded Tables with the shared multi picker dialog. Demo catalog / users / titles, in-session save only.
+- No shared component, Master Table, API or business rule changed. Test `tests/permission-role-create.cjs` (11).
+
+## Embedded Data Table · Lean Defaults + Barcode Entry, 2026-12-23 (Draft · Pending Review)
+
+- Embedded Table is no longer a small Advanced Data Table: row selection checkbox, Select All, multi-select,
+  selected highlight, floating bulk bar, selected counter, bulk copy / actions, pin column control and
+  pagination are off by default in every context (Read-only included). STT stays (header “STT”). New
+  `embedded.selection` (default false); pagination opt-in with `embedded.pagination`. Shared Table Core unchanged.
+- New `editable.entryMode:'barcode'` (scan field in the Data Entry Area, Enter adds one row, unknown /
+  duplicate code reported in the field) and lookup options `quantity:false`, `onDuplicate:'reject'`.
+- Embedded Table Demo: Toolbar reference table lists selection / pagination / pin; Selected, Pagination
+  auto / custom and Stress cards marked Optional; Data Entry Patterns adds H · Barcode Entry. Test ET-36.
+
+## Embedded Data Table · Context Defaults Create / Edit / Read-only, 2026-12-23 (Draft · Pending Review)
+
+- Embedded Mode no longer inherits Advanced Data Table features: Search, Filter, Sort, Group By, Saved Views,
+  Column Settings, column header menu, Refresh and Export are off by default; pagination off in Create / Edit
+  (scroll inside `maxHeight`), `'auto'` in Read-only. New `embedded.context`, `embedded.headerMenu`,
+  `embedded.emptyText`; all optional features enabled by configuration. `Mod+F` does not open a disabled search.
+- Compact Embedded Empty State (headers + container kept, one short line, no icon / CTA, 72px body).
+  No Search Results only with Search enabled; new No Filter Results (“Xóa bộ lọc”) only with active filters.
+- Embedded Table Demo: Toolbar tab shows Default Configuration vs Optional Features; UI States split
+  Read-only / Create-Edit empty and adds Optional · No Filter Results. Engine unchanged. Test ET-35.
+
+## Embedded Data Table · Visual Container Standard, 2026-12-23 (Draft · Pending Review)
+
+- Section-level variant of the one Table Core: white Section Container, Table Container with 1px border + 8px radius
+  holding header / rows / Summary / pagination / horizontal scroll, Data Entry Area (neutral surface, border, radius)
+  only for Lookup & Add, empty state keeps column headers with entry-mode guidance. Applied through the Base
+  Embedded Table to every Embedded Table Demo tab. Advanced Data Table / Master Table unchanged. Test ET-34.
+
+## Embedded Data Table v1.1 · Data Entry Patterns, 2026-12-23 (Draft · Pending Handoff)
+
+- Same Base Embedded Table, new `editable.entryMode` `'inline' | 'lookup' | 'drawer' | 'none'` (default `'dialog'`
+  unchanged): in-cell editing with one shared Form Fields control over the cell (type / Enter / F2 / double click,
+  Enter · Tab · Shift+Tab · Esc · Delete), Excel paste, Lookup & Add, Drawer Entry on the shared Modal Portal,
+  Continuous Entry (“Thêm & tiếp tục”, user-chosen kept fields), Bulk Import preview (valid / error / duplicate,
+  errors per column; `.xlsx` not read — no Shared Import parser), per-cell + per-row validation, dirty tracking,
+  F8 / Ctrl+S / Ctrl+Enter forwarded from the table frame. Engine: additive `api.focusCell(id,key)`.
+- Embedded Table Demo: new tabs **Product Detail Table – Edit** (Master Record Edit layout) and **Data Entry
+  Patterns** (A–G) after Product Detail Table; existing tabs unchanged. Tests ET-18…ET-33.
+- Not published to the Component Handoff; waiting for Product Design Lead review.
+
+## MES · Layout Nhà máy UI V1.5, 2026-12-23
+
+- Redesign trang Thực thi sản xuất → Layout Nhà máy trên cùng route (V1.5 là tên nội bộ; không thêm menu/route).
+  Tabs Tổng quan | Bản đồ logic, scope panel, inspector Seat (Bag / Nguồn lực / Thông tin), trạng thái
+  Loading / Empty / No results / Error / Mất kết nối / No permission. Dữ liệu, KPI, enum trạng thái giữ như V1.
+- Fixture `SEVAGO_FACTORY_DEMO({extended:true})` (xưởng rỗng, WC ngoài Line tên dài, Seat chưa gán, Seat nhiều Bag);
+  dữ liệu mặc định không đổi. Layout Nhà máy 2 không đổi.
+- Rollback: `localStorage['sevago-factory-layout-ui']='v1'`; code V1 giữ nguyên. Test `tests/factory-layout-v15.cjs`.
+- Chờ Product Design nghiệm thu; Handoff không cập nhật. Spec: `docs/modules/manufacturing-execution/factory-monitor/LAYOUT_V1_5.md`.
+
+## Embedded Data Table · Embedded Mode of the Table Engine, 2026-12-23
+
+- New shared composition `src/shared-embedded-table.js` (+ `.css`): `SEVAGO_UI.createTable(el,{mode:'embedded'})`
+  / `SEVAGO_UI.createEmbeddedTable` / `SEVAGO_EMBEDDED_TABLE.create`. Same `createTable` → `SEVAGO_GRID_HOST` →
+  `SEVAGO_GRID`; no second engine, cell markup or engine CSS override.
+- Section Header (title, count, business actions, or reuse of an existing section heading), hug-content height with
+  optional maxHeight, pagination policy (`auto` 10/20/50 with footer only when needed, `false`, custom), toolbar off by
+  default (Views / Export off when on), small-section Loading / Empty / No results / Error, selection strip,
+  Editable variant through `SEVAGO_FORM_FIELDS` in the shared Record dialog (row + table validation, read-only, disabled).
+- Engine (additive, defaults unchanged): instance options `pageSizes` / `pageSize` and `stateText`.
+- Component → new Sidebar item **Embedded Table Demo** (10 demos incl. Product Detail Table on Master Record).
+  Existing menus unchanged; no business module migrated. Test: `tests/embedded-table.cjs` (ET-01…ET-17).
+- Pending Product Design review; Handoff not updated (Weekly Release, status `IN_PROGRESS`).
+
+## HRM Attendance · 7.3.18 Hoán đổi ngày làm bù, 2026-12-23
+
+- Sidebar item "Ngày Lễ / Tết" renamed **Ngày lễ & Làm bù** (same route and position); the page has two shared
+  Primary Tabs, **Ngày lễ / Tết** (unchanged) and **Hoán đổi ngày làm việc**. No new menu.
+- Hoán đổi list (STT, Tên đợt, Ngày nghỉ bù, Ngày làm bù, Loại ca áp dụng, Ngoại lệ (SL NV), Trạng thái, row
+  actions Xem / Sửa / Xóa đăng ký), Năm filter, full-page Master Record with Lưu hoán đổi (F8) / Hủy (Esc).
+- Mock service: hard validation (same date, Ngày Lễ, original standard hours per Loại ca, locked period,
+  overlap with an Đang áp dụng swap), soft warning dialog listing affected requests (never edited), NTF-SWAP
+  notifications, soft delete, history, reminder to rerun Tính công for past dates.
+- Engine B3: Đơn Thay thế ca cá nhân → Hoán đổi tập thể (Loại ca minus exceptions, evaluated at calculation)
+  → Ca tạm → Phân ca → Ca chính. Ngày nghỉ bù 0h without KL / Holiday; Ngày làm bù inherits the swapped day.
+  Calendar and holiday catalog untouched; LOCKED / MANUAL_OVERRIDE rows kept. Phân ca and Điều chuyển ca warn
+  on swap dates.
+- Fix: creating a Bảng phân ca without "Sao chép tuần trước" threw an error (`prev?.cells?.[…]`).
+- Shared components unchanged; gaps CG-ATT-06..08 and BA points D19–D23 in
+  `docs/modules/attendance/configuration/SWAP_SPECIFICATION.md`. Test: `tests/attendance-swap.cjs`. Handoff not updated.
+
 ## MES Kế hoạch sản xuất · full module (Mock), 2026-12-22
 
 - The `planning` shell placeholder becomes a working module (sidebar S139 + CR Wax, 19 implemented pages,
