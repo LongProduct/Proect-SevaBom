@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-23T10:45:35.310Z",
- "url": "http://127.0.0.1:5174",
+ "generatedAt": "2026-12-23T17:06:46.517Z",
+ "url": "http://127.0.0.1:5173",
  "results": [
   {
    "name": "SD-01 Component › Selection Components: 7 pattern tabs and every requested case with a real action",
@@ -86,33 +86,33 @@
  "perf": [
   {
    "records": 10,
-   "openMs": 62,
-   "searchMs": 15,
-   "selectAllMs": 48
+   "openMs": 45,
+   "searchMs": 10,
+   "selectAllMs": 41
   },
   {
    "records": 200,
    "openMs": 44,
    "searchMs": 11,
-   "selectAllMs": 45
+   "selectAllMs": 40
   },
   {
    "records": 1500,
-   "openMs": 69,
-   "searchMs": 18,
-   "selectAllMs": 60
+   "openMs": 49,
+   "searchMs": 12,
+   "selectAllMs": 40
   },
   {
    "records": 2000,
-   "openMs": 65,
-   "searchMs": 17,
-   "selectAllMs": 55
+   "openMs": 48,
+   "searchMs": 15,
+   "selectAllMs": 44
   },
   {
    "records": 5000,
-   "openMs": 85,
-   "searchMs": 24,
-   "selectAllMs": 68
+   "openMs": 65,
+   "searchMs": 28,
+   "selectAllMs": 37
   }
  ]
 }

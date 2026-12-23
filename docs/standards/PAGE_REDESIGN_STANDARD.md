@@ -143,7 +143,62 @@ action exists on screen. See [Shared Keyboard Shortcuts](../components/SHARED_CO
    fresh checks, demo assumptions and unresolved Production business rules. Historical
    results are not fresh verification.
 
-Update page documentation/checklist as appropriate. Shared specification updates
-require an actual authorized shared behavior change. Do not push/publish unless
+Update page documentation/checklist as appropriate, and the
+[Component Adoption Matrix](../components/COMPONENT_ADOPTION_MATRIX.md) rows of the page. Shared specification updates
+require an actual authorized shared behavior change; a Shared Component change follows §8. Do not push/publish unless
 requested; main is the public GitHub Pages source. Accepted shared changes go to the
 [Weekly Release](../handoff/WEEKLY_RELEASE.md) list; the Handoff is not published per change.
+
+## 8. Shared Component lifecycle and synchronization
+
+Mandatory from 2026-12-23 for every new Shared Component and every upgrade of one. The component work itself needs
+GLOBAL_SHARED scope; a page redesign that finds a missing capability reports it and starts this workflow instead of
+building a page-specific control.
+
+### Workflow
+
+| Step | Output |
+| --- | --- |
+| 1. Identify & UX Analysis | Need, affected contexts, existing component to extend (never a duplicate), UX risks |
+| 2. Design Standardization | Variants, states, tokens, behaviour and the classification below, agreed with Product Design |
+| 3. Shared Component Implementation | Source in the shared engine (one component per field / pattern type), additive API, spec section, `CHANGELOG.md` |
+| 4. Component Playground Testing | Component Demo / playground with all states and stress data; component test suite; fresh results |
+| 5. Component Synchronization & Migration | After Product Designer acceptance: impact review and page sync (below), Adoption Matrix updated |
+| 6. Regression Testing | Component suite + the suites of every Applied / migrated page; record date and result per row |
+| 7. Weekly Handoff Update | Entry in the Pending Handoff Changelog; the official Handoff is updated only at the weekly release |
+
+### Update classification
+
+Every change is classified once and the class is written in `CHANGELOG.md`, the Pending Handoff Changelog and the
+Adoption Matrix:
+
+| Class | Meaning | Typical synchronization |
+| --- | --- | --- |
+| FIX | Corrects a Shared Component defect | Inherited by every user; regression of affected pages |
+| ENHANCEMENT | Adds capability, backwards compatible | Inherited; pages opt in by configuration only where it fits |
+| MIGRATION | Replaces an old component / pattern on suitable pages | Page-by-page change, after context review |
+| NEW | Adds a Shared Component | Playground first; adoption page by page |
+
+### Component synchronization (after acceptance)
+
+1. Review the modules and pages already implemented (Adoption Matrix + source search).
+2. Classify each page: **inherits automatically** (shared source, `Migration Required: No`), **needs configuration**
+   (`Config`), **needs migration** from the old component (`Yes`), or **not applicable** (reason recorded).
+3. Write the impact list (pages, components, risk, tests) before editing; report deep shared impact first (AGENTS.md).
+4. Synchronize only the suitable pages, one at a time, preserving business rules, data, permissions, routes and
+   existing functions. Do not apply the new component where its context does not fit.
+5. Run the regression of each touched page; set the row to Applied, then Verified only with a fresh passing run.
+
+### Scope protection
+
+- Do not rebuild a completed module or change Master Layout or business rules as part of a sync.
+- Do not duplicate a Shared Component or keep a page-specific copy.
+- No bulk migration without checking each context.
+- Never record Applied or Verified without the real implementation and test.
+
+### Handoff policy
+
+A component may be updated and synchronized in the project right after acceptance. Record it in the
+[Pending Handoff Changelog](../handoff/WEEKLY_RELEASE.md#ready-for-release--pending-handoff-changelog); the official
+Handoff is compiled and updated only in the weekly cycle, on the Product Design Lead's request. Never publish the
+Handoff after an individual component fix.

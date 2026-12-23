@@ -6,7 +6,9 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 
 ## Standards
 
-- [Page Redesign Standard](standards/PAGE_REDESIGN_STANDARD.md): PAGE_ONLY workflow.
+- [Page Redesign Standard](standards/PAGE_REDESIGN_STANDARD.md): PAGE_ONLY workflow; §8 mandatory
+  [Shared Component lifecycle and synchronization](standards/PAGE_REDESIGN_STANDARD.md#8-shared-component-lifecycle-and-synchronization)
+  (7 steps, FIX / ENHANCEMENT / MIGRATION / NEW, weekly Handoff).
 - [Master Layout](standards/MASTER_LAYOUT.md): authoritative layout geometry/verification.
 - [UI Specifications](standards/UI_SPECIFICATIONS.md): detailed UI behavior.
 - [Form Fields Guideline](standards/FORM_FIELDS_GUIDELINE.md): mandatory rules, inventory and
@@ -17,7 +19,7 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 
 ## Developer handoff
 
-- [Weekly Release](handoff/WEEKLY_RELEASE.md): Component Handoff release policy, Ready for Release list and release history.
+- [Weekly Release](handoff/WEEKLY_RELEASE.md): Component Handoff release policy, Ready for Release list (Pending Handoff Changelog) and release history.
 
 - [Visual Design & Functional Handoff](handoff/README.md): standalone visual specifications,
   independent interactive demos, measured evidence and known limitations.
@@ -25,6 +27,8 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 ## Shared components and Master Table
 
 - [Shared Components](components/SHARED_COMPONENTS.md): composition/configuration APIs.
+- [Component Adoption Matrix](components/COMPONENT_ADOPTION_MATRIX.md): module × page × component, revision,
+  adoption status, migration need, regression evidence and business exceptions.
 - [Shared Form Fields](components/SHARED_COMPONENTS.md#shared-form-fields--2026-12-21) and
   [Form Fields Demo](modules/component/form-fields-demo/PAGE_SPECIFICATION.md): form controls and overflow.
 - [Shared Keyboard Shortcuts](components/SHARED_COMPONENTS.md#shared-keyboard-shortcuts--2026-12-22) and
@@ -55,7 +59,7 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 - [Chấm công · Hoán đổi ngày làm bù (7.3.18)](modules/attendance/configuration/SWAP_SPECIFICATION.md): tab of Ngày lễ & Làm bù, hard/soft validation, lifecycle, engine B3 layer, Mock.
 - [Chấm công · configuration pages](modules/attendance/configuration/PAGE_SPECIFICATION.md): Loại ca versions, Ca làm việc + generated ranges, Ngày Lễ / Tết, policy view, sample Chuyên cần, Mock.
 - [Kế hoạch sản xuất (MES)](modules/planning/README.md): module pages, Demo Controls; [specification](modules/planning/PAGE_SPECIFICATION.md) with Epic/US/CR mapping, gaps, BA issues, Mock.
-- [Hệ thống · Phân quyền](modules/system/README.md): module status; [Tạo bộ quyền](modules/system/permission/role-create/PAGE_SPECIFICATION.md) (Draft / Pending Review): Master Record Create, Permission Builder, assignees, Mock.
+- [Hệ thống · Phân quyền](modules/system/README.md) (Draft / Pending Review): Quản lý bộ quyền, Người dùng, Chức danh, Chi tiết / Chỉnh sửa / Lịch sử, Thiết lập bộ quyền, Shared Mock Data Store, Demo Controls; [Tạo bộ quyền](modules/system/permission/role-create/PAGE_SPECIFICATION.md): Master Record Create, Permission Builder, assignees.
 
 ## Reports and retained dependencies
 

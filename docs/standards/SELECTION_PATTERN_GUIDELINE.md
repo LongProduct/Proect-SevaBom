@@ -70,10 +70,10 @@ do not open the dialog.
 | Chấm công › Cấu hình · Công ty áp dụng (`company_ids`) | multiselect | A | Keep |
 | Chấm công › Cấu hình · Loại ca bắt buộc đi làm (`duty_types`) | multiselect | A | Keep |
 | Chấm công › Cấu hình hoán đổi ngày · Đối tượng áp dụng · Loại ca áp dụng (`shift_type_codes`) | multiselect | A | Keep |
-| Chấm công › Cấu hình hoán đổi ngày · Đối tượng áp dụng · Nhân sự ngoại lệ (`exceptions`) | multiselect of all employees | B | Migrate → Form Field Trigger (People Picker) |
+| Chấm công › Cấu hình hoán đổi ngày · Đối tượng áp dụng · Nhân sự ngoại lệ (`exceptions`) | Form Field Trigger (People Picker) | B | **Applied** 2026-12-24 (Record field `selection`) |
 | Chấm công › Lịch công chuẩn · Pháp nhân / Khối áp dụng (filter + form) | multiselect | A | Keep |
 | Chấm công › Lịch công chuẩn · Thứ áp dụng luân phiên, lần / tuần | multiselect / checkboxgroup | A | Keep |
-| Chấm công › Vận hành · Nhân viên áp dụng (đăng ký ca), Điều chuyển ca, Thêm nhân viên phụ trách | multiselect of employees in forms / dialogs | B | Migrate → People Picker (Form Field Trigger, or Embedded Table Trigger if attributes must be reviewed); needs BA check of each dialog |
+| Chấm công › Vận hành · Tạo hàng loạt đơn từ (Nhân viên áp dụng), Điều chuyển ca, Thêm nhân viên phụ trách | People Picker: Form Field Trigger (Tạo hàng loạt, Điều chuyển ca); Selection Dialog → reason dialog (Thêm nhân viên phụ trách) | B | **Applied** 2026-12-24; same employee lists, value = employee codes. Single-employee selects (`employee_code`, Thêm quản lý) stay Dropdowns (pattern A) |
 | Kế hoạch sản xuất · Planned Order (MPS), MO Sales Order, Sales Order, Planned Order | multiselect of order records | B (records compared by order, item, quantity, date) | Propose Entity Picker, table variant; confirm with BA / Product Design |
 | Kế hoạch sản xuất · Lý do (chọn nhiều nhóm) | multiselect | A | Keep |
 | Embedded Table · Bulk Import field mapping | checkboxgroup | A | Keep |

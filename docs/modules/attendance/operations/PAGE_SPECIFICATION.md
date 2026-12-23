@@ -72,6 +72,13 @@ route stay `managers`; the old route `#/apps/attendance/employees` is an alias t
   It reuses the old employee-list columns plus Cách phân công (Tự động · trực tiếp / Tự động · gián tiếp /
   Thủ công), Lý do gán, Người / Thời gian gán. Actions: **Thêm nhân viên** (manual assignment, reason required)
   and **Gỡ gán thủ công** (manual rows only). A Lịch sử thay đổi table follows. HR profiles are never edited here.
+  Both tables are Shared Embedded Tables (read-only context: section title + count, hug height, no toolbar /
+  selection / pagination; Gỡ gán stays a row action). **Thêm nhân viên** (2026-12-24) opens the People Picker
+  (Common Selection Dialog: active employees outside the group, not the manager; at least one), then the reason
+  dialog that names the chosen employees; the same `assignEmployees` rule runs.
+- **People Picker (2026-12-24):** Tạo hàng loạt đơn từ (Nhân viên áp dụng) and Điều chuyển ca (Nhân viên) use the
+  Form Field Trigger over the same employee list (value = employee codes, still required). Related tables of the
+  operation records (Lịch sử chỉnh sửa, Điều chỉnh ca trong tuần…) are Shared Embedded Tables.
 - **Data:** auto managers come from the HR profile and the position catalog Mock (Quản lý / Duyệt OT flags).
   Their employees come from `direct_manager`, applied recursively for indirect reports. Manual managers and
   manual assignments are stored separately. The previous manual link NV009 → NV005 is preserved.

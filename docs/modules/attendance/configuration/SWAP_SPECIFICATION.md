@@ -28,8 +28,8 @@ Shared Master Record, full page. Sections:
 | --- | --- |
 | Thông tin đợt hoán đổi | Tên đợt hoán đổi * (≤ 200), Ghi chú (≤ 500); view mode adds Trạng thái, Người tạo, Thời gian tạo, Người cập nhật |
 | Cặp ngày hoán đổi | Ngày nghỉ bù * (help: Công chuẩn gốc > 0h), Ngày làm bù * (help: Công chuẩn gốc = 0h) |
-| Đối tượng áp dụng | Loại ca áp dụng * (multiselect, tags with remove, searchable; each option shows company scope and the original standard hours of both dates, e.g. `LCA-VP-01 · Loại ca Văn phòng · Pháp nhân Hồ Chí Minh — Nghỉ bù 14/12: 8h · Làm bù 12/12: 0h`); Nhân sự ngoại lệ không áp dụng (multiselect, searchable, "Bỏ chọn tất cả") |
-| View only | Nhân sự ngoại lệ không áp dụng table (MSNV, Họ và tên, Công ty, Khối, Phòng ban; shared search / pagination / export) and Lịch sử thao tác (Thời gian, Người thao tác, Hành động, Nội dung thay đổi, Kết quả xác nhận cảnh báo) |
+| Đối tượng áp dụng | Loại ca áp dụng * (multiselect, tags with remove, searchable; each option shows company scope and the original standard hours of both dates, e.g. `LCA-VP-01 · Loại ca Văn phòng · Pháp nhân Hồ Chí Minh — Nghỉ bù 14/12: 8h · Làm bù 12/12: 0h`); Nhân sự ngoại lệ không áp dụng (People Picker — Form Field Trigger opening the Common Selection Dialog with search, Phòng ban filter, select all / clear; value = employee codes; 2026-12-24) |
+| View only | Nhân sự ngoại lệ không áp dụng table (MSNV, Họ và tên, Công ty, Khối, Phòng ban; Shared Embedded Table with search / pagination `auto` / export enabled for this section) and Lịch sử thao tác (Thời gian, Người thao tác, Hành động, Nội dung thay đổi, Kết quả xác nhận cảnh báo) |
 
 Shared footer: **Hủy** (Esc) and **Lưu hoán đổi** (F8). Record actions in view: Sửa (F4), Xóa đăng ký.
 

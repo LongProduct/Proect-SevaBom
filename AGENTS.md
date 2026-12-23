@@ -12,7 +12,8 @@ Do not request a document again without checking the index and repository paths.
 - **MODULE_ONLY:** relevant module/page documents under [modules](docs/modules/) and
   [module architecture](docs/modules/MODULE_ARCHITECTURE.md); use the page standard
   when creating/redesigning a page.
-- **GLOBAL_SHARED:** affected [component specification](docs/components/SHARED_COMPONENTS.md)
+- **GLOBAL_SHARED:** affected [component specification](docs/components/SHARED_COMPONENTS.md),
+  the affected rows of the [Component Adoption Matrix](docs/components/COMPONENT_ADOPTION_MATRIX.md)
   and relevant sections of [Master Table Checklist](docs/master-table/MASTER_TABLE_CHECKLIST.md).
   Read [Master Layout](docs/standards/MASTER_LAYOUT.md) or
   [UI Specifications](docs/standards/UI_SPECIFICATIONS.md) only when the change touches them.
@@ -57,6 +58,22 @@ This does not authorize migrating existing modules or changing API, permission o
 - Tests accept `SEVAGO_TEST_URL`; use a free port and the documented local Playwright
   runtime. Report actual fresh results and limitations; never present old reports as new.
 - No publish/deploy/messages beyond authorization. Pushing `main` publishes GitHub Pages.
+
+## Shared Component Lifecycle (mandatory)
+
+Every new or upgraded Shared Component follows the 7 steps of
+[Page Redesign Standard §8](docs/standards/PAGE_REDESIGN_STANDARD.md#8-shared-component-lifecycle-and-synchronization):
+Identify & UX Analysis → Design Standardization → Shared Implementation → Playground Testing →
+Synchronization & Migration → Regression Testing → Weekly Handoff Update.
+
+- Classify each change as **FIX**, **ENHANCEMENT**, **MIGRATION** or **NEW** (CHANGELOG, Pending Handoff
+  Changelog, Adoption Matrix).
+- After Product Designer acceptance, review implemented modules/pages, list the impact (inherits / configuration /
+  migration / not applicable), then sync suitable pages one at a time, preserving business rules, data and functions.
+- Keep the [Component Adoption Matrix](docs/components/COMPONENT_ADOPTION_MATRIX.md) current. Never record
+  Applied or Verified without the real implementation and a fresh passing test.
+- No rebuild of completed modules, Master Layout or business-rule change, duplicate component or bulk migration
+  without a per-context check.
 
 ## Component Handoff — Weekly Release
 

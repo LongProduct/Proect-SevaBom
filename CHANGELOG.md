@@ -1,5 +1,57 @@
 # Changelog
 
+## Component Synchronization & Migration — Embedded Table, People Picker, 2026-12-24 (GLOBAL_SHARED – Component Adoption)
+
+- **MIGRATION · Embedded Table.** Tables inside Create / Edit / Detail and record dialogs move from a full Advanced Data
+  Table in a fixed 300px slot to the Shared Embedded Table (`SEVAGO_EMBEDDED_TABLE`, read-only context): section
+  title + record count from the Master Record heading, hug height (cap 360px), no toolbar / search / filter / row
+  checkbox / saved view / pagination; row actions, open-record and all data kept.
+  - Chấm công: Lịch công chuẩn (Loại ca liên kết, Lịch sử phiên bản), Loại ca (Lịch sử phiên bản, Ca làm việc liên
+    kết, Nhật ký thay đổi), Ca làm việc (Thiết lập giờ chấm công), Chuyên cần (Bảng mức thưởng, Thử nghiệm theo kỳ),
+    Hoán đổi ngày (Nhân sự ngoại lệ — search / pagination / export kept per SWAP_SPECIFICATION, Lịch sử thao tác,
+    dialog Đơn từ bị ảnh hưởng), Vận hành (Lịch sử chỉnh sửa, Điều chỉnh ca trong tuần, Danh sách nhân viên phụ
+    trách + Gỡ gán, Lịch sử thay đổi).
+  - Kế hoạch sản xuất: every Record related section and detail dialog table (Export kept as the only tool).
+  - Phân quyền: Lịch sử bộ quyền dialog (Export kept).
+- **MIGRATION · People Picker.** Chấm công Tạo hàng loạt đơn từ, Điều chuyển ca and Hoán đổi ngày · Nhân sự ngoại lệ
+  use the Form Field Trigger; Thêm nhân viên phụ trách opens the Selection Dialog, then the reason dialog. Same
+  employee lists and rules; value = employee codes.
+- **ENHANCEMENT · Master Record fields (additive).** `multiselect` / `persons` + `selection` → Form Fields
+  `peoplepicker` / `entitypicker` (`src/shared-record-fields.js`); other fields unchanged.
+- Not migrated: Master Record Demo related table (Pending Review, it is the demo of the Record related slot and
+  `master-record-update39/391` assert it); Planning order multi-selects (Pending Review, BA); Quản lý bán hàng /
+  Quản lý sản phẩm (no module in the source). No API, permission, route, business rule or Master Layout change.
+- Tests: fresh runs listed in `docs/components/COMPONENT_ADOPTION_MATRIX.md`. Handoff not updated.
+
+## Shared Component Lifecycle & Synchronization Standard, 2026-12-23 (Guideline, GLOBAL_SHARED – Development Workflow)
+
+- Mandatory 7-step workflow for every new or upgraded Shared Component (Identify & UX Analysis → Design
+  Standardization → Implementation → Playground Testing → Synchronization & Migration → Regression → Weekly Handoff):
+  `docs/standards/PAGE_REDESIGN_STANDARD.md` §8, summary in `AGENTS.md`.
+- Update classes FIX / ENHANCEMENT / MIGRATION / NEW; synchronization after Product Designer acceptance (impact list:
+  inherits / configuration / migration / not applicable), scope protection, weekly-only Handoff.
+- New `docs/components/COMPONENT_ADOPTION_MATRIX.md`: component register (revision, latest class, acceptance) and
+  module × page adoption with statuses Not Applicable / Pending Review / Migration Required / In Progress / Applied /
+  Verified. Baseline: Verified only where a fresh run exists (Phân quyền, component demos); other pages Applied;
+  Selection Dialog / Embedded Table candidates marked Migration Required or Pending Review from the Selection Pattern
+  inventory.
+- `docs/handoff/WEEKLY_RELEASE.md`: the Ready for Release list is the Pending Handoff Changelog (class in *Type*).
+- Documentation only: no source, generated HTML, route, API or business rule changed. Handoff not updated.
+
+## Hệ thống · Phân quyền — complete module flows, 2026-12-23 (MODULE_ONLY, Draft / Pending Review)
+
+- Quản lý bộ quyền: the “Chưa triển khai” placeholder is replaced by the Shared Data Page + Advanced Data Table
+  (Mã, Tên, Mô tả, Ứng dụng Multi-tag, Số Action, Trạng thái, Ngày tạo, Người tạo Person Cell, Thao tác), F2 Tạo bộ quyền,
+  row actions Xem chi tiết / Chỉnh sửa / Lịch sử / Xóa (rule Demo: only unassigned roles).
+- Tạo bộ quyền page reused (UI unchanged) for Chi tiết (Read-only Mode) and Chỉnh sửa (Mã read-only); Lịch sử dialog.
+- Người dùng / Chức danh: lists + “Thiết lập bộ quyền / quyền” Master Record with Embedded Table and the Common
+  Selection Dialog. No route, API or shared component changed.
+- Shared Mock Data Store: 60 roles, 200 users (12 from the HRM Mock), 60 titles, 11 departments, links and history;
+  counts computed from links. Demo Controls: Admin / Permission Manager / Read-only / Restricted, Empty / Loading /
+  API Error / No Permission / Validation Error / Save Error, stress 2.000 users, > 1.000 synthetic actions, duplicate names.
+- Tests: new `tests/permission-module.cjs` (PM-01 … PM-11); `tests/permission-role-create.cjs` counts updated to the
+  new Mock volumes. Handoff not updated.
+
 ## Chấm công · Sidebar icon mapping, 2026-12-23 (MODULE_ONLY, Draft)
 
 - Level-1 icons: Quản lý nhân sự phụ trách `manage_accounts`, Thai sản, con nhỏ `pregnant_woman`, Phân ca, điều chỉnh

@@ -32,7 +32,9 @@ HR Manager / C&B edit; Tổ trưởng view only; Nhân viên / Không có quyề
   Quy đổi công (block 1–1440 + Phút/Giờ, monthly leave hours ≥ 0), OT ban ngày (Sáng/Trưa/Chiều switches,
   BEFORE_SHIFT / AFTER_SHIFT or FIXED time shown only when FIXED, weekend / holiday thresholds), OT ban đêm
   (master switch, from, FIXED next-day or BEFORE_NEXT_SHIFT, 3 thresholds). View adds Lịch sử phiên bản
-  (row opens that version), Ca làm việc liên kết, Nhật ký thay đổi (diff).
+  (row opens that version), Ca làm việc liên kết, Nhật ký thay đổi (diff). Every related table of the configuration
+  records (also Thiết lập giờ chấm công, Bảng mức thưởng, Thử nghiệm theo kỳ) is a Shared Embedded Table (read-only
+  context, count in the section title, hug height up to 360px, no toolbar / selection / pagination) — 2026-12-24.
 - **Lifecycle (US-ST-02 matrix):** Nháp — Chỉnh sửa, Áp dụng, Xóa bản nháp · Chờ hiệu lực — Chỉnh sửa,
   Áp dụng ngay, Hủy bản chờ · Đang áp dụng — Nâng cấp phiên bản, Ngừng dùng · Hết hiệu lực — view only ·
   Ngừng dùng — Kích hoạt (re-checks calendar).

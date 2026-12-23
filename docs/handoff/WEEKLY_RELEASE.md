@@ -22,6 +22,11 @@ an implementation (AGENTS.md, Form Fields Guideline, STD-NUM-001 Phase 6 and old
    Bug Fixes, Breaking Changes (if any). After publishing, verify the live page and record the
    Handoff commit, then move the items to Release history with status `RELEASED`.
 
+Steps 1–3 are steps 3–7 of the mandatory
+[Shared Component lifecycle](../standards/PAGE_REDESIGN_STANDARD.md#8-shared-component-lifecycle-and-synchronization):
+after acceptance a component may be synchronized to project pages at once (recorded in the
+[Component Adoption Matrix](../components/COMPONENT_ADOPTION_MATRIX.md)); only the Handoff waits for the weekly cycle.
+
 The publishing rules stay the same: preserve every Component/Feature ID and anchor, no
 duplicates, change only the affected sections with the sync tools (never hand-edit generated
 HTML), test before publishing, verify the live page, and do not publish unrelated changes.
@@ -37,7 +42,13 @@ Version format: `YYYY-Www` (ISO week of the release date), for example `2026-W52
 | `RELEASED` | Published in a Handoff release (see history) |
 | `ON_HOLD` | Accepted earlier but held back; reason required |
 
-## Ready for Release
+## Ready for Release — Pending Handoff Changelog
+
+This list is the **Pending Handoff Changelog**: every accepted (or awaiting acceptance) change waiting for the next
+weekly Handoff update. New entries state the update class in *Type*: `FIX`, `ENHANCEMENT`, `MIGRATION` or `NEW`
+(older entries: Bug Fix = FIX, Improvement = ENHANCEMENT, New Component = NEW, Guideline = documentation).
+Page migrations (`MIGRATION`) are listed only when they change what the Handoff documents; otherwise they are
+tracked in the Adoption Matrix alone.
 
 | Item | Type | Accepted | Evidence | Handoff sections | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -51,6 +62,7 @@ Version format: `YYYY-Www` (ISO week of the release date), for example `2026-W52
 | Common Selection Dialog (`SEVAGO_SELECTION_DIALOG`: list / table / tree, single / multiple, presets, select-all scopes) + playground (now “Selection Components”) + Modal Portal `beforeClose` hook | New Component | — (status `DRAFT · PENDING_REVIEW`) | [Spec](../components/SELECTION_DIALOG.md), `tests/selection-dialog.cjs` SD-01…SD-16 | New section “Selection Dialog” (ID assigned at release) | First migration: Tạo bộ quyền. Không publish Handoff trước Weekly Release |
 | Common Selection Pattern Guideline (Dropdown vs Dialog, Form Field / Embedded Table Trigger) + Form Fields `peoplepicker` / `entitypicker` + `SEVAGO_SELECTION_DIALOG.embeddedAction` + playground “Selection Components” | Guideline + Improvement | — (status `DRAFT · PENDING_HANDOFF`) | [Guideline](../standards/SELECTION_PATTERN_GUIDELINE.md), `tests/selection-dialog.cjs` SD-17…SD-20 | Form Fields F-07 + new “Selection Dialog” section (IDs at release) | Không thay thế hàng loạt Dropdown; migration theo bảng phân loại; không publish Handoff |
 | Master Record tabs · straight active indicator (2px `::after`, radius 0; no rounded Button underline) | Bug Fix | — (status `DRAFT · PENDING_REVIEW`) | `tests/record-tab-indicator.cjs` | Master Record / Tabs section | Height, padding, typography unchanged; Secondary pill tabs unchanged; không publish Handoff |
+| Master Record field `selection` → Form Field Trigger (`peoplepicker` / `entitypicker`) for `multiselect` / `persons` | ENHANCEMENT | — (status `DRAFT · PENDING_REVIEW`, with the Selection Pattern) | Adoption Matrix 2026-12-24, Chấm công suites | Master Record fields section; Selection Pattern | Additive; fields without `selection` unchanged. Page migrations of 2026-12-24 (Embedded Table, People Picker) are tracked in the Adoption Matrix only |
 
 ## Release notes template
 

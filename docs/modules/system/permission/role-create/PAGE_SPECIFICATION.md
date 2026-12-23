@@ -2,6 +2,10 @@
 
 Scope: PAGE_ONLY · Status: **Draft / Pending Review** · 2026-12-23 · Handoff not updated.
 
+Update 2026-12-23 (MODULE_ONLY continuation): the same page also serves **Chi tiết** (`mode:'view'`, Read-only Mode)
+and **Chỉnh sửa** (`mode:'edit'`, Mã bộ quyền read-only) of a role from Quản lý bộ quyền — see the
+[module README](../../README.md#chi-tiết--chỉnh-sửa). The create layout, tabs and builder below are unchanged.
+
 ## Layout (Master Record Create Layout — `SEVAGO_RECORD`, mode `create`)
 
 - Full page in the module content area; Page Header = Back + “Tạo bộ quyền”; no Save in the header.
@@ -81,7 +85,8 @@ Selection Dialog (pattern B, Embedded Table Trigger via `SEVAGO_SELECTION_DIALOG
 - IDs `APP-xx.Gxx.Rxx.Axx` are demo keys; duplicate labels (E-Catalogue “SalesTeam” ×2) keep distinct IDs.
 - Scope codes: only `ALL_COMPANY` observed; `DIVISION`, `DEPARTMENT`, `PERSONAL` are demo codes.
 - Application icon mapping (launcher icons) is a display proposal for Product Design review.
-- Users (48) and titles (12) are synthetic.
+- Users (200, NV001–NV012 from the HRM Mock) and titles (60) come from the module's Shared Mock Data Store
+  (`SEVAGO_PERMISSION_DATA`); see the [module README](../../README.md#shared-mock-data-store-sevago_permission_data-srcmodulespermission-datajs).
 
 ## Needs BA confirmation
 

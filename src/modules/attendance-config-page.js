@@ -10,7 +10,7 @@ window.SEVAGO_ATTENDANCE_CONFIG_PAGE=Object.freeze({
   holidays:{title:'Ngày lễ & Làm bù',tabs:[['holidays','Ngày lễ / Tết'],['swaps','Hoán đổi ngày làm việc']]},
   diligence:{title:'Chuyên cần',tabs:[['diligence','Chính sách chuyên cần']]}}),
  build(x){
-  const C=SEVAGO_ATTENDANCE_CONFIG,O=SEVAGO_ATTENDANCE_OPS,{T,N,I,Dt,DT,S,B,dmy,toast,errText,dialogs,openRecord,closeRecord,after,ui,relatedTable}=x;
+  const C=SEVAGO_ATTENDANCE_CONFIG,O=SEVAGO_ATTENDANCE_OPS,{T,N,I,Dt,DT,S,B,dmy,toast,errText,dialogs,openRecord,closeRecord,after,ui,relatedTable,peopleSelection}=x;
   const UNIT=[{value:'MINUTES',label:'Phút'},{value:'HOURS',label:'Giờ'}];
   const ACTION={CREATE:'Tạo mới',UPDATE:'Cập nhật',UPGRADE_VERSION:'Nâng cấp phiên bản',PUBLISH_VERSION:'Áp dụng phiên bản',DEACTIVATE:'Ngừng dùng',REACTIVATE:'Kích hoạt'};
   const SHIFT_TONES={'Đang áp dụng':'green','Ngừng hoạt động':'neutral'};
@@ -169,9 +169,9 @@ window.SEVAGO_ATTENDANCE_CONFIG_PAGE=Object.freeze({
     {key:'work_date',label:'Ngày làm bù',type:'date',required:true,help:'Công chuẩn gốc = 0h'}]},
    {id:'scope',title:'Đối tượng áp dụng',columns:2,fields:[
     {key:'shift_type_codes',label:'Loại ca áp dụng',type:'multiselect',required:true,span:2,searchable:true,options:r=>C.swapTypeOptions(r)},
-    {key:'exceptions',label:'Nhân sự ngoại lệ không áp dụng',type:'multiselect',span:2,searchable:true,visible:(r,c)=>c.mode!=='view',options:()=>O.employees().map(e=>({value:e.code,label:empLabel(e)}))}]},
+    {key:'exceptions',label:'Nhân sự ngoại lệ không áp dụng',type:'multiselect',span:2,searchable:true,visible:(r,c)=>c.mode!=='view',options:()=>O.employees().map(e=>({value:e.code,label:empLabel(e)})),selection:peopleSelection?.(undefined,'Chọn nhân sự ngoại lệ')}]},
    ...(mode==='view'?[
-    {id:'exceptions',title:'Nhân sự ngoại lệ không áp dụng',related:{key:'exception_rows',title:'Nhân sự ngoại lệ không áp dụng',empty:'Không có nhân sự ngoại lệ.',columns:[T('employee_code','MSNV',110),T('employee_name','Họ và tên',180),T('company','Công ty',200),T('division','Khối',160),T('department','Phòng ban',220)]}},
+    {id:'exceptions',title:'Nhân sự ngoại lệ không áp dụng',related:{key:'exception_rows',title:'Nhân sự ngoại lệ không áp dụng',empty:'Không có nhân sự ngoại lệ.',toolbar:{features:{search:true,filter:false,sort:false,group:false,columns:false,refresh:false,more:false,export:true}},pagination:'auto',export:{filename:'SEVAGO_Hoan_doi_ngoai_le',sheetName:'Nhân sự ngoại lệ'},columns:[T('employee_code','MSNV',110),T('employee_name','Họ và tên',180),T('company','Công ty',200),T('division','Khối',160),T('department','Phòng ban',220)]}},
     {id:'history',title:'Lịch sử thao tác',related:{key:'history_rows',title:'Lịch sử thao tác',columns:[DT('at','Thời gian',170),T('by','Người thao tác',150),T('action_label','Hành động',130),T('changes','Nội dung thay đổi',360),T('warning','Kết quả xác nhận cảnh báo',280)]}}]:[])]);
   const swapEditable=s=>Boolean(s&&C.canEdit()&&s.raw_status==='ACTIVE'&&!s.locked);
   const swapReason=s=>!C.canEdit()?deny():s.raw_status==='DELETED'?'Chỉ xem · Đợt hoán đổi đã xóa đăng ký.':s.locked?'Chỉ xem · Có ngày thuộc kỳ công đã khóa sổ.':'';

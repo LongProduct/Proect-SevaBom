@@ -1,6 +1,6 @@
 {
- "at": "2026-12-22T11:06:09.371Z",
- "url": "http://127.0.0.1:5181",
+ "at": "2026-12-23T17:23:12.555Z",
+ "url": "http://127.0.0.1:5173",
  "results": [
   {
    "name": "Number: grouping, exact precision, limits, stepper and range",
@@ -11,7 +11,7 @@
    "status": "PASS"
   },
   {
-   "name": "Menu, route, eight tabs and all requested types",
+   "name": "Date and time: calendar, range error, typed time, month, year, duration",
    "status": "PASS"
   },
   {
@@ -19,7 +19,7 @@
    "status": "PASS"
   },
   {
-   "name": "Date and time: calendar, range error, typed time, month, year, duration",
+   "name": "Menu, route, eight tabs and all requested types",
    "status": "PASS"
   },
   {
@@ -35,11 +35,11 @@
    "status": "PASS"
   },
   {
-   "name": "Demo Controls change properties and states live",
+   "name": "Selection: keyboard, clear, multi, async search, no result, tree and cascade",
    "status": "PASS"
   },
   {
-   "name": "Selection: keyboard, clear, multi, async search, no result, tree and cascade",
+   "name": "Demo Controls change properties and states live",
    "status": "PASS"
   },
   {

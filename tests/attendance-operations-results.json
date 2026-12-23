@@ -1,6 +1,6 @@
 {
- "at": "2026-12-22T11:07:17.854Z",
- "url": "http://127.0.0.1:5181",
+ "at": "2026-12-23T17:17:31.657Z",
+ "url": "http://127.0.0.1:5173",
  "results": [
   {
    "name": "TMK-01 Lịch 0h/OFF và CN luân phiên theo lần xuất hiện trong kỳ, đúng phiên bản",
@@ -72,7 +72,8 @@
   },
   {
    "name": "TMK-21 Chốt công: thiếu ca chặn chốt; kỳ chốt khóa đơn/tính công; mở lại cần lý do, dòng vẫn khóa",
-   "status": "PASS"
+   "status": "FAIL",
+   "detail": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ null\n- 'Đã Chốt công'\n\n    at C:\\Users\\Admin\\orca\\Proect-SevaBom-LongProduct\\tests\\attendance-operations.cjs:75:137\n    at async test (C:\\Users\\Admin\\orca\\Proect-SevaBom-LongProduct\\tests\\attendance-operations.cjs:14:34)\n    at async C:\\Users\\Admin\\orca\\Proect-SevaBom-LongProduct\\tests\\attendance-operations.cjs:74:1"
   },
   {
    "name": "TMK-22 Thông báo: chống trùng theo khóa, lỗi gửi không hoàn tác dữ liệu",

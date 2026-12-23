@@ -94,7 +94,9 @@ from source, never converted or rounded. Wax fractions are shown as `X/Y pcs|viÃ
 
 Master Layout / module shell, Data Page (`SEVAGO_UI.createDataPage`) with Page Header and primary
 tabs, Advanced Data Table (`SEVAGO_UI.createTable`, select tags, numberFormat), Master Record
-(`SEVAGO_RECORD.create`, related tables, actions, validation, permissions), record dialogs
+(`SEVAGO_RECORD.create`, related tables, actions, validation, permissions; related tables and detail dialogs are
+Shared Embedded Tables in read-only context since 2026-12-24 â€” count in the section title, hug height, Export kept
+as the only toolbar tool), record dialogs
 (`SEVAGO_RECORD.dialogs().ask`), Form Fields (`SEVAGO_FORM_FIELDS`: select, multiselect, textarea,
 switch, radio, checkbox, quantity, goldweight, percentage, date, readonly), `SEVAGO_NUMBER`, toast,
 shared loading / empty / error states. No shared component changed.

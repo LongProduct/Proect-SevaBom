@@ -13,7 +13,7 @@ Scope: MODULE_ONLY. Data: Mock only.
 | CAL-DETAIL | `CODE · name · Vn` | mode `view` (label/value, no disabled inputs) |
 | CAL-EDIT | Chỉnh sửa | mode `edit`, only `SCHEDULED`; code and version read-only |
 | CAL-VERSION | Nâng phiên bản | mode `create` with `baseId`; Active only; copies the configuration; reason required (max 255) |
-| CAL-HISTORY | Lịch sử phiên bản | related Shared Table in Detail; row opens that version |
+| CAL-HISTORY | Lịch sử phiên bản | related Shared Embedded Table in Detail (read-only context, count in the section title, hug height); row opens that version |
 | CAL-CONFIRM | Hủy phiên bản / Ngừng sử dụng / Kích hoạt lại | `SEVAGO_RECORD.dialogs().ask`; optional reason; blocked deactivate lists the linked shift types |
 | CAL-STATE | Loading / Empty / Error (Thử lại) / No permission / Validation | Content-level states; shell and sidebar stay |
 

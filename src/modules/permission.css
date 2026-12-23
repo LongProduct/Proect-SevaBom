@@ -49,3 +49,12 @@
 .prm-summary{margin-right:auto;min-width:0;color:#5f6666;overflow-wrap:anywhere}
 @media(max-width:1100px){.prm-builder{grid-template-columns:220px minmax(0,1fr)}.prm-scope{width:150px}}
 @media(max-width:760px){.prm-builder{grid-template-columns:minmax(0,1fr);grid-template-rows:180px minmax(0,1fr);height:auto;min-height:560px}.prm-apps{border-right:0;border-bottom:1px solid var(--border,#e4e6e6)}.prm-group-head{flex-wrap:wrap}}
+/* Continuation (MODULE_ONLY, 2026-12-23): list / in-page record composition of the module pages (same contract as
+ the Planning pages: the Data Page and the Record own spacing; these rules only stack and hide the page parts). */
+.prm-page-host{display:flex;flex-direction:column;min-height:0}
+.prm-list,.prm-detail{display:flex;flex-direction:column;flex:1;min-height:0}
+.prm-table{flex:1;min-height:0;display:flex;flex-direction:column}
+.prm-table[hidden],.prm-state[hidden],.prm-list[hidden],.prm-detail[hidden]{display:none}
+.prm-state{flex:1;display:flex;flex-direction:column;min-height:0}
+.prm-state .sr-empty-record{flex:1}
+.prm-dialog-fields{display:flex;flex-direction:column;gap:12px;margin-top:12px}

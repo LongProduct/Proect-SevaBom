@@ -90,23 +90,23 @@ await test('PR-07 Tab 1 Người dùng / Chức danh: lean Embedded Tables + sha
   const body=await sec.locator('.sevago-embedded-body').evaluate(n=>[getComputedStyle(n).borderTopWidth,getComputedStyle(n).borderTopLeftRadius,n.clientHeight]);assert.deepEqual(body,['1px','8px',108]);
 }
  await page().locator('[data-embedded-action=add-users]').click();const dlg=p.locator('.ssd-dialog[open]');await dlg.waitFor();await settle(400);const ins=()=>p.evaluate(()=>SEVAGO_SELECTION_DIALOG.inspect());
- assert.equal(await dlg.locator('h2').innerText(),'Chọn người dùng');assert.equal(await dlg.locator('.ssd-pane').count(),2,'shared Common Selection Dialog, dual panel');assert.equal((await ins()).visible,48);assert.equal(await dlg.locator('.ff-multiselect,.ff-picker [aria-multiselectable]').count(),0,'no small multi-select dropdown');
+ assert.equal(await dlg.locator('h2').innerText(),'Chọn người dùng');assert.equal(await dlg.locator('.ssd-pane').count(),2,'shared Common Selection Dialog, dual panel');assert.equal((await ins()).visible,200,'200 users of the Shared Mock Data Store');assert.equal(await dlg.locator('.ff-multiselect,.ff-picker [aria-multiselectable]').count(),0,'no small multi-select dropdown');
  assert.ok(await dlg.locator('[data-ssd-row] .person-cell .person-avatar').count()>0,'shared Person Cell');assert.match(await dlg.locator('[data-ssd-confirm]').innerText(),/Xác nhận \(0\)/);
- await dlg.locator('[data-ssd-search] input').fill('NV00003');await settle(300);assert.equal((await ins()).visible,1);await dlg.locator('[data-ssd-row]').first().click();
+ await dlg.locator('[data-ssd-search] input').fill('NV003');await settle(300);assert.equal((await ins()).visible,1);await dlg.locator('[data-ssd-row]').first().click();
  await dlg.locator('[data-ssd-search] input').fill('');await settle(300);
  await dlg.locator('[data-ssd-filter="0"] .ff-trigger').click();await settle(200);await p.locator('.ff-option:visible',{hasText:'Kho'}).first().click();await settle(300);
- const kho=(await ins()).visible;assert.ok(kho>0&&kho<48,'filter by Phòng ban '+kho);assert.equal(await dlg.locator('[data-ssd-all-label]').innerText(),'Chọn tất cả '+kho+' kết quả tìm kiếm / bộ lọc');
+ const kho=(await ins()).visible;assert.ok(kho>0&&kho<200,'filter by Phòng ban '+kho);assert.equal(await dlg.locator('[data-ssd-all-label]').innerText(),'Chọn tất cả '+kho+' kết quả tìm kiếm / bộ lọc');
  await dlg.locator('[data-ssd-all]').check();await settle(200);assert.equal(await dlg.locator('[data-ssd-count]').innerText(),'Đã chọn ('+(kho+1)+')','bulk covers only the shown results');
  await dlg.locator('[data-ssd-unpick]').first().click();await settle(200);assert.match(await dlg.locator('[data-ssd-confirm]').innerText(),new RegExp('Xác nhận \\('+kho+'\\)'));
  await dlg.locator('[data-ssd-confirm]').click();await settle(200);assert.match(await dlg.locator('[data-ssd-info]').innerText(),new RegExp('áp dụng cho '+kho+' người dùng \\(thêm '+kho+' · bỏ 0\\)'),'count + scope reviewed before confirm');
  await dlg.locator('[data-ssd-commit]').click();await settle(900);
  const users=page().locator('[data-record-section=users]');const n=(await snap()).draft.users.length;assert.equal(n,kho);assert.equal(await users.locator('.sr-section-heading h2').innerText(),'Người dùng\n'+n);
- const f=await users.locator('iframe').elementHandle().then(h=>h.contentFrame());assert.equal(await users.locator('.sevago-embedded-body').evaluate(x=>x.clientHeight),36+n*36,'hug content');
+ const f=await users.locator('iframe').elementHandle().then(h=>h.contentFrame());assert.equal(await users.locator('.sevago-embedded-body').evaluate(x=>x.clientHeight),Math.min(36+n*36,360),'hug content up to 360px, then internal scroll');
  assert.equal(await f.locator('#select-all:visible,.row-select-control>input:visible').count(),0,'no checkbox in the embedded table');
  assert.equal(await page().locator('[data-prm-summary]').innerText(),'0 action · 0 ứng dụng có quyền · '+n+' người dùng · 0 chức danh');
  const first=(await snap()).draft.users[0];await f.locator('tr.record-row').first().hover();await f.locator('tr.record-row').first().locator('[data-row-action=remove],button[aria-label*="Xóa"]').first().click();await settle(600);
  assert.ok(!(await snap()).draft.users.includes(first),'removed from draft');
- await page().locator('[data-embedded-action=add-titles]').click();await dlg.waitFor();await settle(400);assert.equal(await dlg.locator('h2').innerText(),'Chọn chức danh');assert.equal((await ins()).visible,12);await dlg.locator('[data-ssd-row]').first().click();
+ await page().locator('[data-embedded-action=add-titles]').click();await dlg.waitFor();await settle(400);assert.equal(await dlg.locator('h2').innerText(),'Chọn chức danh');assert.equal((await ins()).visible,60,'60 titles of the Shared Mock Data Store');await dlg.locator('[data-ssd-row]').first().click();
  await dlg.locator('[data-ssd-cancel]').click();await settle(400);assert.deepEqual((await snap()).draft.titles,[],'Hủy keeps the draft');
  await page().locator('[data-embedded-action=add-titles]').click();await dlg.waitFor();await settle(400);await dlg.locator('[data-ssd-row]').first().click();await dlg.locator('[data-ssd-confirm]').click();await settle(150);await dlg.locator('[data-ssd-commit]').click();await settle(800);
  assert.deepEqual((await snap()).draft.titles,['CD-01']);await tab('permissions');await tab('general');await settle(800);assert.equal(await page().locator('[data-record-section=titles] .sr-section-heading h2').innerText(),'Chức danh\n1','draft kept across tabs');
@@ -115,7 +115,7 @@ await test('PR-07 Tab 1 Người dùng / Chức danh: lean Embedded Tables + sha
 await test('PR-08 Validation: empty required fields → Thông tin chung tab with focus; duplicate code from the demo store → code error; nothing saved',async()=>{await open();await tab('permissions');await page().locator('input[data-prm-action="APP-01.G03.R01.A01"]').check();
  await p.keyboard.press('F8');await settle(500);assert.equal(await page().locator('[data-record-tab=general]').getAttribute('aria-selected'),'true');assert.ok(await page().locator('[aria-invalid=true]').count()>=2);
  await field('code').fill('PQ-SX01');await field('name').fill('Bộ quyền thử');await p.keyboard.press('F8');await settle(900);assert.match(await page().locator('[data-field-error=code]').innerText(),/đã tồn tại/);
- assert.equal(await p.evaluate(()=>SEVAGO_PERMISSION_DATA.roles.length),3);assert.match(p.url(),/role-create/);});
+ assert.equal(await p.evaluate(()=>SEVAGO_PERMISSION_DATA.roles.length),60,'nothing saved: still the 60 Mock roles');assert.match(p.url(),/role-create/);});
 
 await test('PR-09 Save (F8) once for both tabs → demo store, toast, back to Quản lý bộ quyền; scopes kept only for groups with actions',async()=>{await open();
  await field('code').fill('PQ-TEST-01');await field('name').fill('Bộ quyền kiểm thử');await tab('permissions');await page().locator('input[data-prm-parent="APP-01.G03"]').check();await settle(200);

@@ -1,4 +1,4 @@
-/* Hệ thống · Phân quyền — Tạo bộ quyền (PAGE_ONLY redesign, Draft / Pending Review).
+/* Hệ thống · Phân quyền — Tạo bộ quyền (PAGE_ONLY redesign, Draft / Pending Review); also Chi tiết / Chỉnh sửa (modes view / edit, MODULE_ONLY 2026-12-23).
    Master Record Create Layout (SEVAGO_RECORD): Back + title, 2 primary tabs, one sticky footer Hủy (Esc) / Lưu (F8).
    One draft for both tabs: general fields + hidden draft keys actions / scopes / users / titles that the slots
    change through the Record onChange, so dirty state, unload guard, validation and tab-on-error are the engine's.
@@ -14,16 +14,21 @@ window.SEVAGO_PERMISSION_ROLE_CREATE=(()=>{
  // Business rule switch: group / resource checkboxes select every action below them (demo only, NEEDS BA CONFIRMATION).
  const CASCADE=true;
 
- function create({section,onClose}){
-  const data=D(),dialogs=SEVAGO_RECORD.dialogs();let record=null,summaryEl=null,disposed=false;
+ /* Modes (2026-12-23 continuation): 'create' (unchanged) · 'view' = Chi tiết, Read-only Mode of the same 2 tabs ·
+    'edit' = Chỉnh sửa, loads the selected role; Mã bộ quyền is read-only. Same schema, slots and draft model. */
+ function create({section,onClose,mode:initialMode='create',recordId=null,onHistory,onDelete}){
+  const data=D(),dialogs=SEVAGO_RECORD.dialogs();let record=null,summaryEl=null,disposed=false,mode=initialMode;const origin=initialMode;
   // UI state of the builder survives tab switches (the Record re-renders slots); it never holds permissions.
   const ui={app:data.apps[0].id,appQuery:'',query:'',selectedOnly:false,collapsed:new Set()};
   section.classList.add('prm-role-create');
-  const schema={id:'permission-role',recordType:'permission-role',label:'Bộ quyền',layout:'standard',title:()=>'Tạo bộ quyền',labels:{create:'Lưu'},actions:[],
+  const viewActions=[{id:'history',label:'Lịch sử',icon:'clock',permission:'history',priority:20,run:d=>onHistory?.(d.id)},
+   {id:'delete',label:'Xóa',icon:'trash',permission:'delete',priority:10,disabled:r=>Boolean(data.deleteBlock(r.id)),disabledReason:'Bộ quyền đang được gán cho người dùng / chức danh: gỡ gán trước khi xóa (rule Demo).',run:d=>onDelete?.(d.id)},
+   {id:'edit',label:'Chỉnh sửa',icon:'edit',permission:'update',primary:true,priority:100}];
+  const schema={id:'permission-role',recordType:'permission-role',label:'Bộ quyền',layout:'standard',title:(m,d)=>m==='create'?'Tạo bộ quyền':(m==='edit'?'Chỉnh sửa · ':'')+(d.code||'')+' · '+(d.name||''),labels:{create:'Lưu'},actions:viewActions,
    tabs:[{key:'general',label:'Thông tin chung'},{key:'permissions',label:'Thiết lập phân quyền'}],
    sections:[
     {id:'general',tab:'general',title:'Thông tin bộ quyền',columns:2,fields:[
-     {key:'code',label:'Mã bộ quyền',type:'text',required:true},
+     {key:'code',label:'Mã bộ quyền',type:'text',required:true,readOnly:(r,c)=>c.mode==='edit'},
      {key:'name',label:'Tên bộ quyền',type:'text',required:true},
      {key:'status',label:'Trạng thái',type:'select',required:true,options:data.STATUS,defaultValue:'ACTIVE'},
      {key:'description',label:'Mô tả',type:'textarea',span:2}]},
@@ -34,10 +39,21 @@ window.SEVAGO_PERMISSION_ROLE_CREATE=(()=>{
     {id:'titles',tab:'general',title:'Chức danh',slot:'titles',fields:[{key:'titles',label:'Chức danh',type:'multiselect',visible:false}]}],
    slots:{builder:builderSlot,users:o=>assigneeSlot(o,'users'),titles:o=>assigneeSlot(o,'titles')}};
 
-  function open(){record?.destroy();record=SEVAGO_RECORD.create({section,schema,record:SEVAGO_RECORD.defaults(schema),mode:'create',
-   permissions:{read:true,create:true,update:true,duplicate:false,delete:false,hidden:['duplicate','delete']},
-   onBack:async({unsaved})=>{if(unsaved&&!await dialogs.ask({title:'Bỏ thay đổi chưa lưu?',message:'Thông tin, quyền đã chọn và đối tượng áp dụng trong bản nháp sẽ bị hủy. Chưa có quyền nào được cấp.',confirmLabel:'Bỏ thay đổi',danger:true}))return;close();},
-   onSave:async draft=>{const saved=await data.saveRole(draft);SEVAGO_TOAST.success('Đã lưu bộ quyền '+saved.code+' (Demo, chưa cấp quyền thật).');queueMicrotask(close);return saved;}});
+  // Draft of an existing role: same keys as the create draft (general fields + actions / scopes / users / titles).
+  const toDraft=r=>({id:r.id,code:r.code,name:r.name,status:r.status,description:r.description||'',actions:[...r.actions],scopes:{...r.scopes},users:[...r.users],titles:[...r.titles]});
+  const demo=()=>data.demo,perms=()=>{const can=p=>demo()?.can?demo().can(p):true;
+   return {read:can('view'),create:can('create'),update:can('edit'),delete:can('delete'),history:can('history'),duplicate:false,hidden:['duplicate',...['delete','history','update'].filter(p=>!can(p==='update'?'edit':p))]};};
+  function open(next=mode){record?.destroy();record=null;summaryEl=null;mode=next;section.dataset.prmMode=mode;
+   const existing=mode==='create'?null:data.role(recordId);
+   if(mode!=='create'&&existing&&ui.app===data.apps[0].id&&!ui.query){const first=data.apps.find(a=>a.actions.some(id=>existing.actions.includes(id)));if(first)ui.app=first.id;}
+   if(mode==='view')ui.selectedOnly=true;else if(mode==='edit')ui.selectedOnly=false;
+   record=SEVAGO_RECORD.create({section,schema,record:existing?toDraft(existing):SEVAGO_RECORD.defaults(schema),mode:existing||mode==='create'?mode:'view',permissions:perms(),
+    onBack:async({unsaved})=>{if(unsaved&&!await dialogs.ask({title:'Bỏ thay đổi chưa lưu?',message:mode==='create'?'Thông tin, quyền đã chọn và đối tượng áp dụng trong bản nháp sẽ bị hủy. Chưa có quyền nào được cấp.':'Các thay đổi chưa lưu của bộ quyền sẽ bị hủy. Dữ liệu đã lưu giữ nguyên.',confirmLabel:'Bỏ thay đổi',danger:true}))return;
+     if(mode==='edit'&&origin==='view')open('view');else close();},
+    onEdit:()=>open('edit'),
+    onSave:async draft=>{if(mode==='create'){const saved=await data.saveRole(draft);SEVAGO_TOAST.success('Đã lưu bộ quyền '+saved.code+' (Demo, chưa cấp quyền thật).');queueMicrotask(close);return saved;}
+     const saved=await data.updateRole(recordId,draft);mode='view';section.dataset.prmMode=mode;ui.selectedOnly=true;return toDraft(saved);}});
+   if(mode!=='create'&&!existing){record.setState('not-found','Không tìm thấy bộ quyền');return;}
    summaryEl=el('div','prm-summary');summaryEl.dataset.prmSummary='';summaryEl.setAttribute('aria-live','polite');section.querySelector('.sr-sticky-footer')?.prepend(summaryEl);paintSummary();}
   function close(){if(disposed)return;record?.destroy();record=null;onClose?.();}
   const draft=()=>record?.getDraft()||{};
@@ -45,8 +61,8 @@ window.SEVAGO_PERMISSION_ROLE_CREATE=(()=>{
    summaryEl.textContent=fmt(actions.length)+' action · '+fmt(apps.size)+' ứng dụng có quyền · '+fmt((d.users||[]).length)+' người dùng · '+fmt((d.titles||[]).length)+' chức danh';}
 
   /* ---------- Tab 2 · Permission Builder ---------- */
-  function builderSlot({element,record:initial,onChange}){
-   let d={actions:new Set(initial.actions||[]),scopes:{...(initial.scopes||{})}};const fields=[];let groupFields=[];
+  function builderSlot({element,record:initial,onChange,mode:slotMode}){
+   const ro=slotMode==='view';let d={actions:new Set(initial.actions||[]),scopes:{...(initial.scopes||{})}};const fields=[];let groupFields=[];
    const root=el('div','prm-builder');root.dataset.prmBuilder='';
    const side=el('div','prm-apps'),sideSearch=el('div','prm-apps-search'),list=el('div','prm-app-list');list.setAttribute('role','listbox');list.setAttribute('aria-label','Ứng dụng');side.append(sideSearch,list);
    const main=el('div','prm-main'),head=el('div','prm-main-head'),titleRow=el('div','prm-main-title'),h=el('h3'),count=el('span','prm-count'),tools=el('div','prm-tools'),groups=el('div','prm-groups');
@@ -67,7 +83,7 @@ window.SEVAGO_PERMISSION_ROLE_CREATE=(()=>{
      const name=el('span','prm-app-name',a.name);name.title=a.name;const c=el('span','prm-app-count',a.catalog?fmt(n)+'/'+fmt(a.actions.length):'—');c.title=a.catalog?n+' / '+a.actions.length+' action đã chọn':'Chưa có catalog action';
      b.append(icon,name,c);b.onclick=()=>{if(ui.app===a.id)return;ui.app=a.id;ui.collapsed.clear();paintApps();paintGroups();groups.scrollTop=0;};return b;}));
     if(!items.length)list.append(el('p','prm-empty','Không tìm thấy ứng dụng.'));}
-   function paintCounts(){const a=app();count.textContent=a.catalog?fmt(picked(a.actions))+' / '+fmt(a.actions.length)+' action đã chọn · Bản nháp':'Chưa có catalog action';
+   function paintCounts(){const a=app();count.textContent=a.catalog?fmt(picked(a.actions))+' / '+fmt(a.actions.length)+' action đã chọn'+(ro?'':' · Bản nháp'):'Chưa có catalog action';
     for(const box of groups.querySelectorAll('input[data-prm-parent]')){const ids=idsOf(box.dataset.prmParent),n=picked(ids);box.checked=ids.length>0&&n===ids.length;box.indeterminate=n>0&&n<ids.length;}
     for(const box of groups.querySelectorAll('input[data-prm-action]'))box.checked=d.actions.has(box.dataset.prmAction);
     for(const c of groups.querySelectorAll('[data-prm-count]')){const ids=idsOf(c.dataset.prmCount);c.textContent=fmt(picked(ids))+'/'+fmt(ids.length);}}
@@ -84,17 +100,17 @@ window.SEVAGO_PERMISSION_ROLE_CREATE=(()=>{
      const name=el('strong','prm-group-name',g.name);name.title=g.name;gh.append(toggle);
      if(g.catalog){gh.append(parentBox(g.id,'nhóm '+g.name),name,countEl(g.id));}else gh.append(name,el('span','prm-muted','Chưa có catalog action'));
      const scopeHost=el('div','prm-scope');scopeHost.dataset.prmScope=g.id;gh.append(scopeHost);
-     groupFields.push(F().create({element:scopeHost,bare:true,field:{key:'scope-'+g.id,type:'select',ariaLabel:'Phạm vi dữ liệu · '+g.name,options:data.SCOPES,required:true,clearable:false,disabled:!g.catalog},value:d.scopes[g.id]||data.DEFAULT_SCOPE,onChange:v=>{d.scopes[g.id]=v||data.DEFAULT_SCOPE;commit();}}));
+     groupFields.push(F().create({element:scopeHost,bare:true,field:{key:'scope-'+g.id,type:'select',ariaLabel:'Phạm vi dữ liệu · '+g.name,options:data.SCOPES,required:true,clearable:false,disabled:ro||!g.catalog},value:d.scopes[g.id]||data.DEFAULT_SCOPE,onChange:v=>{d.scopes[g.id]=v||data.DEFAULT_SCOPE;commit();}}));
      card.append(gh);
      if(open&&g.catalog){const body=el('div','prm-group-body');
       for(const {r,acts} of res){const row=el('div','prm-resource');row.dataset.prmResource=r.id;const rh=el('div','prm-resource-head'),rn=el('span','prm-resource-name',r.name);rn.title=r.name;rh.append(parentBox(r.id,r.name),rn,countEl(r.id));
-       const grid=el('div','prm-actions');for(const x of acts){const l=el('label','prm-action'),box=el('input');box.type='checkbox';box.dataset.prmAction=x.id;box.checked=d.actions.has(x.id);box.onchange=()=>{box.checked?d.actions.add(x.id):d.actions.delete(x.id);commit();};l.append(box,el('span','',x.name));grid.append(l);}
+       const grid=el('div','prm-actions');for(const x of acts){const l=el('label','prm-action'),box=el('input');box.type='checkbox';box.dataset.prmAction=x.id;box.checked=d.actions.has(x.id);box.disabled=ro;box.onchange=()=>{box.checked?d.actions.add(x.id):d.actions.delete(x.id);commit();};l.append(box,el('span','',x.name));grid.append(l);}
        row.append(rh,grid);body.append(row);}
       card.append(body);}
      groups.append(card);}
     if(!shown&&a.catalog){const p=el('p','prm-empty',ui.selectedOnly&&!q?'Chưa chọn quyền nào trong ứng dụng này.':'Không có quyền phù hợp.');p.dataset.prmEmpty='';groups.append(p);}
     paintCounts();}
-   function parentBox(id,label){const box=el('input');box.type='checkbox';box.dataset.prmParent=id;box.disabled=!CASCADE;
+   function parentBox(id,label){const box=el('input');box.type='checkbox';box.dataset.prmParent=id;box.disabled=!CASCADE||ro;
     box.setAttribute('aria-label','Chọn toàn bộ '+label+(ui.query?' (gồm cả action đang ẩn bởi tìm kiếm)':''));box.title=ui.query?'Áp dụng cho toàn bộ action của '+label+', kể cả action đang ẩn bởi tìm kiếm.':'Chọn / bỏ chọn toàn bộ '+label;
     box.onchange=()=>{const ids=idsOf(id),all=ids.every(x=>d.actions.has(x));ids.forEach(x=>all?d.actions.delete(x):d.actions.add(x));commit();if(ui.selectedOnly)paintGroups();};return box;}
    function countEl(id){const c=el('span','prm-count-chip');c.dataset.prmCount=id;return c;}
@@ -108,13 +124,14 @@ window.SEVAGO_PERMISSION_ROLE_CREATE=(()=>{
     columns:[{key:'id',label:'MSNV',type:'text',width:120},{key:'name',label:'Họ và tên',type:'text',width:220},{key:'dept',label:'Phòng ban',type:'text',width:160},{key:'title',label:'Chức danh',type:'text',width:200}]},
    titles:{label:'chức danh',add:'Thêm chức danh',source:()=>data.TITLES,
     columns:[{key:'id',label:'Mã chức danh',type:'text',width:130},{key:'name',label:'Tên chức danh',type:'text',width:220},{key:'dept',label:'Phòng ban',type:'text',width:160},{key:'job',label:'Chức vụ',type:'text',width:140}]}};
-  function assigneeSlot({element,record:initial,onChange},kind){
+  function assigneeSlot({element,record:initial,onChange,mode:slotMode},kind){
+   const ro=slotMode==='view';
    const K=KIND[kind],host=el('div','prm-assign');host.dataset.prmAssign=kind;element.append(host);let ids=[...(initial[kind]||[])],ctl=null,gone=false;
    const rows=()=>ids.map(id=>K.source().find(x=>x.id===id)).filter(Boolean).map(x=>({...x}));
    const heading=element.closest('[data-record-section]')?.querySelector('.sr-section-heading');
-   SEVAGO_EMBEDDED_TABLE.create(host,{id:'prm-role-'+kind,storageKey:'sevago-permission-role-create-'+kind+'-v1',schema:K.columns,primaryKey:'id',data:rows(),
-    rowActions:[{id:'remove',label:'Xóa khỏi danh sách',icon:'delete',destructive:true,run:r=>{ids=ids.filter(x=>x!==r.id);onChange(kind,[...ids]);}}],
-    embedded:{context:'create',headingTarget:heading,maxHeight:360,emptyText:'Chưa có '+K.label+' nào được thêm',actions:[pick(kind,()=>ids,next=>{ids=next;onChange(kind,[...ids]);})]}})
+   SEVAGO_EMBEDDED_TABLE.create(host,{id:'prm-role-'+(slotMode==='create'||!slotMode?'':slotMode+'-')+kind,storageKey:'sevago-permission-role-create-'+kind+'-v1',schema:K.columns,primaryKey:'id',data:rows(),
+    rowActions:ro?undefined:[{id:'remove',label:'Xóa khỏi danh sách',icon:'delete',destructive:true,run:r=>{ids=ids.filter(x=>x!==r.id);onChange(kind,[...ids]);}}],
+    embedded:{context:ro?'readonly':slotMode==='edit'?'edit':'create',headingTarget:heading,maxHeight:360,emptyText:'Chưa có '+K.label+' nào được '+(ro?'gán':'thêm'),actions:ro?[]:[pick(kind,()=>ids,next=>{ids=next;onChange(kind,[...ids]);})]}})
     .then(c=>{if(gone){c?.destroy();return;}ctl=c;});
    return {update(rec){ids=[...(rec[kind]||[])];ctl?.setRows(rows());paintSummary(rec);},destroy(){gone=true;ctl?.destroy();host.remove();}};
   }
@@ -135,7 +152,8 @@ window.SEVAGO_PERMISSION_ROLE_CREATE=(()=>{
    isDirty:()=>Boolean(record?.isDirty()),
    reopen(){if(!record)open();else record.resume?.();},
    suspend(){record?.close?.();},
-   snapshot:()=>record?{dirty:record.isDirty(),draft:record.getDraft(),ui:{app:ui.app,query:ui.query,selectedOnly:ui.selectedOnly,collapsed:[...ui.collapsed]},summary:summaryEl?.textContent||''}:null,
+   get mode(){return mode;},recordId,
+   snapshot:()=>record?{mode,recordId,dirty:record.isDirty(),draft:record.getDraft(),ui:{app:ui.app,query:ui.query,selectedOnly:ui.selectedOnly,collapsed:[...ui.collapsed]},summary:summaryEl?.textContent||''}:null,
    destroy(){disposed=true;record?.destroy();record=null;}};
  }
  return Object.freeze({create});

@@ -1697,6 +1697,14 @@ invented. `numberFormat`, min/max/precision/pattern and custom validation config
 presentation and constraints. Uploaded file bytes are read locally, cancellable and
 size/count/MIME limited; the caller owns persistence and any future backend upload.
 
+Selection Pattern B in a Record (2026-12-24, ENHANCEMENT, additive): a `multiselect` / `persons` field with
+`selection:{…SEVAGO_SELECTION_DIALOG options}` (or `selection(record, ctx)`) is shown as the Form Fields **Form Field
+Trigger** — `peoplepicker`, or `entitypicker` with `picker:'entity'` — and opens the Common Selection Dialog. `options`
+still lists the valid IDs; the value stays an array of IDs, so validation, `required` and saving are unchanged. Fields
+without `selection` are unchanged (Multi-select Dropdown, pattern A). The Modal Portal keeps one active modal: do not
+open a Selection Dialog from inside `dialogs().ask`; open it before / after that dialog (Chấm công · Thêm nhân viên
+phụ trách: People Picker → reason dialog).
+
 `SEVAGO_EDITABLE_LINES.create({element,rows,configuration,record,readOnly,onChange})`
 uses explicit `configuration.columns`, `createRow`, `summary`, `validateRow` and
 `validate`. A column can provide `compute(row,record)` and number format. The UI owns

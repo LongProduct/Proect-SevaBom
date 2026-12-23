@@ -102,7 +102,8 @@ Not in v1.0 (proposals for review): tree cascade (select a branch with its child
 
 1. Done: Hệ thống · Phân quyền · Tạo bộ quyền — "+ Thêm người dùng" (User Picker) and "+ Thêm chức danh"
    (Job Title Picker), with Phòng ban filter and a review line; the confirmed IDs go to the lean Embedded Tables
-   (no checkbox / bulk / selection toolbar). Chỉnh sửa bộ quyền does not exist yet and will reuse the same call.
+   (no checkbox / bulk / selection toolbar). Chỉnh sửa bộ quyền reuses the same call (2026-12-23); Người dùng / Chức danh › Thiết lập bộ quyền use
+   `embeddedAction` with the `entity` preset to assign roles.
 2. After acceptance: Tạo đề xuất, Chấm công and other screens with the same pattern, one by one. No system-wide
    refactor in this release.
 
