@@ -2,6 +2,11 @@
   "schemaVersion": 3,
   "family": "Seva Line / Material Symbols Rounded",
   "aliases": {
+    "manage_accounts": "manage_accounts",
+    "pregnant_woman": "pregnant_woman",
+    "calendar_clock": "calendar_clock",
+    "fingerprint": "fingerprint",
+    "table_chart": "table_chart",
     "bag": "shopping_bag",
     "scale": "scale",
     "reject": "print_disabled",
@@ -92,6 +97,11 @@
     "home": "home"
   },
   "sidebar": {
+    "managers": "manage_accounts",
+    "maternity": "pregnant_woman",
+    "rostering": "calendar_clock",
+    "attendance-data": "fingerprint",
+    "timesheets": "table_chart",
     "bags": "bag",
     "bag-weighing": "scale",
     "print-rejections": "reject",
@@ -202,6 +212,131 @@
     "ZoomIn": "zoom_in"
   },
   "icons": {
+    "manage_accounts": {
+      "semanticName": "manage_accounts",
+      "source": "Material Symbols",
+      "originalName": "manage_accounts",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/manage_accounts.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "Attendance Sidebar (UPDATE – Attendance Sidebar Icon Mapping 2026-12-23): no matching functional Seva Line icon",
+      "sha256": "b50197663daedad6ed6c540e2eeb97cc0ac47e5b1e775ab5420cd4cfa3d8ac75",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/manage_accounts/materialsymbolsrounded/manage_accounts_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "manage_accounts",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/manage_accounts_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/manage_accounts/materialsymbolsrounded/manage_accounts_fill1_20px.svg",
+          "sha256": "b0e692e63df78f9259280944de61b23c566bbdcf475606c2d4a6db451f402feb"
+        }
+      }
+    },
+    "pregnant_woman": {
+      "semanticName": "pregnant_woman",
+      "source": "Material Symbols",
+      "originalName": "pregnant_woman",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/pregnant_woman.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "Attendance Sidebar (UPDATE – Attendance Sidebar Icon Mapping 2026-12-23): no matching functional Seva Line icon",
+      "sha256": "0005b3660149762df865e631fe66493c0a67202a119dfe730114507f8476f3ec",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/pregnant_woman/materialsymbolsrounded/pregnant_woman_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "pregnant_woman",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/pregnant_woman_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/pregnant_woman/materialsymbolsrounded/pregnant_woman_fill1_20px.svg",
+          "sha256": "0005b3660149762df865e631fe66493c0a67202a119dfe730114507f8476f3ec"
+        }
+      }
+    },
+    "calendar_clock": {
+      "semanticName": "calendar_clock",
+      "source": "Material Symbols",
+      "originalName": "calendar_clock",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/calendar_clock.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "Attendance Sidebar (UPDATE – Attendance Sidebar Icon Mapping 2026-12-23): no matching functional Seva Line icon",
+      "sha256": "da895ef2bf50d71c3df514866c6284e4c80dfead6fb6a045b47d5222dd8722d3",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/calendar_clock/materialsymbolsrounded/calendar_clock_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "calendar_clock",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/calendar_clock_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/calendar_clock/materialsymbolsrounded/calendar_clock_fill1_20px.svg",
+          "sha256": "6168e05debde2629bf207856c3c6ee081c63f0aec14c0b197e64c1ec17473c2a"
+        }
+      }
+    },
+    "fingerprint": {
+      "semanticName": "fingerprint",
+      "source": "Material Symbols",
+      "originalName": "fingerprint",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/fingerprint.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "Attendance Sidebar (UPDATE – Attendance Sidebar Icon Mapping 2026-12-23): no matching functional Seva Line icon",
+      "sha256": "b3b1793cf7aba38f6b1e20c09ea9f15d5fa95c98f6f6d458c29cfd48f0060151",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/fingerprint/materialsymbolsrounded/fingerprint_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "fingerprint",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/fingerprint_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/fingerprint/materialsymbolsrounded/fingerprint_fill1_20px.svg",
+          "sha256": "b3b1793cf7aba38f6b1e20c09ea9f15d5fa95c98f6f6d458c29cfd48f0060151"
+        }
+      }
+    },
+    "table_chart": {
+      "semanticName": "table_chart",
+      "source": "Material Symbols",
+      "originalName": "table_chart",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/table_chart.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "Attendance Sidebar (UPDATE – Attendance Sidebar Icon Mapping 2026-12-23): no matching functional Seva Line icon",
+      "sha256": "2b8fb269477cca936ce6b41137ccd99c4af727b1cb79c8edaa89bb7eb579bf38",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/table_chart/materialsymbolsrounded/table_chart_20px.svg",
+      "variants": {
+        "active": {
+          "source": "Material Symbols",
+          "originalName": "table_chart",
+          "style": "Rounded",
+          "fill": 1,
+          "asset": "assets/icons/material-rounded/table_chart_fill1.svg",
+          "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/table_chart/materialsymbolsrounded/table_chart_fill1_20px.svg",
+          "sha256": "c04d9e804bd3df4bd1b972170172b909ca4a66b8b1b660c5feed543d6c026567"
+        }
+      }
+    },
     "shopping_bag": {
       "semanticName": "shopping_bag",
       "source": "Seva Design System",

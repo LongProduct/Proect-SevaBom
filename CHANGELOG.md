@@ -1,5 +1,13 @@
 # Changelog
 
+## Chấm công · Sidebar icon mapping, 2026-12-23 (MODULE_ONLY, Draft)
+
+- Level-1 icons: Quản lý nhân sự phụ trách `manage_accounts`, Thai sản, con nhỏ `pregnant_woman`, Phân ca, điều chỉnh
+  ca `calendar_clock`, Dữ liệu chấm công `fingerprint`, Bảng công `table_chart` (were the default `grid_view`);
+  Trang chủ `home` and Cấu hình chấm công `settings` unchanged.
+- The 5 glyphs are official Material Symbols Rounded SVGs (Fill0 / Fill1) from the already pinned commit, registered in
+  `src/shared-icon-registry.json`; no icon library installed, no Sidebar / renderer / size change. Handoff not updated.
+
 ## Common Selection Pattern Standard, 2026-12-23 (Guideline + Improvement, Draft / Pending Handoff, GLOBAL_SHARED)
 
 - New guideline `docs/standards/SELECTION_PATTERN_GUIDELINE.md`: Multi-select Dropdown (field-level) vs

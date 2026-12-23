@@ -26,3 +26,6 @@ Figma export. Native stroke widths remain in SVGs; the Shared Renderer controls
 stroke scaling, not path edits or a blanket stroke-weight increment.
 
 UPDATE38 adds original Seva General/home-01 Line (28723:42336) and Solid (28723:56244), exported read-only from the same Design System file. Registry hashes/source IDs track both; no artwork redrawn.
+
+Attendance Sidebar (2026-12-23) adds official Rounded Fill0 / Fill1 pairs `manage_accounts`, `pregnant_woman`,
+`calendar_clock`, `fingerprint`, `table_chart` from the same pinned commit; hashes and URLs are in the registry.

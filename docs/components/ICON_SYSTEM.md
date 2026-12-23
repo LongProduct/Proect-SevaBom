@@ -135,3 +135,12 @@ Solid28723:56244 from filekVKzO1iNWcx05ilnUSRKJU. Local home-01.svg files retain
 original24px viewBox/path geometry and native1.4 Line stroke; existing Shared Icon
 Renderer handles currentColor,Neutral950/non-scaling stroke and Active/Selected Solid.
 No other icon/brand asset is replaced.
+
+## Attendance Sidebar icons — 2026-12-23 (Draft, MODULE_ONLY)
+
+Five level-1 Chấm công menus had no matching Seva Line icon and fell back to `grid_view`. Added the official
+Material Symbols Rounded 20px SVGs (Fill0 + Fill1 active), downloaded unmodified from the same pinned commit
+`10ecc14…` with URL + SHA256 in the registry: `manage_accounts`, `pregnant_woman`, `calendar_clock`, `fingerprint`,
+`table_chart` (self-aliases), and Sidebar mappings by page ID: `managers`, `maternity`, `rostering`,
+`attendance-data`, `timesheets`. `home` → `home` and `configuration` → `settings` were already mapped. No other icon,
+mapping, size, renderer or Sidebar code changed. Handoff not updated.

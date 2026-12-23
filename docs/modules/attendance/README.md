@@ -47,6 +47,11 @@ module definition with the same ID instead of the placeholder entry.
 Operational pages: [operations/PAGE_SPECIFICATION.md](operations/PAGE_SPECIFICATION.md).
 The sidebar structure and order are unchanged; new screens are primary tabs inside existing pages.
 
+Level-1 Sidebar icons (Material Symbols Rounded through the shared registry, 2026-12-23, Draft): Trang chủ `home` ·
+Cấu hình chấm công `settings` · Quản lý nhân sự phụ trách `manage_accounts` · Thai sản, con nhỏ `pregnant_woman` ·
+Phân ca, điều chỉnh ca, OT `calendar_clock` · Dữ liệu chấm công `fingerprint` · Bảng công, tổng hợp chấm công
+`table_chart`. Level-2 items have no icon. See [Icon System](../../components/ICON_SYSTEM.md#attendance-sidebar-icons--2026-12-23-draft-module_only).
+
 ## Layout
 
 Content uses the Master Layout: `section.sm-content.sevago-data-content` (padding `0 8px 8px`)
