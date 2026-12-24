@@ -1,5 +1,51 @@
 # Changelog
 
+## Hierarchy & Expandable Table v1.0-draft, 2026-12-24 (GLOBAL_SHARED + COMPONENT_PLAYGROUND – Shared Table Engine; DRAFT · PENDING PRODUCT DESIGN REVIEW)
+
+- **ENHANCEMENT · Shared Table Engine** (`src/grid.js`, `src/grid.css`), opt-in, no change without the options:
+  `hierarchy` (Inline Hierarchy: child records in the same columns, 36px rows, chevron 14px, indent 24px / level,
+  dashed guide, STT for roots only, search / filter keep ancestors, `maxLevels` + `onOverflow`) and `expandable`
+  (detail row under the data row, persistent host, cleanup, 8px container + 32px indent, sticky-left viewport width).
+  API `expandRow / collapseRow / toggleRow / expandAll / collapseAll / getExpanded / getDetailHost / getHierarchy`,
+  `onExpandChange`, `snapshot().hierarchy`; ArrowRight / ArrowLeft on the lead column; state keyed by record id,
+  pruned on data change; while a detail is open the page renders without row windowing.
+- **NEW · `SEVAGO_HIERARCHY_TABLE`** (`src/shared-hierarchy-table.js`): recursive composition of levels (Master Table →
+  Embedded Tables), `maxLevels`, per-level schema / load / toolbar (`none · search · actions · search-actions ·
+  selection · search-selection`, 48px at level 2, 40px at level ≥ 3) / selection / business actions
+  (`requiresSelection`) / row actions / loading · empty · error + Retry. No table algorithm or renderer.
+- **NEW · Demo** Master Table Demo → *Hierarchy & Expandable Rows* (8 demos, mock data): Inline Hierarchy, Expandable
+  Row, Multi-level Nested Table, Record Detail, Grouped Rows, Search & Business Actions (“Di chuyển sang MPS khác”),
+  UI States, Responsive & Stress Test (`src/modules/hierarchy-demo-page.js`, `hierarchy-demo.css`).
+- Tests: `tests/hierarchy-expandable-table.cjs` (HX-01…HX-15, computed style at 1920×1080 / 1440×900 / 1280×800 /
+  1024×600); `tests/master-table-playground.cjs` expects six primary tabs.
+- Docs: Shared Components § Hierarchy & Expandable Table, Master Table Playground, Master Table Checklist, Adoption
+  Matrix (register, Component row, *Hierarchy & Expandable Table consumers* — Pending Review only), Component README,
+  Weekly Release (Ready for Release row).
+- Not changed: Embedded Table source, Master Layout, Sidebar, Global Header, tokens, business modules / rules / API.
+  No module migrated. Handoff not updated. Reference `SEVAGO_MPS_Expandable_Table_3_Levels.html` was not available.
+
+## Master Dialog & Drawer Standard v1.0-draft, 2026-12-24 (GLOBAL_SHARED – Shared Dialog & Drawer; DRAFT · PENDING PRODUCT DESIGN REVIEW)
+
+- **NEW · `SEVAGO_MASTER_DIALOG`** (`src/shared-master-dialog.js/.css`): presentation + interaction layer on the existing
+  Modal Portal and Record Dialog Header / Body / Footer — no new modal, form or table engine. Variants D-01
+  Confirmation (summary, affected list, Form Fields reason), D-02 Form (validation, saving, error + retry, inline field
+  errors), D-03 Detail / Preview (Record Fields, `load()`, media), D-04 Selection (= `SEVAGO_SELECTION_DIALOG`,
+  unchanged), D-05 Data / Report (lean read-only Embedded Table, loading / error / retry, summary), D-06 Unsaved (inline
+  footer guard inside a modal, `unsaved()` at page level); drawers DR-01 View, DR-02 Create / Edit, DR-04 Configuration
+  (“Áp dụng”), DR-03 = Embedded Table Drawer Entry (unchanged). Proposed size tokens dialog S 400 · M 480 · L 640 ·
+  XL 800 · 2XL 960 · 3XL 1200, drawer S 360 · M 480 · L 640; Tab focus wrap; Esc order dropdown → guard → dialog.
+- **NEW · Demo** Component › Master Dialog & Drawer Demo (`#/apps/component/dialog-drawer-demo`), 8 tabs, every
+  control live; mock data from `SEVAGO_PERMISSION_DATA`, `SEVAGO_BAG_DATA`, `SEVAGO_ATTENDANCE_CALENDAR_DATA`.
+- **FIX · Form Fields in dialogs** (`src/shared-form-fields.css`): the base rule `dialog label{display:grid}` put the
+  required mark on its own line for text / textarea / number fields in every dialog and drawer (Embedded Drawer,
+  Record dialogs); the Form Fields label now keeps one line everywhere.
+- Docs: `docs/components/MASTER_DIALOG_DRAWER.md` (new), Shared Components inventory, Adoption Matrix (register,
+  Demo row, *Dialog & Drawer consumers* inventory — Pending Review only), Component README, docs index, AGENTS.md
+  reference, Weekly Release (Ready for Release row). Test `tests/master-dialog-drawer.cjs` (18 cases);
+  `tests/form-fields-demo.cjs` menu list + new item.
+- Not changed: Modal Portal, `SEVAGO_RECORD.dialogs`, Selection Dialog, Embedded Table, Master Layout, sidebar sizing,
+  tokens, business modules / rules / API / permissions. No module migrated. Handoff not updated.
+
 ## Component Synchronization & Migration — Embedded Table, People Picker, 2026-12-24 (GLOBAL_SHARED – Component Adoption)
 
 - **MIGRATION · Embedded Table.** Tables inside Create / Edit / Detail and record dialogs move from a full Advanced Data

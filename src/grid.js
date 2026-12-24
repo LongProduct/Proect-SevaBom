@@ -256,20 +256,102 @@ function quickSort(key,dir){if(!dir)S.config.sorts=S.config.sorts.filter(s=>s.fi
 function baseRows(){return S.mode==='receipts'?S.receipts:S.records;}
 function scopeRows(){return S.state==='empty'?[]:baseRows().filter(r=>(!S.config.tab||Number(r.category||0)===S.config.tab-1)&&(!S.config.status||r.ttOrder===S.config.status)&&(!S.config.date||(r.created||'').slice(0,10)===S.config.date));}
 function relativeDateFilterStamp(){return [...new Set(filterLeaves().filter(f=>dateTypes.has(field(f.field)?.type)&&f.datePreset&&f.datePreset!=='exact'&&!['empty','notempty'].includes(f.op)).map(f=>dateZone(f.field)))].sort().map(zone=>zone+':'+DATE.day(new Date().toISOString(),'datetime',zone)).join('|');}
+/* ── Hierarchy & Expandable Rows (opt-in, 2026-12-24 · Draft · Pending Product Design Review) ───────────
+ * hierarchy:{childrenKey:'children',column,indent:24,maxLevels:Infinity,expanded:false|true|depth|[ids],onOverflow(record,api)}
+ *   Inline Hierarchy: child records share the same columns and 36px rows; only root records get an STT;
+ *   filter / search keep the ancestors of matching nodes; sort applies inside each sibling list.
+ * expandable:{render({record,container,api,depth,collapse,document}),isExpandable(record),column,indent:32,multiple:true,expanded:[ids]}
+ *   Expandable Detail: a separate detail row under the data row (the data row stays 36px). The detail
+ *   host persists while open (a nested Embedded Table keeps its own state); render may return a cleanup
+ *   function, an object with destroy() or a Promise of one. While a detail is open the page renders
+ *   without row windowing (pagination bounds the page). State is per instance, keyed by record id. */
+const TREE=instanceOptions.hierarchy?{childrenKey:'children',indent:24,maxLevels:Infinity,expanded:false,...instanceOptions.hierarchy}:null;
+const EXPAND=instanceOptions.expandable&&typeof instanceOptions.expandable.render==='function'?{indent:32,multiple:true,...instanceOptions.expandable}:null;
+S.treeOpen=new Set();S.detailOpen=new Set((EXPAND&&Array.isArray(EXPAND.expanded)?EXPAND.expanded:[]).map(String));S.detailCount=0;S.treeDirect=null;S.treeHas=null;
+let treeInitialised=false;const detailHosts=new Map();
+const treeKids=r=>TREE&&Array.isArray(r?.[TREE.childrenKey])?r[TREE.childrenKey]:[];
+function treeNodes(list,depth=0,out=[]){for(const r of list||[]){if(!r)continue;out.push(r);r&&depth+1<(TREE?.maxLevels??Infinity)&&treeNodes(treeKids(r),depth+1,out);}return out;}
+function sortRecordList(list){return S.config.sorts.length?list.map((record,index)=>({record,index})).sort((a,b)=>compareRecords(a.record,b.record)||a.index-b.index).map(x=>x.record):list.slice();}
+function initTree(){if(treeInitialised||!TREE)return;treeInitialised=true;const e=TREE.expanded;if(Array.isArray(e)){e.forEach(id=>S.treeOpen.add(String(id)));return;}if(!e)return;const limit=e===true?Infinity:Number(e)||0;
+ const walk=(list,depth)=>{for(const r of list||[])if(treeKids(r).length&&depth<limit){S.treeOpen.add(String(r.id));walk(treeKids(r),depth+1);}};walk(S.records,0);}
+// Filter + search run on every node; a root stays when it or a descendant matches.
+function treeFilter(roots){
+ const nodes=treeNodes(roots),filtering=Boolean(S.config.filters.length||S.config.filterGroups?.length),passed=filtering?nodes.filter(r=>matchesFilters(r)):nodes;
+ S.filtered=passed;S.searchBase=passed;searchHits();
+ const direct=filtering||S.query?new Set(passed.filter(r=>!S.query||S.searchMatches.has(r.id)).map(r=>String(r.id))):null,memo=new Map();
+ const has=r=>{if(!direct)return true;const id=String(r.id);if(memo.has(id))return memo.get(id);memo.set(id,false);const v=direct.has(id)||treeKids(r).some(has);memo.set(id,v);return v;};
+ S.treeDirect=direct;S.treeHas=has;S.filtered=sortRecordList(roots.filter(has));
+}
+const expandableRecord=r=>{if(!EXPAND)return false;try{return typeof EXPAND.isExpandable==='function'?Boolean(EXPAND.isExpandable(r)):true;}catch(error){console.error('expandable.isExpandable',error);return false;}};
+function pushRecord(r,depth=0,showAll=false){
+ const id=String(r.id),kids=treeKids(r),branch=Boolean(TREE&&kids.length),withinLimit=depth+1<(TREE?.maxLevels??Infinity),self=showAll||!S.treeDirect||S.treeDirect.has(id);
+ const forced=Boolean(TREE&&S.treeDirect&&!self),open=branch&&withinLimit&&(S.treeOpen.has(id)||forced),detail=!branch&&expandableRecord(r);
+ S.flat.push({kind:'record',r,depth,branch:branch&&withinLimit,overflow:branch&&!withinLimit&&typeof TREE.onOverflow==='function',open,detail,detailOpen:detail&&S.detailOpen.has(id)});
+ if(detail&&S.detailOpen.has(id)){S.flat.push({kind:'detail',r,depth});S.detailCount++;}
+ if(open)for(const child of sortRecordList(self?kids:kids.filter(S.treeHas)))pushRecord(child,depth+1,self);
+}
+function pruneHierarchy(){if(!TREE&&!EXPAND)return;for(const set of [S.treeOpen,S.detailOpen])for(const id of [...set])if(!S.recordMap.has(id)&&!S.recordMap.has(Number(id)))set.delete(id);}
+function hierRowClass(x){if(!TREE&&!EXPAND)return '';return (x.depth?' hier-child':'')+(x.detailOpen?' detail-open':'')+(x.open?' hier-open':'');}
+function hierRowAttrs(x){if(!TREE)return '';return ` aria-level="${(x.depth||0)+1}"${x.branch?` aria-expanded="${x.open}"`:''} data-depth="${x.depth||0}"`;}
+function leadColumnKey(){const cols=dataColumns(),want=TREE?.column||EXPAND?.column;return (cols.find(c=>c.key===want)||cols[0])?.key||null;}
+function leadHTML(x){
+ const r=x.r,id=esc(r.id),code=esc(text(r[instanceOptions.primaryKey||'maOrder']??r.id)),depth=x.depth||0,step=TREE?TREE.indent:0;let h='';
+ if(TREE&&depth){let lines='';for(let k=1;k<=depth;k++)lines+=`<i style="left:${(k-1)*step+10}px"></i>`;h+=`<span class="hier-guides" aria-hidden="true" style="width:${depth*step}px">${lines}<i class="hier-elbow" style="left:${(depth-1)*step+10}px"></i></span>`;}
+ const chevron=(open,attr,label)=>`<button type="button" class="hier-toggle" ${attr}="${id}" aria-expanded="${open}" aria-label="${open?'Thu gọn':'Mở rộng'} ${label} ${code}" title="${open?'Thu gọn':'Mở rộng'}">${icon(open?'down':'right','',{size:14})}</button>`;
+ if(x.branch)h+=chevron(x.open,'data-toggle-tree','dòng con của');
+ else if(x.overflow)h+=`<button type="button" class="hier-toggle hier-overflow" data-tree-overflow="${id}" aria-label="Xem cấp tiếp theo của ${code}" title="Xem cấp tiếp theo">${icon('external','',{size:14})}</button>`;
+ else if(x.detail)h+=chevron(x.detailOpen,'data-toggle-detail','chi tiết');
+ else if(TREE||EXPAND)h+='<span class="hier-toggle-space" aria-hidden="true"></span>';
+ return `<span class="hier-lead">${h}</span>`;
+}
+function flatTop(index){if(!S.detailCount)return index*H.row;const tr=$(`#body-rows tr[data-flat="${index}"]`);return tr?tr.offsetTop-H.head:index*H.row;}
+// Cleanup runs before the row leaves the document (a nested table still has its frame); a cleanup that resolves
+// later (mount still in progress) belongs to an already removed frame, so its errors are not reported.
+function disposeDetail(h){const run=c=>{try{if(typeof c==='function')c();else c?.destroy?.();}catch(error){if(h.host.isConnected)console.error('Expandable detail cleanup',error);}};if(h.settled)run(h.value);else Promise.resolve(h.cleanup).then(run,()=>{});}
+function destroyDetail(id){const h=detailHosts.get(id);if(!h)return;detailHosts.delete(id);disposeDetail(h);h.tr.remove();}
+function destroyDetails(){[...detailHosts.keys()].forEach(destroyDetail);}
+function renderDetailHost(h){if(destroyed||!detailHosts.has(h.id)||h.rendered)return;h.rendered=true;const r=recordById(h.id)??recordById(Number(h.id));if(!r)return;
+ try{h.cleanup=EXPAND.render({record:clone(r),container:h.host,api,depth:h.depth,document,collapse:()=>setRowExpanded(h.id,false)});if(h.cleanup&&typeof h.cleanup.then==='function')h.cleanup.then(v=>{h.value=v;h.settled=true;},error=>{if(h.host.isConnected){console.error('Expandable detail render',error);h.host.innerHTML='<p class="sevago-detail-error" role="alert">Không thể hiển thị chi tiết.</p>';}h.settled=true;});else{h.value=h.cleanup;h.settled=true;}}
+ catch(error){console.error('Expandable detail render',error);h.host.innerHTML=`<p class="sevago-detail-error" role="alert">Không thể hiển thị chi tiết. ${esc(error?.message||'')}</p>`;}}
+// Detail rows keep their DOM (and nested table state): only the rows around them are replaced.
+function writeBody(html,colspan){
+ const body=$('#body-rows');if(!detailHosts.size&&!S.detailCount){body.innerHTML=html;return;}
+ $('#data-table').style.setProperty('--sevago-detail-width',$('#table-scroll').clientWidth+'px');
+ const tpl=document.createElement('template');tpl.innerHTML='<table><tbody>'+html+'</tbody></table>';const keep=new Set(),fresh=[];
+ const nodes=[...tpl.content.querySelector('tbody').childNodes].map(n=>{if(n.nodeType!==1||n.dataset.detailSlot==null)return n;const id=n.dataset.detailSlot;let h=detailHosts.get(id);
+  if(!h){const tr=document.createElement('tr'),td=document.createElement('td'),host=document.createElement('div');tr.className='sevago-detail-row';tr.dataset.detail=id;tr.setAttribute('role','row');td.className='sevago-detail-cell';td.setAttribute('role','gridcell');host.className='sevago-detail-host';host.dataset.detailHost=id;td.append(host);tr.append(td);h={id,tr,td,host,cleanup:null,rendered:false,depth:Number(n.dataset.depth)||0};detailHosts.set(id,h);fresh.push(h);}
+  h.td.colSpan=colspan;h.tr.dataset.flat=n.dataset.flat;h.host.style.setProperty('--sevago-detail-indent',(EXPAND.indent+(h.depth*(TREE?.indent||0)))+'px');keep.add(id);return h.tr;});
+ for(const id of [...detailHosts.keys()])if(!keep.has(id))destroyDetail(id);
+ for(const child of [...body.childNodes])if(!(child.nodeType===1&&child.classList.contains('sevago-detail-row')&&keep.has(child.dataset.detail)))child.remove();
+ let cursor=body.firstChild;
+ for(const n of nodes){if(n===cursor){cursor=cursor.nextSibling;continue;}if(n.parentNode===body&&typeof body.moveBefore==='function'){try{body.moveBefore(n,cursor);continue;}catch{}}body.insertBefore(n,cursor);}
+ if(fresh.length)queueMicrotask(()=>fresh.forEach(renderDetailHost));
+}
+function hierarchyChanged(){closePopup();cancelExpandedPreview();compute();if(S.focus&&!S.visibleIds.includes(S.focus.id)){S.focus=null;S.range=null;}renderRows(true);paintSelection();syncCheckAll();}
+// open: true / false / null (toggle). A record with children toggles its branch; a leaf toggles its detail row.
+function setRowExpanded(id,open=null){id=String(id);const r=S.recordMap?.get(id)??S.recordMap?.get(Number(id));if(!r)return false;
+ const kind=TREE&&treeKids(r).length?'tree':expandableRecord(r)?'detail':null;if(!kind)return false;const set=kind==='tree'?S.treeOpen:S.detailOpen,next=open==null?!set.has(id):Boolean(open);
+ if(next===set.has(id))return next;if(next){if(kind==='detail'&&EXPAND.multiple===false)S.detailOpen.clear();set.add(id);}else set.delete(id);
+ hierarchyChanged();try{instanceOptions.onExpandChange?.({id,kind,open:next,record:clone(r)});}catch(error){console.error('onExpandChange',error);}return next;}
+// expandAll: every branch of the tree; details only for the records of the current page (bounded).
+function setAllExpanded(open,{kind='all'}={}){if(open){if(TREE&&kind!=='detail')treeNodes(S.records).forEach(r=>{if(treeKids(r).length)S.treeOpen.add(String(r.id));});if(EXPAND&&kind!=='tree'&&EXPAND.multiple!==false)treeNodes(S.pageRows).forEach(r=>{if(!treeKids(r).length&&expandableRecord(r))S.detailOpen.add(String(r.id));});}
+ else{if(kind!=='detail')S.treeOpen.clear();if(kind!=='tree')S.detailOpen.clear();}hierarchyChanged();return true;}
+function hierarchySnapshot(){return TREE||EXPAND?{tree:Boolean(TREE),expandable:Boolean(EXPAND),treeOpen:[...S.treeOpen],detailOpen:[...S.detailOpen],detailRows:S.detailCount,detailHosts:[...detailHosts.keys()],visibleRows:S.visibleIds.length,roots:S.filtered.length,windowing:!S.detailCount,leadColumn:leadColumnKey()}:null;}
 function compute(){
  S.dateFilterStamp=relativeDateFilterStamp();
- S.recordMap=new Map([...S.records,...S.receipts].map(r=>[r.id,r]));
+ S.recordMap=new Map((TREE?treeNodes([...S.records,...S.receipts]):[...S.records,...S.receipts]).map(r=>[r.id,r]));initTree();pruneHierarchy();
  let rows=scopeRows();
+ if(TREE)treeFilter(rows);else{
  const filters=S.config.filters;
  if(filters.length||S.config.filterGroups?.length)rows=rows.filter(r=>matchesFilters(r));
  S.filtered=S.config.sorts.length?rows.map((record,index)=>({record,index})).sort((a,b)=>compareRecords(a.record,b.record)||a.index-b.index).map(x=>x.record):rows.slice();
- S.searchBase=S.filtered;searchHits();if(S.query)S.filtered=S.filtered.filter(r=>S.searchMatches.has(r.id));
+ S.searchBase=S.filtered;searchHits();if(S.query)S.filtered=S.filtered.filter(r=>S.searchMatches.has(r.id));}
  const total=Math.max(1,Math.ceil(S.filtered.length/(S.size==='all'?Math.max(1,S.filtered.length):S.size)));S.page=Math.max(1,Math.min(S.page,total));
  S.recordNumbers=new Map(S.filtered.map((r,i)=>[r.id,i+1]));
  S.pageRows=S.size==='all'?S.filtered:S.filtered.slice((S.page-1)*S.size,S.page*S.size);
- S.flat=[];
+ S.flat=[];S.detailCount=0;
  function grouped(rows,depth=0,parent='',scope=S.filtered){
-  if(depth>=S.config.groups.length){rows.forEach(r=>S.flat.push({kind:'record',r}));return;}
+  if(depth>=S.config.groups.length){rows.forEach(r=>TREE||EXPAND?pushRecord(r):S.flat.push({kind:'record',r}));return;}
   const k=S.config.groups[depth],buckets=new Map();rows.forEach(r=>{const v=raw(r,k)||'Trống';if(!buckets.has(v))buckets.set(v,[]);buckets.get(v).push(r);});
   for(const [v,rs]of buckets){const id=parent+JSON.stringify([k,v]);const scopeRows=scope.filter(r=>(raw(r,k)||'Trống')===v);S.flat.push({kind:'group',key:id,label:v,field:k,count:rs.length,total:scopeRows.length,depth,rows:rs});if(!S.collapsed.has(id)){grouped(rs,depth+1,id,scopeRows);if(summaryCfg?.groupSubtotals)S.flat.push({kind:'groupSummary',key:id+'#summary',label:v,field:k,depth,rows:summaryCfg.scope==='page'?rs:scopeRows});}}
  }
@@ -484,22 +566,22 @@ async function runRowAction(id,actionId){
 }
 let lastWindow='',raf=0;
 function renderRows(force=false){if(destroyed||moduleSuspended)return;return withColumnLayout(()=>{
- const scroll=$('#table-scroll');const viewport=scroll.clientHeight;const start=Math.max(0,Math.floor(Math.max(0,scroll.scrollTop-H.head)/H.row)-7),end=Math.min(S.flat.length,start+Math.ceil(viewport/H.row)+16);const cols=visibleColumnWindow(),signature=virtualColumnMode+':'+cols.map(c=>c.key).join(',');if(signature!==headerWindowSignature&&!resize)renderHeader();const off=offsets(),key=`${start}:${end}:${S.version}:${S.state}:${signature}`;
- if(!force&&key===lastWindow)return;lastWindow=key;
+ const scroll=$('#table-scroll');const viewport=scroll.clientHeight;const fullRows=S.detailCount>0,start=fullRows?0:Math.max(0,Math.floor(Math.max(0,scroll.scrollTop-H.head)/H.row)-7),end=fullRows?S.flat.length:Math.min(S.flat.length,start+Math.ceil(viewport/H.row)+16);const cols=visibleColumnWindow(),signature=virtualColumnMode+':'+cols.map(c=>c.key).join(',');if(signature!==headerWindowSignature&&!resize)renderHeader();const off=offsets(),key=`${start}:${end}:${S.version}:${S.state}:${signature}`;
+ if(!force&&key===lastWindow)return;lastWindow=key;const leadKey=TREE||EXPAND?leadColumnKey():null;
  let html=start?`<tr class="spacer" aria-hidden="true"><td colspan="${cols.length}" style="height:${start*H.row}px"></td></tr>`:'';
  for(let i=start;i<end;i++){
-  const x=S.flat[i];if(x.kind==='group'){html+=`<tr class="group-row" data-flat="${i}"><td colspan="${cols.length}"><button class="group-toggle" data-toggle-group="${esc(x.key)}" style="padding-left:${x.depth*20+8}px" aria-expanded="${!S.collapsed.has(x.key)}">${icon(S.collapsed.has(x.key)?'right':'down')}<span>${esc(field(x.field)?.label)}: ${esc(x.label)}</span><small title="${x.count} trên trang / ${x.total} sau lọc">${x.count===x.total?x.count:x.count+' / '+x.total} bản ghi</small></button></td></tr>`;continue;}
+  const x=S.flat[i];if(x.kind==='detail'){html+=`<tr data-detail-slot="${esc(x.r.id)}" data-flat="${i}" data-depth="${x.depth||0}"></tr>`;continue;}if(x.kind==='group'){html+=`<tr class="group-row" data-flat="${i}"><td colspan="${cols.length}"><button class="group-toggle" data-toggle-group="${esc(x.key)}" style="padding-left:${x.depth*20+8}px" aria-expanded="${!S.collapsed.has(x.key)}">${icon(S.collapsed.has(x.key)?'right':'down')}<span>${esc(field(x.field)?.label)}: ${esc(x.label)}</span><small title="${x.count} trên trang / ${x.total} sau lọc">${x.count===x.total?x.count:x.count+' / '+x.total} bản ghi</small></button></td></tr>`;continue;}
   if(x.kind==='groupSummary'){html+=`<tr class="group-summary-row" role="row" data-flat="${i}" data-group-summary="${esc(x.key)}">${summaryCellsHTML(cols,summaryGroupResult(x),`Tổng nhóm · ${field(x.field)?.label??''}: ${x.label}`,off)}</tr>`;continue;}
-  const r=x.r,sel=S.selected.has(r.id),matchedRules=S.config.rules.filter(rule=>ruleMatches(r,rule));html+=`<tr data-id="${esc(r.id)}" data-flat="${i}" aria-rowindex="${i+2}" class="record-row ${sel?'row-selected':''}" aria-selected="${sel}">`;
+  const r=x.r,sel=S.selected.has(r.id),matchedRules=S.config.rules.filter(rule=>ruleMatches(r,rule));html+=`<tr data-id="${esc(r.id)}" data-flat="${i}" aria-rowindex="${i+2}" class="record-row ${sel?'row-selected':''}${hierRowClass(x)}" aria-selected="${sel}"${hierRowAttrs(x)}>`;
   for(const c of cols){const rule=matchedRules.find(rule=>rule.scope==='row'||rule.field===c.key),pin=c.pinned?'pinned':c.right?'right-pinned':'',style=(c.pinned?`left:${off.get(c.key)}px;`:c.right?'right:0;':'')+formattingStyle(rule),conditional=rule?' conditional-cell':'';
-   if(c.key==='_select'){html+=`<td class="row-check pinned${conditional}"${formattingAttribute(rule)} style="${style}"><label class="row-select-control"><span class="row-number" aria-hidden="true">${S.recordNumbers.get(r.id)}</span><input type="checkbox" data-select-row="${esc(r.id)}" aria-label="Chọn ${esc(r[instanceOptions.primaryKey||'maOrder'])}" ${sel?'checked':''}></label></td>`;continue;}
+   if(c.key==='_select'){html+=`<td class="row-check pinned${conditional}"${formattingAttribute(rule)} style="${style}"><label class="row-select-control"><span class="row-number" aria-hidden="true">${S.recordNumbers.get(r.id)??''}</span><input type="checkbox" data-select-row="${esc(r.id)}" aria-label="Chọn ${esc(r[instanceOptions.primaryKey||'maOrder'])}" ${sel?'checked':''}></label></td>`;continue;}
    if(c.key==='_actions'){html+=`<td class="right-pinned actions${conditional}"${formattingAttribute(rule)} style="${style}">${rowActionsHTML(r)}</td>`;continue;}
    const found=Boolean(S.query&&S.searchMatches.get(r.id)?.has(c.key));const state=S.mode==='gallery'?value(r,'cellState'):r.locked?'Locked':'Read-only';
-   html+=`<td role="gridcell" id="cell-${esc(r.id)}-${c.key}" data-key="${c.key}" data-row="${esc(r.id)}" data-state="${esc(state)}" aria-readonly="true" class="data-cell ${pin} ${found?'search-match':''} ${conditional}"${formattingAttribute(rule)} style="${style}"><div class="cell-inner">${display(r,c)}</div></td>`;
+   html+=`<td role="gridcell" id="cell-${esc(r.id)}-${c.key}" data-key="${c.key}" data-row="${esc(r.id)}" data-state="${esc(state)}" aria-readonly="true" class="data-cell ${pin} ${found?'search-match':''} ${conditional}"${formattingAttribute(rule)} style="${style}">${c.key===leadKey?`<div class="cell-inner hier-cell">${leadHTML(x)}<span class="hier-value">${display(r,c)}</span></div>`:`<div class="cell-inner">${display(r,c)}</div>`}</td>`;
   }html+='</tr>';
  }
  if(end<S.flat.length)html+=`<tr class="spacer" aria-hidden="true"><td colspan="${cols.length}" style="height:${(S.flat.length-end)*H.row}px"></td></tr>`;
- $('#body-rows').innerHTML=html;
+ writeBody(html,cols.length);
  if((S.menu?.dataset.rowActions||S.menu?.dataset.attachmentList)&&!S.menu.popupAnchor?.isConnected)closePopup();
  $('#data-table').setAttribute('aria-rowcount',S.filtered.length+1+(summaryCfg?1:0));$('#data-table').setAttribute('aria-colcount',allColumns().length);
  const mode=S.state==='normal'&&!S.filtered.length?'empty':S.state;$('#grid-state').hidden=mode==='normal';
@@ -510,7 +592,7 @@ function renderRows(force=false){if(destroyed||moduleSuspended)return;return wit
  else if(mode!=='normal'){// stateText (optional instance configuration): {empty|error:{title,message,action:false|label}}; defaults unchanged.
   const copy=instanceOptions.stateText?.[mode]||{},action=copy.action===false?'':`<button class="btn" data-recover-state>${esc(copy.action||(mode==='empty'?'Xóa bộ lọc':'Thử lại'))}</button>`;
   $('#grid-state').innerHTML=`${icon(mode==='error'?'alert':'grid')}<strong>${esc(copy.title||{empty:'Không có bản ghi',error:'Không thể tải dữ liệu'}[mode])}</strong><p>${esc(copy.message||(mode==='empty'?'Thử thay đổi bộ lọc hoặc tạo bản ghi mới.':'Lỗi kết nối mô phỏng. Dữ liệu local vẫn được giữ.'))}</p>${action}`;}
- if(['error','loading'].includes(mode))$('#body-rows').innerHTML='';
+ if(['error','loading'].includes(mode)){destroyDetails();$('#body-rows').innerHTML='';}
  renderSummaryRow(cols);
  gridTracks();placeVirtualCells();fitMultiTags();attachmentView.fit();paintSelection();syncCheckAll();positionExpandedCell();
 });}
@@ -669,7 +751,7 @@ async function copySelectedRange(){if(S.selectedColumns.size){if(S.pageRows.leng
 
 function selectedText(){if(S.selectedColumns.size){const keys=selectedColumnKeys();return keys.length?S.pageRows.map(r=>keys.map(key=>raw(r,key).replace(/[\t\n]/g,' ')).join('\t')).join('\n'):'';}const b=rangeBounds();if(!b)return '';return b.rows.slice(b.r1,b.r2+1).map(id=>b.cols.slice(b.c1,b.c2+1).map(k=>raw(recordById(id),k).replace(/[\t\n]/g,' ')).join('\t')).join('\n');}
 async function copyText(t,{allowEmpty=false}={}){if(!t&&!allowEmpty)return;try{await navigator.clipboard.writeText(t);toast('Đã sao chép.','success');return true;}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-10000px';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(ok){toast('Đã sao chép.','success');return true;}else showDialog('Sao chép nội dung',`<textarea class="copy-fallback" readonly rows="8">${esc(t)}</textarea><p>Chọn nội dung và nhấn Ctrl/Cmd+C.</p>`);}}
-function ensureVisible(id,key){let index=S.flat.findIndex(x=>x.kind==='record'&&x.r.id===id);if(index<0&&S.config.groups.length){S.collapsed.clear();compute();index=S.flat.findIndex(x=>x.kind==='record'&&x.r.id===id);}const el=$('#table-scroll');if(index>=0){const top=index*H.row;if(top<el.scrollTop)el.scrollTop=top;else if(top+H.row>el.scrollTop+el.clientHeight-H.head-summaryStickyHeight())el.scrollTop=top+H.row-el.clientHeight+H.head+summaryStickyHeight();}
+function ensureVisible(id,key){let index=S.flat.findIndex(x=>x.kind==='record'&&x.r.id===id);if(index<0&&S.config.groups.length){S.collapsed.clear();compute();index=S.flat.findIndex(x=>x.kind==='record'&&x.r.id===id);}const el=$('#table-scroll');if(index>=0){const top=flatTop(index);if(top<el.scrollTop)el.scrollTop=top;else if(top+H.row>el.scrollTop+el.clientHeight-H.head-summaryStickyHeight())el.scrollTop=top+H.row-el.clientHeight+H.head+summaryStickyHeight();}
  const cols=allColumns(),c=cols.find(c=>c.key===key);if(c&&!c.pinned){let x=0;cols.some(col=>{if(col.key===key)return true;x+=col.width;return false;});const frozen=cols.filter(c=>c.pinned).reduce((a,c)=>a+c.width,0);if(x<el.scrollLeft+frozen)el.scrollLeft=Math.max(0,x-frozen);else if(x+c.width>el.scrollLeft+el.clientWidth-rowActionsWidth())el.scrollLeft=x+c.width-el.clientWidth+rowActionsWidth();}renderRows(true);}
 function goSearch(step=1){if(!S.hits.length)return;S.hit=(S.hit+step+S.hits.length)%S.hits.length;const h=S.hits[S.hit],index=S.filtered.findIndex(r=>r.id===h.id);S.page=S.size==='all'?1:Math.floor(index/S.size)+1;S.collapsed.clear();compute();renderRows(true);renderFooter();focusCell(h.id,h.key);ensureVisible(h.id,h.key);searchHits();paintSelection();}
 function clearSearch(){if(S.searchValues.length)setSearchList([],S.searchValues);else{$('#search').value='';if(S.query)setSearchText('');}$('#search').blur();}
@@ -1138,8 +1220,10 @@ $('#body-rows').addEventListener('pointerover',e=>{const td=e.target.closest('td
 $('#body-rows').addEventListener('pointerout',e=>{if(!e.relatedTarget?.closest?.('td.data-cell'))hideTooltip();});
 let shiftRow=false;
 $('#body-rows').addEventListener('click',e=>{
+ if(e.target.closest('.sevago-detail-row'))return;
  const cb=e.target.closest('[data-select-row]');if(cb){selectRow(cb.dataset.selectRow,cb.checked,e.shiftKey||shiftRow);return;}
  if(suppressClick){suppressClick=false;return;}
+ const hier=e.target.closest('[data-toggle-tree],[data-toggle-detail],[data-tree-overflow]');if(hier){if(hier.dataset.treeOverflow!=null){const r=recordById(hier.dataset.treeOverflow);if(r)TREE.onOverflow(clone(r),api);}else setRowExpanded(hier.dataset.toggleTree??hier.dataset.toggleDetail,null);return;}
  const group=e.target.closest('[data-toggle-group]');if(group){const key=group.dataset.toggleGroup;S.collapsed.has(key)?S.collapsed.delete(key):S.collapsed.add(key);compute();renderRows(true);syncCheckAll();return;}
  const action=e.target.closest('[data-row-action],[data-row-more]');if(action){if(action.dataset.rowAction)runRowAction(action.dataset.actionRow,action.dataset.rowAction);else rowActionsMenu(action);return;}
  const td=e.target.closest('td.data-cell'),open=e.target.closest('[data-open-record]');
@@ -1167,14 +1251,16 @@ listen(window,'pointerup',e=>{
 listen(window,'pointercancel',()=>{headerGesture=null;headerControlGesture=false;resize=null;document.body.classList.remove('resizing');S.dragging=false;cancelAnimationFrame(autoScrollRaf);});
 listen(window,'blur',()=>{headerGesture=null;headerControlGesture=false;finishColumnDrag();});
 $('#table-scroll').addEventListener('scroll',()=>{if(S.menu?.dataset.rowActions||S.menu?.dataset.attachmentList)closePopup();cancelExpandedPreview();hideTooltip();positionColumnMenu();updateColumnDrag();if(!raf)raf=requestAnimationFrame(()=>{renderRows();positionExpandedCell();raf=0;});},{passive:true});
-$('#table-scroll').addEventListener('copy',e=>{const t=selectedText();if(!t&&!(S.selectedColumns.size&&S.pageRows.length&&selectedColumnKeys().length))return;e.preventDefault();e.clipboardData.setData('text/plain',t);S.copied=S.selectedColumns.size?null:rangeSnapshot();paintSelection();});
-$('#table-scroll').addEventListener('paste',e=>{e.preventDefault();toast('Table chỉ xem. Mở Record Detail để chỉnh sửa.');});
+$('#table-scroll').addEventListener('copy',e=>{if(e.target?.closest?.('.sevago-detail-row'))return;const t=selectedText();if(!t&&!(S.selectedColumns.size&&S.pageRows.length&&selectedColumnKeys().length))return;e.preventDefault();e.clipboardData.setData('text/plain',t);S.copied=S.selectedColumns.size?null:rangeSnapshot();paintSelection();});
+$('#table-scroll').addEventListener('paste',e=>{if(e.target?.closest?.('.sevago-detail-row'))return;e.preventDefault();toast('Table chỉ xem. Mở Record Detail để chỉnh sửa.');});
 $('#table-scroll').addEventListener('keydown',e=>{
- if(moduleSuspended||e.target.closest('input,textarea,select,button,[contenteditable="true"],dialog,[role="dialog"]'))return;
+ if(moduleSuspended||e.target.closest('input,textarea,select,button,[contenteditable="true"],dialog,[role="dialog"],.sevago-detail-row'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='c'){e.preventDefault();copySelectedRange();return;}
  if(['Delete','Backspace','F2'].includes(e.key)){e.preventDefault();toast('Table chỉ xem. Không sửa hoặc xóa giá trị cell.');return;}
  if(e.key==='Enter'&&S.focus){e.preventDefault();openDetail(S.focus.id);return;}
  // Tab follows the document's native focus order, including leaving the grid.
+ // Hierarchy (treegrid convention): ArrowRight opens / ArrowLeft closes the focused row in the lead column.
+ if((TREE||EXPAND)&&S.focus&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&['ArrowRight','ArrowLeft'].includes(e.key)&&S.focus.key===leadColumnKey()){const x=S.flat.find(f=>f.kind==='record'&&f.r.id===S.focus.id),can=x&&(x.branch||x.detail),open=x&&(x.open||x.detailOpen);if(can&&(e.key==='ArrowRight')!==open){e.preventDefault();setRowExpanded(x.r.id,e.key==='ArrowRight');return;}}
  if(e.key==='Tab')return;
  const ids=visibleRecordIds(),keys=dataColumns().map(c=>c.key);if(!ids.length||!keys.length)return;
  let r=S.focus?ids.indexOf(S.focus.id):0,c=S.focus?keys.indexOf(S.focus.key):0;if(r<0)r=0;if(c<0)c=0;
@@ -1221,13 +1307,13 @@ window.SEVAGO_MODULE=Object.freeze({
 listen(document,'error',event=>{if(event.target?.matches?.('img.person-avatar-photo'))event.target.hidden=true;},true);
 const api=Object.freeze({
  root:document,
- destroy(){if(destroyed)return;window.SEVAGO_MODULE.suspend();destroyed=true;attachmentView.destroy();lifetime.abort();gridResizeObserver.disconnect();instanceRoots.delete(document);},
+ destroy(){if(destroyed)return;window.SEVAGO_MODULE.suspend();destroyDetails();destroyed=true;attachmentView.destroy();lifetime.abort();gridResizeObserver.disconnect();instanceRoots.delete(document);},
  suspend:()=>window.SEVAGO_MODULE.suspend(),resume:()=>window.SEVAGO_MODULE.resume(),dismissTransient:()=>window.SEVAGO_MODULE.dismissTransient(),
  ownsTransientTarget:target=>Boolean(S.menu?.contains(target)||S.menu?.columnManager?.owns(target)),
  repositionTransient(){if(!S.menu?.floatingPopover)return false;S.menu.floatingPopover.update();return true;},
- snapshot:()=>({...window.SEVAGO.snapshot(),query:S.query,search:searchSnapshot(),range:clone(S.range),scroll:{top:$('#table-scroll').scrollTop,left:$('#table-scroll').scrollLeft}}),
+ snapshot:()=>({...window.SEVAGO.snapshot(),hierarchy:hierarchySnapshot(),query:S.query,search:searchSnapshot(),range:clone(S.range),scroll:{top:$('#table-scroll').scrollTop,left:$('#table-scroll').scrollLeft}}),
  getRows:()=>clone(S.filtered),getSearchRows:()=>clone(S.query?S.filtered.filter(r=>S.searchMatches.has(r.id)):S.filtered),getSelection:()=>clone([...S.selected].map(recordById).filter(Boolean)),
- setData(records,{resetPage=true,pruneSelection=true}={}){sourceRecords=clone(records);S.records=clone(records);if(pruneSelection){const valid=new Set(records.map(r=>r.id));S.selected.forEach(id=>{if(!valid.has(id))S.selected.delete(id);});}if(resetPage)S.page=1;S.focus=null;S.range=null;S.copied=null;S.version++;refresh();},
+ setData(records,{resetPage=true,pruneSelection=true}={}){sourceRecords=clone(records);S.records=clone(records);if(pruneSelection){const valid=new Set((TREE?treeNodes(records):records).map(r=>r.id));S.selected.forEach(id=>{if(!valid.has(id))S.selected.delete(id);});}if(resetPage)S.page=1;S.focus=null;S.range=null;S.copied=null;S.version++;refresh();},
  configure(config){S.config=reconcileConfig({...S.config,...clone(config)});configChanged();},
  configureColumnStructure(structure){S.config.columnStructure=reconcileColumnStructure(structure,S.config.columns);columnLayoutChanged();},
  // Text, or a list of values (exact match, OR). Replaces the current search and its options.
@@ -1244,6 +1330,9 @@ const api=Object.freeze({
  openToolbarMenu(name,anchor){if(name==='views')return savedViewsMenu(anchor);if(name==='export')return exportPanel(anchor);if(name==='manage-views')return viewPanel(anchor);},
  getDemoSettings:()=>instanceOptions.demoControls?{role:S.role,state:S.state}:null,
  setDemoRole(role){return instanceOptions.demoControls?setDemoRole(role):false;},
+ // Hierarchy & Expandable Rows (opt-in): ids are stable record ids; state belongs to this instance only.
+ expandRow:(id,open=true)=>setRowExpanded(id,open),collapseRow:id=>setRowExpanded(id,false),toggleRow:id=>setRowExpanded(id,null),expandAll:options=>setAllExpanded(true,options),collapseAll:options=>setAllExpanded(false,options),
+ getExpanded:()=>({tree:[...S.treeOpen],detail:[...S.detailOpen]}),getDetailHost:id=>detailHosts.get(String(id))?.host||null,getHierarchy:hierarchySnapshot,
  clearSelection,showDialog,
  setSummary(config){summaryCfg=normalizeSummary(config,config?.showSummary);summaryCache=null;summaryProvider={key:'',state:'idle',values:null,count:null,error:null};compute();renderRows(true);},
  getSummary(){const result=summaryCfg?summaryResult():null;return clone(summaryCfg?{enabled:true,showSummary:true,scope:summaryCfg.scope,sticky:summaryCfg.sticky,label:summaryCfg.label,groupSubtotals:summaryCfg.groupSubtotals,state:result.state,count:result.count,columns:Object.fromEntries(Object.entries(summaryCfg.columns).map(([k,v])=>[k,v.type])),values:Object.fromEntries(Object.keys(summaryCfg.columns).filter(k=>summaryCfg.columns[k].type!=='none').map(k=>[k,result.values.get(k)?.value??null]))}:{enabled:false,showSummary:false});}

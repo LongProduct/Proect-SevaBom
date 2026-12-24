@@ -41,11 +41,15 @@ Acceptance follows the [Weekly Release](../handoff/WEEKLY_RELEASE.md) list.
 | Numeric Components (STD-NUM-001) | `SEVAGO_NUMBER_FORMAT` | 2.0 | — | Released (H-01…H-03) |
 | Dashboard | `SEVAGO_DASHBOARD` | Update 38 | — | Released |
 | Toast / Loading / Modal Portal | `SEVAGO_TOAST`, `SEVAGO_LOADING`, `SEVAGO_MODAL_PORTAL` | Modal Portal + `beforeClose` hook (2026-12-23) | ENHANCEMENT (additive) | Pending (with Selection Dialog) |
+| Master Dialog & Drawer | `SEVAGO_MASTER_DIALOG` (`shared-master-dialog.js`) | 1.0-draft (2026-12-24) | NEW | Draft · Pending Product Design Review |
+| Hierarchy & Expandable Table | `SEVAGO_GRID` options `hierarchy` / `expandable` + `SEVAGO_HIERARCHY_TABLE` (`shared-hierarchy-table.js`) | 1.0-draft (2026-12-24) | ENHANCEMENT (engine, opt-in) · NEW (composition) | Draft · Pending Product Design Review |
+| Form Fields · label inside `<dialog>` | `shared-form-fields.css` | 2026-12-24 | FIX (required mark on its own line in every dialog / drawer) | Pending Review (with Master Dialog & Drawer) |
 
 ## Adoption by module and page
 
 Abbreviations: **ADT** Advanced Data Table (with Data Page), **MR** Master Record, **FF** Form Fields, **ET** Embedded
-Data Table, **SD** Common Selection Dialog, **KS** Keyboard Shortcuts.
+Data Table, **SD** Common Selection Dialog, **KS** Keyboard Shortcuts, **MD** Master Dialog & Drawer, **RD** Record
+dialogs (`SEVAGO_RECORD.dialogs().ask`), **GD** grid `showDialog` (in-iframe legacy dialog), **HX** Hierarchy & Expandable Table.
 
 ### Hệ thống · Phân quyền (`system`)
 
@@ -68,9 +72,11 @@ Data Table, **SD** Common Selection Dialog, **KS** Keyboard Shortcuts.
 | Form Fields Demo | FF; MR tabs (Secondary pill tabs) | 2026-12-23 | Verified | No | `form-fields-demo` 15 PASS · `record-tab-indicator` RT-03 · 2026-12-24 | — |
 | Embedded Table Demo | ET | 1.1 | Verified | No | `embedded-table` ET-01…ET-36 · 2026-12-23 | Component itself still Pending Review |
 | Selection Components | SD, ET | 1.1-draft | Verified | No | `selection-dialog` SD-01…SD-20 · 2026-12-23 | Component itself still Pending Review |
+| Master Dialog & Drawer Demo | MD, FF, ET, SD, KS | MD 1.0-draft | Verified | No | `master-dialog-drawer` MDD-01…MDD-18 · 2026-12-24 | Component itself Draft · Pending Product Design Review |
+| Master Table Demo · Hierarchy & Expandable Rows | HX, ADT, ET, Grouping, Record Fields, SD, MD | HX 1.0-draft | Verified | No | `hierarchy-expandable-table` HX-01…HX-15 · 2026-12-24 | Component itself Draft · Pending Product Design Review; mock data |
 | Keyboard Shortcuts Demo | KS | 2026-12-22 | Verified | No | `keyboard-shortcuts` · 2026-12-23 | — |
 | Numeric Components | Numeric, ADT, Editable Lines | 2.0 | Applied | No | `numeric-components` not re-run | — |
-| Master Table Demo / Playground | ADT | Update 39 | Applied | No | `embedded-table` opens it as a regression reference; playground suites not re-run | — |
+| Master Table Demo / Playground | ADT | Update 39 | Verified | No | `master-table-playground` 9 PASS · `summary-row` 12 PASS · 2026-12-24 (both now expect six primary tabs) | Hierarchy tab added; playground table unchanged |
 
 ### Kế hoạch sản xuất (`planning`)
 
@@ -117,6 +123,45 @@ Data Table, **SD** Common Selection Dialog, **KS** Keyboard Shortcuts.
 | --- | --- | --- | --- | --- | --- | --- |
 | — | ET, SD | — | Not Applicable | No | — | 2026-12-24: no such module in `src/modules` or the module registry; nothing to migrate. Add rows when the modules are built |
 
+### Dialog & Drawer consumers (audit 2026-12-24, Master Dialog & Drawer v1.0-draft)
+
+Inventory only. Nothing below was migrated; *Pending Review* = possible fit, needs Product Design acceptance of the
+Demo and a per-page check first. Shared fixes reach every row automatically (Form Fields label FIX).
+
+| Page / consumer | Component today | Variant | Status | Migration Required | Regression Test | Exception / note |
+| --- | --- | --- | --- | --- | --- | --- |
+| All Form Fields inside any `<dialog>` (Record dialogs, Embedded Drawer / Import, Selection, Camera) | FF | — | Applied | No | `master-dialog-drawer` MDD-05 · regression 2026-12-24 | FIX inherited: label + required mark on one line |
+| Chấm công · Lịch công chuẩn, Cấu hình, Vận hành — confirmations (ngừng / kích hoạt, xóa, áp dụng, khóa / mở khóa, chốt công, công bố…) | RD (+ FF reason via `init`) | D-01 | Pending Review | Config | — | Business confirmations already have context labels; adopt D-01 summary / reason only per page |
+| Chấm công / Kế hoạch sản xuất · “Thay đổi chưa lưu” on Record pages | RD (“Hủy” + Danger “Bỏ thay đổi”) | D-06 | Pending Review | Yes | — | Differs from the standard (“Bỏ thay đổi” / Primary “Tiếp tục chỉnh sửa”) |
+| Kế hoạch sản xuất · 19 confirmations, `tableDialog` related tables | RD, ET | D-01 / D-05 | Pending Review | Yes | — | One generic label “Xác nhận” (chuyển về Nháp); table dialogs show “Hủy” + “Đóng” |
+| Phân quyền · confirmations, Lịch sử bộ quyền dialog | RD, ET, SD | D-01 / D-05 / D-04 | Pending Review | Config | — | Lịch sử: read-only dialog with “Hủy” + “Đóng”; Export kept |
+| Danh sách Bag, Cân hộ chờ xác nhận, Từ chối IN, Trả hàng · record detail | GD | D-03 | Pending Review | Yes | — | In-iframe grid dialog; Detail variant would move it to the top document |
+| Giám sát xưởng / v1.5 · Bag modal | Modal Portal (own markup) | D-03 | Pending Review | Yes | — | Custom content; keep until Factory Monitor review |
+| Embedded Table · Drawer Entry / Continuous Entry | ET drawer (Modal Portal) | DR-03 | Verified | No | `embedded-table` · `master-dialog-drawer` MDD-12 · 2026-12-24 | Reused as is; dismiss = close → ask → reopen (differs from the inline guard, decision for Product Design) |
+| Common Selection Dialog consumers | SD | D-04 | Verified | No | `selection-dialog` · `master-dialog-drawer` MDD-09, MDD-18 · 2026-12-24 | Unchanged; own guard labels kept |
+| Global Image / Barcode preview, Attachments preview, Camera | Modal Portal | — | Not Applicable | No | `global-image-preview`, `fixed-image-modal` · 2026-12-24 | Media viewers keep their fixed modal standard |
+| Master Table playground · `showDialog` demos | GD | D-03 | Not Applicable | No | — | Engine playground of the legacy dialog |
+| App Launcher drawer | Shell | — | Not Applicable | No | — | Excluded by the standard |
+
+### Hierarchy & Expandable Table consumers (audit 2026-12-24, v1.0-draft)
+
+Inventory only; nothing below was migrated. Existing tables are unchanged (the engine options are opt-in). A row
+moves on only after Product Design accepts the Demo and BA confirms the data relation for that page.
+
+| Page / consumer | Component today | Variant | Status | Migration Required | Regression Test | Exception / note |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kế hoạch sản xuất · Danh sách MPS → Planned Order của MPS | ADT list + MR related section “Planned Order liên quan” (ET) | 02 / 03 | Pending Review | Config | `planning` (unchanged page) | BA: confirm the relation shown inline and whether the level-3 source orders exist in the official rules (the Demo level 3 is mock) |
+| Kế hoạch sản xuất · Danh sách MO → MO tách | ADT + MR related “MO tách” (ET) | 01 / 02 | Pending Review | Config | — | Inline Hierarchy (same columns) vs Expandable (own schema): Product Design decision |
+| Kế hoạch sản xuất · Kế hoạch Wax (Planned Order Wax → Wax Order) | ADT (two pages) | 02 | Pending Review | Yes | — | Today two separate pages; merging is a page redesign, not a configuration |
+| Kế hoạch sản xuất · Quản lý BOM (tham chiếu QLSP) | placeholder page | 01 | Pending Review | Yes | — | Multi-level BOM fits Inline Hierarchy; the page is a reference to Quản lý sản phẩm, no BOM data model in the prototype |
+| Kế hoạch sản xuất · Lệnh cấp vàng (MF Temp → Casting Order) | ADT (two pages) | 02 | Pending Review | Yes | — | Same as Wax |
+| Thực thi sản xuất · Danh sách Bag, Cân hộ / Từ chối IN / Trả hàng | ADT | — | Pending Review | — | — | No parent / child data today; review when Bag → sub-bag / operation history is specified |
+| Kho thành phẩm | — | 05 | Not Applicable | No | — | 2026-12-24: no such module in `src/modules`; Grouped Rows (Kho → Loại → Vật tư) is the expected pattern when it is built |
+| Quản lý sản phẩm / BOM | — | 01 | Not Applicable | No | — | No such module yet (BOM page above is a planning reference) |
+| Nhân sự · Cơ cấu tổ chức | — (departments exist only as `SEVAGO_PERMISSION_DATA` tree in the Selection Dialog) | 01 | Pending Review | Yes | — | No organization page today; Inline Hierarchy fits a future HRM page |
+| Chấm công · Bảng công / Danh sách theo phòng ban | ADT | 05 | Pending Review | Config | — | Grouping already available through the toolbar; a default grouping is a page decision |
+| Phân quyền · Thiết lập bộ quyền (nhóm chức năng → quyền) | MR permission matrix | 01 | Pending Review | Yes | — | Matrix has its own layout; confirm whether a tree table replaces it |
+
 ## Change log of this matrix
 
 | Date | Change | Class | Rows |
@@ -127,6 +172,8 @@ Data Table, **SD** Common Selection Dialog, **KS** Keyboard Shortcuts.
 | 2026-12-24 | People Picker in Chấm công (Tạo hàng loạt, Điều chuyển ca, Thêm nhân viên phụ trách, Nhân sự ngoại lệ) | MIGRATION | Chấm công |
 | 2026-12-24 | Master Record field `selection` → Form Field Trigger | ENHANCEMENT (additive) | Master Record register |
 | 2026-12-24 | Regression on the final build: see *Evidence 2026-12-24* | — | — |
+| 2026-12-24 | Master Dialog & Drawer v1.0-draft + Demo; Dialog & Drawer consumer inventory; Form Fields label FIX in dialogs | NEW · FIX | register, Component, Dialog & Drawer consumers |
+| 2026-12-24 | Hierarchy & Expandable Table v1.0-draft (engine `hierarchy` / `expandable`, `SEVAGO_HIERARCHY_TABLE`) + Master Table Demo tab; consumer inventory (Pending Review / Not Applicable only) | ENHANCEMENT · NEW | register, Component, Hierarchy & Expandable Table consumers |
 
 ### Evidence 2026-12-24
 
@@ -152,3 +199,52 @@ separately.
 | `keyboard-shortcuts` | 12 / 12 PASS | — | — |
 | `form-fields-migration` | 24 / 27 (3 FAIL “Layout nhà máy”) | same | Pre-existing |
 | `form-fields-standard` | not run | not run | Needs `python3` (not on this machine) |
+
+### Evidence 2026-12-24 · Master Dialog & Drawer v1.0-draft
+
+Fresh runs, macOS Chrome headless, local build of the working tree; baseline = unchanged commit `3880127` served
+separately (same suites, same machine).
+
+| Suite | After change | Baseline `3880127` | Note |
+| --- | --- | --- | --- |
+| `master-dialog-drawer` (new) | 18 / 18 PASS | — | MDD-17 covers 8 viewports |
+| `master-record-update391` | 23 / 0 | 23 / 0 | — |
+| `form-fields-demo` | 15 / 0 | 15 / 0 | Menu assertion updated for the new Sidebar item |
+| `embedded-table` | 36 / 0 | 36 / 0 | — |
+| `selection-dialog` | 20 / 0 | 20 / 0 | — |
+| `keyboard-shortcuts` | 12 / 0 | 12 / 0 | — |
+| `permission-module` | 11 / 0 | 11 / 0 | — |
+| `permission-role-create` | 11 / 0 | 11 / 0 | — |
+| `record-tab-indicator` | 3 / 0 | 3 / 0 | — |
+| `global-image-preview` | 6 / 0 | 6 / 0 | — |
+| `fixed-image-modal` | 4 / 0 | 4 / 0 | — |
+| `attendance-operations` | 41 / 1 | 41 / 1 | TMK-21 pre-existing |
+| `attendance-standard-calendar` | 25 / 0 | 25 / 0 | — |
+| `attendance-configuration` | 33 / 0 | 33 / 0 | — |
+| Other suites (planning, bags, factory, master table playground…) | NOT RUN | — | Not affected by this change |
+
+### Evidence 2026-12-24 · Hierarchy & Expandable Table v1.0-draft
+
+Fresh runs, Chrome headless (macOS), local build of the working tree (`index.html` 7,129,190 chars). Baseline = the
+same working tree without this change (files from `backups/checkpoint-hierarchy-table-20261224/`, built 7,072,214
+chars) served separately. “=” = same result as baseline. `grid-*` suites run with `?legacy=1` (root ERP bootstrap).
+
+| Suite | Result | Baseline | Note |
+| --- | --- | --- | --- |
+| `hierarchy-expandable-table` (new) | 15 PASS / 0 FAIL | — | HX-01…HX-15, px by computed style at 1920×1080, 1440×900, 1280×800, 1024×600, sidebar 220 / 56 |
+| `master-table-playground` | 9 PASS / 0 FAIL | 9 / 0 | Test updated: six primary tabs (was 5 → 1 FAIL before the update) |
+| `summary-row` | 12 PASS / 0 FAIL | 12 / 0 | Same tab-count update (11 / 1 before it) |
+| `embedded-table` | 36 / 0 | = | run twice (before / after the final fast-path tweak) |
+| `master-dialog-drawer`, `selection-dialog`, `master-record-update391`, `keyboard-shortcuts`, `form-fields-demo` | 18 / 0 · 20 / 0 · 23 / 0 · 12 / 0 · 15 / 0 | = | build before the final `writeBody` condition tweak (condition only) |
+| `shared-row-actions-update15`, `multi-value-search`, `smart-cell-preview`, `shared-column-structure-update28`, `master-table-cell-types-update35`, `row-action-status-standard` | 11 / 0 · 8 / 0 · 11 / 0 · 21 / 0 · 9 / 0 · 8 / 0 | = | — |
+| `shared-search-update21` | 13 / 1 | = | “Search UI 320 × 32px…” fails on baseline too (pre-existing) |
+| `shared-column-management-update27` | 16 / 1 | = | “Real Master Table Demo: 280px panel…” pre-existing |
+| `planning`, `permission-module` | 38 / 0 · 11 / 0 | = | business modules untouched |
+| `bags-page` | 15 / 1 | = | “Legacy table data/query…” timeout, pre-existing |
+| `module-business-regression`, `master-layout-api` | 1 / 5 · 3 / 6 | = | pre-existing (outdated expectations) |
+| `adaptive-width` | aborts at its first assertion | = | pre-existing |
+| `grid-final`, `grid-acceptance`, `grid-row-numbers`, `grid-edge-cases` (`?legacy=1`) | 2 / 5 · 9 / 16 · 6 / 0 · 2 / 10 | = | legacy suites, pre-existing failures |
+
+NOT RUN: attendance-*, bag-* (except `bags-page`), factory-*, performance-*, handoff and other suites (not touched by
+this change).
+

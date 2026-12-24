@@ -40,6 +40,10 @@ Configure, Don't Rebuild.**
   decimal-safe arithmetic and export for every numeric field. Never guess a unit, scale or
   rounding rule; unverified business fields keep their current format.
 
+- **Master Dialog & Drawer** (Draft, [spec](docs/components/MASTER_DIALOG_DRAWER.md), live page
+  `#/apps/component/dialog-drawer-demo`): dialogs and drawers use `SEVAGO_MASTER_DIALOG` on the shared Modal Portal;
+  no page-specific modal.
+
 This does not authorize migrating existing modules or changing API, permission or business rules.
 
 ## Mandatory safeguards

@@ -77,7 +77,7 @@ are embedded invalid data, requiring no network. See assets/playground/README.md
 | Formula / Lookup | PARTIAL | Display provided values, not a calculation/resolution engine. |
 | Reference | PARTIAL | Existing linked-value rendering and full-value preview; no new linked-object resolver. |
 | Attachments | EXISTING (Update 33) | Shared Attachment adapter: mixed kinds, adaptive +N, 320px list, preview/download by permission, error states. Office/CAD preview is P2. |
-| Icon / Hierarchy | MISSING | Inline icons exist inside other renderers, no standalone generic/hierarchy renderer. |
+| Icon / Hierarchy | Icon MISSING · Hierarchy EXISTING (Draft, 2026-12-24) | No standalone icon renderer. Hierarchy is a table capability (engine `hierarchy` / `expandable`), not a cell renderer: see *Hierarchy & Expandable Rows*. |
 | Disabled row Action | EXISTING (Update 15) | Shared Row Actions support a per-record disabled rule and reason; see Table Features → Row Actions. The Button cell renderer itself is unchanged. |
 | Custom renderer API | EXISTING | Used by business modules; no new demo renderer or imported Bag-specific renderer. |
 | Invalid data normalization | PARTIAL | Null/missing collapse to empty; malformed numbers/dates do not have a universal fallback. Malformed array shapes are not passed to array renderers. |
@@ -95,6 +95,7 @@ are embedded invalid data, requiring no network. See assets/playground/README.md
 | UI States | Default, Initial Loading, Refreshing (rows stay, Refresh icon spins), Empty, No Search Results, No Filter Results, Error, Disabled / Viewer, Permission / Viewer, Cell Range, Selected Cell, Selected Row, Selected Column, Expanded Preview |
 | Layout Test | Few/many columns, one/three/zero rows, grouped header, pinned, hidden, fixed/flexible, no tabs, primary only, both tab levels |
 | Stress Test | 60, 1,200, 10,000 records; 50 columns × 1,200 rows; long content; mixed tags/users/references; grouped header + pinned × 1,200 rows |
+| Hierarchy & Expandable Rows | 01 Inline Hierarchy, 02 Expandable Row, 03 Multi-level Nested Table, 04 Record Detail, 05 Grouped Rows, 06 Search & Business Actions, 07 UI States, 08 Responsive & Stress Test (own shared tables, see below) |
 
 Use the existing table toolbar for each feature; feature tabs do not create
 replacement implementations. Filter, Sort, Group, Columns, Views, Conditional
@@ -332,3 +333,32 @@ Filter (`contains`); a Column Schema comparator uses `SEVAGO_ATTACHMENTS.text` f
 name sorting. Shared metadata value-list filtering is not name-aware and remains
 a reported engine limitation. All's file columns allow actual drag-resize; the
 Attachment tab retains its existing width-slider configuration.
+
+## Hierarchy & Expandable Rows — 2026-12-24
+
+Draft · Pending Product Design Review. Primary tab of the same page (no new menu, route or sidebar item); source
+`src/modules/hierarchy-demo-page.js` + `hierarchy-demo.css` (demo bar layout only). Specification:
+[Shared Components § Hierarchy & Expandable Table](../components/SHARED_COMPONENTS.md#hierarchy--expandable-table--v10-draft-2026-12-24).
+
+- While the tab is active the playground table (`master-table-playground`) is hidden and suspended, not destroyed;
+  every demo mounts its own `SEVAGO_UI.createTable` / `SEVAGO_HIERARCHY_TABLE` once and keeps it (state survives tab
+  switches). Identity: module `component`, page `master-table-demo`, table ids `hier-demo-*`, storage
+  `sevago-hier-demo-*-v1`, user `playground-demo-user`.
+- **Mock data**: every code contains `DEMO` and each demo bar shows “Mock data · DEMO”. The level-3 relation MPS →
+  Planned Order → đơn hàng nguồn is a UI acceptance fixture, not an official Business Rule. Moving Planned Orders
+  only changes the in-memory fixture; no API is called.
+
+| Demo | Content | Controls |
+| --- | --- | --- |
+| 01 Inline Hierarchy | Cơ cấu tổ chức (4 levels) or Task → Subtask; shared toolbar, selection + selection action, row open → Drawer | Dataset, Số cấp hiển thị (2 / 3 / 4; deeper → overflow icon → Master Dialog data Drawer), Mở / Thu gọn tất cả |
+| 02 Expandable Row | 30 MPS → Planned Orders (own schema, no toolbar, hug content) | Mở tất cả trên trang, Thu gọn tất cả |
+| 03 Multi-level Nested Table | MPS → Planned Orders (Search, 48px strip) → Đơn hàng nguồn (row action → Drawer) → level 4 Dòng đơn when 4 levels are chosen | Số cấp hiển thị 2 / 3 / 4, Mở 3 cấp, Thu gọn tất cả |
+| 04 Record Detail | 40 employees → read-only Shared Record Fields (3 columns) | Mở tất cả trên trang, Thu gọn tất cả |
+| 05 Grouped Rows | 120 materials grouped Kho → Loại vật tư (Grouping Engine) | Toolbar → Nhóm (existing) |
+| 06 Search & Business Actions | Child Search + selection; “Di chuyển sang MPS khác” (strip button disabled until selection + selection bar) → Shared Selection Dialog (single) → Master Dialog confirm → counts updated at source and target | Thu gọn tất cả |
+| 07 UI States | 8 MPS, one per state | Default Collapsed, Single / Multiple / Three Levels Expanded, Empty, Loading (4 s), Child API Error → Thử lại, No Search Results, Read-only, Editable + Actions, Long Content |
+| 08 Responsive & Stress Test | 1,000 MPS (page 50) × 2–30 Planned Orders, level-2 `maxHeight` 360 + Search, level-3 Search (40px strip) | Mở 10 dòng, Mở tất cả trên trang, Mở 3 cấp × 3 dòng, Thu gọn tất cả, render metrics |
+
+QA API: `SEVAGO_HIERARCHY_DEMO.snapshot()`, `.table(key)`, `.child(scope, level, parentId)`; `SEVAGO_PLAYGROUND.snapshot().hierarchy`.
+Executable: `node tests/hierarchy-expandable-table.cjs` (HX-01…HX-15, results in `SEVAGO_TEST_OUT`).
+

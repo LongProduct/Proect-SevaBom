@@ -24,6 +24,8 @@ Current launcher/icon contract: [App Launcher and Application Icons](APP_LAUNCHE
 | Selection Bar | `SEVAGO_UI.mountSelection` + existing engine | copy label, selection label, actions |
 | Form Fields | `SEVAGO_FORM_FIELDS.create / form` | type, label, options/load, validation, states; [guideline](../standards/FORM_FIELDS_GUIDELINE.md) |
 | Common Selection Dialog (Draft) | `SEVAGO_SELECTION_DIALOG.open / select` | list / table / tree, single / multiple, domain presets, local or server data; [specification](SELECTION_DIALOG.md) |
+| Master Dialog & Drawer (Draft) | `SEVAGO_MASTER_DIALOG.confirm / form / config / detail / data / select / unsaved / open` on `SEVAGO_MODAL_PORTAL` | dialog / drawer, size tokens S…3XL / S…L, dirty guard, saving + retry; [specification](MASTER_DIALOG_DRAWER.md) |
+| Hierarchy & Expandable Table (Draft) | engine options `hierarchy` / `expandable` on `SEVAGO_UI.createTable`; levels via `SEVAGO_HIERARCHY_TABLE.create / expandable` (Embedded Tables) | Inline Hierarchy, Expandable Detail, Multi-level (recursive, `maxLevels`), Record Detail, Grouped Rows (Grouping Engine); [§ Hierarchy & Expandable Table](#hierarchy--expandable-table--v10-draft-2026-12-24) |
 | Floating Popover | `SEVAGO_FLOATING_POPOVER.mount / place` | anchor, reference, width, matchWidth, placement |
 | Grid + Footer + Pagination | existing `SEVAGO_GRID.create` | existing instance options / public controller |
 | Dialog/Popover/Tooltip/Checkbox | existing engine component system | public callbacks/renderers only |
@@ -2037,3 +2039,78 @@ Engine (additive): `api.focusCell(id,key)`. Statics: `SEVAGO_EMBEDDED_TABLE.pars
 `.entryModes`, `version:'1.1'`. Live demo: Embedded Table Demo → *Product Detail Table – Edit* and
 *Data Entry Patterns* (A Inline Editing, B Inline Add Row, C Lookup & Add, D Drawer Entry,
 E Continuous Entry, F Repeatable Form / Schedule, G Bulk Import).
+
+## Hierarchy & Expandable Table — v1.0-draft, 2026-12-24
+
+Status: **Draft · Pending Product Design Review** (class **ENHANCEMENT** of the Shared Table Engine + **NEW**
+composition). Demo: Component → Master Table Demo → *Hierarchy & Expandable Rows* (8 demos,
+[playground](../master-table/MASTER_TABLE_PLAYGROUND.md#hierarchy--expandable-rows--2026-12-24)). Reference
+`SEVAGO_MPS_Expandable_Table_3_Levels.html` was not available in the repository or the session attachments; the
+UI follows this specification and the existing Master / Embedded Table visuals. No business module is migrated.
+
+**One Table Engine.** Nothing is copied: Inline Hierarchy and Expandable Detail are opt-in options of
+`SEVAGO_GRID` (no option = unchanged behavior); child tables are `SEVAGO_EMBEDDED_TABLE` instances (each its own
+engine instance) mounted in the engine's detail rows by `SEVAGO_HIERARCHY_TABLE` (`src/shared-hierarchy-table.js`,
+composition only). Grouped Rows are the existing Grouping Engine (`config.groups`). Cells are the shared renderers.
+
+### Variants
+
+| Variant | Configuration | Behavior |
+| --- | --- | --- |
+| 01 Inline Hierarchy | `hierarchy:{childrenKey:'children',column,indent:24,maxLevels,expanded,onOverflow}` | Child records share the columns and 36px rows; chevron 14px + 24px indent / level + dashed guide in the lead column; no extra header / card / section; STT only for root records |
+| 02 Expandable Detail | `expandable:{render,isExpandable,column,indent:32,multiple,expanded}` | A separate detail row under the data row (the data row stays 36px); `render({record,container,api,depth,collapse,document})` returns a cleanup function, `{destroy}` or a Promise of one |
+| 03 Multi-level | `SEVAGO_HIERARCHY_TABLE.create(container,{levels:[L1,L2,L3,…],maxLevels:3})` or `expandable: SEVAGO_HIERARCHY_TABLE.expandable(levels,{maxLevels})` on any table | Recursive over `levels` (any length); each level its own schema, toolbar, selection, actions, loading / error; `maxLevels` caps inline levels (UX ≤ 3; deeper → Drawer / Detail Page) |
+| 04 Record Detail | `expandable.render` with `SEVAGO_RECORD_FIELDS.cell` read-only markup (`.sr-form-grid`) | Detail fields, not a table |
+| 05 Grouped Rows | `config.groups:['warehouse','type']` | Existing group rows, toggle, subtotals; no new engine |
+
+Level options (`levels[n]`, n ≥ 1): `schema`, `primaryKey`, `load(parent,{level})` (Promise; or `childrenKey` on the
+parent record), `toolbar` `'none'` (default) · `'search'` · `'actions'` · `'search-actions'` · `'selection'` ·
+`'search-selection'` (value or `parent => value`), `actions:[{id,label,primary,requiresSelection,disabled(list,ctx),run(ctx)}]`,
+`selectionActions:[{id,label,primary,enabled(list,ctx),run(list,ctx)}]`, `rowActions`, `searchPlaceholder`,
+`selectionLabel`, `emptyText`, `maxHeight` (default `0` = hug, the parent scrolls), `pagination` (default off),
+`expandColumn`, `isExpandable(record)`, `title` (iframe accessible name), `onOpenRecord`. Composition callbacks:
+`onLevelChange({level,parent,rows,controller,reload})`, `onLevelDestroy({level,parent})`. `ctx` = `{parent, level,
+controller, api, selection, reload}`.
+
+Engine API (additive): `expandRow(id, open=true)`, `collapseRow(id)`, `toggleRow(id)`, `expandAll({kind:'tree'|'detail'|'all'})`
+(details only for the current page), `collapseAll()`, `getExpanded()`, `getDetailHost(id)`, `getHierarchy()`; option
+`onExpandChange({id,kind,open,record})`; `snapshot().hierarchy`.
+
+### Sizes (measured, see Master Table Checklist)
+
+Rows / headers 36px at every level; STT / checkbox 46px; chevron icon 14px (22px hit area, shared icon `right` /
+`down`); Inline indent 24px / level; detail container padding 8px, Embedded indent 32px / level (cumulative through
+nesting); child toolbar strip 48px at level 2, 40px at level ≥ 3 when enabled (search + actions in the engine
+toolbar, no Section Header); level 1 keeps the shared toolbar. Detail background `#f8faf9` with a dashed guide;
+no card in card, no min-height (an empty child is the compact Embedded empty line). No new global token.
+
+### Behavior rules
+
+- **State per instance, keyed by record id** (never the row index): expanded tree / detail rows, selection, search,
+  filters, sort, pagination, loading / error and columns. Each child table is a separate instance; its state stays
+  while the row is open, also when other rows open / close or the parent re-renders. Data changes prune expanded
+  and selected ids that no longer exist. Collapsing destroys only that detail (popover / preview closed).
+- **Selection** is per table: a parent checkbox never selects children and vice versa; Select All = the visible
+  rows of the current page of *that* table; selection survives search / paging inside that table and the action
+  receives exactly `api.getSelection()` of that table (the confirm lists the records). Business actions with
+  `requiresSelection` are disabled until a row is selected; the selection bar shows “n {selectionLabel} đã chọn”.
+- **Search / filter in Inline Hierarchy** run on every shown node; a root stays when it or a descendant matches;
+  ancestors of matches open automatically while searching; nodes deeper than `maxLevels` are not searched.
+- **Scroll**: the Master Table keeps one main vertical scroll; children hug (`maxHeight:0`) or scroll internally only
+  when configured (`maxHeight`). The detail host is sticky-left with the viewport width, so a child never widens
+  the page; horizontal scroll stays inside each table; sticky header z-index (5) stays above detail rows (0).
+- **Performance**: while a detail row is open, the page renders without row windowing (bounded by pagination);
+  without open details the existing windowing is unchanged.
+- **States** (loading / empty / error + Retry / no search result) are the Embedded Table states of the affected child
+  only; the Master Table is never replaced by an error page.
+- **Keyboard**: chevrons are buttons (`aria-expanded`); on the lead column ArrowRight opens, ArrowLeft closes
+  (treegrid convention); other keys, copy and Tab order are unchanged. Tree rows carry `aria-level`.
+
+### Known limitations
+
+- Detail rows keep their DOM when the parent re-renders; when the parent order changes (sort) a moved child keeps
+  its state only where `Element.moveBefore` exists (current Chrome / Edge); elsewhere that child reloads.
+- Child tables are iframes (one engine instance each): 50 open children ≈ 6.5 s to mount in headless Chrome.
+- Inline Hierarchy combined with Expandable Detail opens the detail only on leaf rows.
+- The engine still reserves the row-action column when a level has no row actions (existing behavior).
+

@@ -71,3 +71,6 @@
 :is(.ff-control,.ff-drop):has(input[aria-invalid=true]),.ff-textarea[aria-invalid=true]{border-color:#b42318}
 :is(.ff-control[data-ff-text],.ff-date,.ff-drop):has(input:disabled),.ff-textarea:disabled{background:#f1f2f3;border-color:#e4e6e6;color:#7b8180;cursor:not-allowed}
 .ff-input::-webkit-search-cancel-button{display:none}
+/* FIX 2026-12-24 (Master Dialog & Drawer): the base rule `dialog label{display:grid}` split the label text and its
+   required mark onto two lines in every dialog / drawer. A Form Fields label keeps its inline layout everywhere. */
+dialog label.ff-label-text{display:block}

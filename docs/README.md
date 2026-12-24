@@ -40,6 +40,8 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
   [Embedded Table Demo page](modules/component/embedded-table-demo/PAGE_SPECIFICATION.md): detail tables inside Create / Edit / Detail, Master Record sections and dialogs.
 - **Common Selection Pattern (2026-12-23, Draft):** [guideline — Dropdown vs Dialog, triggers](standards/SELECTION_PATTERN_GUIDELINE.md) ·
   [Selection Dialog API](components/SELECTION_DIALOG.md) · [Selection Components playground](modules/component/README.md#selection-components--2026-12-23).
+- **Master Dialog & Drawer Standard (2026-12-24, Draft — Pending Product Design Review):** [specification — variants, size tokens, actions, close / dirty rules](components/MASTER_DIALOG_DRAWER.md) ·
+  [Demo](modules/component/README.md#master-dialog--drawer-demo--2026-12-24).
 - [App Launcher and icons](components/APP_LAUNCHER.md): Figma menu and icon registry.
 - [Master Table Checklist](master-table/MASTER_TABLE_CHECKLIST.md): feature acceptance/status.
 - [Master Table Playground](master-table/MASTER_TABLE_PLAYGROUND.md): test/demo scenarios.

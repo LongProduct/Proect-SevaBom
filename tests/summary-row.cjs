@@ -21,7 +21,8 @@ const close=(a,b,m)=>assert(Math.abs(a-b)<1e-6*Math.max(1,Math.abs(b)),`${m}: ${
 const scrollTo=(top,left)=>frame.evaluate(([t,l])=>{const s=document.querySelector('#table-scroll');if(t!=null)s.scrollTop=t==='end'?s.scrollHeight:t;if(l!=null)s.scrollLeft=l;},[top,left]).then(()=>page.waitForTimeout(150));
 
 await test('Placement: Table Features → Summary Row; no new primary tab / page; showSummary OFF by default everywhere',async()=>{
- assert.equal(await page.locator('.sevago-primary-tabs button').count(),5);
+ // 2026-12-24: the sixth primary tab is Hierarchy & Expandable Rows (not a Summary Row tab).
+ assert.equal(await page.locator('.sevago-primary-tabs button').count(),6);
  for(const [p,s] of [['cells','all'],['features','query'],['layout','pinned'],['stress','60'],['features','summary']]){await scenario(p,s);assert.equal(await frame.locator('#summary-rows').count(),0,p+'/'+s);assert.deepEqual(await summary(),{enabled:false,showSummary:false});}
  assert(await panel.isVisible());assert.equal(await ctl('show').isChecked(),false,'Show Summary Row defaults to OFF');assert.equal(await ctl('label').isDisabled(),true);
  assert.equal(await page.locator('.sevago-secondary-tabs button',{hasText:'Summary Row'}).count(),1);

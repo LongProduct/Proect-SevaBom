@@ -88,3 +88,29 @@ API Error / phân trang, 10–5.000 bản ghi, responsive) · People Picker (Lon
 cây tổ chức, bảng sản phẩm / vật tư) · Form Field Trigger (bắt buộc, ít, +N, số lượng, entity, khóa, API Error, Long
 Content, Read-only, 2.000) · Embedded Table Trigger (người dùng, chức danh mở lại, Long Content, 2.000). Every card is
 interactive; mock data only. Test: `tests/selection-dialog.cjs`. Status: Draft / Pending Handoff.
+
+## Master Dialog & Drawer Demo — 2026-12-24
+
+Route: `#/apps/component/dialog-drawer-demo`, eighth Sidebar item “Master Dialog & Drawer Demo”. Playground of the
+[Master Dialog & Drawer Standard](../../components/MASTER_DIALOG_DRAWER.md) (`SEVAGO_MASTER_DIALOG` v1.0-draft), 8 tabs:
+Confirmation (xóa, hủy chứng từ + lý do, ngừng sử dụng, chuyển trạng thái, lý do bắt buộc, thay đổi chưa lưu, thao tác
+không cần xác nhận) · Form (tạo, sửa, validation + lỗi API theo trường, form dài, đang lưu, lỗi & thử lại, thay đổi chưa
+lưu) · Detail / Preview (nhân viên, sản phẩm, Bag tải chậm + lỗi, nội dung dài, ảnh) · Selection (Selection Dialog
+hiện có: single, multiple, People, Entity, table, tree) · Data / Report (lịch sử, bản ghi liên quan, rỗng, 500 dòng,
+tóm tắt, Loading / API Error) · Drawer (xem, tạo, sửa, Continuous Entry = Embedded Drawer Entry, cấu hình, ngắn / dài)
+· UI States (11 trạng thái) · Responsive & Stress Test (bảng chọn pattern, size S…3XL / S…L, tiêu đề / nhãn dài,
+60 trường, 2.000 dòng, 5.000 bản ghi chọn, dropdown sát mép, bàn phím, viewport). Every button opens a real shared
+dialog / drawer; mock data only. Test: `tests/master-dialog-drawer.cjs`. Status: Draft · Pending Product Design Review.
+
+## Master Table Demo → Hierarchy & Expandable Rows — 2026-12-24
+
+Sixth primary tab of Master Table Demo (same route `#/apps/component/master-table-demo`; no new Sidebar item or
+route). 8 secondary tabs: 01 Inline Hierarchy · 02 Expandable Row · 03 Multi-level Nested Table · 04 Record Detail ·
+05 Grouped Rows · 06 Search & Business Actions · 07 UI States · 08 Responsive & Stress Test. Each demo mounts its own
+shared table (engine `hierarchy` / `expandable`, `SEVAGO_HIERARCHY_TABLE` levels of Embedded Tables, Grouping Engine);
+the playground table is hidden and suspended meanwhile. Mock data only (codes `…-DEMO-…`, badge “Mock data · DEMO”);
+the level-3 MPS → Planned Order → đơn hàng nguồn relation is a UI fixture, not a Business Rule. Source
+`src/modules/hierarchy-demo-page.js`; scenarios and controls: [Master Table Playground](../../master-table/MASTER_TABLE_PLAYGROUND.md#hierarchy--expandable-rows--2026-12-24);
+component: [Shared Components](../../components/SHARED_COMPONENTS.md#hierarchy--expandable-table--v10-draft-2026-12-24).
+Test `tests/hierarchy-expandable-table.cjs`. Status: Draft · Pending Product Design Review.
+

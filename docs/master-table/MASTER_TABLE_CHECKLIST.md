@@ -713,3 +713,26 @@ Fresh scoped checks:26/26 PASS; build PASS.
 - [x] List, Record View and adapter agree, including right after a status change is saved.
 
 `tests/row-action-status-standard.cjs` · [Standard](../components/SHARED_COMPONENTS.md#hide-or-disable-by-status--standard-2026-12-15)
+
+## Hierarchy & Expandable Table — v1.0-draft (2026-12-24)
+
+Draft · Pending Product Design Review. Fresh browser run `tests/hierarchy-expandable-table.cjs` HX-01…HX-15 (Chrome
+headless, local build); values are computed style / geometry, not source reading.
+[Specification](../components/SHARED_COMPONENTS.md#hierarchy--expandable-table--v10-draft-2026-12-24).
+
+- [x] Inherits the Shared Table Engine; no duplicate engine (opt-in `hierarchy` / `expandable`; children = Embedded Tables). HX-04, HX-15
+- [x] Several rows open / close independently; other branches keep their state (same detail host, child search kept). HX-03, HX-04, HX-06
+- [x] Multi-level, recursive levels (2 / 3 / 4 by `maxLevels`), different schema per level. HX-05
+- [x] Rows and headers 36px at levels 1–4; STT / checkbox 46px; chevron icon 14px. HX-02, HX-04, HX-05, HX-14
+- [x] Indent 24px / level (Inline), detail container 8px + 32px indent; no 16px padding added; content padding stays `0 8px 8px`. HX-02, HX-04, HX-14
+- [x] Child table with few rows hugs content (`36 + n × 36`, no toolbar, no min-height). HX-04
+- [x] Child toolbar 48px at level 2, 40px at level 3 when enabled; none by default. HX-05, HX-12
+- [x] Search independent per child table. HX-06
+- [x] Business actions per level; disabled without selection; moves records only on the selected level (mock). HX-07, HX-08
+- [x] Selection independent and scoped (parent ↛ child, Select All = this table). HX-07
+- [x] Empty / Loading / Error + Retry / No Search Results only in the affected child; Master Table stays. HX-11
+- [x] Sticky header above detail rows, pinned column kept, detail host stays in the viewport while scrolling horizontally. HX-12
+- [x] No page-level scrollbar at 1920×1080, 1440×900, 1280×800, 1024×600, sidebar 220px and 56px. HX-12, HX-14
+- [x] Data change prunes expanded state that is no longer valid; no stray overlay after collapse. HX-13
+- [x] Existing Master Table / Embedded Table unchanged — see Adoption Matrix *Evidence 2026-12-24 · Hierarchy & Expandable Table*.
+- [x] No business-module UI changed; mock data labelled (`DEMO`, “Mock data · DEMO”). HX-01

@@ -302,3 +302,23 @@ body:has(main.detail-open) .floating-selection{display:none!important}
  .advanced-filter .condition-row.single-condition:has(>.filter-tag-control)>:is(.f-op,[data-ff-for~=f-op]){grid-column:2}
  .advanced-filter .condition-row.single-condition:has(>.filter-tag-control)>.filter-delete{grid-column:3}
 }
+/* Hierarchy & Expandable Rows (opt-in · 2026-12-24 · Draft · Pending Product Design Review).
+   Rows stay 36px; Inline Hierarchy indents 24px / level with a light dashed guide; an expanded detail
+   is its own row (never stretches the data row) with an 8px container, 32px indent and quiet background. */
+#data-table .cell-inner.hier-cell{gap:0}
+#data-table .hier-lead{display:inline-flex;align-items:center;align-self:stretch;flex:none}
+#data-table .hier-guides{position:relative;align-self:stretch;flex:none}
+#data-table .hier-guides>i{position:absolute;top:-1px;bottom:-1px;width:0;border-left:1px dashed #c9d3d0}
+#data-table .hier-guides>i.hier-elbow{top:50%;bottom:auto;width:12px;border-left:0;border-top:1px dashed #c9d3d0}
+#data-table .cell-inner .hier-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;min-width:22px;height:22px;margin-right:4px;padding:0;border:0;border-radius:4px;background:transparent;color:#5f6666;cursor:pointer}
+#data-table .cell-inner .hier-toggle:hover{background:#eef2f1;color:#1f2937}
+#data-table .cell-inner .hier-toggle:focus-visible{outline:2px solid var(--cell-active-border);outline-offset:-2px}
+#data-table .hier-toggle .ico,#data-table .hier-toggle svg{width:14px;height:14px;flex:none}
+#data-table .hier-toggle-space{flex:none;width:22px;margin-right:4px}
+#data-table .hier-value{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto;overflow:hidden}
+#data-table #body-rows tr.record-row.detail-open>td{background:#f8faf9}
+#data-table #body-rows tr.sevago-detail-row>td.sevago-detail-cell{height:auto;max-height:none;min-height:0;padding:0;white-space:normal;overflow:visible;text-overflow:clip;border-right:0;background:#f8faf9}
+#data-table .sevago-detail-host{position:sticky;left:0;z-index:0;box-sizing:border-box;width:var(--sevago-detail-width,100%);max-width:100%;padding:8px 8px 8px var(--sevago-detail-indent,32px);white-space:normal}
+#data-table .sevago-detail-host::before{content:"";position:absolute;top:0;bottom:8px;left:calc(var(--sevago-detail-indent,32px) - 16px);border-left:1px dashed #c9d3d0}
+#data-table .sevago-detail-error{margin:0;color:#b42318;font-size:13px}
+#data-table.virtual-columns .sevago-detail-row,#data-table.virtual-columns .sevago-detail-row>td{display:block;width:100%}
