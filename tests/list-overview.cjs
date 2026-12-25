@@ -12,7 +12,9 @@ const hr=async()=>{await p.goto(URL+'/#/apps/people/hr-profiles');await p.locato
 const demo=async tab=>{await p.goto(URL+'/#/apps/component/list-overview-demo');await p.locator('[data-page-id=list-overview-demo] .lod-view').first().waitFor({state:'attached'});await settle(1200);if(tab){await p.locator(`[data-page-id=list-overview-demo] [data-primary-tab=${tab}]`).click();await settle(1500);}};
 const table=()=>p.evaluate(async()=>{const t=await SEVAGO_HRM_MODULE.page('profiles').table();const s=t.api.snapshot();return {rows:t.api.getRows().length,filters:s.config.filters,page:s.page??null};});
 const panel=()=>p.evaluate(()=>{const n=document.querySelector('[data-hrm-overview=list] .lop');const cards=[...n.querySelectorAll('[data-lop-card]')].map(c=>({id:c.dataset.lopCard,value:Number(c.querySelector('.lop-card-value').dataset.value),pressed:c.getAttribute('aria-pressed')}));
- return {height:Math.round(n.getBoundingClientRect().height),collapsed:n.dataset.collapsed,total:Number(n.querySelector('[data-lop-total]')?.dataset.lopTotal),cards,legend:[...n.querySelectorAll('[data-lop-legend]')].map(b=>({key:b.dataset.lopLegend,count:Number(b.querySelector('.lop-legend-count').textContent.replace(/\D/g,'')),active:b.classList.contains('is-active')})),chip:n.querySelector('[data-lop-active]')?.textContent.trim()||''};});
+ return {height:Math.round(n.getBoundingClientRect().height),collapsed:n.dataset.collapsed,total:Number(n.querySelector('[data-lop-total]')?.dataset.lopTotal),cards,legend:[...n.querySelectorAll('[data-lop-legend]')].map(b=>({key:b.dataset.lopLegend,count:Number(b.querySelector('.lop-legend-count').textContent.replace(/\D/g,'')),active:b.classList.contains('is-active')})),chip:n.querySelector('[data-lop-active],.lop-chip,[data-lop-clear],.lop-indicator')?1:0,chartTop:[...n.querySelectorAll('.lop-chart-top>*')].map(x=>x.className)};});
+// Master Table own indicators: Filter button count and filtered Column Headers.
+const tableIndicators=()=>p.evaluate(()=>{const d=document.querySelector('[data-hrm-view=list] iframe').contentDocument,c=d.querySelector('#filter-count');return {count:c.hidden?0:Number(c.textContent),headers:d.querySelectorAll('.column-filter-active').length};});
 const expected=()=>p.evaluate(()=>{const rows=SEVAGO_HRM_DATA.list(),c=f=>rows.filter(f).length,w=r=>r.employment_status==='Đang làm việc';
  return {total:rows.length,working:c(w),official:c(r=>w(r)&&r.employment_type==='Chính thức'),probation:c(r=>w(r)&&r.employment_type==='Thử việc'),leave:c(r=>r.employment_status==='Nghỉ chế độ'),unpaid:c(r=>r.employment_status==='Nghỉ không lương'),resigned:c(r=>r.employment_status==='Nghỉ việc'),
   gender:Object.fromEntries(['Nam','Nữ','Khác'].map(g=>[g,c(r=>r.gender===g)])),deleted:(()=>{try{return SEVAGO_HRM_DATA.deletedRows().length;}catch{return null;}})()};});
@@ -37,7 +39,7 @@ await test('LOP-02 Statistic Card filters the Master Table, resets to page 1, to
  await p.evaluate(()=>{const d=document.querySelector('[data-hrm-view=list] iframe').contentDocument;[...d.querySelectorAll('button')].find(b=>b.textContent.trim()==='2')?.click();});await settle(300);
  await p.locator('[data-hrm-overview=list] [data-lop-card=official]').click();await settle(500);let t=await table(),s=await panel(),e=await expected();
  assert.equal(t.rows,e.official);assert.deepEqual(t.filters.map(f=>f.field+':'+f.value),['employment_status:Đang làm việc','employment_type:Chính thức']);
- assert.equal(s.cards.find(c=>c.id==='official').pressed,'true');assert.equal(s.cards.find(c=>c.id==='working').pressed,'false','most specific card only');assert.match(s.chip,/Chính thức/);
+ assert.equal(s.cards.find(c=>c.id==='official').pressed,'true');assert.equal(s.cards.find(c=>c.id==='working').pressed,'false','most specific card only');assert.equal(s.chip,0,'no Active Filter chip');assert.deepEqual(await tableIndicators(),{count:2,headers:2},'Filter button count + filtered Column Headers');
  const pageNow=await p.evaluate(()=>{const d=document.querySelector('[data-hrm-view=list] iframe').contentDocument;return d.querySelector('[aria-current=page],.page-btn.active,.pagination .active')?.textContent.trim()||'1';});assert.equal(pageNow,'1');
  assert.equal(s.cards.find(c=>c.id==='official').value,e.official,'statistics keep the overview scope while filtering');
  await p.locator('[data-hrm-overview=list] [data-lop-card=resigned]').click();await settle(400);t=await table();assert.equal(t.rows,e.resigned);assert.deepEqual(t.filters.map(f=>f.field+':'+f.value),['employment_status:Nghỉ việc']);
@@ -45,10 +47,10 @@ await test('LOP-02 Statistic Card filters the Master Table, resets to page 1, to
  // a user filter on another field is kept
  await p.evaluate(async()=>{const t=await SEVAGO_HRM_MODULE.page('profiles').table();t.api.configure({filters:[{field:'department',op:'eq',value:'Phòng Sản xuất'}]});});await settle(400);
  await p.locator('[data-hrm-overview=list] [data-lop-card=working]').click();await settle(400);t=await table();assert.deepEqual(t.filters.map(f=>f.field),['department','employment_status']);
- await p.locator('[data-hrm-overview=list] [data-lop-clear]').click();await settle(400);t=await table();assert.deepEqual(t.filters.map(f=>f.field),['department']);});
+ await p.locator('[data-hrm-overview=list] [data-lop-card=working]').click();await settle(400);t=await table();assert.deepEqual(t.filters.map(f=>f.field),['department'],'click again removes only the card condition');assert.deepEqual(await tableIndicators(),{count:1,headers:1});});
 
 await test('LOP-03 Chart segment and legend filter, toggle off, switch criterion, combine with a card',async()=>{await hr();const e=await expected();
- await p.locator('[data-hrm-overview=list] [data-lop-legend="Nữ"]').click();await settle(400);let t=await table(),s=await panel();assert.equal(t.rows,e.gender['Nữ']);assert.ok(s.legend.find(l=>l.key==='Nữ').active);assert.match(s.chip,/Giới tính: Nữ/);
+ await p.locator('[data-hrm-overview=list] [data-lop-legend="Nữ"]').click();await settle(400);let t=await table(),s=await panel();assert.equal(t.rows,e.gender['Nữ']);assert.ok(s.legend.find(l=>l.key==='Nữ').active);assert.equal(s.chip,0);{const ti=await tableIndicators(),shown=await p.evaluate(()=>!!document.querySelector('[data-hrm-view=list] iframe').contentDocument.querySelector('th[data-key=gender],th[data-col=gender],th[data-column=gender]'));assert.equal(ti.count,1,'Filter button count');assert.equal(ti.headers,shown?1:0,'header indicator only on a visible filtered column');}
  await p.locator('[data-hrm-overview=list] [data-lop-card=working]').click();await settle(400);t=await table();assert.deepEqual(t.filters.map(f=>f.field).sort(),['employment_status','gender']);
  await p.locator('[data-hrm-overview=list] [data-lop-legend="Nữ"]').click();await settle(400);t=await table();assert.deepEqual(t.filters.map(f=>f.field),['employment_status']);
  await p.locator('[data-hrm-overview=list] [data-lop-card=working]').click();await settle(400);
@@ -65,7 +67,7 @@ await test('LOP-03 Chart segment and legend filter, toggle off, switch criterion
 await test('LOP-04 Filter state stays single-source: Filter panel / quick filter changes update the cards',async()=>{await hr();
  await p.evaluate(async()=>{const t=await SEVAGO_HRM_MODULE.page('profiles').table();t.api.configure({filters:[{field:'employment_status',op:'eq',value:'Nghỉ chế độ'}]});});await settle(500);
  let s=await panel();assert.equal(s.cards.find(c=>c.id==='leave').pressed,'true');
- await p.evaluate(async()=>{const t=await SEVAGO_HRM_MODULE.page('profiles').table();t.api.configure({filters:[]});});await settle(500);s=await panel();assert.ok(s.cards.every(c=>c.pressed==='false'));assert.equal(s.chip,'');
+ await p.evaluate(async()=>{const t=await SEVAGO_HRM_MODULE.page('profiles').table();t.api.configure({filters:[]});});await settle(500);s=await panel();assert.ok(s.cards.every(c=>c.pressed==='false'),'clearing in the Master Table removes the active card');assert.ok(s.legend.every(l=>!l.active));assert.equal(s.chip,0);assert.deepEqual(await tableIndicators(),{count:0,headers:0});
  const status=await p.evaluate(()=>{const d=document.querySelector('[data-hrm-view=list] iframe').contentDocument,sel=d.querySelector('#status');sel.value='Nghỉ việc';sel.dispatchEvent(new Event('change'));return true;});await settle(500);
  s=await panel();assert.equal(s.cards.find(c=>c.id==='resigned').pressed,'true');});
 
@@ -148,6 +150,15 @@ await test('LOP-13 governance: Disabled by default, enabled only through Page Co
  for(const page of ['hr-contracts','hr-offboarding']){await p.goto(URL+'/#/apps/people/'+page);await p.locator(`[data-hrm-page=${page}]`).waitFor();await settle(1800);
   assert.equal(await p.locator(`[data-hrm-page=${page}] .lop`).count(),0,page);assert.equal(await p.locator(`[data-hrm-page=${page}] .hrm-overview`).count(),0,page);}
  await p.goto(URL+'/#/apps/component/master-table-demo');await settle(1500);assert.equal(await p.locator('[data-page-id=master-table-demo] .lop').count(),0);});
+
+await test('LOP-15 No Active Filter chip: demo + HRM keep highlight, toggle-off and Master Table indicators only',async()=>{
+ for(const tab of ['interactive','combined']){await demo(tab);const v=`[data-lod-view=${tab}]`;
+  const before=await p.evaluate(v=>{const n=document.querySelector(v+' .lop');return [n.getBoundingClientRect().height,n.querySelector('.lop-chart-top')?.getBoundingClientRect().height??null];},v);
+  const card=p.locator(v+' .lop [data-lop-card]:not([disabled])').first();await card.click();await settle(400);
+  let g=await p.evaluate(v=>{const n=document.querySelector(v+' .lop'),f=document.querySelector(v+' iframe')?.contentDocument;return {chip:n.querySelectorAll('.lop-chip,[data-lop-clear],[data-lop-active],.lop-indicator').length,text:/Đang lọc/.test(n.textContent),pressed:n.querySelectorAll('[data-lop-card][aria-pressed=true]').length,count:f?Number(f.querySelector('#filter-count').textContent||0):null,headers:f?f.querySelectorAll('.column-filter-active').length:null,h:[n.getBoundingClientRect().height,n.querySelector('.lop-chart-top')?.getBoundingClientRect().height??null]};},v);
+  assert.equal(g.chip,0,tab);assert.equal(g.text,false,tab);assert.equal(g.pressed,1,tab);assert.ok(g.count>=1&&g.headers>=1,tab+' table indicators '+JSON.stringify(g));assert.deepEqual(g.h,before,tab+' layout unchanged');
+  await card.click();await settle(400);g=await p.evaluate(v=>document.querySelectorAll(v+' .lop [data-lop-card][aria-pressed=true]').length,v);assert.equal(g,0,tab+' toggle off');}
+},{width:1440,height:900});
 
 // LOP-14 Tooltip = Shared Tooltip (.ff-tip): own width (max-content ≤ 280px / viewport), never per-character wrapping,
 // on the overlay layer (not clipped by the chart), kept inside the viewport, does not block filter clicks or move the chart.

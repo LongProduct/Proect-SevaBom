@@ -57,7 +57,7 @@ tracked in the Adoption Matrix alone.
 
 | Item | Type | Accepted | Evidence | Handoff sections | Notes |
 | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | Không còn mục chờ (Chart Tooltip FIX đã phát hành cùng Publish scope 2026-12-25, Handoff `990a051`) |
+| List Overview Panel · Active Filter chip removed (highlighted Card / Segment + Master Table Filter count / Column Header remain the indicators) | FIX | — (chờ Product Design kiểm tra) | `tests/list-overview.cjs` LOP-02…04, LOP-15 | M-01 (anatomy, rules, Version) | Catalog `components.txt` đã cập nhật; không publish Handoff trước Weekly Release |
 
 ## Release notes template
 

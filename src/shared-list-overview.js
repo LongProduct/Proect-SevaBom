@@ -45,7 +45,6 @@ window.SEVAGO_LIST_OVERVIEW=(()=>{
   // No title row (UI agreement 2026-12-25): the title is the accessible name only. The Active Filter Indicator sits in
   // the chart's top row; the Overview Toggle is a Shared Button (ghost) that the page places in its Page Header
   // (controller.toggleButton, Page Actions `leading:true`), so a hidden panel leaves no container behind.
-  const indicator=el('div','lop-indicator');
   const toggle=window.SEVAGO_RECORD?SEVAGO_RECORD.button('','',false,{variant:'ghost'}):Object.assign(el('button','btn btn-ghost'),{type:'button'});
   toggle.dataset.lopToggle=o.id||'';toggle.classList.add('lop-toggle');if(o.id)toggle.setAttribute('aria-controls','lop-'+o.id);if(o.id)root.id='lop-'+o.id;
   const body=el('div','lop-body'),chart=el('div','lop-chart'),grid=el('div','lop-cards'),status=el('div','lop-status');status.hidden=true;
@@ -87,9 +86,9 @@ window.SEVAGO_LIST_OVERVIEW=(()=>{
    state.segments=list;groupField=field;}
 
   /* ---------- rendering ---------- */
-  function renderHeader(){const sel=selectionConditions();indicator.replaceChildren();indicator.hidden=!sel.length;
-   if(sel.length){const chip=el('span','lop-chip');chip.dataset.lopActive=sel.map(s=>s.id).join(',');chip.append(icon('filter',14),el('span','lop-chip-label','Đang lọc: '+sel.map(s=>s.label).join(' · ')));
-    const x=el('button','lop-chip-clear');x.type='button';x.title='Bỏ lọc tổng quan';x.setAttribute('aria-label','Bỏ lọc tổng quan');x.dataset.lopClear='';x.append(icon('close',14));on(x,'click',clearAll);chip.append(x);indicator.append(chip);}
+  // No Active Filter chip (FIX 2026-12-25): the active state is the highlighted Card / Segment; the Master Table shows
+  // the filter count on its Filter button and the filtered Column Header.
+  function renderHeader(){
    const label=state.collapsed?'Hiện tổng quan':'Ẩn tổng quan';toggle.replaceChildren(icon(state.collapsed?'visibility':'visibility_off',16),document.createTextNode(label));toggle.setAttribute('aria-expanded',String(!state.collapsed));toggle.title=label;
    root.dataset.collapsed=String(Boolean(state.collapsed));root.hidden=Boolean(state.collapsed);}
   function cardNode(c){const n=state.counts[c.id]??0,interactive=o.interactive&&c.interactive&&c.conditions.length>0,disabled=typeof c.disabled==='function'?c.disabled(state):c.disabled;
@@ -120,7 +119,7 @@ window.SEVAGO_LIST_OVERVIEW=(()=>{
     if(window.SEVAGO_FORM_FIELDS){const field=SEVAGO_FORM_FIELDS.create({element:box,bare:true,field:{key:'groupBy',label:'Phân loại theo',type:'select',required:true,options:groups.map(x=>({value:x.key,label:'Theo '+x.label.toLocaleLowerCase('vi')}))},value:state.group,onChange:v=>{if(v)setGroupBy(v);}});cleanupFields.push(field);}
     top.append(box);}
    else if(g)top.append(el('div','lop-groupby-label','Theo '+g.label.toLocaleLowerCase('vi')));
-   top.append(indicator);side.append(top);
+   side.append(top);
    const legend=el('ul','lop-legend');legend.setAttribute('aria-label','Chú giải '+(g?.label||''));
    for(const s of state.segments){const li=el('li'),b=el(o.interactive&&s.condition?'button':'span','lop-legend-item');if(b.tagName==='BUTTON'){b.type='button';b.setAttribute('aria-pressed',String(sel.has(s.key)));on(b,'click',()=>toggleConditions([s.condition]));}
     b.dataset.lopLegend=s.key;b.classList.toggle('is-active',sel.has(s.key));b.classList.toggle('is-dim',sel.size>0&&!sel.has(s.key));

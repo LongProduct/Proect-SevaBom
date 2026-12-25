@@ -1025,7 +1025,7 @@ Order: Global Header → **List Overview Panel** → Page Header → Page Tabs �
 is the first element of the main content, 8px below its top; the Page Header (48px) follows directly. Outer padding
 12px / 16px (incl. 1px border `#e4e6e6`), radius 8px, white, no shadow / gradient, **no title row**. Height **144px**
 (body 120). Body: Chart 40% / Cards 60%, 8px gap, both 120px high. Chart: donut 104px (stroke 14), total 20px/600 +
-11px label; top row 32px = Group By select (≤ 220px) + Active Filter chip (24px); legend rows 21px, 12px text,
+11px label; top row 32px = Group By select (≤ 220px), no Active Filter chip (removed 2026-12-25; active state = highlighted Card / Segment, count on the table Filter button); legend rows 21px, 12px text,
 independent scroll. Statistic Card 56px, padding 6px 12px, 8px gap, label 12px `#5f6666` with a 6px semantic dot,
 value 20px/600 tabular, hint 12px `#737676` (ellipsis, value never truncated). Cards: ceil(n/2) columns (max 4);
 panel width < 720px → body stacks, cards 2 columns. Active: brand `#07554b` border + inset 1px, `#f2f7f6`.

@@ -1,5 +1,17 @@
 # Changelog
 
+## List Overview Panel · Filter Indicator removed, 2026-12-25 (FIX)
+
+- **FIX · `SEVAGO_LIST_OVERVIEW`**: the Active Filter chip (“Đang lọc: …” + clear button) in the chart's top row is removed
+  (`.lop-indicator` / `.lop-chip` markup and CSS). Unchanged: Card / Segment / Legend click filters the table, the selected
+  one is highlighted, a second click removes it, state stays in the Master Table filter engine (clearing filters there
+  clears the panel). The Master Table keeps its own indicators: count on the Filter button, filtered Column Header icon.
+  `controller.clear()` stays for programmatic use. Layout, spacing, data, chart and rules unchanged (the chip was only
+  rendered while filtering).
+- Consumers inherit: Component › List Overview Demo, Nhân sự › Danh sách nhân sự.
+- Tests: `tests/list-overview.cjs` LOP-02 / 03 / 04 (no chip, Filter button count, header indicator, clear in the table),
+  LOP-15 (demo tabs: no chip, highlight, toggle-off, layout unchanged).
+
 ## Component Handoff publish scope, 2026-12-25 (FIX · build / release process)
 
 - **Handoff = Module Component only.** `build.py` also writes `build/component-handoff-app.html` (git-ignored) from the

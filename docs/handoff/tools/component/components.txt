@@ -946,7 +946,7 @@ a Mở nhiều chi tiết cùng lúc theo cấu hình multiple ;; Hành động 
 x spot t:[data-toggle-detail]
 
 @M-01|M. List Overview Panel|List Overview Panel|P2|cells/all|src/shared-list-overview.js, src/shared-list-overview.css, src/shared-page-actions.js
-d Vùng tổng quan tùy chọn phía trên trang danh sách: Distribution Chart (donut) + Legend, Statistic Cards (hiển thị / lọc), Group By, chỉ báo đang lọc; nút Ẩn / Hiện tổng quan nằm ở Page Header. Mặc định tắt, chỉ bật qua cấu hình trang.
+d Vùng tổng quan tùy chọn phía trên trang danh sách: Distribution Chart (donut) + Legend, Statistic Cards (hiển thị / lọc), Group By (trạng thái lọc = Card / Segment được highlight, không có chip); nút Ẩn / Hiện tổng quan nằm ở Page Header. Mặc định tắt, chỉ bật qua cấu hình trang.
 n List Overview Panel (đầu Main Content) → Page Header (Ẩn / Hiện tổng quan → Xuất Excel → Thêm → More) → Page Tabs → Toolbar → Master Table
 m Panel=a:[data-page-id=list-overview-demo] [data-lod-view=combined] .lop ;; Statistic Card=a:[data-page-id=list-overview-demo] [data-lod-view=combined] .lop-card ;; Donut=a:[data-page-id=list-overview-demo] [data-lod-view=combined] .lop-donut ;; Overview Toggle=a:[data-page-id=list-overview-demo] [data-lod-view=combined] [data-lop-toggle]
 s Statistic Card=a:[data-page-id=list-overview-demo] [data-lod-view=combined] button.lop-card:hover ;; Overview Toggle=a:[data-page-id=list-overview-demo] [data-lod-view=combined] [data-lop-toggle]:hover

@@ -2141,7 +2141,7 @@ unchanged for Sản xuất; the panel needs a compact, interactive variant that 
 | Chart Legend | Name + count per group, buttons, scrolls independently (panel height constant) |
 | Group By Selector | Form Fields select “Theo …” when more than one `groupBy` is configured |
 | Overview Toggle | Shared Button `ghost` returned as `controller.toggleButton`; the page places it in its **Page Header** as a `leading` Page Action. Visibility Off + “Ẩn tổng quan” / Visibility + “Hiện tổng quan” (no chevron). Remembered per User + Module + Page |
-| Active Filter Indicator | Chip “Đang lọc: …” with × in the chart's top row (removes only the panel's conditions). Cards-only display: the pressed card is the indicator. While the panel is hidden the table toolbar filter count shows the active filter |
+| Active filter state | No chip or clear button in the panel (FIX 2026-12-25: the “Đang lọc: …” chip was removed). The highlighted Card / Segment / Legend row is the panel's indicator; click it again to remove that filter. The Master Table shows the condition count on its Filter button and the filtered Column Header; clearing filters there removes the panel's active state. `controller.clear()` stays for programmatic use |
 
 ### API
 
