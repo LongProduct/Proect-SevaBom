@@ -12,6 +12,25 @@ directly in Chrome/Edge. All runtime, fonts, photos, icons, source excerpts and
 screenshots needed by the portal are embedded. No server/npm/Production API is needed.
 Print / Save PDF prints the selected section; use browser print settings for paper size.
 
+## Publish scope — Component Handoff build (2026-12-25)
+
+The Component Handoff publishes Module Component content only: Shared Components, Component Demo pages and their
+interactive states, Design Tokens / UI Specifications, Usage Guidelines, Acceptance Checklist and Component Release
+Notes. Its embedded application is **`build/component-handoff-app.html`**, written by `python3 build.py` next to the
+project build from the same shared sources (no fork, no second engine): Module Component only plus the component
+fixtures that Shared Components / Component Demos read (Production Scope data, Excel export, Mock people / calendars /
+Bags). No business module page, module definition, business Sidebar or launcher catalog. Business routes open Module
+Component. The SEVA BOM website (`index.html`, GitHub Pages of the project) keeps the whole application.
+
+```bash
+python3 build.py                                     # index.html + build/component-handoff-app.html
+cd docs/handoff/tools/component
+python3 sync_component_scope.py FILE.html            # swap the embedded app, keep IDs / anchors / measurements
+node ../../../../tests/component-handoff-scope.cjs FILE.html BEFORE.html
+```
+
+Every later Handoff sync embeds the Component Handoff build (never `SEVAGO_Advanced_Data_Table.html`).
+
 ## F. Form Fields — 2026-12-21
 
 Component Handoff only: `F-01`–`F-12`, `FORM-01`–`FORM-03`. The demo mounts the real Form

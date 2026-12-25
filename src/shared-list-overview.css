@@ -63,9 +63,11 @@ button.lop-card:hover:not(:disabled){border-color:#b9ceca;background:#fcfdfd}
 .lop .is-loading{pointer-events:none}
 .lop-cards.is-loading .lop-card-value,.lop-cards.is-loading .lop-card-hint,.lop-chart.is-loading .lop-legend-count,.lop-chart.is-loading .lop-donut-center strong{color:transparent;background:#f0f1f3;border-radius:4px}
 .lop-chart.is-loading .lop-seg{stroke:#f0f1f3}
-/* Tooltip (positioned by SEVAGO_FLOATING_POPOVER.place) */
-.lop-tooltip{position:fixed;z-index:999;max-width:280px;padding:6px 10px;border-radius:6px;background:#24302c;color:#fff;font-size:12px;line-height:18px;pointer-events:none;display:flex;flex-direction:column;overflow-wrap:anywhere}
-.lop-tooltip[hidden]{display:none}
+/* Tooltip = Shared Tooltip (.ff-tip: background, radius, z-index) + the chart content rules. Own width, never the segment's. */
+.ff-tip.lop-tooltip{display:flex;flex-direction:column;gap:2px;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:8px 12px;font-size:12px;line-height:18px;white-space:normal;word-break:normal;overflow-wrap:break-word;pointer-events:none;user-select:none}
+.ff-tip.lop-tooltip[hidden]{display:none}
+.lop-tip-head{display:flex;align-items:flex-start;gap:6px;min-width:0}.lop-tip-head .lop-dot{margin-top:5px}.lop-tip-head strong{font-weight:600;min-width:0}
+.lop-tip-value{font-variant-numeric:tabular-nums}
 .lop-tip-members{color:#cfd8d6}
 /* Responsive: chart + cards stay side by side down to 1024px; below 760px they stack */
 /* data-size is set from the panel width (ResizeObserver), not the viewport: the panel may sit in a narrow slot */

@@ -32,7 +32,7 @@ def host_css(old_app):
   blk=old_app[old_app.index(s)+len(s):old_app.index(e)];i=blk.find(first);assert i>=0,name;out.append(blk[i:].strip())
  return '\n'.join(out)
 def new_app(old_app):
- app=(ROOT/'SEVAGO_Advanced_Data_Table.html').read_text()
+ app=(ROOT/'build/component-handoff-app.html').read_text()  # Component Handoff build (publish scope 2026-12-25)
  assert 'SEVAGO_LIST_OVERVIEW' in app and 'SEVAGO_MASTER_DIALOG' in app and 'SEVAGO_HIERARCHY_TABLE' in app,'Build the project first (python3 build.py)'
  js='/* BEGIN HANDOFF HOSTS JS */\n'+'\n'.join((HERE/f).read_text() for f in HOSTS)+'\n/* END HANDOFF HOSTS JS */';assert '</script' not in js.lower()
  at=app.rindex('</script>');app=app[:at]+js+app[at:]

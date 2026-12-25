@@ -211,6 +211,7 @@ acceptance (`LOP` = List Overview Panel).
 | 2026-12-25 | HRM · Nhân sự module (new, shared components; Sidebar icon mappings additive). Regression 18 suites new build = HEAD baseline (pre-existing failures only) | NEW | HRM · Nhân sự |
 | 2026-12-25 | List Overview Panel v1.0-draft (`SEVAGO_LIST_OVERVIEW`, engine `onFiltersChange`) + Component › List Overview Demo; applied to Nhân sự › Danh sách nhân sự; consumer audit (Pending Review only) | NEW · ENHANCEMENT | register, HRM · Nhân sự, List Overview Panel consumers |
 | 2026-12-25 | Handoff Weekly Release 2026-W52: Acceptance of every register row of the Pending Handoff Changelog → Released (Product Design Lead release request). Component revisions and page statuses unchanged | — (release) | register |
+| 2026-12-25 | List Overview Panel Chart Tooltip FIX (Shared Tooltip surface, own width / placement); consumers inherit: List Overview Demo, Nhân sự › Danh sách nhân sự — `list-overview` 20/20, `hrm-module` 16/16 | FIX | List Overview Panel |
 
 ### Evidence 2026-12-24
 

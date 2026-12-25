@@ -15,3 +15,4 @@ backups/*
 
 # Rebuildable isolated Factory Monitor 2 output (published iframe bundle is tracked).
 src/modules/factory-monitor-2/dist/
+build/

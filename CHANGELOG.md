@@ -1,5 +1,29 @@
 # Changelog
 
+## Component Handoff publish scope, 2026-12-25 (FIX · build / release process)
+
+- **Handoff = Module Component only.** `build.py` also writes `build/component-handoff-app.html` (git-ignored) from the
+  same shared sources: Shared Components, Component Demo pages, component fixtures (Production Scope data `bags-data` /
+  `bags-scope`, Excel export `bags-export`, Mock people / calendars: `permission-data`, `attendance-*-data`, `hrm-data` +
+  seed). No business page, module definition, business Sidebar CSS / launcher catalog. The project build (`index.html`)
+  is unchanged; `shell.js` skips the launcher catalog only when `SEVAGO_BUILD_PROFILE==='component-handoff'`.
+- **Handoff tooling:** `sync_component_scope.py` swaps the embedded app of a Handoff file (IDs, anchors, sections and
+  measurements kept; release note + M-01 tooltip FIX version row); `sync_w52_release.py` now embeds the Component build.
+  Test `tests/component-handoff-scope.cjs` (module list, no business code, Sidebar / launcher, business routes → Component,
+  every one of the 196 IDs opens and runs).
+- Docs: AGENTS.md, Handoff README, Weekly Release.
+
+## List Overview Panel · Chart Tooltip overflow, 2026-12-25 (FIX)
+
+- **FIX · `SEVAGO_LIST_OVERVIEW`** (`src/shared-list-overview.js/.css`): the donut / legend tooltip was squeezed to one character
+  per line. Cause: it was positioned with `SEVAGO_FLOATING_POPOVER.place()`, which always writes a popup `width` (0px when
+  no width is given, e.g. at the pointer), combined with `overflow-wrap:anywhere`. Now it is the Shared Tooltip surface
+  (`.ff-tip`: background, radius, z-index) on the overlay layer with its own placement: max-content ≤ 280px / viewport,
+  padding 8px 12px, 12px/18px, normal wrapping; line 1 colour + group name, line 2 count · %; above the pointer, flips
+  below and stays 8px inside the viewport; `pointer-events:none`. Chart, cards, Master Table, spacing, rules unchanged.
+- Consumers inherit (shared source): Component › List Overview Demo, Nhân sự › Danh sách nhân sự.
+- Tests: `tests/list-overview.cjs` LOP-14 (long names, 10.000 rows, 40 groups, edges, 1440 / 1024 / 768 / 390).
+
 ## Weekly Component Release 2026-W52, 2026-12-25 (Handoff + GitHub Pages)
 
 - **Release** requested by the Product Design Lead; the whole Pending Handoff Changelog is released (see

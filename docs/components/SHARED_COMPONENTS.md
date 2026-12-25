@@ -2126,7 +2126,7 @@ not a Dashboard, not a table engine.
 
 **Reuse first.** Counts are plain JavaScript over the rows the page already gives the table; filters are the Master
 Table's own filter state (`api.configure({filters})` — the same conditions as the Filter panel, chips and quick filter);
-Group By uses `SEVAGO_FORM_FIELDS` (select); tooltip placement uses `SEVAGO_FLOATING_POPOVER.place`; numbers use
+Group By uses `SEVAGO_FORM_FIELDS` (select); the chart tooltip is the Shared Tooltip surface (`.ff-tip`, on the overlay layer) with its own placement (FIX 2026-12-25: `SEVAGO_FLOATING_POPOVER.place` forced a popup width and squeezed it to one character per line); numbers use
 `SEVAGO_NUMBER` (`INTEGER`); icons `SEVAGO_ICON`. Why not `SEVAGO_DASHBOARD`: its KPI / donut builders are
 page-dashboard sized (KPI 28px value, donut 160px, `conic-gradient` without per-segment interaction) and are kept
 unchanged for Sản xuất; the panel needs a compact, interactive variant that filters a list.

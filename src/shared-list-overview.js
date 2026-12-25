@@ -51,7 +51,8 @@ window.SEVAGO_LIST_OVERVIEW=(()=>{
   const body=el('div','lop-body'),chart=el('div','lop-chart'),grid=el('div','lop-cards'),status=el('div','lop-status');status.hidden=true;
   if(showChart)body.append(chart);if(showCards)body.append(grid);body.append(status);
   root.append(body);host.append(root);
-  const tooltip=el('div','lop-tooltip');tooltip.setAttribute('role','tooltip');tooltip.hidden=true;document.body.append(tooltip);
+  // Shared Tooltip surface (.ff-tip: background, radius, z-index) on the overlay layer, never inside the chart.
+  const tooltip=el('div','ff-tip lop-tooltip');tooltip.setAttribute('role','tooltip');tooltip.hidden=true;
   let groupField=null;
 
   /* ---------- filter bridge (single source: the table's filter state) ---------- */
@@ -127,10 +128,15 @@ window.SEVAGO_LIST_OVERVIEW=(()=>{
    if(!state.segments.length)legend.append(el('li','lop-legend-empty','Chưa có dữ liệu phân loại'));
    side.append(legend);chart.append(donut,side);}
   const cleanupFields=[];
-  function bindTip(node,s){const showTip=e=>{tooltip.replaceChildren(el('strong','',s.label),el('span','',fmt(s.count)+' '+o.unit+' · '+pct(s.count,state.total)));if(s.members)tooltip.append(el('span','lop-tip-members',s.members.join(', ')));tooltip.hidden=false;
-    const r=e?.clientX!=null&&e.type==='mousemove'?{left:e.clientX+8,right:e.clientX+8,top:e.clientY+12,bottom:e.clientY+12,width:0,height:0}:node.getBoundingClientRect();
-    if(window.SEVAGO_FLOATING_POPOVER)SEVAGO_FLOATING_POPOVER.place({element:tooltip,rect:r,win:window});else{tooltip.style.left=r.left+'px';tooltip.style.top=r.bottom+4+'px';}};
+  function bindTip(node,s){const showTip=e=>{const head=el('span','lop-tip-head'),dot=el('i','lop-dot');dot.style.background=s.color;head.append(dot,el('strong','',s.label));
+    tooltip.replaceChildren(head,el('span','lop-tip-value',fmt(s.count)+' '+o.unit+' · '+pct(s.count,state.total)));if(s.members)tooltip.append(el('span','lop-tip-members',s.members.join(', ')));
+    const layer=node.closest('dialog[open],[data-ff-layer]')||node.ownerDocument.body;if(tooltip.parentNode!==layer)layer.append(tooltip);tooltip.hidden=false;placeTip(e,node);};
    on(node,'mouseenter',showTip);on(node,'mousemove',showTip);on(node,'focus',showTip);on(node,'mouseleave',hideTip);on(node,'blur',hideTip);}
+  // Own size (max-content ≤ 280px / viewport); above the pointer, below when there is no room; kept 8px inside the viewport.
+  function placeTip(e,node){const pointer=e?.clientX!=null&&e.type!=='focus',r=pointer?{left:e.clientX,right:e.clientX,top:e.clientY,bottom:e.clientY}:node.getBoundingClientRect(),gap=pointer?12:4,
+    d=node.ownerDocument.documentElement,vw=d.clientWidth,vh=d.clientHeight,b=tooltip.getBoundingClientRect(),
+    x=Math.max(8,Math.min(pointer?r.left+gap:r.left,vw-8-b.width)),above=r.top-gap-b.height,y=above>=8?above:Math.max(8,Math.min(r.bottom+gap,vh-8-b.height));
+   tooltip.style.left=x+'px';tooltip.style.top=y+'px';}
   function hideTip(){tooltip.hidden=true;}
   function renderStatus(){const kind=state.status,ready=kind==='ready'&&state.total>0;chart.hidden=grid.hidden=false;status.hidden=true;root.dataset.state=kind==='ready'&&!state.total?'empty':kind;
    if(kind==='loading'){for(const n of [chart,grid])n.classList.add('is-loading');return;}

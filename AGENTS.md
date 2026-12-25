@@ -95,6 +95,8 @@ each change. Details: [Weekly Release](docs/handoff/WEEKLY_RELEASE.md).
   Handoff" without a release request only prepares the Ready for Release entry.
 - Each release lists Version, Release Date, New Components, Improvements, Bug Fixes and
   Breaking Changes (if any).
+- The Handoff publishes Module Component only: it embeds `build/component-handoff-app.html` (same shared
+  sources, no business modules / Sidebar / unrelated data). The SEVA BOM website keeps the whole project.
 - When publishing: preserve all Component/Feature IDs and anchors, no duplicates, change
   only the affected sections with the handoff tools (never hand-edit generated HTML),
   test first, verify the live page, and do not publish unrelated project changes.

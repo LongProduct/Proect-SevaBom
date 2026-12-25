@@ -149,5 +149,37 @@ await test('LOP-13 governance: Disabled by default, enabled only through Page Co
   assert.equal(await p.locator(`[data-hrm-page=${page}] .lop`).count(),0,page);assert.equal(await p.locator(`[data-hrm-page=${page}] .hrm-overview`).count(),0,page);}
  await p.goto(URL+'/#/apps/component/master-table-demo');await settle(1500);assert.equal(await p.locator('[data-page-id=master-table-demo] .lop').count(),0);});
 
+// LOP-14 Tooltip = Shared Tooltip (.ff-tip): own width (max-content ≤ 280px / viewport), never per-character wrapping,
+// on the overlay layer (not clipped by the chart), kept inside the viewport, does not block filter clicks or move the chart.
+const tipCheck=async(scope,{x,y}={})=>p.evaluate(({scope,x,y})=>{const t=[...document.querySelectorAll('.lop-tooltip')].find(n=>!n.hidden);if(!t)return {shown:false};
+ const probe=document.createElement('div');probe.className='ff-tip';probe.textContent='x';document.body.append(probe);const ref=getComputedStyle(probe),ps={bg:ref.backgroundColor,radius:ref.borderRadius,z:ref.zIndex};probe.remove();
+ const cs=getComputedStyle(t),r=t.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight,label=t.querySelector('.lop-tip-head strong'),value=t.querySelector('.lop-tip-value'),dot=t.querySelector('.lop-tip-head .lop-dot');
+ const m=document.createElement('span');m.style.cssText='position:fixed;visibility:hidden;white-space:nowrap;font:600 12px/18px Inter,Arial,sans-serif';m.textContent=label.textContent;document.body.append(m);const natural=m.getBoundingClientRect().width;m.remove();
+ const avail=r.width-24-14,lines=Math.round(label.getBoundingClientRect().height/18);
+ return {shown:true,parentIsLayer:t.parentElement===document.body&&!t.closest('.lop'),shared:t.classList.contains('ff-tip'),role:t.getAttribute('role'),w:r.width,left:r.left,right:r.right,top:r.top,bottom:r.bottom,vw,vh,
+  pad:cs.padding,font:cs.fontSize,lh:cs.lineHeight,ws:cs.whiteSpace,wb:cs.wordBreak,pe:cs.pointerEvents,bg:cs.backgroundColor,radius:cs.borderRadius,z:cs.zIndex,ps,
+  label:label.textContent,dot:!!dot&&dot.style.background!=='',valueLines:Math.round(value.getBoundingClientRect().height/18),value:value.textContent,lines,maxLines:Math.max(1,Math.ceil(natural/avail)+1),natural};},{scope,x,y});
+const assertTip=(t,what)=>{assert.ok(t.shown,what+' tooltip not shown');assert.ok(t.parentIsLayer&&t.shared,what+' layer/shared');assert.equal(t.role,'tooltip');
+ assert.equal(t.pad,'8px 12px',what);assert.equal(t.font,'12px');assert.equal(t.lh,'18px');assert.equal(t.ws,'normal');assert.equal(t.wb,'normal');assert.equal(t.pe,'none');
+ assert.equal(t.bg,t.ps.bg);assert.equal(t.radius,t.ps.radius);assert.equal(t.z,t.ps.z);
+ assert.ok(t.w<=Math.min(280,t.vw-16)+0.5,what+' width '+t.w);assert.ok(t.w>=Math.min(t.natural+24+14,Math.min(280,t.vw-16))-1,what+' shrunk '+t.w+' natural '+t.natural);
+ assert.ok(t.left>=7.5&&t.right<=t.vw-7.5&&t.top>=7.5&&t.bottom<=t.vh-7.5,what+' outside viewport '+JSON.stringify([t.left,t.right,t.top,t.bottom,t.vw,t.vh]));
+ assert.ok(t.dot,what+' colour dot');assert.equal(t.valueLines,1,what+' value line wraps: '+t.value);assert.match(t.value,/ · [\d.,]+%$/);assert.ok(t.lines<=t.maxLines,what+' label lines '+t.lines+' > '+t.maxLines);};
+const chartBox=sel=>p.evaluate(sel=>{const n=document.querySelector(sel),r=n.getBoundingClientRect(),c=n.querySelector('.lop-chart').getBoundingClientRect(),d=n.querySelector('.lop-donut').getBoundingClientRect();return [r.width,r.height,c.width,c.height,c.left-r.left,c.top-r.top,d.left-r.left,d.top-r.top,d.width].map(Math.round);},sel);
+const hoverSegment=(sel,i)=>p.evaluate(({sel,i})=>{const path=document.querySelectorAll(sel+' .lop-donut [data-lop-segment],'+sel+' .lop-donut path')[i];if(!path)return false;const b=path.getBoundingClientRect(),o={bubbles:true,clientX:b.left+b.width/2,clientY:b.top+b.height/2};path.dispatchEvent(new MouseEvent('mouseenter',o));path.dispatchEvent(new MouseEvent('mousemove',o));return true;},{sel,i});
+for(const [w,h] of [[1440,900],[1024,600],[768,900],[390,800]])await test(`LOP-14 tooltip ${w}×${h}: Shared Tooltip, own width, long names / large numbers / many groups, edges, no layout shift`,async()=>{
+ await demo('states');const sel='[data-lod-view=states] .lop';
+ for(const state of ['long','large','many','ready']){await p.locator(`[data-lod-state=${state}]`).first().click();await settle(700);const before=await chartBox(sel);
+  const legends=await p.locator(sel+' [data-lop-legend]').count();assert.ok(legends>0,state);
+  for(let i=0;i<Math.min(legends,3);i++){const b=p.locator(sel+' [data-lop-legend]').nth(i);await b.scrollIntoViewIfNeeded();await b.hover();await settle(120);assertTip(await tipCheck(sel),state+' legend '+i);}
+  assert.ok(await hoverSegment(sel,0),state+' segment');await settle(80);assertTip(await tipCheck(sel),state+' segment');
+  // Near the right and top edges: tooltip flips below / shifts left, stays 8px inside.
+  await p.evaluate(sel=>{const b=document.querySelector(sel+' [data-lop-legend]'),vw=document.documentElement.clientWidth;b.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,clientX:vw-3,clientY:3}));},sel);await settle(60);assertTip(await tipCheck(sel),state+' edge');
+  await p.mouse.move(2,h-2);await settle(120);assert.equal(await p.locator('.lop-tooltip:visible').count(),0,state+' mouse leave');
+  assert.deepEqual(await chartBox(sel),before,state+' chart moved or resized');}
+ if(w===1440){await hr();const sel='[data-hrm-overview=list] .lop',b=p.locator(sel+' [data-lop-legend]').first(),before=(await table()).filters.length;await b.hover();await settle(150);assertTip(await tipCheck(sel),'HRM');
+  const box=await b.boundingBox();await p.mouse.click(box.x+box.width/2,box.y+box.height/2);await settle(500);assert.ok((await table()).filters.length>before,'click with tooltip open must filter');}
+},{width:w,height:h});
+
 const file=path.join(out,'list-overview-results.json');fs.writeFileSync(file,JSON.stringify({at:new Date().toISOString(),url:URL,results},null,2));
 const pass=results.filter(r=>r.status==='PASS').length;console.log(`${pass}/${results.length} PASS`);await browser.close();if(pass!==results.length)process.exitCode=1;})();

@@ -1030,5 +1030,12 @@ independent scroll. Statistic Card 56px, padding 6px 12px, 8px gap, label 12px `
 value 20px/600 tabular, hint 12px `#737676` (ellipsis, value never truncated). Cards: ceil(n/2) columns (max 4);
 panel width < 720px → body stacks, cards 2 columns. Active: brand `#07554b` border + inset 1px, `#f2f7f6`.
 Overview Toggle: Page Header, first action, Shared Button ghost 32px, icon Visibility Off / Visibility 16px + text.
-Hidden: no box. Table rows stay 36px. Behaviour:
+Hidden: no box. Table rows stay 36px.
+Chart Tooltip (FIX 2026-12-25): Shared Tooltip `.ff-tip` (background, radius, z-index inherited) on the overlay layer
+(`body`, or the open dialog), never inside the chart, so the chart overflow cannot clip it and it never takes a segment's
+width. Width max-content, max-width min(280px, 100vw − 16px), padding 8px 12px, 12px / 18px, `white-space: normal`,
+`word-break: normal` (words wrap only when needed; one word longer than the box breaks as a last resort). Line 1: group
+colour dot + name (600); line 2: count + unit · percentage; “Khác (n nhóm)” adds its members. Placement: 12px above the
+pointer (4px above a focused legend row), below when there is no room, kept 8px inside the viewport. Hover segment or
+legend shows it, mouse leave / blur hides it; `pointer-events: none` (filter clicks pass through); no layout change. Behaviour:
 [List Overview Panel](../components/SHARED_COMPONENTS.md#list-overview-panel--v10-draft-2026-12-25).

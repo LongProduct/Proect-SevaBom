@@ -27,6 +27,11 @@ Steps 1–3 are steps 3–7 of the mandatory
 after acceptance a component may be synchronized to project pages at once (recorded in the
 [Component Adoption Matrix](../components/COMPONENT_ADOPTION_MATRIX.md)); only the Handoff waits for the weekly cycle.
 
+**Publish scope (2026-12-25).** The Handoff contains Module Component content only and embeds the Component Handoff
+build (`build/component-handoff-app.html`, see [Handoff README](README.md#publish-scope--component-handoff-build-2026-12-25));
+business modules, business Sidebar and unrelated demo data are never published there. The SEVA BOM website keeps
+publishing the whole project for UI/UX, Business Flow and Shared Component adoption checks.
+
 The publishing rules stay the same: preserve every Component/Feature ID and anchor, no
 duplicates, change only the affected sections with the sync tools (never hand-edit generated
 HTML), test before publishing, verify the live page, and do not publish unrelated changes.
@@ -52,7 +57,7 @@ tracked in the Adoption Matrix alone.
 
 | Item | Type | Accepted | Evidence | Handoff sections | Notes |
 | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | Không còn mục chờ. Các mục trước đây đã phát hành trong [2026-W52](#2026-w52--25122026) |
+| — | — | — | — | — | Không còn mục chờ (Chart Tooltip FIX đã phát hành cùng Publish scope 2026-12-25, Handoff `990a051`) |
 
 ## Release notes template
 
@@ -117,6 +122,7 @@ Released before this policy, each published right after implementation (no versi
 
 | Date | Handoff commit | Content |
 | --- | --- | --- |
+| 2026-12-25 | `990a051` | Publish scope: embedded app = Component Handoff build (Module Component only; no business modules / Sidebar / catalog); all 196 IDs, anchors, measurements kept. FIX: M-01 chart tooltip (Shared Tooltip, own width) |
 | 2026-12-25 | `8906e3c` | 2026-W52 (see above): New I-01…I-03, J-01, J-02, K-01, K-02, L-01, L-02, M-01; Improvements A-10, C-02, D-01, D-09, F-01, F-07, G-02 |
 | 2026-12-22 | `e094670` | New: H-01…H-03 Numeric Components (STD-NUM-001). Improvement: F-04 Number Input gains Gold Weight, Gold Purity, Custom Number (F-04.08–10). Bug fix: Editable Lines number cell input disappeared on typing |
 | 2026-12-22 | `15bbc28` | New: G-01…G-03 Keyboard Shortcuts. Improvement: D-01 Button, A-10 Business Action Group, "Phím tắt" view |
