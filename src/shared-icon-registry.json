@@ -94,7 +94,9 @@
     "dragIndicator": "drag_indicator",
     "columnUp": "expand_less",
     "columnDown": "expand_more",
-    "home": "home"
+    "home": "home",
+    "users": "users",
+    "user_minus": "user_minus"
   },
   "sidebar": {
     "managers": "manage_accounts",
@@ -117,7 +119,13 @@
     "reports": "report",
     "master-table-demo": "playground",
     "home": "home",
-    "master-record-demo": "file", "form-fields-demo": "edit", "shortcuts-demo": "settings", "numeric-demo": "number"
+    "master-record-demo": "file",
+    "form-fields-demo": "edit",
+    "shortcuts-demo": "settings",
+    "numeric-demo": "number",
+    "hr-profiles": "users",
+    "hr-contracts": "file",
+    "hr-offboarding": "user_minus"
   },
   "reactAliases": {
     "Activity": "activity",

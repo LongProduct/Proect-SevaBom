@@ -1,0 +1,10 @@
+/* HRM · Nhân sự (Draft / Pending Review). Page-owned host layout only (same pattern as Phân quyền);
+   no shared component or Form Field is restyled and no padding/margin is added to the Master Layout. */
+.hrm-page-host{display:flex;flex-direction:column;min-height:0}
+.hrm-list,.hrm-detail{display:flex;flex-direction:column;flex:1;min-height:0}
+.hrm-table{flex:1;min-height:0;display:flex;flex-direction:column}
+.hrm-table[hidden],.hrm-state[hidden],.hrm-list[hidden],.hrm-detail[hidden]{display:none}
+.hrm-state{flex:1;display:flex;flex-direction:column;min-height:0}
+.hrm-state .sr-empty-record{flex:1}
+.hrm-overview{flex:none;min-width:0}
+.hrm-overview[hidden]{display:none}

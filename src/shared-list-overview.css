@@ -1,0 +1,73 @@
+/* List Overview Panel (v1.0-draft). Inherits SEVAGO typography, brand #07554b, semantic tag colors, 1px #e4e6e6
+   borders, 8px radius. No gradient, no large shadow. Height 144px (12 + 120 + 12, outer padding incl. the 1px border); hidden = no box at all. */
+.lop{flex:none;display:flex;flex-direction:column;padding:11px 15px;margin:8px 0 0;border:1px solid #e4e6e6;border-radius:8px;background:#fff;box-sizing:border-box;min-width:0;font-size:13px;line-height:20px;color:#303434}
+.lop[hidden],.lop [hidden]{display:none!important}
+.lop-indicator{display:flex;min-width:0}
+.lop-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;height:24px;padding:0 4px 0 8px;border:1px solid #b9ceca;border-radius:4px;background:#f2f7f6;color:#07554b;font-size:12px;line-height:22px;box-sizing:border-box;min-width:0}
+.lop-chip-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lop-chip svg{flex:none}
+.lop-chip-clear{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:4px;padding:0;width:20px;height:20px;flex:none}
+.lop-chip-clear:hover{background:#dcebe8}
+.lop-chip-clear:focus-visible,.lop-card:focus-visible,.lop-legend-item:focus-visible{outline:2px solid #07554b;outline-offset:1px}
+.lop-body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;height:120px;min-width:0}
+.lop[data-display=cards] .lop-body,.lop[data-display=chart] .lop-body{grid-template-columns:minmax(0,1fr)}
+.lop[data-display=cards] .lop-body{height:auto}
+.lop-status{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;color:#5f6666;height:100%;min-height:40px}
+.lop-status .btn{height:28px;padding:3px 12px}
+/* Distribution Chart */
+.lop-chart{display:flex;align-items:center;gap:16px;min-width:0;height:120px}
+.lop-donut{position:relative;flex:none;width:var(--lop-donut,104px);height:var(--lop-donut,104px)}
+.lop-donut svg{display:block}
+.lop-track{fill:none;stroke:#f0f1f3;stroke-width:14}
+.lop-seg{fill:none;stroke-width:14;cursor:pointer;transition:opacity .12s}
+.lop-seg.is-static{cursor:default}
+.lop-seg:hover{stroke-width:16}
+.lop-seg.is-dim{opacity:.3}
+.lop-seg.is-active{stroke-width:17}
+.lop-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.lop-donut-center strong{font-size:20px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums;color:#303434}
+.lop-donut-center span{font-size:11px;line-height:14px;color:#737676;max-width:64px}
+.lop-chart-side{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;height:120px}
+.lop-chart-top{flex:none;display:flex;align-items:center;gap:8px;min-width:0;height:32px}
+.lop-groupby{flex:0 1 220px;min-width:140px}
+.lop-groupby-label{flex:none;font-size:12px;color:#5f6666}
+.lop-chart-top .lop-indicator{flex:0 1 auto}
+.lop-legend{list-style:none;margin:0;padding:0 4px 0 0;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:0;scrollbar-width:thin}
+.lop-legend-item{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;max-width:360px;height:21px;padding:0 6px;border:0;border-radius:4px;background:none;font:inherit;font-size:12px;line-height:20px;color:#303434;text-align:left;box-sizing:border-box}
+button.lop-legend-item{cursor:pointer}
+button.lop-legend-item:hover{background:#f3f3f6}
+.lop-legend-item.is-active{background:#f2f7f6;color:#07554b;font-weight:600}
+.lop-legend-item.is-dim{color:#98a2b3}
+.lop-dot{flex:none;width:8px;height:8px;border-radius:50%}
+.lop-legend-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lop-legend-count{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.lop[data-display=chart] .lop-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:21px;align-content:start;column-gap:16px}
+.lop-legend-empty{font-size:12px;color:#737676;padding:2px 6px}
+/* Statistic Cards */
+.lop-cards{display:grid;grid-template-columns:repeat(var(--lop-cols,3),minmax(0,1fr));grid-auto-rows:56px;gap:8px;align-content:start;min-width:0}
+.lop-card{--lop-tone:#4c4d4d;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:2px;min-width:0;height:56px;padding:6px 12px;border:1px solid #e4e6e6;border-radius:8px;background:#fff;font:inherit;text-align:left;color:#303434;box-sizing:border-box;position:relative}
+button.lop-card{cursor:pointer}
+button.lop-card:hover:not(:disabled){border-color:#b9ceca;background:#fcfdfd}
+.lop-card.is-active{border-color:#07554b;background:#f2f7f6;box-shadow:inset 0 0 0 1px #07554b}
+.lop-card:disabled{cursor:not-allowed;background:#f9fafb;color:#98a2b3}
+.lop-card:disabled .lop-card-value{color:#98a2b3}
+.lop-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.lop-card-label{font-size:12px;line-height:16px;color:#5f6666;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lop-card-label::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lop-tone);margin:0 6px 1px 0;vertical-align:middle}
+.lop-card-bottom{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.lop-card-value{flex:none;font-size:20px;line-height:26px;font-weight:600;font-variant-numeric:tabular-nums;color:#303434;white-space:nowrap}
+.lop-card.is-active .lop-card-value{color:#07554b}
+.lop-card.is-zero .lop-card-value{color:#98a2b3}
+.lop-card-hint{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:16px;color:#737676;font-variant-numeric:tabular-nums}
+/* Loading: same geometry, no layout shift */
+.lop .is-loading{pointer-events:none}
+.lop-cards.is-loading .lop-card-value,.lop-cards.is-loading .lop-card-hint,.lop-chart.is-loading .lop-legend-count,.lop-chart.is-loading .lop-donut-center strong{color:transparent;background:#f0f1f3;border-radius:4px}
+.lop-chart.is-loading .lop-seg{stroke:#f0f1f3}
+/* Tooltip (positioned by SEVAGO_FLOATING_POPOVER.place) */
+.lop-tooltip{position:fixed;z-index:999;max-width:280px;padding:6px 10px;border-radius:6px;background:#24302c;color:#fff;font-size:12px;line-height:18px;pointer-events:none;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.lop-tooltip[hidden]{display:none}
+.lop-tip-members{color:#cfd8d6}
+/* Responsive: chart + cards stay side by side down to 1024px; below 760px they stack */
+/* data-size is set from the panel width (ResizeObserver), not the viewport: the panel may sit in a narrow slot */
+.lop[data-size=narrow] .lop-body{grid-template-columns:minmax(0,1fr);height:auto}
+.lop[data-size=narrow] .lop-cards{grid-template-columns:repeat(2,minmax(0,1fr))}

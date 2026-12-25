@@ -1018,3 +1018,17 @@ Badge inside the existing Button, after the label: 18px high, min 18px wide, 0 4
 secondary `#eef0ef` / `#4f5655`. Disabled inherits the Button. Button height stays 32px. Icon-only:
 tooltip only. Overflow menu: badge right-aligned. Touch-only devices: hidden.
 Behaviour: [Shared Keyboard Shortcuts](../components/SHARED_COMPONENTS.md#shared-keyboard-shortcuts--2026-12-22).
+
+## List Overview Panel — 2026-12-25 (Draft, placement updated)
+
+Order: Global Header → **List Overview Panel** → Page Header → Page Tabs → Toolbar → Table → Pagination. The panel
+is the first element of the main content, 8px below its top; the Page Header (48px) follows directly. Outer padding
+12px / 16px (incl. 1px border `#e4e6e6`), radius 8px, white, no shadow / gradient, **no title row**. Height **144px**
+(body 120). Body: Chart 40% / Cards 60%, 8px gap, both 120px high. Chart: donut 104px (stroke 14), total 20px/600 +
+11px label; top row 32px = Group By select (≤ 220px) + Active Filter chip (24px); legend rows 21px, 12px text,
+independent scroll. Statistic Card 56px, padding 6px 12px, 8px gap, label 12px `#5f6666` with a 6px semantic dot,
+value 20px/600 tabular, hint 12px `#737676` (ellipsis, value never truncated). Cards: ceil(n/2) columns (max 4);
+panel width < 720px → body stacks, cards 2 columns. Active: brand `#07554b` border + inset 1px, `#f2f7f6`.
+Overview Toggle: Page Header, first action, Shared Button ghost 32px, icon Visibility Off / Visibility 16px + text.
+Hidden: no box. Table rows stay 36px. Behaviour:
+[List Overview Panel](../components/SHARED_COMPONENTS.md#list-overview-panel--v10-draft-2026-12-25).

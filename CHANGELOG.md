@@ -1,5 +1,74 @@
 # Changelog
 
+## Weekly Component Release 2026-W52, 2026-12-25 (Handoff + GitHub Pages)
+
+- **Release** requested by the Product Design Lead; the whole Pending Handoff Changelog is released (see
+  [Weekly Release · 2026-W52](docs/handoff/WEEKLY_RELEASE.md#2026-w52--25122026)). Handoff IDs: new I-01…I-03, J-01, J-02,
+  K-01, K-02, L-01, L-02, M-01; W52 sections on A-10, C-02, D-01, D-09, F-01, F-07, G-02. All 186 earlier IDs, anchors and
+  measurements unchanged; no Breaking Changes.
+- **Handoff tooling (NEW):** `docs/handoff/tools/component/sync_w52_release.py` (embeds the tested W52 build plus the earlier
+  handoff hosts, adds catalog entries, `plive` live-demo buttons that open real Component pages), `measure-w52.cjs`;
+  catalog entries I-01…M-01 in `components.txt`; test `tests/w52-release-handoff.cjs`.
+- **Test update:** `tests/form-fields-demo.cjs` expects the Component menu entry *List Overview Demo*.
+
+## List Overview Panel v1.0-draft, 2026-12-25 (GLOBAL_SHARED + MODULE_ONLY Nhân sự; DRAFT · PENDING PRODUCT DESIGN REVIEW)
+
+- **NEW · `SEVAGO_LIST_OVERVIEW`** (`src/shared-list-overview.js/.css`): optional panel above a Master Table — Overview
+  Header, Statistic Card (Display Only / Interactive), Distribution Chart (SVG donut), Legend (independent scroll),
+  Group By Selector (Form Fields select), Overview Toggle (preference per User + Module + Page), Active Filter
+  Indicator. Display `combined` / `cards` / `chart`, interaction on/off, per-page cards and criteria. Table rows
+  unchanged (36px).
+- **Layout (UI agreement, same day):** panel moved to the top of the main content (Overview → Page Header → Tabs →
+  Toolbar → Table → Pagination); title row removed (144px, chart and cards both 120px); Active Filter chip in the
+  chart's top row; Overview Toggle moved to the Page Header as the first action (Shared Button ghost, Visibility Off /
+  Visibility icons, no chevron); hidden = no container, header and table move up, filters kept.
+- **ENHANCEMENT (additive) · Page Actions** `leading:true` (rendered first, outside the single secondary slot) and
+  **Shared Button** variant `ghost` (`SEVAGO_RECORD.button(…, {variant:'ghost'})`, `.btn.btn-ghost`). Defaults unchanged.
+- **ENHANCEMENT (additive) · Shared Table Engine** (`src/grid.js`): option `onFiltersChange({filters,filterGroups,logic})`
+  after a real filter change. Filters of the panel are ordinary conditions in the table filter state (one source with
+  the Filter panel / chips / quick filter); no second filter, no new table engine.
+- **Optional Component Governance:** Disabled by default — `create()` renders nothing (returns `null`) without
+  `enabled:true` + `moduleId` + `pageId` from the page's Page Configuration; enabled per module + page with an
+  `approval` note (Nhân sự: `HRM_PAGE_CONFIG`, only `hr-profiles` on). Pages without it keep the plain Master Table.
+- **NEW · Demo** Component → *List Overview Demo* (`src/modules/list-overview-demo-page.js`, `list-overview-demo.css`):
+  Statistic Cards, Interactive Cards, Distribution Chart, Combined Overview, UI States (9 states), Responsive & Stress
+  Test (0 / 1 / 200 / 1.000 / 10.000 rows, 40 groups, long names, container widths), each with a real Master Table.
+- **Apply · Nhân sự › Danh sách nhân sự**: 6 cards (Đang làm việc, Chính thức, Thử việc, Nghỉ chế độ, Nghỉ không lương,
+  Đã nghỉ việc) and donut by Giới tính / Phòng ban / Loại nhân sự / Trạng thái làm việc over `SEVAGO_HRM_DATA.list()`
+  (role scope; deleted profiles excluded; no panel on Nhân viên đã xóa). Refreshes on every data change.
+- **FIX · HRM data**: synthetic gender rule used `\bThị\b`, which never matches Vietnamese text, so all 200 profiles
+  were “Nam”; now 182 Nam / 18 Nữ (rule unchanged: middle name “Thị” → Nữ, labelled synthetic).
+- Tests: `tests/list-overview.cjs` LOP-01…LOP-12 (15 cases incl. 4 viewports). Docs: Shared Components § List Overview
+  Panel (API, rules, usage guidelines), UI Specifications § List Overview Panel, Adoption Matrix (register, HRM row,
+  Component row, consumer audit — Pending Review only), Weekly Release, HRM docs.
+- Not changed: Master Table structure / renderers / 36px rows, Master Layout, Global Header, Sidebar, other modules,
+  Shared Dashboard. No dashboard menu, no new employee store, no API. Reference `SEVAGO_HRM_List_Overview_Demo.html`
+  was not available. Handoff not updated.
+
+## HRM · Nhân sự (module `people`), 2026-12-25 (MODULE_ONLY + Mock data adapter; DRAFT · PENDING REVIEW)
+
+- **NEW · Module Nhân sự** replaces the launcher placeholder `people` (HRM Blue, same launcher icon / order):
+  Danh sách nhân sự (+ Nhân viên đã xóa, Admin), Quản lý hợp đồng (Hợp đồng with insight tabs, Chưa có HĐ, Phụ lục,
+  Quyết định lương), Quản trị nghỉ việc. Files `src/modules/hrm-data.js`, `hrm-page.js`, `hrm.js`, `hrm.css`,
+  `hrm-seed.json`. Built only from shared Data Page / ADT / Master Record / Embedded Table / Form Fields / Master
+  Dialog & Drawer / XLSX writer; no forked component, no shared CSS override.
+- **NEW · `SEVAGO_HRM_DATA`** (Mock): canonical employee profile source keyed by MSNV, reading identities from
+  `SEVAGO_PERMISSION_DATA` (200) and NV001–NV012 org / manager / shift from `SEVAGO_ATTENDANCE_OPS` without
+  overwriting them; one-time idempotent import of `SEVAGO_HRM_Shared_Demo_Seed.json` v1.0 (200 profiles, 194 contracts,
+  194 salary decisions, 4 appendices, 8 dependents, 12 audit, 6 operations, 8 offboarding, 6 deleted; 0 Missing
+  Mapping); service-side permission gate for 7 demo roles; US-23 multi-contract rules; atomic contract + decision;
+  demo clock; integrity report; selectors `employees()` / `person(code)` for People Picker / Person Cell (other
+  modules not migrated).
+- **Shared (additive):** `build.py` load order; `src/shared-icon-registry.json` Sidebar mappings `hr-profiles`,
+  `hr-contracts`, `hr-offboarding` + aliases `users`, `user_minus` for existing icons.
+- Tests: `tests/hrm-module.cjs` HRM-01…HRM-16. Docs: `docs/modules/hrm/` (README + 3 page specifications), Adoption
+  Matrix section *HRM · Nhân sự*, Weekly Release note.
+- Gaps reported, not fixed in shared code: Master Record has no `phone` type and ignores `pattern` (formats validated in
+  the service); one toolbar quick filter per table. BA document `SEVAGO_HRM_Module_Ho_So_Nhan_Su.md` was not available:
+  BA-dependent rules are demo defaults labelled *Cần BA xác nhận*.
+- Not changed: Chấm công, Phân quyền data / rules, Master Layout, Header, other modules. No API, no real account lock,
+  no push, Handoff not updated.
+
 ## Hierarchy & Expandable Table v1.0-draft, 2026-12-24 (GLOBAL_SHARED + COMPONENT_PLAYGROUND – Shared Table Engine; DRAFT · PENDING PRODUCT DESIGN REVIEW)
 
 - **ENHANCEMENT · Shared Table Engine** (`src/grid.js`, `src/grid.css`), opt-in, no change without the options:

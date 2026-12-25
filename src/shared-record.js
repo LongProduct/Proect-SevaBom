@@ -2,7 +2,7 @@
 window.SEVAGO_RECORD=(()=>{
  const clone=x=>structuredClone(x),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let sequence=0;
  // Shared Button: Leading Icon + Label (+ Shortcut Badge). options: shortcut, shortcutLabel, showShortcut, tooltip, scope, allowed.
- const button=(label,name,primary=false,options)=>{const b=document.createElement('button');b.type='button';b.className=primary?'primary':'btn';if(name)b.append(SEVAGO_ICON.create({name,size:16}));b.append(document.createTextNode(label));if(options)SEVAGO_SHORTCUTS.configure(b,options);return b};
+ const button=(label,name,primary=false,options)=>{const b=document.createElement('button');b.type='button';const {variant,...shortcut}=options||{};b.className=primary?'primary':'btn'+(variant==='ghost'?' btn-ghost':'');if(name)b.append(SEVAGO_ICON.create({name,size:16}));b.append(document.createTextNode(label));if(options&&(variant===undefined||Object.keys(shortcut).length))SEVAGO_SHORTCUTS.configure(b,shortcut);return b};
  const allFields=s=>s.sections.flatMap(s=>s.fields||[]);
  const defaultActions=Object.freeze([{id:'duplicate',label:'Sao chép',icon:'content_copy',permission:'duplicate',priority:50},{id:'edit',label:'Chỉnh sửa',icon:'edit',permission:'update',primary:true,priority:100},{id:'delete',label:'Xóa',icon:'delete',permission:'delete',priority:0}]);
  function assertConfig(s){const ids=allFields(s).map(f=>f.key);if(new Set(ids).size!==ids.length)throw Error('Field key trùng trong Record Configuration.');if(!s.sections?.length)throw Error('Record cần Section Schema.');for(const f of allFields(s))if(!SEVAGO_RECORD_FIELDS.supported.includes(f.type||'text'))throw Error('Missing Field Type: '+f.type)}

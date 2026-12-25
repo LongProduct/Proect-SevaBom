@@ -32,18 +32,20 @@ Acceptance follows the [Weekly Release](../handoff/WEEKLY_RELEASE.md) list.
 | Component | Source | Revision | Latest change (class) | Acceptance |
 | --- | --- | --- | --- | --- |
 | Master Layout / Data Page / Page Header | `SEVAGO_UI` (`shared-data-page.js`) | 1.0 | — | Released |
-| Advanced Data Table (Master Table, Page Mode) | `SEVAGO_UI.createTable` → `SEVAGO_GRID` | Update 39 / 2026-12-23 options `pageSizes`, `pageSize`, `stateText` | ENHANCEMENT | Options pending (with Embedded Table) |
-| Master Record | `SEVAGO_RECORD` | 2.0 (+ `title(mode, record)`; straight tab indicator; field `selection` → Form Field Trigger 2026-12-24) | ENHANCEMENT 2026-12-22 · FIX 2026-12-23 · ENHANCEMENT 2026-12-24 | Ready for Release · Pending Review |
-| Form Fields | `SEVAGO_FORM_FIELDS` | 2026-12-21 (+ `peoplepicker` / `entitypicker` 2026-12-23) | ENHANCEMENT | Released (F-01…F-12) · pickers Pending Handoff |
-| Embedded Data Table | `SEVAGO_EMBEDDED_TABLE` | 1.1 (Data Entry, Lean / Context Defaults) | NEW · ENHANCEMENT | Draft · Pending Review |
-| Common Selection Dialog | `SEVAGO_SELECTION_DIALOG` | 1.1-draft (`embeddedAction`) | NEW · ENHANCEMENT | Draft · Pending Review |
+| Advanced Data Table (Master Table, Page Mode) | `SEVAGO_UI.createTable` → `SEVAGO_GRID` | Update 39 / 2026-12-23 options `pageSizes`, `pageSize`, `stateText` | ENHANCEMENT | Released (Handoff 2026-W52, C-02) |
+| Master Record | `SEVAGO_RECORD` | 2.0 (+ `title(mode, record)`; straight tab indicator; field `selection` → Form Field Trigger 2026-12-24) | ENHANCEMENT 2026-12-22 · FIX 2026-12-23 · ENHANCEMENT 2026-12-24 | Released (Handoff 2026-W52, G-02) |
+| Form Fields | `SEVAGO_FORM_FIELDS` | 2026-12-21 (+ `peoplepicker` / `entitypicker` 2026-12-23) | ENHANCEMENT | Released (F-01…F-12; pickers + migration Handoff 2026-W52, F-01 / F-07) |
+| Embedded Data Table | `SEVAGO_EMBEDDED_TABLE` | 1.1 (Data Entry, Lean / Context Defaults) | NEW · ENHANCEMENT | Released (Handoff 2026-W52, I-01…I-03) |
+| Common Selection Dialog | `SEVAGO_SELECTION_DIALOG` | 1.1-draft (`embeddedAction`) | NEW · ENHANCEMENT | Released (Handoff 2026-W52, J-01, J-02) |
 | Keyboard Shortcuts | `SEVAGO_SHORTCUTS` | 2026-12-22 (G-01…G-03) | — | Released |
 | Numeric Components (STD-NUM-001) | `SEVAGO_NUMBER_FORMAT` | 2.0 | — | Released (H-01…H-03) |
 | Dashboard | `SEVAGO_DASHBOARD` | Update 38 | — | Released |
-| Toast / Loading / Modal Portal | `SEVAGO_TOAST`, `SEVAGO_LOADING`, `SEVAGO_MODAL_PORTAL` | Modal Portal + `beforeClose` hook (2026-12-23) | ENHANCEMENT (additive) | Pending (with Selection Dialog) |
-| Master Dialog & Drawer | `SEVAGO_MASTER_DIALOG` (`shared-master-dialog.js`) | 1.0-draft (2026-12-24) | NEW | Draft · Pending Product Design Review |
-| Hierarchy & Expandable Table | `SEVAGO_GRID` options `hierarchy` / `expandable` + `SEVAGO_HIERARCHY_TABLE` (`shared-hierarchy-table.js`) | 1.0-draft (2026-12-24) | ENHANCEMENT (engine, opt-in) · NEW (composition) | Draft · Pending Product Design Review |
-| Form Fields · label inside `<dialog>` | `shared-form-fields.css` | 2026-12-24 | FIX (required mark on its own line in every dialog / drawer) | Pending Review (with Master Dialog & Drawer) |
+| Toast / Loading / Modal Portal | `SEVAGO_TOAST`, `SEVAGO_LOADING`, `SEVAGO_MODAL_PORTAL` | Modal Portal + `beforeClose` hook (2026-12-23) | ENHANCEMENT (additive) | Released (Handoff 2026-W52, D-09) |
+| Master Dialog & Drawer | `SEVAGO_MASTER_DIALOG` (`shared-master-dialog.js`) | 1.0-draft (2026-12-24) | NEW | Released (Handoff 2026-W52, K-01, K-02) |
+| Hierarchy & Expandable Table | `SEVAGO_GRID` options `hierarchy` / `expandable` + `SEVAGO_HIERARCHY_TABLE` (`shared-hierarchy-table.js`) | 1.0-draft (2026-12-24) | ENHANCEMENT (engine, opt-in) · NEW (composition) | Released (Handoff 2026-W52, L-01, L-02) |
+| Form Fields · label inside `<dialog>` | `shared-form-fields.css` | 2026-12-24 | FIX (required mark on its own line in every dialog / drawer) | Released (Handoff 2026-W52, D-09 / K-01) |
+| List Overview Panel | `SEVAGO_LIST_OVERVIEW` (`shared-list-overview.js`) + `SEVAGO_GRID` option `onFiltersChange` | 1.0-draft (2026-12-25) | NEW · ENHANCEMENT (engine callback, additive) | Released (Handoff 2026-W52, M-01) |
+| Page Actions · `leading` item / Shared Button · `ghost` variant | `shared-page-actions.js` / `SEVAGO_RECORD.button` (`shared-record.css`) | 2026-12-25 | ENHANCEMENT (additive, opt-in; used by the Overview Toggle) | Released (Handoff 2026-W52, A-10 / D-01) |
 
 ## Adoption by module and page
 
@@ -77,6 +79,7 @@ dialogs (`SEVAGO_RECORD.dialogs().ask`), **GD** grid `showDialog` (in-iframe leg
 | Keyboard Shortcuts Demo | KS | 2026-12-22 | Verified | No | `keyboard-shortcuts` · 2026-12-23 | — |
 | Numeric Components | Numeric, ADT, Editable Lines | 2.0 | Applied | No | `numeric-components` not re-run | — |
 | Master Table Demo / Playground | ADT | Update 39 | Verified | No | `master-table-playground` 9 PASS · `summary-row` 12 PASS · 2026-12-24 (both now expect six primary tabs) | Hierarchy tab added; playground table unchanged |
+| List Overview Demo | LOP, ADT, FF | LOP 1.0-draft | Verified | No | `list-overview` LOP-08…LOP-10 · 2026-12-25 | Component itself Draft · Pending Product Design Review; data = shared `SEVAGO_HRM_DATA` (+ labelled Synthetic Mock copies for stress) |
 
 ### Kế hoạch sản xuất (`planning`)
 
@@ -105,6 +108,20 @@ dialogs (`SEVAGO_RECORD.dialogs().ask`), **GD** grid `showDialog` (in-iframe leg
 | Cấu hình hoán đổi ngày · Nhân sự ngoại lệ (Chi tiết) | ET + search / pagination `auto` / export | 1.1 | Verified | No | `attendance-swap` · sync UI check · 2026-12-24 | SWAP_SPECIFICATION requires shared search / pagination / export for this table |
 | Cấu hình hoán đổi ngày · Nhân sự ngoại lệ (`exceptions`, form) | SD (People Picker, Form Field Trigger) | 1.1-draft | Verified | No | sync UI check · `attendance-swap` · 2026-12-24 | — |
 | Cấu hình · Công ty áp dụng, Loại ca bắt buộc, Loại ca áp dụng | SD | — | Not Applicable | No | — | Pattern A, keep Multi-select Dropdown |
+
+### HRM · Nhân sự (`people`)
+
+New module 2026-12-25 (Draft / Pending Review). Built on shared components from the start; no migration.
+
+| Page | Component | Revision | Status | Migration Required | Regression Test | Exception / note |
+| --- | --- | --- | --- | --- | --- | --- |
+| Danh sách nhân sự, Nhân viên đã xóa, Quản lý hợp đồng (4 tabs + insight secondary tabs), Quản trị nghỉ việc | ADT (Data Page, Person Cell, quick filter, export) | current | Verified | No | `hrm-module` 16/16 PASS · 2026-12-25 | One toolbar quick filter per table (engine limit); other filters via advanced filter |
+| Hồ sơ nhân sự (create / edit / detail, 6 tabs), Hồ sơ nghỉ việc | MR, FF | MR 2.0 | Verified | No | `hrm-module` HRM-03…05, HRM-11 · 2026-12-25 | MR has no `phone` type and ignores `pattern`: phone fields are `text`, formats validated in the service (shared gap, not fixed) |
+| Hồ sơ · Người thân / Học vấn / Quá trình công tác (editable), Hợp đồng & Lương, Ca & Vận hành, Lịch sử hồ sơ, timeline nghỉ việc | ET (+ MD drawer for line edit) | 1.1 | Verified | No | `hrm-module` HRM-05, HRM-09, HRM-12 · 2026-12-25 | Audit = one row per changed field |
+| Export, delete / restore, chuyển chính thức, điều chuyển ca, tạo HĐ (3 bước), phụ lục, QĐ lương, chi tiết HĐ, Demo Controls | MD | 1.0-draft | Verified | No | `hrm-module` HRM-06, HRM-08…10, HRM-13, HRM-16 · 2026-12-25 | MD itself still Pending Review |
+| Danh sách nhân sự (tab Danh sách; not on Nhân viên đã xóa) | LOP (List Overview Panel: 6 cards, donut by Giới tính / Phòng ban / Loại nhân sự / Trạng thái làm việc) | 1.0-draft | Verified | No | `list-overview` 15/15 PASS · `hrm-module` 16/16 PASS · 2026-12-25 | Statistics scope = `SEVAGO_HRM_DATA.list()` (role scope, deleted excluded); filters in the table filter state |
+| Lịch sử hồ sơ (before / after per event) | HX | 1.0-draft | Pending Review | No | — | Not used until HX is accepted |
+| Nhân viên / Người kế nhiệm / Người nhận bàn giao fields | SD (People Picker) | 1.1-draft | Pending Review | No | — | Form Fields `person` (single) fed by `SEVAGO_HRM_DATA.employees()` now; People Picker decision with PD |
 
 ### Thực thi sản xuất (`manufacturing-execution`)
 
@@ -162,6 +179,23 @@ moves on only after Product Design accepts the Demo and BA confirms the data rel
 | Chấm công · Bảng công / Danh sách theo phòng ban | ADT | 05 | Pending Review | Config | — | Grouping already available through the toolbar; a default grouping is a page decision |
 | Phân quyền · Thiết lập bộ quyền (nhóm chức năng → quyền) | MR permission matrix | 01 | Pending Review | Yes | — | Matrix has its own layout; confirm whether a tree table replaces it |
 
+### List Overview Panel consumers (audit 2026-12-25, v1.0-draft)
+
+Only Nhân sự › Danh sách nhân sự uses the panel (`HRM_PAGE_CONFIG['hr-profiles'].listOverview.enabled = true`). The panel is
+**Disabled by default** and enabled only through each page's Page Configuration after Product Design confirmation.
+Candidates below are **Pending Review** (proposals only) — no activation without a per-page check and Product Design
+acceptance (`LOP` = List Overview Panel).
+
+| Page | Component | Revision | Status | Migration Required | Regression Test | Exception / note |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nhân sự · Quản lý hợp đồng | LOP | 1.0-draft | Pending Review | Config | — | Insight secondary tabs already carry the counts; decide tabs vs panel |
+| Nhân sự · Quản trị nghỉ việc | LOP | 1.0-draft | Pending Review | Config | — | Status / type distribution |
+| Hệ thống · Phân quyền (Người dùng, Bộ quyền) | LOP | 1.0-draft | Pending Review | Config | — | Account status / role distribution |
+| Chấm công · Quản lý nhân sự phụ trách, Dữ liệu chấm công, đơn từ | LOP | 1.0-draft | Pending Review | Config | — | Needs period semantics from BA before counts |
+| Kế hoạch sản xuất · danh sách kế hoạch | LOP | 1.0-draft | Pending Review | Config | — | Status distribution |
+| Thực thi sản xuất | LOP | — | Not Applicable | No | — | Has the Shared Dashboard (Control Center) |
+| Embedded Tables, dialogs, Component demos other than List Overview Demo | LOP | — | Not Applicable | No | — | Panel is for page-level Master Tables only |
+
 ## Change log of this matrix
 
 | Date | Change | Class | Rows |
@@ -174,6 +208,9 @@ moves on only after Product Design accepts the Demo and BA confirms the data rel
 | 2026-12-24 | Regression on the final build: see *Evidence 2026-12-24* | — | — |
 | 2026-12-24 | Master Dialog & Drawer v1.0-draft + Demo; Dialog & Drawer consumer inventory; Form Fields label FIX in dialogs | NEW · FIX | register, Component, Dialog & Drawer consumers |
 | 2026-12-24 | Hierarchy & Expandable Table v1.0-draft (engine `hierarchy` / `expandable`, `SEVAGO_HIERARCHY_TABLE`) + Master Table Demo tab; consumer inventory (Pending Review / Not Applicable only) | ENHANCEMENT · NEW | register, Component, Hierarchy & Expandable Table consumers |
+| 2026-12-25 | HRM · Nhân sự module (new, shared components; Sidebar icon mappings additive). Regression 18 suites new build = HEAD baseline (pre-existing failures only) | NEW | HRM · Nhân sự |
+| 2026-12-25 | List Overview Panel v1.0-draft (`SEVAGO_LIST_OVERVIEW`, engine `onFiltersChange`) + Component › List Overview Demo; applied to Nhân sự › Danh sách nhân sự; consumer audit (Pending Review only) | NEW · ENHANCEMENT | register, HRM · Nhân sự, List Overview Panel consumers |
+| 2026-12-25 | Handoff Weekly Release 2026-W52: Acceptance of every register row of the Pending Handoff Changelog → Released (Product Design Lead release request). Component revisions and page statuses unchanged | — (release) | register |
 
 ### Evidence 2026-12-24
 

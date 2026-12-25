@@ -36,3 +36,9 @@
 /* Read values use the Shared Cell Registry; only Record spacing lives here. */
 .sr-date-value{display:inline-flex;align-items:center;gap:6px}.sr-read-value.shared-cell-value:empty{display:none}.sevago-editable-lines td>.shared-cell-value{min-height:24px}
 .sevago-record-layout:focus{outline:none}
+
+/* Shared Button · variant ghost (additive 2026-12-25): SEVAGO_RECORD.button(label, icon, false, {variant:'ghost'}).
+   Same 32px geometry / typography as .btn, no border or fill until hover. */
+.btn.btn-ghost{border-color:transparent;background:transparent;box-shadow:none}
+.btn.btn-ghost:hover:not(:disabled){background:#f3f3f6}
+.btn.btn-ghost:focus-visible{outline:2px solid #07554b;outline-offset:1px}

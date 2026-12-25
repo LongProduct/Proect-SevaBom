@@ -2114,3 +2114,125 @@ no card in card, no min-height (an empty child is the compact Embedded empty lin
 - Inline Hierarchy combined with Expandable Detail opens the detail only on leaf rows.
 - The engine still reserves the row-action column when a level has no row actions (existing behavior).
 
+
+## List Overview Panel — v1.0-draft, 2026-12-25
+
+Status: **Draft · Pending Product Design Review** (class **NEW** + additive engine callback). Source
+`src/shared-list-overview.js` / `.css` → `SEVAGO_LIST_OVERVIEW` (version `1.0-draft`). Demo: Component → **List Overview
+Demo** (`#/apps/component/list-overview-demo`, 6 tabs). First consumer: Nhân sự → Danh sách nhân sự. Reference
+`SEVAGO_HRM_List_Overview_Demo.html` was not available in the repository or the session; the UI follows this
+specification and the existing SEVAGO visuals. **Optional UX Enhancement**: not required on every Master Table page,
+not a Dashboard, not a table engine.
+
+**Reuse first.** Counts are plain JavaScript over the rows the page already gives the table; filters are the Master
+Table's own filter state (`api.configure({filters})` — the same conditions as the Filter panel, chips and quick filter);
+Group By uses `SEVAGO_FORM_FIELDS` (select); tooltip placement uses `SEVAGO_FLOATING_POPOVER.place`; numbers use
+`SEVAGO_NUMBER` (`INTEGER`); icons `SEVAGO_ICON`. Why not `SEVAGO_DASHBOARD`: its KPI / donut builders are
+page-dashboard sized (KPI 28px value, donut 160px, `conic-gradient` without per-segment interaction) and are kept
+unchanged for Sản xuất; the panel needs a compact, interactive variant that filters a list.
+
+### Parts
+
+| Part | Behavior |
+| --- | --- |
+| Statistic Card · Display Only | Label + value (+ share of total); `interactive:false` or a card without `filter` |
+| Statistic Card · Interactive | Button, `aria-pressed`; click applies its conditions, click again removes them |
+| Distribution Chart | SVG donut (96–112px, default 104) with the total in the centre; segments clickable |
+| Chart Legend | Name + count per group, buttons, scrolls independently (panel height constant) |
+| Group By Selector | Form Fields select “Theo …” when more than one `groupBy` is configured |
+| Overview Toggle | Shared Button `ghost` returned as `controller.toggleButton`; the page places it in its **Page Header** as a `leading` Page Action. Visibility Off + “Ẩn tổng quan” / Visibility + “Hiện tổng quan” (no chevron). Remembered per User + Module + Page |
+| Active Filter Indicator | Chip “Đang lọc: …” with × in the chart's top row (removes only the panel's conditions). Cards-only display: the pressed card is the indicator. While the panel is hidden the table toolbar filter count shows the active filter |
+
+### API
+
+```js
+const overview = SEVAGO_LIST_OVERVIEW.create(host, {
+  id: 'hr-profiles', title: 'Tổng quan nhân sự', userId, moduleId, pageId,   // preference identity
+  display: 'combined' | 'cards' | 'chart', interactive: true, collapsible: true, defaultCollapsed: false,
+  unit: 'nhân sự', totalLabel: 'Tổng nhân sự', cardColumns, maxSegments: 8, donutSize: 104,
+  cards: [{ id, label, tone: 'brand|success|info|warning|danger|neutral', filter: [{ field, op: 'eq'|'in'|'empty', value }],
+            hint(count, state), share: true, description, disabled: 'reason' | fn, interactive: true }],
+  groupBy: [{ key, label, field, filterField, order: [...], colors: { value: '#hex' }, emptyLabel, maxSegments }],
+  defaultGroupBy, table: () => tableApi, onRetry, onFilterChange, onToggle
+});
+overview.setRows(rows); overview.setState('ready'|'loading'|'error'|'denied', message);
+overview.syncFilters(payload); overview.setGroupBy(key); overview.collapse(bool); overview.clear();
+overview.toggleCard(id); overview.toggleSegment(key); overview.snapshot(); overview.destroy();
+```
+
+Wiring on a page: create the table with `onFiltersChange: p => overview.syncFilters(p)` and call
+`overview.setRows(rows)` with the same rows after every `api.setData(rows)`.
+
+### Placement (UI agreement 2026-12-25)
+
+Order of the main content: **List Overview Panel → Page Header → Page Tabs → Master Table Toolbar → Master Table →
+Pagination Footer**. The panel host is the first child of the page's list section (above the Data Page), 8px from the
+top of the main content. No title row inside the panel: chart left, cards right, same 120px height. The toggle is
+not inside the panel:
+
+```js
+layout.header.setActions([
+  { element: overview.toggleButton, leading: true, priority: 200 },   // Ẩn / Hiện tổng quan
+  { element: exportButton, priority: 60 },                             // Xuất Excel
+  { element: createButton, primary: true, priority: 100 }              // Thêm …  (+ More Actions)
+]);
+```
+
+Hidden: the panel element gets `hidden` (no container, no margin); the Page Header and the table move up; the toggle
+stays in the Page Header; filters are unchanged. Additive shared support used by this placement:
+
+- **Page Actions** (`shared-page-actions.js`) item option `leading: true`: rendered first and not counted in the
+  single secondary slot (default allocation “1 secondary + primary + More” unchanged without it); on narrow headers
+  the ordinary secondary moves to More first, then the leading item.
+- **Shared Button** `SEVAGO_RECORD.button(label, icon, false, {variant:'ghost'})` → `.btn.btn-ghost` (same 32px
+  geometry, transparent until hover `#f3f3f6`, 2px brand focus ring).
+
+**Engine (additive, ENHANCEMENT):** `SEVAGO_GRID` option `onFiltersChange({filters, filterGroups, logic})`, called
+after `refresh()` only when the filter state really changed. No option = unchanged behavior.
+
+### Data and filter rules
+
+- Statistics scope = the rows given to `setRows` (the page's permission-scoped source), never the current page and
+  not narrowed by search or by the panel's own filter: the counts stay visible while the list is filtered.
+- Cards and segments evaluate the **same conditions** they apply (`eq` / `in` / `empty`, case-insensitive like the
+  engine), so a count always equals the rows the table shows for it.
+- One source of truth: active state is derived from the table's filter state on every `onFiltersChange`; a quick
+  filter or Filter-panel change that matches a card makes it active; removing it there clears the card.
+- Applying a card replaces the previous card, applying a segment replaces the previous segment (one card and one
+  segment may combine); conditions on the same field are replaced; other user filters are kept. The engine resets to
+  page 1 (`configure`).
+- Most specific card wins: a card whose conditions are a strict subset of another active card (Đang làm việc vs
+  Chính thức) is not shown active; cards are never summed into a total.
+- Group By change removes a segment filter of the previous criterion. More than `maxSegments` groups → the smallest
+  are merged into “Khác (n nhóm)” (filter `in`; tooltip lists the members).
+- Preference key `sevago-ui-pref-v1:["<user>","<module>","<page>","list-overview","<id>"]` (`collapsed`, `groupBy`) —
+  same localStorage convention as table views; never shared between modules / pages.
+
+### States
+
+Default · Hover · Focus (2px brand outline) · Active (brand border + `#f2f7f6`) · Disabled (reason in tooltip) ·
+Loading (same geometry, value placeholders) · Zero Value (grey value) · Empty Data (chart hidden, cards 0) · API Error
+(message + Thử lại when `onRetry`) · Permission Restricted · Hidden (no box; toggle stays in the Page Header).
+
+### Optional Component Governance
+
+- **Disabled by default** (`SEVAGO_LIST_OVERVIEW.DEFAULT_PAGE_CONFIG = {enabled:false}`). `create()` returns `null` and
+  renders nothing unless the options carry `enabled: true` (strict boolean) **and** `moduleId` + `pageId`.
+- Activated only through the page's **Page Configuration**, independently per module and page (e.g.
+  `HRM_PAGE_CONFIG['hr-profiles'].listOverview = {enabled, approval}` in `hrm-page.js`); `approval` records the
+  Product Design confirmation and is exposed by `snapshot()`.
+- Never rendered automatically on a Master Table; the table engine has no knowledge of the panel (only the generic
+  `onFiltersChange` callback). When not enabled the Master Table keeps its full layout and behavior.
+- Use only where it supports the business task. AI agents may analyse and **propose** pages (Adoption Matrix,
+  Pending Review) but must not enable a page before Product Design confirms.
+- On enabled pages users can hide / show the panel (Overview Toggle, remembered per User + Module + Page).
+
+### Usage guidelines
+
+Use when a list page benefits from a quick distribution or from one-click status filters (≤ 6–8 cards, ≤ 4 criteria).
+Do not use: on Embedded Tables / dialogs, when the numbers need a period or a calculation the list cannot provide (use
+a Dashboard), when no grouping criterion fits (`display:'cards'`), or to replace secondary tabs that already carry
+the same counts. Never compute numbers from a separate store; never hard-code values; keep cards to fields that exist
+in the table schema (hidden columns allowed) so the filter is visible in the Filter panel.
+Placement is fixed for every consumer: panel first in the main content, toggle as the first Page Header action
+(see *Placement*); do not put the panel between the tabs and the table or inside the toolbar.

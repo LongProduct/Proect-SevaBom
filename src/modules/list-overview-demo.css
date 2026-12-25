@@ -1,0 +1,13 @@
+/* List Overview Demo page only: tab layout around the shared panel + shared Master Table. */
+.workspace>main.lod-active{padding:0 8px 8px}.lod-page{height:100%;min-height:0;display:flex;flex-direction:column}.lod-page [hidden]{display:none!important}.lod-mock{font-size:12px;color:#5f6666;white-space:nowrap}
+.lod-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.lod-view{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding-top:8px}
+.lod-intro{flex:none;display:flex;flex-direction:column;gap:8px}
+.lod-hint{margin:0;font-size:13px;line-height:20px;color:#5f6666}
+.lod-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.lod-tools button{height:28px;padding:3px 10px}
+.lod-timing{font-size:12px;color:#07554b;font-variant-numeric:tabular-nums}
+.lod-frame{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;margin:0 auto}
+.lod-panel{flex:none;min-width:0}
+.lod-table{flex:1;min-height:320px;display:flex;flex-direction:column}
+.lod-tools [aria-pressed=true]{border-color:#07554b;color:#07554b;background:#f2f7f6}
+.lod-page-mock{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px dashed #e4e6e6;margin-top:0}

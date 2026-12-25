@@ -844,3 +844,114 @@ r 0.1 + 0.2 = 0.3000 ;; 12.3500 + 8.1200 = 20.4700 ;; Master Table chỉ xem: co
 e 1.123456 ở cột 4 chữ số: hiện đủ, gạch chân chấm, title ghi giá trị gốc
 a Sort 2, 10, 100 theo số; filter > 2 theo raw ;; Dán sai vào một ô Editable Lines chỉ ô đó lỗi
 x numeric calc
+
+# ---- Weekly Release 2026-W52 (2026-12-25): I–M. Demo = trang Component thật (op "page <page> <tab>").
+@I-01|I. Embedded Data Table|Embedded Data Table (Embedded Mode)|P0|cells/all|src/shared-embedded-table.js, src/shared-embedded-table.css, src/grid.js
+d Bảng con đặt trong Create / Edit / Detail của Master Record hoặc trong Dialog. Cùng Table Engine với Master Table (SEVAGO_UI.createTable mode "embedded"), chỉ khác cách trình bày theo ngữ cảnh.
+n Section Heading (tiêu đề + số dòng) → Section Actions → Table Container (viền 1px, bo 8px) → Header 36px → Data Row 36px → Empty / Error state
+m Embedded Table=a:[data-page-id=embedded-table-demo] [data-etd-view=readonly] .sevago-embedded-table ;; Heading=a:[data-page-id=embedded-table-demo] [data-etd-view=readonly] .sevago-embedded-head
+s Embedded Table=a:[data-page-id=embedded-table-demo] [data-etd-view=readonly] .sevago-embedded-table
+v Read-only ;; Editable ;; Summary ;; Toolbar ;; Row / Section Actions ;; Pagination (pageSizes, pageSize) ;; Sản phẩm / Sản phẩm chỉnh sửa
+r Không tạo engine riêng: Embedded Mode gọi cùng createTable → SEVAGO_GRID_HOST → SEVAGO_GRID ;; Hàng 36px, STT giữ nguyên ;; maxHeight: 0 = cao theo nội dung, trang cuộn ;; stateText thay chữ trạng thái rỗng / lỗi theo ngữ cảnh ;; Engine options pageSizes / pageSize mặc định không đổi
+e Không có dòng: Compact Empty State giữ tiêu đề cột ;; Lỗi tải: thông báo + Thử lại trong khung bảng
+a Bảng con dùng đúng renderer cell của Master Table ;; Không có thanh cuộn ngang thừa trong Section ;; Đổi chế độ Read-only ↔ Editable không mất dữ liệu
+x page embedded-table-demo readonly
+
+@I-02|I. Embedded Data Table|Data Entry Patterns|P0|cells/all|src/shared-embedded-table.js, src/grid.js
+d Nhập liệu dòng trong Embedded Table v1.1: entryMode inline / lookup / drawer / dialog / barcode, dán nhiều dòng, Bulk Import, Continuous Entry; engine api.focusCell giữ con trỏ.
+n Data Entry Area → Cell Editor (Form Field dùng chung) → Lỗi theo ô → Thêm dòng / Nhập liên tục
+m Bảng nhập liệu=a:[data-page-id=embedded-table-demo] [data-etd-view=entry] .sevago-embedded-table
+s Bảng nhập liệu=a:[data-page-id=embedded-table-demo] [data-etd-view=entry] .sevago-embedded-table
+v entryMode dialog (mặc định v1.0) ;; inline ;; lookup ;; drawer ;; barcode ;; Paste ;; Bulk Import ;; Continuous Entry
+r Cell Editor là Form Field dùng chung, không có input riêng ;; Lỗi chỉ đánh dấu ô sai, các ô khác vẫn lưu được ;; Enter / Tab di chuyển theo api.focusCell ;; Barcode: quét lặp lại cộng số lượng, không tạo dòng trùng
+e Dán sai định dạng một ô: chỉ ô đó báo lỗi ;; Bulk Import vượt giới hạn: báo số dòng bị bỏ qua
+a Mặc định entryMode dialog giữ hành vi v1.0 ;; Lưu bị chặn khi còn ô lỗi ;; Bàn phím đi hết dòng không mất focus
+x page embedded-table-demo entry
+
+@I-03|I. Embedded Data Table|Visual Container, Context & Lean Defaults|P1|cells/all|src/shared-embedded-table.js, src/shared-embedded-table.css
+d Chuẩn hiển thị theo ngữ cảnh: Section-level container có viền, Create / Edit / Read-only không thừa hưởng toolbar / menu cột / phân trang của Master Table; Lean Defaults tắt selection, bulk action, phân trang, ghim cột.
+n Section-level Container ;; Data Entry Area ;; Compact Empty State có tiêu đề cột ;; No Search / No Filter Results có điều kiện
+m Bảng trạng thái=a:[data-page-id=embedded-table-demo] [data-etd-view=states] .sevago-embedded-table
+s Bảng trạng thái=a:[data-page-id=embedded-table-demo] [data-etd-view=states] .sevago-embedded-table
+v Create ;; Edit ;; Read-only ;; Lean (mặc định) ;; Bật lại bằng cấu hình embedded.selection / pagination
+r Mặc định không có selection / bulk action / pagination / nút ghim; STT giữ nguyên ;; Master Table / Advanced Data Table không đổi ;; Trạng thái rỗng dùng Compact Empty State, không chiếm cả khung
+e Tìm không ra: "Không có kết quả tìm kiếm" chỉ khi có từ khóa ;; Lọc không ra: "Không có kết quả lọc" chỉ khi có bộ lọc
+a Không xuất hiện toolbar Master Table trong Section ;; Chiều cao hàng 36px ;; Tính năng tắt mặc định bật lại được bằng cấu hình
+x page embedded-table-demo states
+
+@J-01|J. Selection Components|Common Selection Dialog|P0|cells/all|src/shared-selection-dialog.js, src/shared-selection-dialog.css, src/shared-modal-portal.js
+d Hộp thoại chọn dữ liệu dùng chung (SEVAGO_SELECTION_DIALOG): danh sách / bảng / cây, chọn một hoặc nhiều, preset, chọn tất cả theo phạm vi; chạy trên Modal Portal dùng chung.
+n Dialog Header → Search → Danh sách / Bảng / Cây → Đã chọn (chips) → Footer Hủy / Chọn
+m Card Dialog=a:[data-page-id=selection-dialog-demo] [data-sdd-view=dialog] .sdd-card
+s Card Dialog=a:[data-page-id=selection-dialog-demo] [data-sdd-view=dialog] .sdd-card
+v List ;; Table ;; Tree ;; Single ;; Multiple ;; Preset ;; Select all: trang / kết quả lọc / tất cả
+r Một modal hoạt động tại một thời điểm (Modal Portal) ;; beforeClose hỏi xác nhận khi có thay đổi chưa áp dụng ;; Giá trị trả về là mã, nhãn hiển thị theo nguồn ;; Không copy component con: dùng Form Fields và Embedded Table dùng chung
+e Danh sách rỗng: Empty State trong hộp thoại ;; Chọn vượt giới hạn: nút Chọn bị khóa kèm lý do
+a Esc / Hủy không đổi giá trị ;; Chọn tất cả chỉ áp dụng đúng phạm vi đã chọn ;; Bàn phím: mũi tên, Space, Enter
+x page selection-dialog-demo dialog
+
+@J-02|J. Selection Components|Selection Pattern & Field Triggers|P0|cells/all|src/shared-form-fields.js, src/shared-selection-dialog.js, src/shared-record.js
+d Quy chuẩn chọn: Dropdown cho danh sách ngắn, Dialog cho danh sách dài / nhiều cột; Form Field Trigger (peoplepicker, entitypicker) và Embedded Table Trigger (embeddedAction); Master Record field "selection" mở Trigger cho multiselect / persons.
+n Form Field Trigger (chips + nút chọn) ;; People Picker ;; Entity Picker ;; Embedded Table Trigger
+m Field Trigger=a:[data-page-id=selection-dialog-demo] [data-sdd-view=field] .sdd-card
+s Field Trigger=a:[data-page-id=selection-dialog-demo] [data-sdd-view=field] .sdd-card
+v Dropdown (pattern A) ;; Dialog (pattern B) ;; peoplepicker ;; entitypicker ;; embeddedAction ;; Master Record field selection
+r Một kiểu dữ liệu — một component: không tạo picker riêng trên trang ;; Trường không khai báo selection giữ Dropdown như cũ ;; Bắt buộc / lỗi hiển thị như Form Field thường
+e Nhiều chip vượt chiều rộng: hiện +n, tooltip đủ danh sách ;; Bỏ chọn hết trường bắt buộc: báo lỗi khi rời trường
+a Giá trị lưu là mã; nhãn hiển thị đúng ;; Mở / đóng Dialog không làm mất dữ liệu form ;; Áp dụng được trong Embedded Table
+x page selection-dialog-demo field
+
+@K-01|K. Master Dialog & Drawer|Master Dialog|P0|cells/all|src/shared-master-dialog.js, src/shared-master-dialog.css, src/shared-modal-portal.js
+d Chuẩn hộp thoại SEVAGO_MASTER_DIALOG trên Modal Portal dùng chung: Confirmation, Form, Detail / Preview, Selection, Data / Report; size token S…3XL; trạng thái saving + retry; inline unsaved guard.
+n Dialog Header (tiêu đề, mô tả, đóng) → Body (Form Fields / Embedded Table / nội dung) → Footer (Hủy, hành động chính)
+m Card Confirmation=a:[data-page-id=dialog-drawer-demo] [data-mdd-view=confirm] .mdd-card ;; Hàng nút mở dialog=a:[data-page-id=dialog-drawer-demo] [data-mdd-view=confirm] .mdd-actions
+s Card Confirmation=a:[data-page-id=dialog-drawer-demo] [data-mdd-view=confirm] .mdd-card
+v Confirmation (danger, có lý do) ;; Form ;; Detail / Preview (mở toàn trang) ;; Selection ;; Data / Report ;; Size S · M · L · XL · 2XL · 3XL
+r Không tạo modal riêng trên trang ;; Lưu lỗi: giữ hộp thoại và dữ liệu đã nhập, cho thử lại ;; Đóng khi có thay đổi: hỏi xác nhận ngay trong hộp thoại ;; Nhãn bắt buộc của Form Field nằm trên dòng riêng trong dialog (FIX)
+e Nội dung dài: Body cuộn, Header / Footer cố định ;; Màn hình hẹp: dialog chiếm gần đủ chiều rộng
+a Esc đóng khi không có thay đổi ;; Focus vào trường đầu tiên khi mở, trả focus về nút gốc khi đóng ;; Nút chính bị khóa khi đang lưu
+x page dialog-drawer-demo confirm
+
+@K-02|K. Master Dialog & Drawer|Master Drawer|P1|cells/all|src/shared-master-dialog.js, src/shared-master-dialog.css
+d Drawer bên phải dùng cùng SEVAGO_MASTER_DIALOG (presentation: "drawer"): xem nhanh theo ngữ cảnh, tạo / sửa nhanh, nhập liên tục, cấu hình cần nhiều chỗ; size S · M · L.
+n Drawer Header → Body cuộn → Footer cố định
+m Card Drawer=a:[data-page-id=dialog-drawer-demo] [data-mdd-view=drawer] .mdd-card
+s Card Drawer=a:[data-page-id=dialog-drawer-demo] [data-mdd-view=drawer] .mdd-card
+v Quick View ;; Quick Create / Edit ;; Continuous Entry ;; Configuration ;; Size S · M · L
+r Không dùng Drawer cho bản ghi nghiệp vụ phức tạp (dùng Master Record) ;; Cùng quy tắc unsaved / saving / retry như Dialog ;; Một Drawer tại một thời điểm
+e Nhập liên tục: lưu xong giữ Drawer, xóa form, focus trường đầu
+a Drawer không che Global Header ;; Đóng bằng Esc / nút đóng / Hủy ;; Body cuộn độc lập
+x page dialog-drawer-demo drawer
+
+@L-01|L. Hierarchy & Expandable Table|Inline Hierarchy|P1|hierarchy/inline|src/grid.js, src/grid.css
+d Dòng cha và dòng con chung một bảng (engine option hierarchy): cùng cột, cùng hàng 36px, chevron 14px, thụt 24px mỗi cấp, đường dẫn nét đứt; STT chỉ đánh cho dòng gốc.
+n Dòng cha (chevron) → Dòng con (thụt 24px, guide nét đứt) → maxLevels → onOverflow
+m Dòng cha=t:.record-row.hier-open ;; Chevron=t:.hier-toggle ;; Dòng con=t:.record-row.hier-child
+s Chevron=t:.hier-toggle:hover
+v Mở tất cả / Thu gọn tất cả ;; Số cấp hiển thị ;; Tìm / lọc giữ dòng cha
+r Không có option thì bảng không đổi ;; Tìm kiếm / lọc giữ tổ tiên của dòng khớp ;; ArrowRight / ArrowLeft mở / đóng ở cột đầu ;; Trạng thái mở theo id bản ghi, dọn khi dữ liệu đổi
+e Vượt maxLevels: gọi onOverflow (mở chi tiết thay vì thụt thêm)
+a Hàng con giữ 36px và đúng renderer cột ;; STT không đánh số dòng con ;; Mở / đóng không tải lại trang
+x spot t:.record-row.hier-open
+
+@L-02|L. Hierarchy & Expandable Table|Expandable Row & Multi-level Nested Table|P1|hierarchy/expandable|src/grid.js, src/shared-hierarchy-table.js, src/shared-embedded-table.js
+d Dòng chi tiết bên dưới dòng dữ liệu (engine option expandable) và bảng lồng nhiều cấp SEVAGO_HIERARCHY_TABLE: mỗi cấp là một Embedded Table riêng, toolbar theo cấp, hành động nghiệp vụ theo lựa chọn.
+n Dòng dữ liệu 36px → Nút mở chi tiết → Detail Row (container 8px, thụt 32px) → Embedded Table cấp 2 / cấp 3
+m Dòng dữ liệu=t:.record-row ;; Nút mở chi tiết=t:[data-toggle-detail]
+s Nút mở chi tiết=t:[data-toggle-detail]:hover
+v Expandable Row ;; Multi-level Nested Table ;; Record Detail ;; Grouped Rows ;; Search & Business Actions ;; UI States
+r Dòng dữ liệu luôn 36px, chi tiết là hàng riêng ;; Cấp 2 toolbar 48px, cấp ≥ 3 toolbar 40px ;; maxHeight 0 = cao theo nội dung ;; Khi có chi tiết mở, trang hiển thị không window hàng
+e Tải cấp con lỗi: thông báo + Thử lại trong dòng chi tiết ;; Cấp con rỗng: Empty State gọn
+a Mở nhiều chi tiết cùng lúc theo cấu hình multiple ;; Hành động "requiresSelection" khóa khi chưa chọn ;; Không có thanh cuộn ngang thừa trong chi tiết
+x spot t:[data-toggle-detail]
+
+@M-01|M. List Overview Panel|List Overview Panel|P2|cells/all|src/shared-list-overview.js, src/shared-list-overview.css, src/shared-page-actions.js
+d Vùng tổng quan tùy chọn phía trên trang danh sách: Distribution Chart (donut) + Legend, Statistic Cards (hiển thị / lọc), Group By, chỉ báo đang lọc; nút Ẩn / Hiện tổng quan nằm ở Page Header. Mặc định tắt, chỉ bật qua cấu hình trang.
+n List Overview Panel (đầu Main Content) → Page Header (Ẩn / Hiện tổng quan → Xuất Excel → Thêm → More) → Page Tabs → Toolbar → Master Table
+m Panel=a:[data-page-id=list-overview-demo] [data-lod-view=combined] .lop ;; Statistic Card=a:[data-page-id=list-overview-demo] [data-lod-view=combined] .lop-card ;; Donut=a:[data-page-id=list-overview-demo] [data-lod-view=combined] .lop-donut ;; Overview Toggle=a:[data-page-id=list-overview-demo] [data-lod-view=combined] [data-lop-toggle]
+s Statistic Card=a:[data-page-id=list-overview-demo] [data-lod-view=combined] button.lop-card:hover ;; Overview Toggle=a:[data-page-id=list-overview-demo] [data-lod-view=combined] [data-lop-toggle]:hover
+v Statistic Cards ;; Interactive Cards ;; Distribution Chart ;; Combined ;; Loading · Empty · Zero · Error · Permission · Hidden
+r Mặc định Disabled: chỉ render khi Page Configuration có enabled + moduleId + pageId ;; Số liệu tính trên toàn phạm vi được cấp quyền, không theo trang hiện tại ;; Lọc là điều kiện trong bộ lọc của chính Master Table (một nguồn), về trang 1 ;; Ẩn: không còn khung, Page Header và bảng dịch lên, bộ lọc giữ nguyên ;; Ghi nhớ Ẩn / Hiện theo User + Module + Page
+e Nhiều nhóm: gộp "Khác (n nhóm)", legend cuộn, chiều cao 144px không đổi ;; Card cha / con (Đang làm việc / Chính thức): chỉ card cụ thể nhất active
+a Nhấn Card / Segment / Legend lọc bảng, nhấn lại bỏ lọc ;; Đổi tiêu chí phân loại bỏ lọc segment cũ ;; Trang không cấu hình giữ nguyên Master Table
+x page list-overview-demo combined

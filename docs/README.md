@@ -56,6 +56,7 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 - [Module architecture](modules/MODULE_ARCHITECTURE.md): lifecycle and historical integration.
 - [Manufacturing Execution](modules/manufacturing-execution/README.md): page document index.
 - [HRM Attendance](modules/attendance/README.md): module pages and status.
+- [HRM Nhân sự](modules/hrm/README.md): employee profile source (Draft), contracts, offboarding, seed report.
 - [Lịch công chuẩn](modules/attendance/standard-calendar/PAGE_SPECIFICATION.md): Phase 01, Master Table + Master Record, versions, lifecycle, Mock.
 - [Chấm công · operational pages](modules/attendance/operations/PAGE_SPECIFICATION.md): logs, Bảng 2 engine, requests, roster, transfer, summary, period, RBAC, Mock.
 - [Chấm công · Hoán đổi ngày làm bù (7.3.18)](modules/attendance/configuration/SWAP_SPECIFICATION.md): tab of Ngày lễ & Làm bù, hard/soft validation, lifecycle, engine B3 layer, Mock.
