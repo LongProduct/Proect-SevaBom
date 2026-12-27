@@ -72,8 +72,14 @@ Synchronization & Migration → Regression Testing → Weekly Handoff Update.
 
 - Classify each change as **FIX**, **ENHANCEMENT**, **MIGRATION** or **NEW** (CHANGELOG, Pending Handoff
   Changelog, Adoption Matrix).
-- After Product Designer acceptance, review implemented modules/pages, list the impact (inherits / configuration /
-  migration / not applicable), then sync suitable pages one at a time, preserving business rules, data and functions.
+- **Definition of Done, every AI coding agent (Codex, Claude, others):** a change to a Shared Component already in use is
+  finished only after all four, in the same task: **Impact Analysis** (search the whole source and the runtime module registry,
+  not a known list: consumers, wrappers, opt-outs, hardcoded or duplicate copies) → **Global Synchronization** (from the
+  shared source; never copy the component into a module) → **Regression Testing** on the real module pages, not only the
+  Component Demo → **Documentation Update** (Adoption Matrix per page, CHANGELOG, specification, Pending Handoff Changelog).
+- Page code moves to a new component or pattern one page at a time, preserving business rules, API, data, layout, navigation,
+  permissions and valid own configuration (e.g. Embedded Table). A business conflict or a NEW component waiting for
+  acceptance stays **Pending Review** and is reported. Publishing the Handoff always waits for Product Design.
 - Keep the [Component Adoption Matrix](docs/components/COMPONENT_ADOPTION_MATRIX.md) current. Never record
   Applied or Verified without the real implementation and a fresh passing test.
 - No rebuild of completed modules, Master Layout or business-rule change, duplicate component or bulk migration

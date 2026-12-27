@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-26T16:43:14.478Z",
+  "results": [
+    {
+      "name": "FFM-01 One click opens the filter; actions in order, no Move / Group entry, no extra divider or gap; sizes",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-02 Draft is not applied until Áp dụng; Cancel, Escape and outside click discard it",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-03 Collapse keeps the draft, moves the actions up and is not stored",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-04 Clear removes only this column; a column action does not apply the draft",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-05 Search keeps earlier choices; select all adds only the results; counts use all pages",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-06 Number, Currency: operator + Shared Number Field with unit, range, validation; value list stays available",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-07 Date and Date Time: shared conditions and calendar; Apply, Clear; no error before input",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-08 Status Tag, Person renderer, Boolean, Multi Select; a column without filter support has no Filter Area",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-09 Sync with Advanced Filter, filter count, Saved Views and List Overview both ways; OR conditions preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-10 200 / 1.000 / 10.000 values: every value reachable by scroll, few DOM rows, selection kept, no value limit",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-11 Keyboard: open, focus, arrow keys through values and actions, Escape returns to the header",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-12 The filter never selects, sorts, drags or resizes a column; pin, range pin, resize, hide and header click still work",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-13 Inside the viewport at every size; footer and all actions reachable; frozen column; draft survives a window resize",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-14 Shared default: a table without any option is Filter First; filterFirst:false keeps the separate popover",
+      "status": "PASS"
+    },
+    {
+      "name": "FFM-15 Kept capabilities: drag & drop order, order by keyboard and column groups in Quản lý cột, Group By in the Toolbar",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

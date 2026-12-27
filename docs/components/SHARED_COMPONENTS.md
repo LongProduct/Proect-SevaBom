@@ -1065,6 +1065,33 @@ and `filterable: false` columns open the Advanced Filter instead. The popover re
 Non-date programmatic filters may use `in` / `notin` with an array; `''` means empty,
 dates compare by day and numbers by value.
 
+## Filter First Column Menu — 2026-12-26 (ENHANCEMENT, Pending Product Design Review)
+
+The Column Menu with the Column Filter rendered inside it: one click reaches the filter. Shared default of every
+`SEVAGO_GRID` table with a column menu; a page needs no option. `columnMenu:{filterFirst:false}` keeps the former menu with
+“Lọc theo [Tên cột]” and its separate popover.
+
+- Order: Column Header (name, state, collapse) → Filter Area → Sorting (tăng dần, giảm dần, bỏ sắp xếp) → Column Pinning
+  (ghim cột, ghim từ đầu đến cột này, bỏ ghim tất cả) → Column Display (tự động vừa nội dung, đặt lại độ rộng, ẩn cột).
+- Not in this menu: moving a column (drag the header, or Quản lý cột, also by keyboard), column header groups (Quản lý cột) and
+  Group By records (Toolbar). Do not add these entries back in a page.
+- “Lọc theo [Tên cột]” is hidden only while the Filter Area is shown; a column without filter support has no
+  Filter Area and keeps that entry (it opens the Advanced Filter).
+- One filter state: the Filter Area is the Column Filter above (`columnFilterPanel`) and writes the same
+  `config.filters` / `filterGroups` / `logic`. Advanced Filter, count, header icon, Saved Views, Export and
+  `onFiltersChange` (List Overview Panel) follow without extra code. Do not keep a second filter state in a page.
+- Draft: nothing is applied before “Áp dụng”. Hủy, Escape, outside click and any column action discard the draft.
+  Collapse only hides the area; the draft lives as long as the menu and is never stored in a Saved View.
+- “Xóa bộ lọc” removes the condition of this column at once. Conditions in groups or an OR with other columns stay
+  in the Advanced Filter, as before.
+- Renderers: text, select, multi-select, person, boolean and links → value list (schema Tag / Person renderer);
+  date types → `SEVAGO_DATE_FILTER`; numeric types → Advanced Filter operators + Shared Number Field with the unit and
+  precision of the column. “Thuộc một trong” shows the value list of a numeric column.
+- Values come from all loaded records in scope, never from the current page. Long lists render only visible rows.
+- The menu opens for every column the user can see. It closes only when pinned columns or the row actions cover the column
+  completely; a pinned column further right that is not stuck yet does not count (FIX 2026-12-26).
+- Embedded Tables keep their own setting: no column menu unless `embedded.headerMenu` or a sort / filter / group / columns tool is on.
+
 ## Shared Tag / Badge — Update 18
 
 Page renderers return `<span class="cell-chip [color]">text</span>` directly inside the cell. The

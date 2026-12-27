@@ -58,6 +58,7 @@ tracked in the Adoption Matrix alone.
 | Item | Type | Accepted | Evidence | Handoff sections | Notes |
 | --- | --- | --- | --- | --- | --- |
 | List Overview Panel · Active Filter chip removed (highlighted Card / Segment + Master Table Filter count / Column Header remain the indicators) | FIX | — (chờ Product Design kiểm tra) | `tests/list-overview.cjs` LOP-02…04, LOP-15 | M-01 (anatomy, rules, Version) | Catalog `components.txt` đã cập nhật; không publish Handoff trước Weekly Release |
+| Filter First Column Menu + bỏ Di chuyển / Tạo nhóm khỏi Column Menu (mặc định mọi bảng) | ENHANCEMENT | — (chờ Product Design nghiệm thu) | `tests/filter-first-column-menu.cjs`, `tests/column-menu-global-regression.cjs` | CMP-columnFilter, C-02 (option), Column Menu | `IN_PROGRESS` đến khi nghiệm thu; đã đồng bộ module; gồm FIX menu của cột đứng trước cột ghim; không publish trước Weekly Release |
 
 ## Release notes template
 

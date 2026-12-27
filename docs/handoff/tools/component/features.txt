@@ -372,11 +372,11 @@ k FILTER-05,OP-*
 
 @QRY-05|Bảng · Tìm, Lọc, Sắp xếp|Lọc nhanh trên cột|P1|features/query|QRY-03
 d Tick các giá trị muốn giữ của một cột.
-f Menu cột → Lọc theo… ;; Tìm và tick giá trị ;; Áp dụng
+f Mở menu cột ;; Tìm và tick giá trị ;; Áp dụng
 r Cùng điều kiện với Bộ lọc nâng cao, đồng bộ hai chiều ;; Số lượng tính sau các bộ lọc khác ;; Không sửa điều kiện nằm trong nhóm
 e Đang dùng Hoặc ;; Cột có điều kiện phức tạp ;; Giá trị trống
 a Sửa một nơi, nơi kia đổi theo ;; Icon lọc chỉ hiện khi đã áp dụng
-x menu ttOrder ;; click t:[data-menu=quick-filter]
+x menu ttOrder
 k FN-QUICKFILTER,COLFILTER-01,COLFILTER-02,COLFILTER-03,COLFILTER-04
 
 @QRY-06|Bảng · Tìm, Lọc, Sắp xếp|Sắp xếp một và nhiều cột|P0|features/query|CORE-04

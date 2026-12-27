@@ -163,7 +163,7 @@ building a page-specific control.
 | 2. Design Standardization | Variants, states, tokens, behaviour and the classification below, agreed with Product Design |
 | 3. Shared Component Implementation | Source in the shared engine (one component per field / pattern type), additive API, spec section, `CHANGELOG.md` |
 | 4. Component Playground Testing | Component Demo / playground with all states and stress data; component test suite; fresh results |
-| 5. Component Synchronization & Migration | After Product Designer acceptance: impact review and page sync (below), Adoption Matrix updated |
+| 5. Component Synchronization & Migration | Impact Analysis and Global Synchronization (below), Adoption Matrix updated. Same task for a component already in use; after Product Designer acceptance for a NEW component or pattern |
 | 6. Regression Testing | Component suite + the suites of every Applied / migrated page; record date and result per row |
 | 7. Weekly Handoff Update | Entry in the Pending Handoff Changelog; the official Handoff is updated only at the weekly release |
 
@@ -179,15 +179,21 @@ Adoption Matrix:
 | MIGRATION | Replaces an old component / pattern on suitable pages | Page-by-page change, after context review |
 | NEW | Adds a Shared Component | Playground first; adoption page by page |
 
-### Component synchronization (after acceptance)
+### Component synchronization
 
-1. Review the modules and pages already implemented (Adoption Matrix + source search).
+Mandatory for every AI coding agent, including Codex and Claude, from 2026-12-26. A change to a Shared Component already in
+use is not done when only the Component Demo works: Impact Analysis, Global Synchronization, Regression Testing and
+Documentation Update belong to the same task. Remaining exceptions are reported by page, with the reason.
+
+1. Review every module and page already implemented: whole-source search plus the runtime module registry, not only the
+   Adoption Matrix. Look for consumers, wrappers on an old version, opt-outs, hardcoded headers and duplicate copies.
 2. Classify each page: **inherits automatically** (shared source, `Migration Required: No`), **needs configuration**
    (`Config`), **needs migration** from the old component (`Yes`), or **not applicable** (reason recorded).
 3. Write the impact list (pages, components, risk, tests) before editing; report deep shared impact first (AGENTS.md).
 4. Synchronize only the suitable pages, one at a time, preserving business rules, data, permissions, routes and
    existing functions. Do not apply the new component where its context does not fit.
-5. Run the regression of each touched page; set the row to Applied, then Verified only with a fresh passing run.
+5. Run the regression of each affected page itself, not only of the demo (for the Master Table:
+   `tests/column-menu-global-regression.cjs`); set the row to Applied, then Verified only with a fresh passing run.
 
 ### Scope protection
 

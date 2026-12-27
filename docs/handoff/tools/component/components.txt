@@ -329,7 +329,7 @@ x click t:#columns ;; click t:[data-column-more=c_number]
 
 @C-16|C. Master Table|Column Context Menu|P1|features/query|src/grid.js
 d Menu của cột mở từ Dropdown hoặc chuột phải trên header.
-n Tên cột → Sắp xếp → Lọc → Ghim → Độ rộng → Ẩn → Di chuyển
+n Tên cột, thu gọn bộ lọc → Filter Area → Sắp xếp → Ghim → Độ rộng, Ẩn
 m Menu=t:.popover[data-column-key] ;; Dòng=t:.popover[data-column-key] .menu-option
 r Bám theo header khi cuộn ngang; header bị che thì đóng ;; Cùng state với Quản lý cột
 a Thao tác ở menu cập nhật ngay panel Quản lý cột ;; Không chọn nhầm cột khi mở
@@ -345,12 +345,12 @@ a Hủy hoặc ESC không đổi dữ liệu ;; Control 32px, thẳng hàng
 x click t:#filter ;; click t:#add-filter
 
 @C-18|C. Master Table|Column Filter Popover|P1|features/query|src/grid.js, src/grid.css
-d Lọc nhanh một cột bằng danh sách giá trị (UPDATE 17).
-n Xóa bộ lọc → Tìm giá trị → Chọn / Bỏ chọn tất cả → Danh sách có số lượng → Hủy / Áp dụng
-m Popover=t:.column-filter-popover ;; Dòng giá trị=t:.column-filter-value
-r Mở từ menu cột "Lọc theo…" ;; Ghi chung điều kiện với Bộ lọc nâng cao
+d Lọc nhanh một cột ngay trong Column Menu (Filter First).
+n Tìm giá trị → Chọn / Bỏ chọn tất cả → Danh sách có số lượng → Xóa bộ lọc / Hủy / Áp dụng
+m Filter Area=t:.column-menu-filter ;; Dòng giá trị=t:.column-filter-value
+r Hiện sẵn khi mở menu cột ;; Ghi chung điều kiện với Bộ lọc nâng cao
 a Số lượng đúng theo phạm vi hiện tại ;; Tìm giá trị không làm mất lựa chọn
-x menu ttOrder ;; click t:[data-menu=quick-filter]
+x menu ttOrder
 
 @C-19|C. Master Table|Sort Popover|P1|features/query|src/grid.js
 d Sắp xếp nhiều cột theo thứ tự ưu tiên.

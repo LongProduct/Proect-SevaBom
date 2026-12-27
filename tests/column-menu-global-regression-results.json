@@ -1,0 +1,3838 @@
+{
+ "at": "2026-12-26T16:48:18.893Z",
+ "modules": [
+  {
+   "id": "recruitment",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "people",
+   "implemented": true,
+   "pages": [
+    "hr-profiles",
+    "hr-contracts",
+    "hr-offboarding"
+   ]
+  },
+  {
+   "id": "attendance",
+   "implemented": true,
+   "pages": [
+    "home",
+    "standard-calendar",
+    "shift-types",
+    "shifts",
+    "policies",
+    "holidays",
+    "diligence",
+    "managers",
+    "maternity",
+    "rostering",
+    "attendance-data",
+    "timesheets",
+    "employees"
+   ]
+  },
+  {
+   "id": "payroll",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "project",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "request",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "workflow",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "process",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "message",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "training",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "form",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "inside",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "booking",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "manufacturing",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "planning",
+   "implemented": true,
+   "pages": [
+    "demand",
+    "planned-orders",
+    "wax-po",
+    "wax-orders",
+    "manufacturing-orders",
+    "mf-temp",
+    "casting-orders",
+    "mps",
+    "reports",
+    "wax-settings",
+    "decomposition",
+    "order-types",
+    "reserve",
+    "waste",
+    "variables",
+    "formulas",
+    "label-layout",
+    "machines",
+    "bom",
+    "routing",
+    "planning-space",
+    "wax-space"
+   ]
+  },
+  {
+   "id": "quality",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "bom",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "purchase",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "warehouse",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "sales",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "logistics",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "finance",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "accounting",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "data",
+   "implemented": false,
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "id": "system",
+   "implemented": true,
+   "pages": [
+    "users",
+    "titles",
+    "roles",
+    "role-create"
+   ]
+  },
+  {
+   "id": "manufacturing-execution",
+   "implemented": true,
+   "pages": [
+    "home",
+    "bags",
+    "bag-weighing",
+    "print-rejections",
+    "returns",
+    "solder-requests",
+    "machine-status",
+    "stone-book",
+    "temporary-transfer",
+    "factory-layout",
+    "factory-layout-2",
+    "configuration",
+    "worker-teams",
+    "workers",
+    "reasons",
+    "mc-owners",
+    "scales",
+    "out-qc-kcs",
+    "mc-weighing",
+    "reports"
+   ]
+  },
+  {
+   "id": "component",
+   "implemented": true,
+   "pages": [
+    "master-table-demo",
+    "master-record-demo",
+    "form-fields-demo",
+    "shortcuts-demo",
+    "numeric-demo",
+    "embedded-table-demo",
+    "selection-dialog-demo",
+    "dialog-drawer-demo",
+    "list-overview-demo"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "page": "attendance/attendance-data",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-attendance-data-data",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 46,
+     "filters": 46,
+     "bad": []
+    },
+    {
+     "where": "tab Dữ liệu máy chấm công",
+     "id": "attendance-attendance-data-logs",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 12,
+     "filters": 12,
+     "bad": []
+    },
+    {
+     "where": "tab Máy chấm công",
+     "id": "attendance-attendance-data-devices",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 5,
+     "filters": 5,
+     "bad": []
+    },
+    {
+     "where": "tab Nghỉ phép",
+     "id": "attendance-attendance-data-leave",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 13,
+     "filters": 13,
+     "bad": []
+    },
+    {
+     "where": "tab Công tác",
+     "id": "attendance-attendance-data-trip",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 12,
+     "filters": 12,
+     "bad": []
+    },
+    {
+     "where": "tab Quên chấm công",
+     "id": "attendance-attendance-data-forgot",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "tab Bổ sung chấm công",
+     "id": "attendance-attendance-data-supplement",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "dataTab": "Dữ liệu máy chấm công",
+   "note": ""
+  },
+  {
+   "page": "attendance/diligence",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-diligence-diligence",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 6,
+     "filters": 6,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-tier_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-trial_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/employees",
+   "status": "ALIAS",
+   "tables": [],
+   "functions": null,
+   "note": "attendance/managers"
+  },
+  {
+   "page": "attendance/holidays",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-holidays-holidays",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 9,
+     "filters": 9,
+     "bad": []
+    },
+    {
+     "where": "tab Hoán đổi ngày làm việc",
+     "id": "attendance-holidays-swaps",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 6,
+     "filters": 6,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/home",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "attendance/managers",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-managers-managers",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 11,
+     "filters": 11,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-employees-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/maternity",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-maternity-maternity",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "n/a: fewer than 2 values in every column",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/policies",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-policies-policy",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 13,
+     "filters": 13,
+     "bad": []
+    },
+    {
+     "where": "tab Thứ tự xử lý",
+     "id": "attendance-policies-priority",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 3,
+     "filters": 3,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-versions-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-shift_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-audit_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/rostering",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-rostering-rosters",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "tab Điều chỉnh ca",
+     "id": "attendance-rostering-transfers",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 11,
+     "filters": 11,
+     "bad": []
+    },
+    {
+     "where": "tab Đăng ký tăng ca",
+     "id": "attendance-rostering-ot",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 12,
+     "filters": 12,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-grid-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-overlay-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/shift-types",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-shift-types-types",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-versions-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-shift_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-audit_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/shifts",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-shifts-shifts",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 13,
+     "filters": 13,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-related-range_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/standard-calendar",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-standard-calendar",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 11,
+     "filters": 11,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-calendar-linked_shift_types-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "attendance-calendar-version_history-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "attendance/timesheets",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "attendance-timesheets-summary",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 34,
+     "filters": 34,
+     "bad": []
+    },
+    {
+     "where": "tab Kỳ tính lương",
+     "id": "attendance-timesheets-periods",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 5,
+     "filters": 5,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "dataTab": "Kỳ tính lương",
+   "note": ""
+  },
+  {
+   "page": "component/dialog-drawer-demo",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "component/embedded-table-demo",
+   "status": "EMBEDDED",
+   "tables": [
+    {
+     "where": "page",
+     "id": "etd-readonly",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Editable",
+     "id": "etd-editable",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Summary",
+     "id": "etd-summary",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Toolbar",
+     "id": "etd-toolbar-defaults",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Toolbar",
+     "id": "etd-toolbar-default-edit",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Toolbar",
+     "id": "etd-toolbar-full",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": false,
+     "menus": 11,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "tab Toolbar",
+     "id": "etd-toolbar-search",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Row Actions",
+     "id": "etd-actions",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Pagination",
+     "id": "etd-page-few",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Pagination",
+     "id": "etd-page-auto",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Pagination",
+     "id": "etd-page-scroll",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Pagination",
+     "id": "etd-page-custom",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Product Detail Table",
+     "id": "etd-product-items",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Product Detail Table",
+     "id": "etd-product-history",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Product Detail Table – Edit",
+     "id": "etd-product-edit-items",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Product Detail Table – Edit",
+     "id": "etd-product-edit-history",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Data Entry Patterns",
+     "id": "etd-entry-inline",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Data Entry Patterns",
+     "id": "etd-entry-add",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Data Entry Patterns",
+     "id": "etd-entry-lookup",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Data Entry Patterns",
+     "id": "etd-entry-drawer",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Data Entry Patterns",
+     "id": "etd-entry-continuous",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Data Entry Patterns",
+     "id": "etd-entry-schedule",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Data Entry Patterns",
+     "id": "etd-entry-import",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-default",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-selected",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-editing",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-invalid",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-readonly",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-disabled",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-loading",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-empty",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-empty-cta",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-no-results",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-no-filter",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "etd-state-error",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Long Content & Overflow",
+     "id": "etd-overflow-long",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Long Content & Overflow",
+     "id": "etd-overflow-narrow",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "tab Responsive & Stress Test",
+     "id": "etd-stress-left",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "tab Responsive & Stress Test",
+     "id": "etd-stress-right",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": false,
+     "menus": 11,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "tab Responsive & Stress Test",
+     "id": "etd-stress-large",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": false,
+     "menus": 11,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "tab Responsive & Stress Test",
+     "id": "etd-stress-wide",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": null,
+   "note": ""
+  },
+  {
+   "page": "component/form-fields-demo",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "component/list-overview-demo",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "lod-cards",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "tab Interactive Cards",
+     "id": "lod-interactive",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "tab Distribution Chart",
+     "id": "lod-chart",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "tab Combined Overview",
+     "id": "lod-combined",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "lod-states",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "tab Responsive & Stress Test",
+     "id": "lod-stress",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record › Interactive Cards",
+     "id": "lod-interactive",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record › Distribution Chart",
+     "id": "lod-chart",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record › Combined Overview",
+     "id": "lod-combined",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record › UI States",
+     "id": "lod-states",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record › Responsive & Stress Test",
+     "id": "lod-stress",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "component/master-record-demo",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "record-demo-worker-team",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 5,
+     "filters": 5,
+     "bad": []
+    },
+    {
+     "where": "tab Bag",
+     "id": "record-demo-bag",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 6,
+     "filters": 6,
+     "bad": []
+    },
+    {
+     "where": "tab Sản phẩm",
+     "id": "record-demo-product",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 5,
+     "filters": 5,
+     "bad": []
+    },
+    {
+     "where": "tab Nhân viên",
+     "id": "record-demo-employee",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 5,
+     "filters": 5,
+     "bad": []
+    },
+    {
+     "where": "tab Phiếu nhập",
+     "id": "record-demo-receipt",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 6,
+     "filters": 6,
+     "bad": []
+    },
+    {
+     "where": "tab BOM",
+     "id": "record-demo-bom",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 5,
+     "filters": 5,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "component/master-table-demo",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "master-table-playground",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 69,
+     "filters": 62,
+     "bad": []
+    },
+    {
+     "where": "tab Table Features",
+     "id": "master-table-playground",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 14,
+     "filters": 13,
+     "bad": []
+    },
+    {
+     "where": "tab UI States",
+     "id": "master-table-playground",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "tab Layout Test",
+     "id": "master-table-playground",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 3,
+     "filters": 3,
+     "bad": []
+    },
+    {
+     "where": "tab Stress Test",
+     "id": "master-table-playground",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "tab Hierarchy & Expandable Rows",
+     "id": "hier-demo-inline-org",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "hierarchy default",
+     "id": "hier-demo-inline-org",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "hierarchy 02. Expandable Row",
+     "id": "hier-demo-expandable",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "hierarchy 03. Multi-level Nested Table",
+     "id": "hier-demo-multilevel",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "hierarchy 04. Record Detail",
+     "id": "hier-demo-record",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 6,
+     "filters": 6,
+     "bad": []
+    },
+    {
+     "where": "hierarchy 05. Grouped Rows",
+     "id": "hier-demo-grouped",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "hierarchy 06. Search & Business Actions",
+     "id": "hier-demo-actions",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "hierarchy 07. UI States",
+     "id": "hier-demo-states",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "hierarchy 08. Responsive & Stress Test",
+     "id": "hier-demo-stress",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok",
+    "hierarchy default · filter": "ok",
+    "hierarchy default · sort": "ok",
+    "hierarchy default · group": "ok",
+    "hierarchy default · pin": "ok",
+    "hierarchy default · resize": "ok",
+    "hierarchy default · hide": "ok",
+    "hierarchy default · reorder": "ok",
+    "hierarchy default · view": "ok",
+    "hierarchy default · viewport": "ok",
+    "hierarchy 02. Expandable Row · filter": "ok",
+    "hierarchy 02. Expandable Row · sort": "ok",
+    "hierarchy 02. Expandable Row · group": "ok",
+    "hierarchy 02. Expandable Row · pin": "ok",
+    "hierarchy 02. Expandable Row · resize": "ok",
+    "hierarchy 02. Expandable Row · hide": "ok",
+    "hierarchy 02. Expandable Row · reorder": "ok",
+    "hierarchy 02. Expandable Row · view": "ok",
+    "hierarchy 02. Expandable Row · viewport": "ok",
+    "hierarchy 03. Multi-level Nested Table · filter": "ok",
+    "hierarchy 03. Multi-level Nested Table · sort": "ok",
+    "hierarchy 03. Multi-level Nested Table · group": "ok",
+    "hierarchy 03. Multi-level Nested Table · pin": "ok",
+    "hierarchy 03. Multi-level Nested Table · resize": "ok",
+    "hierarchy 03. Multi-level Nested Table · hide": "ok",
+    "hierarchy 03. Multi-level Nested Table · reorder": "ok",
+    "hierarchy 03. Multi-level Nested Table · view": "ok",
+    "hierarchy 03. Multi-level Nested Table · viewport": "ok",
+    "hierarchy 04. Record Detail · filter": "ok",
+    "hierarchy 04. Record Detail · sort": "ok",
+    "hierarchy 04. Record Detail · group": "ok",
+    "hierarchy 04. Record Detail · pin": "ok",
+    "hierarchy 04. Record Detail · resize": "ok",
+    "hierarchy 04. Record Detail · hide": "ok",
+    "hierarchy 04. Record Detail · reorder": "ok",
+    "hierarchy 04. Record Detail · view": "ok",
+    "hierarchy 04. Record Detail · viewport": "ok",
+    "hierarchy 05. Grouped Rows · filter": "ok",
+    "hierarchy 05. Grouped Rows · sort": "ok",
+    "hierarchy 05. Grouped Rows · group": "ok",
+    "hierarchy 05. Grouped Rows · pin": "ok",
+    "hierarchy 05. Grouped Rows · resize": "ok",
+    "hierarchy 05. Grouped Rows · hide": "ok",
+    "hierarchy 05. Grouped Rows · reorder": "ok",
+    "hierarchy 05. Grouped Rows · view": "ok",
+    "hierarchy 05. Grouped Rows · viewport": "ok",
+    "hierarchy 06. Search & Business Actions · filter": "ok",
+    "hierarchy 06. Search & Business Actions · sort": "ok",
+    "hierarchy 06. Search & Business Actions · group": "ok",
+    "hierarchy 06. Search & Business Actions · pin": "ok",
+    "hierarchy 06. Search & Business Actions · resize": "ok",
+    "hierarchy 06. Search & Business Actions · hide": "ok",
+    "hierarchy 06. Search & Business Actions · reorder": "ok",
+    "hierarchy 06. Search & Business Actions · view": "ok",
+    "hierarchy 06. Search & Business Actions · viewport": "ok",
+    "hierarchy 07. UI States · filter": "ok",
+    "hierarchy 07. UI States · sort": "ok",
+    "hierarchy 07. UI States · group": "ok",
+    "hierarchy 07. UI States · pin": "ok",
+    "hierarchy 07. UI States · resize": "ok",
+    "hierarchy 07. UI States · hide": "ok",
+    "hierarchy 07. UI States · reorder": "ok",
+    "hierarchy 07. UI States · view": "ok",
+    "hierarchy 07. UI States · viewport": "ok",
+    "hierarchy 08. Responsive & Stress Test · filter": "ok",
+    "hierarchy 08. Responsive & Stress Test · sort": "ok",
+    "hierarchy 08. Responsive & Stress Test · group": "ok",
+    "hierarchy 08. Responsive & Stress Test · pin": "ok",
+    "hierarchy 08. Responsive & Stress Test · resize": "ok",
+    "hierarchy 08. Responsive & Stress Test · hide": "ok",
+    "hierarchy 08. Responsive & Stress Test · reorder": "ok",
+    "hierarchy 08. Responsive & Stress Test · view": "ok",
+    "hierarchy 08. Responsive & Stress Test · viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "component/numeric-demo",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 2
+  },
+  {
+   "page": "component/selection-dialog-demo",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 1
+  },
+  {
+   "page": "component/shortcuts-demo",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 3
+  },
+  {
+   "page": "manufacturing-execution/bag-weighing",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "manufacturing-execution-bag-weighing",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 9,
+     "filters": 9,
+     "bad": []
+    },
+    {
+     "where": "tab Đã điều phối",
+     "id": "manufacturing-execution-bag-weighing",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 9,
+     "filters": 9,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "manufacturing-execution/bags",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Chờ sản xuất",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Đang sản xuất",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Hoàn thành sản xuất",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Chờ hủy",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Đã hủy",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Chờ cấp nguyên vật liệu",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Chờ nhập kho",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Thiếu nguyên liệu",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Đánh giá kỹ thuật",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Chờ lên kế hoạch",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    },
+    {
+     "where": "tab Chờ kiểm tra",
+     "id": "manufacturing-execution-bags",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 56,
+     "filters": 56,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok (whole group, needs 1920px)",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "manufacturing-execution/configuration",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/factory-layout",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/factory-layout-2",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/home",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 1
+  },
+  {
+   "page": "manufacturing-execution/machine-status",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/mc-owners",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/mc-weighing",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/out-qc-kcs",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/print-rejections",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "manufacturing-execution-print-rejections",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Đã duyệt",
+     "id": "manufacturing-execution-print-rejections",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Đã từ chối",
+     "id": "manufacturing-execution-print-rejections",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "manufacturing-execution/reasons",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/reports",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/returns",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "manufacturing-execution-returns-stone",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Đổi trả finding",
+     "id": "manufacturing-execution-returns-finding",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Chờ xử lý (9)",
+     "id": "manufacturing-execution-returns-finding",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Chờ cấp (9)",
+     "id": "manufacturing-execution-returns-finding",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Đã cấp (9)",
+     "id": "manufacturing-execution-returns-finding",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Thiếu nguyên liệu (9)",
+     "id": "manufacturing-execution-returns-finding",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Đang sản xuất (8)",
+     "id": "manufacturing-execution-returns-finding",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Hoàn thành (8)",
+     "id": "manufacturing-execution-returns-finding",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab Đã hủy (8)",
+     "id": "manufacturing-execution-returns-finding",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "manufacturing-execution/scales",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/solder-requests",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/stone-book",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/temporary-transfer",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/worker-teams",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "manufacturing-execution/workers",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "people/hr-contracts",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "people-contracts-contracts",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 12,
+     "filters": 12,
+     "bad": []
+    },
+    {
+     "where": "tab Chưa có HĐ",
+     "id": "people-contracts-no-contract",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "tab Phụ lục",
+     "id": "people-contracts-appendices",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 9,
+     "filters": 9,
+     "bad": []
+    },
+    {
+     "where": "tab Quyết định lương",
+     "id": "people-contracts-decisions",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "people/hr-offboarding",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "people-offboarding-list",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "hrm-timeline-1",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "people/hr-profiles",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "people-profiles-list",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 12,
+     "filters": 12,
+     "bad": []
+    },
+    {
+     "where": "tab Nhân viên đã xóa",
+     "id": "people-profiles-deleted",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "hrm-dependents-1",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "hrm-education-2",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "hrm-work_history-3",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record › Thông tin làm việc",
+     "id": "hrm-concurrent_jobs-4",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record › Hợp đồng & Lương",
+     "id": "hrm-contracts-5",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record › Hợp đồng & Lương",
+     "id": "hrm-salary-6",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record › Ca làm việc & Vận hành",
+     "id": "hrm-transfers-7",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record › Ca làm việc & Vận hành",
+     "id": "hrm-operations-8",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record › Lịch sử hồ sơ",
+     "id": "hrm-history-9",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/bom",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-bom-bom",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 9,
+     "filters": 9,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "planning/casting-orders",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-casting-orders-co",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 12,
+     "filters": 12,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/decomposition",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-decomposition-decomposition",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 6,
+     "filters": 6,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/demand",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-demand-all",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 19,
+     "filters": 19,
+     "bad": []
+    },
+    {
+     "where": "tab Sales Order",
+     "id": "planning-demand-so",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 22,
+     "filters": 22,
+     "bad": []
+    },
+    {
+     "where": "tab Sample / Proto / Hàng test",
+     "id": "planning-demand-sample",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 19,
+     "filters": 19,
+     "bad": []
+    },
+    {
+     "where": "tab Rework Order",
+     "id": "planning-demand-rework",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 19,
+     "filters": 19,
+     "bad": []
+    },
+    {
+     "where": "tab Recast Order",
+     "id": "planning-demand-recast",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 19,
+     "filters": 19,
+     "bad": []
+    },
+    {
+     "where": "tab Yêu cầu chỉnh sửa",
+     "id": "planning-demand-requests",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-line_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-po_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-wax_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-req_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/formulas",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-formulas-formulas",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 4,
+     "filters": 4,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-var_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/label-layout",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "planning/machines",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "planning/manufacturing-orders",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-manufacturing-orders-mo-all",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 22,
+     "filters": 22,
+     "bad": []
+    },
+    {
+     "where": "tab Sales Order",
+     "id": "planning-manufacturing-orders-mo-SO",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 21,
+     "filters": 21,
+     "bad": []
+    },
+    {
+     "where": "tab Sample Order",
+     "id": "planning-manufacturing-orders-mo-SA",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 21,
+     "filters": 21,
+     "bad": []
+    },
+    {
+     "where": "tab Proto Order",
+     "id": "planning-manufacturing-orders-mo-PT",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 21,
+     "filters": 21,
+     "bad": []
+    },
+    {
+     "where": "tab Wax Order",
+     "id": "planning-manufacturing-orders-mo-WX",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 21,
+     "filters": 21,
+     "bad": []
+    },
+    {
+     "where": "tab HTJ Order",
+     "id": "planning-manufacturing-orders-mo-HJ",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 21,
+     "filters": 21,
+     "bad": []
+    },
+    {
+     "where": "tab Rework Order",
+     "id": "planning-manufacturing-orders-mo-RW",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 21,
+     "filters": 21,
+     "bad": []
+    },
+    {
+     "where": "tab Recast Order",
+     "id": "planning-manufacturing-orders-mo-RC",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 21,
+     "filters": 21,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-dep_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-kid_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-mrp_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/mf-temp",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-mf-temp-mf",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 15,
+     "filters": 15,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-mo_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/mps",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-mps-mps",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 16,
+     "filters": 16,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-mo_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-res_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-mrp_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-crp_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/order-types",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-order-types-orderTypes",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 4,
+     "filters": 4,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/planned-orders",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-planned-orders-po",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 23,
+     "filters": 23,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/planning-space",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-planning-space-source",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 15,
+     "filters": 15,
+     "bad": []
+    },
+    {
+     "where": "tab Phương án Planned Order",
+     "id": "planning-planning-space-drafts",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 17,
+     "filters": 17,
+     "bad": []
+    },
+    {
+     "where": "tab MRP",
+     "id": "planning-planning-space-mrp",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 18,
+     "filters": 18,
+     "bad": []
+    },
+    {
+     "where": "tab CRP",
+     "id": "planning-planning-space-crp",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "planning/reports",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "planning/reserve",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-reserve-reserve-stone",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "tab Findings",
+     "id": "planning-reserve-reserve-findings",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/routing",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-routing-routing",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "planning/variables",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-variables-variables",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 4,
+     "filters": 4,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-history_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/waste",
+   "status": "NO TABLE",
+   "tables": [],
+   "functions": null,
+   "native": 0
+  },
+  {
+   "page": "planning/wax-orders",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-wax-orders-wo",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 11,
+     "filters": 11,
+     "bad": []
+    },
+    {
+     "where": "tab Phiếu cấp đá WS (SD)",
+     "id": "planning-wax-orders-sd",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-mo_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-mrp_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "planning-related-crp_rows-*",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/wax-po",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-wax-po-wax-po",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 16,
+     "filters": 16,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "planning/wax-settings",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-wax-settings-toggle",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 4,
+     "filters": 4,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "note": ""
+  },
+  {
+   "page": "planning/wax-space",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "planning-wax-space-wsource",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "tab Planned Order Wax",
+     "id": "planning-wax-space-wpos",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 12,
+     "filters": 12,
+     "bad": []
+    },
+    {
+     "where": "tab Công đoạn trong Line",
+     "id": "planning-wax-space-inline",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "tab Công đoạn ngoài Line",
+     "id": "planning-wax-space-outline",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "tab MRP Đá WS",
+     "id": "planning-wax-space-wmrp",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 16,
+     "filters": 16,
+     "bad": []
+    },
+    {
+     "where": "tab CRP Chuỗi Wax – Resin",
+     "id": "planning-wax-space-wcrp",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 10,
+     "filters": 10,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "dataTab": "Công đoạn trong Line",
+   "note": ""
+  },
+  {
+   "page": "system/role-create",
+   "status": "EMBEDDED",
+   "tables": [
+    {
+     "where": "page",
+     "id": "prm-role-users",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "page",
+     "id": "prm-role-titles",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": null,
+   "note": ""
+  },
+  {
+   "page": "system/roles",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "system-roles",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "prm-role-view-users",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "prm-role-view-titles",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "system/titles",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "system-titles",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 7,
+     "filters": 7,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "prm-title-roles",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "prm-title-members",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  },
+  {
+   "page": "system/users",
+   "status": "PASS",
+   "tables": [
+    {
+     "where": "page",
+     "id": "system-users",
+     "hooked": true,
+     "optOut": false,
+     "embedded": false,
+     "off": false,
+     "menus": 8,
+     "filters": 8,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "prm-user-roles",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    },
+    {
+     "where": "record",
+     "id": "prm-user-via-title",
+     "hooked": true,
+     "optOut": false,
+     "embedded": true,
+     "off": true,
+     "menus": 0,
+     "filters": 0,
+     "bad": []
+    }
+   ],
+   "functions": {
+    "filter": "ok",
+    "sort": "ok",
+    "group": "ok",
+    "pin": "ok",
+    "resize": "ok",
+    "hide": "ok",
+    "reorder": "ok",
+    "view": "ok",
+    "viewport": "ok"
+   },
+   "record": true,
+   "note": ""
+  }
+ ],
+ "errors": [
+  "planning/planned-orders: Missing Field Type: quantity",
+  "planning/decomposition: Missing Field Type: quantity"
+ ]
+}

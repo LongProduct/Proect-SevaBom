@@ -506,6 +506,24 @@ temporarily blocked ones stay disabled with a reason
 
 [Verification and rules](../reports/COLUMN_FILTER_UPDATE_17_20261207.md).
 
+## Filter First Column Menu — 2026-12-26 (Pending Product Design Review)
+
+Default of every table with a column menu; [behavior](../components/SHARED_COMPONENTS.md#filter-first-column-menu--2026-12-26-enhancement-pending-product-design-review).
+
+| Surface | Value |
+| --- | --- |
+| Popup | 320px with a Filter Area, 280px without; padding 12px, section gap 8px, dividers 1px |
+| Header | 40px: column name, state “Đang lọc” / “Chưa áp dụng”, collapse button 24px |
+| Search / number / date controls | 32px Shared Form Fields |
+| Value row / action row | 28px / 32px |
+| Action list | Sort, divider, pin, fit, reset width, hide. No move or group entry, no divider at the end |
+| Value list height | Hugs its values up to a maximum interpolated from the viewport height: 600 → 120, 768 → 160, 900 → 180, 1080 → 240px |
+| Overflow | The value list scrolls alone (search and buttons stay); then the action list scrolls alone; when not even two values and two actions fit, the whole menu scrolls with its header and Áp dụng in view |
+| Position | Shared Column Menu placement: 4px from the header, opens upwards when there is more room, always inside the table viewport. It keeps its side while the user types and stays open on window resize |
+| Long lists | Over 200 values only the visible rows are rendered; no pagination and no value limit |
+| Keyboard | Opened by keyboard → focus on the collapse button; arrow keys, Home and End walk through values and actions; Escape returns to the column header. A mouse click does not focus the search box |
+| Unchanged | Column Header, icons, rows 36px, minimum column width 72px |
+
 ## Tag / Badge ellipsis — Update 18, 2026-12-07
 
 | Surface | Value |

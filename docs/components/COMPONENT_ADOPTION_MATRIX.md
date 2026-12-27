@@ -46,6 +46,7 @@ Acceptance follows the [Weekly Release](../handoff/WEEKLY_RELEASE.md) list.
 | Form Fields · label inside `<dialog>` | `shared-form-fields.css` | 2026-12-24 | FIX (required mark on its own line in every dialog / drawer) | Released (Handoff 2026-W52, D-09 / K-01) |
 | List Overview Panel | `SEVAGO_LIST_OVERVIEW` (`shared-list-overview.js`) + `SEVAGO_GRID` option `onFiltersChange` | 1.0-draft (2026-12-25) | NEW · ENHANCEMENT (engine callback, additive) | Released (Handoff 2026-W52, M-01) |
 | Page Actions · `leading` item / Shared Button · `ghost` variant | `shared-page-actions.js` / `SEVAGO_RECORD.button` (`shared-record.css`) | 2026-12-25 | ENHANCEMENT (additive, opt-in; used by the Overview Toggle) | Released (Handoff 2026-W52, A-10 / D-01) |
+| Filter First Column Menu | `SEVAGO_GRID` option `columnMenu.filterFirst` | 1.0-draft (2026-12-26) | ENHANCEMENT (shared default; opt-out `filterFirst:false`) | Pending Product Design Review |
 
 ## Adoption by module and page
 
@@ -196,6 +197,79 @@ acceptance (`LOP` = List Overview Panel).
 | Thực thi sản xuất | LOP | — | Not Applicable | No | — | Has the Shared Dashboard (Control Center) |
 | Embedded Tables, dialogs, Component demos other than List Overview Demo | LOP | — | Not Applicable | No | — | Panel is for page-level Master Tables only |
 
+### Filter First Column Menu consumers (2026-12-26, 1.0-draft)
+
+Shared default of `SEVAGO_GRID`: pages inherit the menu without module code. The menu has no Move / Group entry; those functions
+stay in header drag & drop, Quản lý cột and the Toolbar. Product Design acceptance is still pending.
+
+Impact analysis 2026-12-26 (whole `src/` + runtime module registry: 27 modules, 71 pages): one table factory
+(`SEVAGO_UI.createTable` → `SEVAGO_GRID_HOST` → `SEVAGO_GRID`); wrappers `SEVAGO_EMBEDDED_TABLE`, `SEVAGO_HIERARCHY_TABLE` and
+`SEVAGO_MASTER_DIALOG` call it; no page owns a column menu, copies the engine or opts out. Nothing is *Migration Required*.
+Launcher entries without a built module (recruitment, payroll, sales, warehouse…) have no page to synchronize.
+
+**CM-G** = `tests/column-menu-global-regression.cjs`, 42 pages PASS / 0 FAIL · 2026-12-26: menu of every column on every tab and first
+record page; Filter, Sort, Group, Pin, Resize, Hide, Reorder, Saved View; 1024×600 and 390×800. Feature suite
+`filter-first-column-menu` 16 / 16 (10.000 values).
+
+| Page | Component | Status | Migration Required | Regression Test | Exception / note |
+| --- | --- | --- | --- | --- | --- |
+| Hệ thống · Tạo bộ quyền (`role-create`) | ET | Not Applicable | No | CM-G · 2 tables with the menu off | Own Embedded Table configuration kept |
+| Hệ thống · Quản lý bộ quyền (`roles`) | ADT | Verified | No | CM-G · 1 views, 8 menus | Embedded Tables on the record page keep their menu off |
+| Hệ thống · Chức danh (`titles`) | ADT | Verified | No | CM-G · 1 views, 7 menus | Embedded Tables on the record page keep their menu off |
+| Hệ thống · Người dùng (`users`) | ADT | Verified | No | CM-G · 1 views, 8 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Quản lý BOM (`bom`) | ADT | Verified | No | CM-G · 1 views, 9 menus | — |
+| Kế hoạch sản xuất · Casting Order (`casting-orders`) | ADT | Verified | No | CM-G · 1 views, 12 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Cấu hình quy tắc phân rã (`decomposition`) | ADT | Verified | No | CM-G · 1 views, 6 menus | record form does not open, existing defect (see exceptions) |
+| Kế hoạch sản xuất · Danh sách đơn hàng (`demand`) | ADT | Verified | No | CM-G · 6 views, 108 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Cấu hình công thức (`formulas`) | ADT | Verified | No | CM-G · 1 views, 4 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Danh sách Manufacturing Order (`manufacturing-orders`) | ADT | Verified | No | CM-G · 8 views, 169 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · MF Temp (Pre-HTJ Order) (`mf-temp`) | ADT | Verified | No | CM-G · 1 views, 15 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Tạo MPS (`mps`) | ADT | Verified | No | CM-G · 1 views, 16 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Cấu hình Order type (`order-types`) | ADT | Verified | No | CM-G · 1 views, 4 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Danh sách Planned Order (`planned-orders`) | ADT | Verified | No | CM-G · 1 views, 23 menus | record form does not open, existing defect (see exceptions) |
+| Kế hoạch sản xuất · Planning Space (`planning-space`) | ADT | Verified | No | CM-G · 4 views, 60 menus | — |
+| Kế hoạch sản xuất · Chỉnh % dự phòng (preview) (`reserve`) | ADT | Verified | No | CM-G · 2 views, 15 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Quản lý Routing (`routing`) | ADT | Verified | No | CM-G · 1 views, 8 menus | — |
+| Kế hoạch sản xuất · Cấu hình biến (`variables`) | ADT | Verified | No | CM-G · 1 views, 4 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Wax Order (`wax-orders`) | ADT | Verified | No | CM-G · 2 views, 19 menus | Embedded Tables on the record page keep their menu off |
+| Kế hoạch sản xuất · Planned Order Wax (`wax-po`) | ADT | Verified | No | CM-G · 1 views, 16 menus | — |
+| Kế hoạch sản xuất · Quy tắc Lập KH Wax & Đúc (`wax-settings`) | ADT | Verified | No | CM-G · 1 views, 4 menus | — |
+| Kế hoạch sản xuất · Wax Planning Space (`wax-space`) | ADT | Verified | No | CM-G · 6 views, 60 menus | functions run on tab Công đoạn trong Line |
+| Kế hoạch sản xuất · `label-layout`, `machines`, `reports`, `waste` | — | Not Applicable | No | CM-G · opened, no Master Table | Placeholder, layout, form or demo page |
+| Chấm công · Dữ liệu chấm công (`attendance-data`) | ADT | Verified | No | CM-G · 7 views, 108 menus | functions run on tab Dữ liệu máy chấm công |
+| Chấm công · Chuyên cần (`diligence`) | ADT | Verified | No | CM-G · 1 views, 6 menus | Embedded Tables on the record page keep their menu off |
+| Chấm công · Ngày lễ & Làm bù (`holidays`) | ADT | Verified | No | CM-G · 2 views, 15 menus | — |
+| Chấm công · Quản lý nhân sự phụ trách (`managers`) | ADT | Verified | No | CM-G · 1 views, 11 menus | Embedded Tables on the record page keep their menu off |
+| Chấm công · Thai sản, con nhỏ (`maternity`) | ADT | Verified | No | CM-G · 1 views, 10 menus | filter: n/a: fewer than 2 values in every column |
+| Chấm công · Chính sách tính công (`policies`) | ADT | Verified | No | CM-G · 2 views, 16 menus | Embedded Tables on the record page keep their menu off |
+| Chấm công · Phân ca, điều chỉnh ca, OT (`rostering`) | ADT | Verified | No | CM-G · 3 views, 33 menus | Embedded Tables on the record page keep their menu off |
+| Chấm công · Loại ca (`shift-types`) | ADT | Verified | No | CM-G · 1 views, 10 menus | Embedded Tables on the record page keep their menu off |
+| Chấm công · Ca làm việc (`shifts`) | ADT | Verified | No | CM-G · 1 views, 13 menus | Embedded Tables on the record page keep their menu off |
+| Chấm công · Lịch công chuẩn (`standard-calendar`) | ADT | Verified | No | CM-G · 1 views, 11 menus | Embedded Tables on the record page keep their menu off |
+| Chấm công · Bảng công, tổng hợp chấm công (`timesheets`) | ADT | Verified | No | CM-G · 2 views, 39 menus | functions run on tab Kỳ tính lương |
+| Chấm công · `home` | — | Not Applicable | No | CM-G · opened, no Master Table | Placeholder, layout, form or demo page |
+| Nhân sự · Quản lý hợp đồng (`hr-contracts`) | ADT | Verified | No | CM-G · 4 views, 39 menus | — |
+| Nhân sự · Quản trị nghỉ việc (`hr-offboarding`) | ADT | Verified | No | CM-G · 1 views, 10 menus | Embedded Tables on the record page keep their menu off |
+| Nhân sự · Danh sách nhân sự (`hr-profiles`) | ADT | Verified | No | CM-G · 2 views, 19 menus | Embedded Tables on the record page keep their menu off |
+| Thực thi sản xuất · Danh sách Cân Bag (`bag-weighing`) | ADT | Verified | No | CM-G · 2 views, 18 menus | — |
+| Thực thi sản xuất · Danh sách bag (`bags`) | ADT | Verified | No | CM-G · 12 views, 672 menus | pin: ok (whole group, needs 1920px) |
+| Thực thi sản xuất · Quản lý từ chối In (`print-rejections`) | ADT | Verified | No | CM-G · 3 views, 54 menus | — |
+| Thực thi sản xuất · Quản lý đổi trả (`returns`) | ADT | Verified | No | CM-G · 9 views, 162 menus | — |
+| Thực thi sản xuất · `configuration`, `factory-layout`, `factory-layout-2`, `home`, `machine-status`, `mc-owners`, `mc-weighing`, `out-qc-kcs`, `reasons`, `reports`, `scales`, `solder-requests`, `stone-book`, `temporary-transfer`, `worker-teams`, `workers` | — | Not Applicable | No | CM-G · opened, no Master Table | Placeholder, layout, form or demo page |
+| Component · Embedded Table Demo (`embedded-table-demo`) | ET | Not Applicable | No | CM-G · 36 tables with the menu off, 5 with a compliant menu | Own Embedded Table configuration kept |
+| Component · List Overview Demo (`list-overview-demo`) | ADT | Verified | No | CM-G · 11 views, 88 menus | — |
+| Component · Master Record Demo (`master-record-demo`) | ADT | Verified | No | CM-G · 6 views, 32 menus | — |
+| Component · Master Table Demo (`master-table-demo`) | ADT | Verified | No | CM-G · 14 views, 180 menus | — |
+| Component · `dialog-drawer-demo`, `form-fields-demo`, `numeric-demo`, `selection-dialog-demo`, `shortcuts-demo` | — | Not Applicable | No | CM-G · opened, no Master Table | Placeholder, layout, form or demo page |
+| Component · Hierarchy & Expandable Rows (all scenarios) | HX | Verified | No | CM-G, functions on every multi-level scenario | Child tables keep their Embedded configuration |
+| Thực thi sản xuất · Layout Nhà máy, Layout Nhà máy 2: resource panel | own small table, no column menu | Pending Review | Yes | — | Not an old Column Menu. Moving it to the Master Table changes the page layout: Product Design decision |
+| Thực thi sản xuất · Trang chủ: Dashboard workshop table | Dashboard | Not Applicable | No | — | Part of the Shared Dashboard |
+| Master Record · editable lines | `SEVAGO_EDITABLE_LINES` | Not Applicable | No | — | Data entry lines, no column configuration |
+
+Exceptions found, not caused by this change (identical on HEAD `96dc0ba`): `planning/planned-orders` and `planning/decomposition` raise
+“Missing Field Type: quantity” when a record is opened from the list; on a phone width with the navigation open, pinned columns
+and row actions can cover every other column.
+
 ## Change log of this matrix
 
 | Date | Change | Class | Rows |
@@ -213,6 +287,9 @@ acceptance (`LOP` = List Overview Panel).
 | 2026-12-25 | Handoff Weekly Release 2026-W52: Acceptance of every register row of the Pending Handoff Changelog → Released (Product Design Lead release request). Component revisions and page statuses unchanged | — (release) | register |
 | 2026-12-25 | List Overview Panel Chart Tooltip FIX (Shared Tooltip surface, own width / placement); consumers inherit: List Overview Demo, Nhân sự › Danh sách nhân sự — `list-overview` 20/20, `hrm-module` 16/16 | FIX | List Overview Panel |
 | 2026-12-25 | List Overview Panel Active Filter chip removed; consumers inherit (List Overview Demo, Nhân sự › Danh sách nhân sự) — `list-overview` 21/21, `hrm-module` 16/16 | FIX | List Overview Panel |
+| 2026-12-26 | Filter First Column Menu 1.0-draft (engine option `columnMenu.filterFirst`), enabled in Master Table Demo only; consumer list Pending Review | ENHANCEMENT | register, Filter First Column Menu consumers |
+| 2026-12-26 | Column Menu optimized: Move left / right and group entries removed; Filter First becomes the shared default, all pages inherit | ENHANCEMENT | register, Filter First Column Menu consumers |
+| 2026-12-26 | Global synchronization of the Column Menu: per-page rows from the runtime registry (42 pages Verified); FIX menu of a column before a pinned column | FIX | Filter First Column Menu consumers |
 
 ### Evidence 2026-12-24
 

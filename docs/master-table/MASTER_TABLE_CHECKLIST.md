@@ -480,6 +480,27 @@ Evidence: `tests/shared-table-export-update16.cjs`; [report](../reports/TABLE_EX
 
 Evidence: `tests/shared-column-filter-update17.cjs`; [report](../reports/COLUMN_FILTER_UPDATE_17_20261207.md).
 
+## Filter First Column Menu, 2026-12-26 (shared default, Pending Product Design Review)
+
+| Check | Status |
+| --- | --- |
+| One click to the filter; Filter Area open by default; sort, pin, fit, reset and hide kept | PASS |
+| Draft / applied separated; Apply, Cancel, Escape, outside click, Clear | PASS |
+| Collapse and reopen keep the draft; not stored | PASS |
+| Text, Status, Person, Boolean, Multi Select, Number, Currency, Date, Date Time; unsupported column | PASS |
+| 200 / 1.000 / 10.000 values: wheel scroll, search, selection kept | PASS |
+| Sync with Advanced Filter, Saved Views, List Overview; OR groups preserved | PASS |
+| 1920 / 1440 / 1366 / 1024×600 / 390: inside the viewport, every action reachable; frozen column | PASS |
+| Keyboard and focus return | PASS |
+| No move / group entry; one divider, none at the end | PASS |
+| Selection, sort, pin, fit, reset, hide, header click; no layout shift | PASS |
+| Header drag & drop, move and column group in Quản lý cột, Toolbar Group By | PASS |
+| Default on; `filterFirst:false` keeps the former menu | PASS |
+| Every module page with a table, its tabs and first record page; multi-level tables | PASS |
+| Visible column before a pinned column opens its menu | PASS |
+
+Evidence: `tests/filter-first-column-menu.cjs`, `tests/column-menu-global-regression.cjs`. Screen readers and real touch devices were not tested.
+
 ## Update 18 — Adaptive Tag / Badge ellipsis, 2026-12-07
 
 | Check | Status |

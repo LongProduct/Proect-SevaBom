@@ -11,6 +11,8 @@ globalThis.SEVAGO_ICON.hydrate(document);
 const lifetime=new window.AbortController();let destroyed=false;
 const listen=(target,type,handler,options={})=>target.addEventListener(type,handler,{...(typeof options==='boolean'?{capture:options}:options),signal:lifetime.signal});
 const custom=Boolean(instanceOptions.schema);
+// Filter First Column Menu: the Column Filter is rendered inside the Column Menu of every table (opt out: filterFirst:false).
+const FILTER_FIRST=instanceOptions.columnMenu?.filterFirst!==false;
 // Page-size choices are instance configuration (Embedded Mode uses smaller pages); defaults keep 50 / 100 / Tất cả.
 const PAGE_SIZES=Array.isArray(instanceOptions.pageSizes)&&instanceOptions.pageSizes.length?instanceOptions.pageSizes.filter(v=>v==='all'||Number.isInteger(v)&&v>0):[50,100,'all'],DEFAULT_PAGE_SIZE=PAGE_SIZES.includes(instanceOptions.pageSize)?instanceOptions.pageSize:PAGE_SIZES.includes(50)?50:PAGE_SIZES[0];
 let sourceRecords=instanceOptions.data?JSON.parse(JSON.stringify(instanceOptions.data)):null;
@@ -763,25 +765,40 @@ let expandedPreviewTimer=0;
 function cancelExpandedPreview(){clearTimeout(expandedPreviewTimer);expandedPreviewTimer=0;}
 function closePopup(){cancelExpandedPreview();if(S.menu){S.menu.formFields?.destroy();S.menu.tagValuePicker?.destroy();S.menu.dateControls?.destroy();S.menu.columnManager?.destroy();S.menu.floatingPopover?.destroy();S.menu.remove();S.menu=null;}hideTooltip();$$('[aria-expanded="true"][data-popup-trigger]').forEach(b=>b.setAttribute('aria-expanded','false'));}
 // Resolve the live header on every placement, including sticky and rebuilt headers.
-function positionColumnMenu(){
+// Filter First: the value list takes its height from the real viewport, then gives way so the actions stay reachable.
+const LIST_HEIGHTS=[[600,120],[768,160],[900,180],[1080,240]];
+function columnListCap(){const h=Math.max(window.innerHeight,globalThis.innerHeight||0);if(h<=LIST_HEIGHTS[0][0])return LIST_HEIGHTS[0][1];for(let i=1;i<LIST_HEIGHTS.length;i++){const [a,x]=LIST_HEIGHTS[i-1],[b,y]=LIST_HEIGHTS[i];if(h<=b)return Math.round(x+(y-x)*(h-a)/(b-a));}return LIST_HEIGHTS.at(-1)[1];}
+function fitFilterList(el,max){const list=$('.column-filter-list',el);if(list)list.style.maxHeight=max+'px';}
+function shrinkColumnMenu(el,height,available){
+ const list=$('.column-menu-filter:not([hidden]) .column-filter-list',el),actions=$('.popover-content',el),rows=Math.min(actions.offsetHeight,72),listHeight=list?.offsetHeight||0,fixed=height-listHeight-actions.offsetHeight;
+ if(list)fitFilterList(el,Math.max(Math.min(listHeight,56),Math.min(listHeight,available-fixed-rows)));
+ // Not even two values and two actions fit: the whole menu scrolls, header and Áp dụng stay in view.
+ const short=fixed+(list?.offsetHeight||0)+rows>available;el.classList.toggle('is-short',short);if(short&&list)fitFilterList(el,84);
+}
+function positionColumnMenu({keepSide=false}={}){
  const el=S.menu,key=el?.dataset.columnKey;if(!key)return;
  const header=$$('th[data-key]',headerRoot).find(h=>h.dataset.key===key);
  if(!header){closePopup();return;}
  const b=header.getBoundingClientRect(),grid=$('#table-scroll').getBoundingClientRect(),cols=allColumns(),column=cols.find(c=>c.key===key);
- const pinnedWidth=cols.filter(c=>c.pinned).reduce((sum,c)=>sum+c.width,0);
- const leftEdge=Math.max(8,grid.left+(column?.pinned?0:pinnedWidth));
+ // Only pinned headers that really stand over or before this column hide it: a column pinned further right is not stuck yet.
+ const covered=column?.pinned?0:$$('th.pinned',headerRoot).map(h=>h.getBoundingClientRect()).filter(r=>r.left<=b.left).reduce((edge,r)=>Math.max(edge,r.right),0);
+ const leftEdge=Math.max(8,grid.left,covered);
  const rightEdge=Math.min(window.innerWidth-8,grid.right-cols.filter(c=>c.right).reduce((sum,c)=>sum+c.width,0));
  const left=Math.max(b.left,leftEdge),right=Math.min(b.right,rightEdge);
  if(right<=left||b.bottom<0||b.top>window.innerHeight){closePopup();return;}
- el.style.maxHeight='calc(100vh - 16px)';
- const width=el.offsetWidth,height=el.scrollHeight+2,gap=4;
+ const first=Boolean(el.dataset.filterFirst),scrolled=first?[el,...$$('.column-filter-list,.popover-content',el)].map(node=>[node,node.scrollTop]):[];
+ el.style.maxHeight=first?'none':'calc(100vh - 16px)';if(first){el.classList.remove('is-short');fitFilterList(el,columnListCap());}
+ const width=el.offsetWidth,height=first?el.offsetHeight:el.scrollHeight+2,gap=4;
  let x=left;if(x+width>window.innerWidth-8)x=right-width;
  x=Math.max(8,Math.min(x,window.innerWidth-width-8));
  const below=Math.max(0,window.innerHeight-8-b.bottom-gap),above=Math.max(0,b.top-gap-8);
- const bottom=height<=below||height>above&&below>=above;
+ // While the user types in the filter the menu may become shorter; it stays on the side where it opened.
+ const bottom=first&&keepSide&&el.dataset.direction?el.dataset.direction==='down':height<=below||height>above&&below>=above;
  const available=bottom?below:above;
+ if(first){el.dataset.direction=bottom?'down':'up';if(height>available)shrinkColumnMenu(el,height,available);}
  el.style.maxHeight=Math.min(window.innerHeight-16,available)+'px';
  el.style.left=x+'px';el.style.top=(bottom?b.bottom+gap:Math.max(8,b.top-gap-el.offsetHeight))+'px';
+ for(const [node,top]of scrolled)if(node.scrollTop!==top)node.scrollTop=top;
  $('[data-column-menu]',header)?.setAttribute('aria-expanded','true');
 }
 function placeOverlay(el,anchor){if(el.floatingPopover){el.floatingPopover.update();return;}const b=anchor?.getBoundingClientRect?anchor.getBoundingClientRect():{left:anchor?.x||8,bottom:anchor?.y||8,top:anchor?.y||8};el.style.left=Math.max(8,Math.min(b.left,window.innerWidth-el.offsetWidth-8))+'px';let top=b.bottom+5;if(top+el.offsetHeight>window.innerHeight-8)top=Math.max(8,b.top-el.offsetHeight-5);el.style.top=Math.max(8,Math.min(top,window.innerHeight-el.offsetHeight-8))+'px';}
@@ -853,21 +870,38 @@ function options(selected='',includeEmpty=false){return (includeEmpty?'<option v
 function resizeColumn(key,width,{reset=false}={}){const c=configCol(key),definition=field(key);if(!c||!resizableColumn(key))return;const min=Math.max(72,Number(definition.minWidth)||72),max=Math.max(min,Number(definition.maxWidth)||1200);c.width=Math.max(min,Math.min(max,Math.round(width)));c.widthCustomized=!reset;applyWidths();}
 function applyWidths(){return withColumnLayout(()=>{const cols=allColumns(),off=offsets();$('#data-table').style.width=cols.reduce((a,c)=>a+c.width,0)+'px';$$('#colgroup col').forEach(el=>{const c=cols.find(c=>c.key===el.dataset.col);if(c)el.style.width=c.width+'px';});$$('th[data-key],td[data-key]').forEach(el=>{const c=cols.find(c=>c.key===el.dataset.key);el.classList.toggle('pinned',Boolean(c?.pinned));el.style.left=off.has(el.dataset.key)?off.get(el.dataset.key)+'px':'';const pin=$('.pin-icon',el);if(pin)pin.style.display=c?.pinned?'':'none';});gridTracks();placeVirtualCells();document.dispatchEvent(new window.Event('sevago:grid-geometry'));positionExpandedCell();});}
 function autoFit(key){const c=field(key);const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');ctx.font='14px Inter, Arial';let width=ctx.measureText(c.label).width+42+(columnFiltered(key)?18:0)+(configCol(key)?.pinned?18:0)+(S.config.sorts.some(s=>s.field===key)?20:0);S.filtered.slice(0,1200).forEach(r=>{width=Math.max(width,ctx.measureText(numericTypes.has(c.type)?formattedNumber(value(r,key),c):raw(r,key)).width+36+(SEVAGO_PERSON.isType(c.type)?32+(c.type==='person'?0:19):0));});resizeColumn(key,Math.min(460,width));}
-function columnMenu(key,anchor){if(S.menu?.dataset.columnKey===key){closePopup();return;}const c=configCol(key),col=field(key),at=S.config.columns.findIndex(c=>c.key===key);const el=menu(col.label,[
+// Order of a column: drag & drop or Quản lý cột (keyboard included). Column groups: Quản lý cột. Group By: Toolbar.
+function columnMenu(key,anchor,{keyboard=false}={}){if(S.menu?.dataset.columnKey===key){closePopup();return;}const c=configCol(key),col=field(key),at=S.config.columns.findIndex(c=>c.key===key),filterArea=FILTER_FIRST&&filterableColumn(key);const el=menu(col.label,[
  {id:'asc',label:'Sắp xếp tăng dần',icon:'sort',run:()=>quickSort(key,'asc')},
  {id:'desc',label:'Sắp xếp giảm dần',icon:'sort',run:()=>quickSort(key,'desc')},
  {id:'unsort',label:'Bỏ sắp xếp theo trường này',icon:'sort',disabled:!S.config.sorts.some(s=>s.field===key),run:()=>quickSort(key,null)},
- {id:'quick-filter',label:'Lọc theo '+col.label,icon:'filter',run:()=>filterableColumn(key)?columnFilterPanel(key):filterPanel($('#filter'),key)},
+ ...(filterArea?[]:[{id:'quick-filter',label:'Lọc theo '+col.label,icon:'filter',run:()=>filterableColumn(key)?columnFilterPanel(key):filterPanel($('#filter'),key)}]),
  {line:true},{id:'pin',label:columnGroupFor(key)?(c.pinned?'Bỏ ghim cả nhóm':'Ghim cả nhóm'):(c.pinned?'Bỏ ghim cột':'Ghim cột này'),icon:'pin',active:c.pinned,run:()=>pinColumnKeys([key],!c.pinned)},
  {id:'range',label:'Ghim từ đầu đến cột này',icon:'pin',run:()=>{S.config.columns.forEach(x=>x.pinned=false);pinColumnKeys(S.config.columns.slice(0,at+1).map(c=>c.key),true);}},
  {id:'unpin',label:'Bỏ ghim tất cả',icon:'pin',run:()=>{S.config.columns.forEach(x=>x.pinned=false);columnLayoutChanged();}},
  {id:'fit',label:'Tự khớp độ rộng',icon:'columns',disabled:!resizableColumn(key),run:()=>autoFit(key)},
  {id:'reset',label:'Đặt lại độ rộng cột',icon:'refresh',disabled:!resizableColumn(key),run:()=>resizeColumn(key,col.width,{reset:true})},
- {id:'hide',label:'Ẩn cột',icon:'eye',disabled:requiredColumn(key)||dataColumns().length===1,run:()=>{c.hidden=true;if(S.searchField===key)S.searchField='all';columnLayoutChanged();}},
- {id:'left',label:'Di chuyển sang trái',icon:'left',disabled:at===0||!moveColumnItems([key],[S.config.columns[at-1]?.key],false,false),run:()=>{moveConfiguredColumn(key,S.config.columns[at-1].key,false);}},
- {id:'right',label:'Di chuyển sang phải',icon:'right',disabled:at===S.config.columns.length-1||!moveColumnItems([key],[S.config.columns[at+1]?.key],true,false),run:()=>{moveConfiguredColumn(key,S.config.columns[at+1].key,true);}},
- {line:true},{id:'column-structure',label:columnGroupFor(key)?'Quản lý nhóm '+columnGroupFor(key).label:'Tạo nhóm với cột này',icon:'group',disabled:!columnGroupFor(key)&&!movableColumn(key),run:()=>{const panel=customize($('#columns')),g=columnGroupFor(key);if(g)panel.columnManager.openGroup(g.id);else panel.columnManager.createGroup([key]);}}
- ],anchor);el.dataset.columnKey=key;const heading=$('.popover-head',el);heading.style.minHeight=heading.offsetHeight+'px';$('[data-close-pop]',heading).remove();positionColumnMenu();}
+ {id:'hide',label:'Ẩn cột',icon:'eye',disabled:requiredColumn(key)||dataColumns().length===1,run:()=>{c.hidden=true;if(S.searchField===key)S.searchField='all';columnLayoutChanged();}}
+ ],anchor);el.dataset.columnKey=key;const heading=$('.popover-head',el);heading.style.minHeight=heading.offsetHeight+'px';$('[data-close-pop]',heading).remove();if(FILTER_FIRST)filterFirstMenu(el,key,filterArea,keyboard);positionColumnMenu();}
+/* Filter First Column Menu: Column Header → Filter Area → the existing actions. The Filter Area is the Column Filter
+ * below (same draft, same conditions); collapsing only hides it, so the draft lives as long as the menu. */
+function filterFirstMenu(el,key,filterArea,keyboard){
+ const head=$('.popover-head',el),actions=$('.popover-content',el);el.dataset.filterFirst='true';el.classList.add('column-menu-first');head.style.minHeight='';actions.setAttribute('role','group');actions.setAttribute('aria-label','Thao tác cột');
+ // Keyboard: arrows move between the actions; Escape closes and returns to the column header.
+ actions.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;const list=$$('[data-menu]:not(:disabled)',actions),at=list.indexOf(document.activeElement);if(at<0)return;e.preventDefault();list[e.key==='Home'?0:e.key==='End'?list.length-1:(at+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus();});
+ el.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;e.preventDefault();e.stopPropagation();closePopup();const header=$$('[data-drag-column]',headerRoot).find(x=>x.dataset.dragColumn===key);(keyboard&&header||$('#table-scroll')).focus({preventScroll:true});});
+ if(filterArea){
+  el.style.width=Math.min(320,window.innerWidth-16)+'px';
+  const area=document.createElement('div');area.className='column-menu-filter';area.id='column-menu-filter';area.setAttribute('role','group');area.setAttribute('aria-label','Lọc theo '+field(key).label);head.after(area);
+  head.insertAdjacentHTML('beforeend',`<small class="column-filter-state" aria-live="polite"></small><button type="button" data-filter-toggle aria-controls="column-menu-filter" aria-expanded="true">${icon('down')}</button>`);
+  const toggle=$('[data-filter-toggle]',head),label=()=>{const open=!area.hidden;toggle.setAttribute('aria-expanded',String(open));toggle.title=open?'Thu gọn bộ lọc':'Mở bộ lọc';toggle.setAttribute('aria-label',toggle.title);};label();
+  toggle.onclick=()=>{el.dateControls?.close();area.hidden=!area.hidden;label();positionColumnMenu();};
+  const embed={menu:el,host:area,place:()=>positionColumnMenu({keepSide:true}),
+   state(dirty){const text=dirty?'Chưa áp dụng':columnFiltered(key)?'Đang lọc':'',node=$('.column-filter-state',head);if(node.textContent!==text)node.textContent=text;node.classList.toggle('is-draft',dirty);}};
+  columnFilterPanel(key,embed);el.formFields?.scan();
+ }
+ if(keyboard)($('[data-filter-toggle]',el)||$('[data-menu]:not(:disabled)',actions))?.focus({preventScroll:true});
+}
 function customize(anchor){
  const el=popup('Quản lý cột','',anchor,null,280);
  const changed=()=>columnLayoutChanged();
@@ -885,6 +919,7 @@ function customize(anchor){
  return el;
 }
 function positionFilterPanel(){const el=S.menu;if(!el?.dataset.filterPanel)return;placeOverlay(el,el.popupAnchor);}
+function invalidCondition(f){const type=field(f.field)?.type;if(dateTypes.has(type))return DATE.error(f);const list=['in','notin'].includes(f.op);if(!type||!operators(f.field).some(([op])=>op===f.op))return 'Chọn trường và toán tử hợp lệ.';if(['empty','notempty'].includes(f.op))return '';const vals=list||f.op==='between'?(Array.isArray(f.value)?f.value:[]):[f.value];if(list)return vals.length?'':'Chọn ít nhất một giá trị.';if(!vals.length||f.op==='between'&&vals.length!==2||vals.some(v=>v==null||String(v).trim()===''))return 'Nhập đủ giá trị điều kiện.';if(numericTypes.has(type)&&vals.some(v=>NUM.parse(v).state!=='valid'))return 'Nhập số hợp lệ.';if(dateTypes.has(type)&&vals.some(v=>!validRuleDate(v)))return 'Chọn ngày hợp lệ.';if(f.op==='between'&&(dateTypes.has(type)?Date.parse(vals[0])>Date.parse(vals[1]):NUM.compare(vals[0],vals[1])>0))return 'Giá trị bắt đầu phải nhỏ hơn hoặc bằng giá trị kết thúc.';return '';}
 function filterPanel(anchor,quickField=null){
  let draft={filters:clone(S.config.filters),filterGroups:clone(S.config.filterGroups||[])},logic=S.config.logic;
  const normalizeDates=items=>items.forEach((f,i)=>{if(f.conditions)normalizeDates(f.conditions);else if(dateTypes.has(field(f.field)?.type))items[i]=dateCondition(f);});normalizeDates(draft.filters);draft.filterGroups.forEach(g=>normalizeDates(g.conditions));
@@ -905,7 +940,6 @@ function filterPanel(anchor,quickField=null){
   if(section.children.length)content.prepend(section);
  }
 
- function invalidCondition(f){const type=field(f.field)?.type;if(dateTypes.has(type))return DATE.error(f);const list=['in','notin'].includes(f.op);if(!type||!operators(f.field).some(([op])=>op===f.op))return 'Chọn trường và toán tử hợp lệ.';if(['empty','notempty'].includes(f.op))return '';const vals=list||f.op==='between'?(Array.isArray(f.value)?f.value:[]):[f.value];if(list)return vals.length?'':'Chọn ít nhất một giá trị.';if(!vals.length||f.op==='between'&&vals.length!==2||vals.some(v=>v==null||String(v).trim()===''))return 'Nhập đủ giá trị điều kiện.';if(numericTypes.has(type)&&vals.some(v=>NUM.parse(v).state!=='valid'))return 'Nhập số hợp lệ.';if(dateTypes.has(type)&&vals.some(v=>!validRuleDate(v)))return 'Chọn ngày hợp lệ.';if(f.op==='between'&&(dateTypes.has(type)?Date.parse(vals[0])>Date.parse(vals[1]):NUM.compare(vals[0],vals[1])>0))return 'Giá trị bắt đầu phải nhỏ hơn hoặc bằng giá trị kết thúc.';return '';}
  function validate(){const walk=items=>{for(const item of items){const error=item.conditions?(!item.conditions.length?'Thêm ít nhất một điều kiện vào nhóm.':walk(item.conditions)):invalidCondition(item);if(error)return error;}return '';},error=walk([...draft.filters,...draft.filterGroups]);$('#apply-filters',el).disabled=Boolean(error);$('#filter-error',el).textContent=error;$('#filter-error',el).hidden=!error;$$('.f-value',el).forEach(input=>input.title=input.tagName==='SELECT'?[...input.selectedOptions].map(o=>o.textContent).join(', '):input.value);return !error;}
  let tagPicker=null,tagPickerFloating=null,tagSelect=null;
  function closeTagPicker(restore=false){tagPickerFloating?.destroy();tagPickerFloating=null;tagPicker?.remove();tagPicker=null;tagSelect?.setAttribute('aria-expanded','false');if(restore&&tagSelect?.isConnected)tagSelect.focus({preventScroll:true});tagSelect=null;}
@@ -950,29 +984,65 @@ function columnValues(key,rows,extra=[]){
 }
 function columnConditions(key){const own=S.config.filters.filter(f=>f.field===key),others=S.config.filters.length-own.length+(S.config.filterGroups||[]).length,owned=own.length&&(S.config.logic!=='or'||!others)?own:[];return {owned,others,shared:filterLeaves().filter(f=>f.field===key).length-owned.length};}
 /* Date columns edit the very same filter leaf, including a leaf inside an AND/OR group. */
-function dateColumnFilterPanel(key){
+const COLUMN_FILTER_FOOTER='<div class="filter-footer"><button type="button" class="btn filter-ghost" id="column-filter-clear">Xóa bộ lọc</button><button type="button" class="btn filter-ghost" id="column-filter-cancel">Hủy</button><button type="button" class="primary" id="column-filter-apply">Áp dụng</button></div>';
+function embeddedFilter(embed,className,content){const el=document.createElement('div');el.className='column-filter-embedded '+className;el.innerHTML=`<div class="column-filter-body">${content}</div>${COLUMN_FILTER_FOOTER}`;embed.host.replaceChildren(el);return el;}
+function dateColumnFilterPanel(key,embed=null){
  const anchor=$$('#data-table thead th[data-key]').find(th=>th.dataset.key===key);if(!anchor)return;
  const config=clone({filters:S.config.filters,filterGroups:S.config.filterGroups||[],logic:S.config.logic}),locations=[];
  function find(items){items.forEach((f,index)=>{if(f.conditions)find(f.conditions);else if(f.field===key)locations.push({items,index});});}find(config.filters);config.filterGroups.forEach(g=>find(g.conditions));
  let draft=dateCondition(clone(locations.length===1?locations[0].items[locations[0].index]:{field:key,op:'eq',value:''})),reset=false;
- const el=popup('Lọc '+field(key).label,'',anchor,null,320);el.classList.add('column-filter-popover','date-column-filter');el.dataset.columnKey=key;
+ const el=embed?embeddedFilter(embed,'date-column-filter',''):popup('Lọc '+field(key).label,'',anchor,null,320),before=JSON.stringify(draft);
+ if(!embed){el.classList.add('column-filter-popover','date-column-filter');el.dataset.columnKey=key;
  el.floatingPopover=globalThis.SEVAGO_FLOATING_POPOVER.mount({element:el,anchor,width:320,kind:'date-filter',close:closePopup});
- $('[data-close-pop]',el).remove();el.insertAdjacentHTML('beforeend','<div class="filter-footer"><button type="button" class="btn filter-ghost" id="column-filter-clear">Đặt lại</button><button type="button" class="btn filter-ghost" id="column-filter-cancel">Hủy</button><button type="button" class="primary" id="column-filter-apply">Áp dụng</button></div>');
- const body=$('.popover-content',el),content=()=>{el.dateControls?.close();const complicated=locations.length>1;body.innerHTML=complicated?'<p>Cột có nhiều điều kiện kết hợp. Chỉnh sửa cùng cấu trúc tại Bộ lọc nâng cao.</p><button type="button" class="btn" data-date-advanced>Mở Bộ lọc nâng cao</button>':`<label class="date-operator-label">Điều kiện<select class="control f-op" aria-label="Điều kiện">${DATE.operators.some(([op])=>op===draft.op)?'':`<option value="${esc(draft.op)}" selected disabled>Điều kiện ngày đã lưu</option>`}${DATE.operators.map(([op,label])=>`<option value="${op}"${op===draft.op?' selected':''}>${label}</option>`).join('')}</select></label><div class="date-condition-value">${DATE.controls(draft)}</div><p class="date-filter-error" role="alert" hidden></p>`;el.dateControls?.hydrate();validate();el.floatingPopover.update();};
- function validate(){const error=locations.length>1?'':reset?'':DATE.error(draft);$('#column-filter-apply',el).disabled=locations.length>1||Boolean(error);const note=$('.date-filter-error',el);if(note){note.textContent=error;note.hidden=!error;}}
- el.dateControls=DATE.bind({element:el,timeZone:dateZone(key)});
+ $('[data-close-pop]',el).remove();el.insertAdjacentHTML('beforeend','<div class="filter-footer"><button type="button" class="btn filter-ghost" id="column-filter-clear">Đặt lại</button><button type="button" class="btn filter-ghost" id="column-filter-cancel">Hủy</button><button type="button" class="primary" id="column-filter-apply">Áp dụng</button></div>');}
+ const place=()=>embed?embed.place():el.floatingPopover.update();
+ const body=$(embed?'.column-filter-body':'.popover-content',el),content=()=>{el.dateControls?.close();const complicated=locations.length>1;body.innerHTML=complicated?'<p>Cột có nhiều điều kiện kết hợp. Chỉnh sửa cùng cấu trúc tại Bộ lọc nâng cao.</p><button type="button" class="btn" data-date-advanced>Mở Bộ lọc nâng cao</button>':`<label class="date-operator-label">Điều kiện<select class="control f-op" aria-label="Điều kiện">${DATE.operators.some(([op])=>op===draft.op)?'':`<option value="${esc(draft.op)}" selected disabled>Điều kiện ngày đã lưu</option>`}${DATE.operators.map(([op,label])=>`<option value="${op}"${op===draft.op?' selected':''}>${label}</option>`).join('')}</select></label><div class="date-condition-value">${DATE.controls(draft)}</div><p class="date-filter-error" role="alert" hidden></p>`;el.dateControls?.hydrate();validate();place();};
+ function validate(){const error=locations.length>1?'':reset?'':DATE.error(draft);$('#column-filter-apply',el).disabled=locations.length>1||Boolean(error);const note=$('.date-filter-error',el),dirty=JSON.stringify(draft)!==before;if(note){note.textContent=error;note.hidden=!error||Boolean(embed)&&!dirty;}if(embed){embed.state(dirty);$('#column-filter-clear',el).disabled=!locations.length;}}
+ el.dateControls=DATE.bind({element:el,timeZone:dateZone(key)});if(embed)embed.menu.dateControls=el.dateControls;
  el.onchange=e=>{if(e.target.matches('.f-op')){reset=false;draft={field:key,op:e.target.value,value:''};content();}else if(e.target.matches('.f-date-preset')){reset=false;draft.datePreset=e.target.value;draft.value='';content();}else if(e.target.matches('.f-value')){reset=false;if(e.target.dataset.bound!==undefined){if(!Array.isArray(draft.value))draft.value=['',''];draft.value[+e.target.dataset.bound]=e.target.value;}else draft.value=e.target.value;validate();}};
  el.oninput=e=>{if(e.target.matches('.f-value'))el.onchange(e);};
  el.addEventListener('click',e=>{if(e.target.closest('[data-date-advanced]'))filterPanel($('#filter'));});
  $('#column-filter-cancel',el).onclick=closePopup;
- $('#column-filter-clear',el).onclick=()=>{if(locations.length>1){filterPanel($('#filter'));return;}reset=true;draft={field:key,op:'eq',value:''};content();};
+ $('#column-filter-clear',el).onclick=()=>{if(locations.length>1){filterPanel($('#filter'));return;}reset=true;draft={field:key,op:'eq',value:''};if(embed)$('#column-filter-apply',el).onclick();else content();};
  $('#column-filter-apply',el).onclick=()=>{if(!reset&&DATE.error(draft)||locations.length>1)return;if(locations.length===1){const {items,index}=locations[0];if(reset)items.splice(index,1);else items[index]=draft;}
   else if(!reset){if(config.logic==='or'&&config.filters.length+config.filterGroups.length>0){const conditions=[...config.filters,...config.filterGroups];if(conditions.some(f=>f.conditions&&f.conditions.some(c=>c.conditions))){filterPanel($('#filter'),key);return;}config.filterGroups=[{logic:'or',conditions}];config.filters=[draft];config.logic='and';}else config.filters.push(draft);}
   S.config.filters=config.filters;S.config.filterGroups=sanitizeGroups(config.filterGroups);S.config.logic=config.logic;configChanged();};
- content();$('.f-op',el)?.focus({preventScroll:true});return el;
+ content();if(!embed)$('.f-op',el)?.focus({preventScroll:true});return el;
 }
-function columnFilterPanel(key){
- if(dateTypes.has(field(key)?.type))return dateColumnFilterPanel(key);
+// Writes one condition for the column (null removes it) into the shared filter state; other columns are never touched.
+function applyColumnCondition(condition,{owned,wrap}){const at=owned.length?S.config.filters.indexOf(owned[0]):S.config.filters.length;let filters=S.config.filters.slice();
+ // Under OR the existing conditions move, unchanged, into one OR group so the column can narrow them.
+ if(condition&&wrap){S.config.filterGroups=[{logic:'or',conditions:[...filters,...(S.config.filterGroups||[])]}];filters=[condition];}
+ else{filters=filters.filter(f=>!owned.includes(f));if(condition)filters.splice(at,0,condition);}
+ if(condition||!filters.length&&!S.config.filterGroups?.length)S.config.logic='and';S.config.filters=filters;configChanged();$('#table-scroll').focus({preventScroll:true});}
+function columnFilterWrap(owned){const wrap=S.config.logic==='or'&&!owned.length&&S.config.filters.length+(S.config.filterGroups||[]).length>1;return {owned,wrap,nested:wrap&&(S.config.filterGroups||[]).some(g=>g.conditions.some(c=>c.conditions))};}
+/* Numeric columns inside the Column Menu: the Advanced Filter operators and the Shared Number Field with the column's
+ * own unit and precision. "Thuộc một trong" shows the value list, so choosing single values stays possible. */
+function numericOperators(key,selected){return `<label class="date-operator-label">Điều kiện<select class="control f-op" aria-label="Điều kiện">${operators(key).filter(([op])=>op!=='notin').map(([op,label])=>`<option value="${op}"${op===selected?' selected':''}>${label}</option>`).join('')}</select></label>`;}
+function numericInputFormat(key){const c=numberColumn(field(key)),r=NUM.resolve(c);
+ // A stored ratio is compared by its raw value, exactly like the Advanced Filter.
+ if(r.percentageScale==='ratio')return {ratio:true,numberFormat:{decimalPlaces:Math.min(20,r.decimalPlaces+2),trailingZero:false}};
+ return {numberFormat:c.numberFormat&&!r.sourcePrecision?{...c.numberFormat,...(r.unit&&!r.semantic?{unit:r.unit,unitPosition:r.unitPosition}:{})}:{decimalPlaces:r.decimalPlaces,unit:r.unit,unitPosition:r.unitPosition,trailingZero:false}};}
+function numericColumnFilter(key,embed,op=null){
+ const {owned,shared}=columnConditions(key),context=columnFilterWrap(owned),current=owned.length===1&&!['in','notin'].includes(owned[0].op)?owned[0]:null;
+ if(op==='in'||!op&&owned.length&&!current){columnFilterPanel(key,{...embed,numericList:true});return;}
+ const initial=current?clone(current):{field:key,op:'eq',value:''},before=JSON.stringify(initial);let draft=op&&op!==initial.op?{field:key,op,value:op==='between'?['','']:''}:clone(initial);
+ const {numberFormat,ratio}=numericInputFormat(key),declared=esc(JSON.stringify({numberFormat,allowNegative:true}));
+ const el=embeddedFilter(embed,'numeric-column-filter',''),body=$('.column-filter-body',el),notes=[context.nested&&'Bộ lọc OR đang có nhóm lồng nhau. Hãy thêm điều kiện tại Bộ lọc nâng cao.',shared>0&&'Cột còn nằm trong nhóm hoặc điều kiện OR; chỉnh phần đó tại Bộ lọc nâng cao.',ratio&&'Nhập giá trị gốc: 0.125 tương ứng 12,5%.'].filter(Boolean);
+ function box(i,label){return `<label>${label}<input class="control f-value" type="number" step="any"${i==null?'':` data-bound="${i}"`} data-number-format="${declared}" aria-label="${label}" value="${esc(i==null?draft.value:draft.value[i])}"></label>`;}
+ function content(){const blank=['empty','notempty'].includes(draft.op);body.innerHTML=numericOperators(key,draft.op)+(blank?'':`<div class="numeric-value-fields">${draft.op==='between'?box(0,'Từ')+box(1,'Đến'):box(null,'Giá trị')}</div>`)+'<p class="date-filter-error" role="alert" hidden></p>'+notes.map(n=>`<p class="muted">${n}</p>`).join('');validate();embed.menu.formFields?.scan();embed.place();}
+ function validate(){const invalid=$$('.f-value',el).map(x=>x.dataset.ffDraftInvalid).find(Boolean),error=invalid||invalidCondition(draft),dirty=JSON.stringify(draft)!==before||Boolean(invalid),note=$('.date-filter-error',el),show=Boolean(error)&&dirty&&(Boolean(invalid)||$$('.f-value',el).every(x=>x.value!==''));note.textContent=show?error:'';if(note.hidden===show){note.hidden=!show;embed.place();}
+  $('#column-filter-apply',el).disabled=Boolean(error)||context.nested;embed.state(dirty);}
+ el.addEventListener('input',e=>{if(!e.target.matches('.f-value'))return;if(e.target.dataset.bound!==undefined)draft.value[+e.target.dataset.bound]=e.target.value;else draft.value=e.target.value;validate();});
+ el.addEventListener('change',e=>{if(!e.target.matches('.f-op'))return;const next=e.target.value,single=v=>!['between','empty','notempty'].includes(v);if(next==='in'){numericColumnFilter(key,embed,'in');embed.menu.formFields?.scan();return;}draft={field:key,op:next,value:next==='between'?['','']:single(next)&&single(draft.op)?draft.value:''};content();});
+ $('#column-filter-clear',el).disabled=!owned.length;$('#column-filter-clear',el).onclick=()=>applyColumnCondition(null,context);
+ $('#column-filter-cancel',el).onclick=()=>{closePopup();$('#table-scroll').focus({preventScroll:true});};
+ $('#column-filter-apply',el).onclick=()=>{if($('#column-filter-apply',el).disabled)return;if(JSON.stringify(draft)===before)$('#column-filter-cancel',el).onclick();else applyColumnCondition(draft,context);};
+ content();
+}
+function columnFilterPanel(key,embed=null){
+ if(dateTypes.has(field(key)?.type))return dateColumnFilterPanel(key,embed);
+ if(embed&&!embed.numericList&&numericTypes.has(field(key)?.type))return numericColumnFilter(key,embed);
  const anchor=$$('#data-table thead th[data-key]').find(th=>th.dataset.key===key);if(!anchor)return;
  const type=field(key).type,person=SEVAGO_PERSON.isType(type),{owned,others,shared}=columnConditions(key),rest={logic:S.config.logic,filters:S.config.filters.filter(f=>!owned.includes(f)),filterGroups:S.config.filterGroups},listed=owned.filter(f=>['in','notin','eq','neq'].includes(f.op)).flatMap(f=>Array.isArray(f.value)?f.value:[f.value]);
  const rows=scopeRows().filter(r=>matchesFilters(r,rest)),terms=new Set(person?rows.flatMap(r=>SEVAGO_PERSON.terms(value(r,key)).map(t=>listToken(type,t))):[]),values=columnValues(key,rows,listed.filter(v=>!terms.has(listToken(type,v)))),all=[...values.values()],multiple=type==='multiselect'||rows.some(r=>Array.isArray(value(r,key)));
@@ -980,32 +1050,42 @@ function columnFilterPanel(key){
  // record come only from the condition itself.
  const accepted=owned.map(f=>{const list=['in','notin'].includes(f.op)&&!person,tokens=list?null:new Set(rows.filter(r=>matches(r,f)).flatMap(r=>columnItems(r,key).map(v=>valueToken(type,v)))),named=new Set((Array.isArray(f.value)?f.value:[f.value]).map(v=>valueToken(type,v)));return v=>list?listHas(type,f.value,[v.token])===(f.op==='in'):v.count?tokens.has(v.token):['in','eq'].includes(f.op)===named.has(v.token);});
  const accepts=v=>!owned.length||(S.config.logic==='or'?accepted.some(test=>test(v)):accepted.every(test=>test(v)));
- const checked=new Set(all.filter(accepts).map(v=>v.token)),initial=JSON.stringify([...checked].sort());let query='',limit=200;
- const wrap=S.config.logic==='or'&&!owned.length&&S.config.filters.length+(S.config.filterGroups||[]).length>1,nested=wrap&&(S.config.filterGroups||[]).some(g=>g.conditions.some(c=>c.conditions)),special=owned.length>1||owned.some(f=>!['in','notin','eq','empty','notempty'].includes(f.op));
+ const checked=new Set(all.filter(accepts).map(v=>v.token)),starting=new Set(checked);let query='',limit=200;
+ const context=columnFilterWrap(owned),{nested}=context,special=owned.length>1||owned.some(f=>!['in','notin','eq','empty','notempty'].includes(f.op));
  const notes=[special&&'Cột đang có điều kiện riêng trong Bộ lọc nâng cao. Đổi lựa chọn sẽ thay bằng danh sách giá trị.',shared>0&&'Cột còn nằm trong nhóm hoặc điều kiện OR; chỉnh phần đó tại Bộ lọc nâng cao.',nested&&'Bộ lọc OR đang có nhóm lồng nhau. Hãy thêm điều kiện tại Bộ lọc nâng cao.',instanceOptions.search?.sourceComplete===false&&'Chỉ gồm giá trị của các bản ghi đã tải.'].filter(Boolean);
- const el=popup('Lọc '+field(key).label,`<button type="button" class="btn filter-ghost" id="column-filter-clear"${owned.length?'':' disabled'}>${icon('close')}Xóa bộ lọc khỏi cột</button>${textBox('<input class="ff-input" type="search" id="column-filter-search" placeholder="Tìm kiếm giá trị…" aria-label="Tìm kiếm giá trị" autocomplete="off">',{icon:'search'})}<div class="column-filter-bulk"><button type="button" id="column-filter-all"></button><button type="button" id="column-filter-none">Bỏ chọn tất cả</button><small aria-live="polite"></small></div><div class="column-filter-list" role="group" aria-label="Giá trị của cột"></div>${notes.map(n=>`<p class="muted">${n}</p>`).join('')}`,anchor,null,320);
- el.classList.add('column-filter-popover');el.dataset.columnKey=key;el.insertAdjacentHTML('beforeend','<div class="filter-footer"><button type="button" class="btn filter-ghost" id="column-filter-cancel">Hủy</button><button type="button" class="primary" id="column-filter-apply">Áp dụng</button></div>');
+ const search=textBox('<input class="ff-input" type="search" id="column-filter-search" placeholder="Tìm kiếm giá trị…" aria-label="Tìm kiếm giá trị" autocomplete="off">',{icon:'search'}),lists=`<div class="column-filter-bulk"><button type="button" id="column-filter-all"></button><button type="button" id="column-filter-none">Bỏ chọn tất cả</button><small aria-live="polite"></small></div><div class="column-filter-list" role="group" aria-label="Giá trị của cột"></div>${notes.map(n=>`<p class="muted">${n}</p>`).join('')}`;
+ const el=embed?embeddedFilter(embed,'value-column-filter',(embed.numericList?numericOperators(key,'in'):'')+search+lists):popup('Lọc '+field(key).label,`<button type="button" class="btn filter-ghost" id="column-filter-clear"${owned.length?'':' disabled'}>${icon('close')}Xóa bộ lọc khỏi cột</button>${search}${lists}`,anchor,null,320);
+ if(!embed){el.classList.add('column-filter-popover');el.dataset.columnKey=key;el.insertAdjacentHTML('beforeend','<div class="filter-footer"><button type="button" class="btn filter-ghost" id="column-filter-cancel">Hủy</button><button type="button" class="primary" id="column-filter-apply">Áp dụng</button></div>');}
  const found=()=>{const q=foldSearch(query).trim();return q?all.filter(v=>foldSearch(v.label+' '+(v.raw||'')+' '+v.token).includes(q)):all;};
- function sync(){const n=found().length;$('#column-filter-all',el).textContent=query.trim()?`Chọn ${n.toLocaleString('vi-VN')} kết quả`:'Chọn tất cả';$('.column-filter-bulk small',el).textContent=`${checked.size.toLocaleString('vi-VN')} / ${all.length.toLocaleString('vi-VN')}`;$('#column-filter-apply',el).disabled=!checked.size||Boolean(nested);}
- function paint(){const items=found();$('.column-filter-list',el).innerHTML=items.slice(0,limit).map(v=>`<label class="column-filter-value"><input type="checkbox" value="${esc(v.token)}"${checked.has(v.token)?' checked':''}><span title="${esc((numericTypes.has(type)?v.label+' · Raw Value: '+v.raw:v.label).slice(0,1200))}">${tagMap(key)&&v.token!==''?schemaTag(key,v.value,v.label):esc(v.label.slice(0,300))}</span><small>${v.count.toLocaleString('vi-VN')}</small></label>`).join('')+(items.length>limit?`<button type="button" class="btn filter-ghost" data-more-values>Hiện thêm (còn ${(items.length-limit).toLocaleString('vi-VN')})</button>`:'')||'<p class="muted">Không có giá trị phù hợp.</p>';sync();positionColumnMenu();}
- function apply(condition){const at=owned.length?S.config.filters.indexOf(owned[0]):S.config.filters.length;let filters=S.config.filters.slice();
-  // Under OR the existing conditions move, unchanged, into one OR group so the column can narrow them.
-  if(condition&&wrap){S.config.filterGroups=[{logic:'or',conditions:[...filters,...(S.config.filterGroups||[])]}];filters=[condition];}
-  else{filters=filters.filter(f=>!owned.includes(f));if(condition)filters.splice(at,0,condition);}
-  if(condition||!filters.length&&!S.config.filterGroups?.length)S.config.logic='and';S.config.filters=filters;configChanged();$('#table-scroll').focus({preventScroll:true});}
+ function sync(){const n=found().length;$('#column-filter-all',el).textContent=query.trim()?`Chọn ${n.toLocaleString('vi-VN')} kết quả`:'Chọn tất cả';$('.column-filter-bulk small',el).textContent=`${checked.size.toLocaleString('vi-VN')} / ${all.length.toLocaleString('vi-VN')}`;$('#column-filter-apply',el).disabled=!checked.size||Boolean(nested);embed?.state(changed());}
+ // Filter First list: every value is reachable by scrolling. Long lists render only the visible rows; one row is in the
+ // Tab order and the arrow keys walk through all values.
+ const ROW=28,people=embed&&person?new Map(rows.map(r=>[listToken(type,SEVAGO_PERSON.format(value(r,key))),value(r,key)])):null;let shown=[],from=-1,cursor=null;
+ const changed=()=>checked.size!==starting.size||[...checked].some(t=>!starting.has(t));
+ function valueView(v){if(v.token==='')return '<span class="muted">(Trống)</span>';if(person)return SEVAGO_PERSON.render(people.get(v.token)||v.label,{esc,marked:esc,icon});if(tagMap(key))return schemaTag(key,v.value,v.label);return type==='select'?CELL.view(field(key),v.raw,{mark:esc,icon}):esc(v.label.slice(0,300));}
+ function paintRows(force=false){const list=$('.column-filter-list',el),virtual=shown.length>200,start=virtual?Math.max(0,Math.min(Math.floor(list.scrollTop/ROW)-10,shown.length-40)):0,end=virtual?Math.min(shown.length,start+40):shown.length;if(!force&&(!virtual||Math.abs(start-from)<5&&start!==0&&end!==shown.length||start===from))return;from=start;
+  const slice=shown.slice(start,end),focused=list.contains(document.activeElement),tab=slice.some(v=>v.token===cursor)?cursor:slice[0]?.token;
+  list.innerHTML=slice.length?`<div style="padding:${start*ROW}px 0 ${(shown.length-end)*ROW}px">${slice.map(v=>`<label class="column-filter-value"><input type="checkbox" tabindex="${v.token===tab?0:-1}" value="${esc(v.token)}"${checked.has(v.token)?' checked':''}><span title="${esc((numericTypes.has(type)?v.label+' · Raw Value: '+v.raw:v.label).slice(0,1200))}">${valueView(v)}</span><small>${v.count.toLocaleString('vi-VN')}</small></label>`).join('')}</div>`:`<p class="muted column-filter-empty">${all.length?'Không có giá trị phù hợp.':'Cột chưa có giá trị để lọc.'}</p>`;
+  if(focused)focusValue(cursor)||list.focus({preventScroll:true});}
+ function focusValue(token){const input=$$('.column-filter-list input',el).find(x=>x.value===token);input?.focus({preventScroll:true});return Boolean(input);}
+ function moveValue(e){if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key)||!shown.length)return;e.preventDefault();const list=$('.column-filter-list',el),at=Math.max(0,shown.findIndex(v=>v.token===cursor)),next=e.key==='Home'?0:e.key==='End'?shown.length-1:Math.max(0,Math.min(shown.length-1,at+(e.key==='ArrowDown'?1:-1)));cursor=shown[next].token;if(next*ROW<list.scrollTop)list.scrollTop=next*ROW;else if((next+1)*ROW>list.scrollTop+list.clientHeight)list.scrollTop=(next+1)*ROW-list.clientHeight;paintRows();$$('input',list).forEach(x=>x.tabIndex=x.value===cursor?0:-1);focusValue(cursor);}
+ function paint(top=false){const items=found();if(embed){const list=$('.column-filter-list',el);shown=items;if(top)list.scrollTop=0;paintRows(true);sync();embed.place();return;}$('.column-filter-list',el).innerHTML=items.slice(0,limit).map(v=>`<label class="column-filter-value"><input type="checkbox" value="${esc(v.token)}"${checked.has(v.token)?' checked':''}><span title="${esc((numericTypes.has(type)?v.label+' · Raw Value: '+v.raw:v.label).slice(0,1200))}">${tagMap(key)&&v.token!==''?schemaTag(key,v.value,v.label):esc(v.label.slice(0,300))}</span><small>${v.count.toLocaleString('vi-VN')}</small></label>`).join('')+(items.length>limit?`<button type="button" class="btn filter-ghost" data-more-values>Hiện thêm (còn ${(items.length-limit).toLocaleString('vi-VN')})</button>`:'')||'<p class="muted">Không có giá trị phù hợp.</p>';sync();positionColumnMenu();}
+ const apply=condition=>applyColumnCondition(condition,context);
  const cancel=()=>{closePopup();$('#table-scroll').focus({preventScroll:true});};
  function condition(){const on=all.filter(v=>checked.has(v.token)),off=all.filter(v=>!checked.has(v.token));if(!off.length)return null;if(type==='checkbox')return {field:key,op:'eq',value:on[0].value};
   if(on.length===1&&on[0].token==='')return {field:key,op:'empty',value:''};if(off.length===1&&off[0].token==='')return {field:key,op:'notempty',value:''};
   // Checked values are stored. Only a very long list of single values is stored as its short exclusion.
   const exclude=!multiple&&on.length>500&&off.length<on.length;return {field:key,op:exclude?'notin':'in',value:(exclude?off:on).map(v=>v.value)};}
- $('#column-filter-search',el).oninput=e=>{query=e.target.value;limit=200;paint();};
+ $('#column-filter-search',el).oninput=e=>{query=e.target.value;limit=200;paint(true);};
  el.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;e.target.checked?checked.add(e.target.value):checked.delete(e.target.value);sync();});
  el.addEventListener('click',e=>{if(e.target.closest('[data-more-values]')){limit+=500;paint();}});
- el.addEventListener('keydown',e=>{if(e.key!=='Escape')return;e.preventDefault();e.stopPropagation();cancel();});
+ if(embed){const list=$('.column-filter-list',el);list.tabIndex=-1;list.addEventListener('scroll',()=>paintRows(),{passive:true});list.addEventListener('keydown',moveValue);list.addEventListener('focusin',e=>{if(e.target.type==='checkbox')cursor=e.target.value;});$('#column-filter-clear',el).disabled=!owned.length;
+  if(embed.numericList)$('.f-op',el).onchange=e=>{numericColumnFilter(key,embed,e.target.value);embed.menu.formFields?.scan();};}
+ else el.addEventListener('keydown',e=>{if(e.key!=='Escape')return;e.preventDefault();e.stopPropagation();cancel();});
  $('#column-filter-all',el).onclick=()=>{found().forEach(v=>checked.add(v.token));paint();};$('#column-filter-none',el).onclick=()=>{checked.clear();paint();};
  $('#column-filter-clear',el).onclick=()=>apply(null);$('#column-filter-cancel',el).onclick=cancel;
- $('#column-filter-apply',el).onclick=()=>{if(JSON.stringify([...checked].sort())===initial)cancel();else apply(condition());};
- paint();$('#column-filter-search',el).focus({preventScroll:true});
+ $('#column-filter-apply',el).onclick=()=>{if(!changed())cancel();else apply(condition());};
+ paint();if(!embed)$('#column-filter-search',el).focus({preventScroll:true});
 }
 function sortPanel(anchor){let draft=clone(S.config.sorts),sortDrag=null;const el=popup('Sắp xếp nhiều cột',`<div id="sort-rows"></div><button class="btn" id="add-sort">${icon('plus')}Thêm cột sắp xếp</button><hr><div class="panel-actions"><button class="btn" id="reset-sort">Đặt lại</button><button class="primary" id="apply-sort">Áp dụng</button></div>`,anchor,null,620);
  function render(){$('#sort-rows',el).innerHTML=draft.map((sort,i)=>`<div class="sort-row" data-sort-row="${i}"><button draggable="true" data-sort-drag="${i}" aria-label="Đổi ưu tiên sắp xếp ${i+1}" class="panel-drag-handle">${globalThis.SEVAGO_ICON.create({name:'dragIndicator',size:16},{document}).outerHTML}</button><small>${i+1}</small><select class="control s-field" aria-label="Trường sắp xếp">${fields().map(c=>`<option value="${c.key}" ${c.key===sort.field?'selected':''} ${draft.some((s,n)=>n!==i&&s.field===c.key)?'disabled':''}>${esc(c.label)}</option>`).join('')}</select><select class="control s-dir" aria-label="Chiều sắp xếp"><option value="asc" ${sort.dir==='asc'?'selected':''}>Tăng dần</option><option value="desc" ${sort.dir==='desc'?'selected':''}>Giảm dần</option></select><button data-remove-sort="${i}" aria-label="Xóa sắp xếp">${icon('close')}</button></div>`).join('')||'<p class="muted">Chưa có sắp xếp.</p>';$('#add-sort',el).disabled=draft.length>=fields().length;placeOverlay(el,anchor);}
@@ -1183,7 +1263,7 @@ headerRoot.addEventListener('pointerdown',e=>{
 headerRoot.addEventListener('keydown',e=>{const content=e.target.closest('[data-drag-column]');if(e.target!==content||!['Enter',' '].includes(e.key))return;e.preventDefault();e.stopPropagation();selectColumn(content.dataset.dragColumn,e.shiftKey);});
 headerRoot.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-resize]');if(!h)return;e.preventDefault();e.stopPropagation();if(!isExpandedPreview())closePopup();const key=h.dataset.resize;resize={key,x:e.clientX,width:allColumns().find(c=>c.key===key).width};h.setPointerCapture(e.pointerId);document.body.classList.add('resizing');});
 headerRoot.addEventListener('dblclick',e=>{const h=e.target.closest('[data-resize]');if(h){e.preventDefault();autoFit(h.dataset.resize);}});
-headerRoot.addEventListener('click',e=>{const b=e.target.closest('[data-column-menu]');if(b){columnMenu(b.dataset.columnMenu,b.closest('th'));}});
+headerRoot.addEventListener('click',e=>{const b=e.target.closest('[data-column-menu]');if(b){columnMenu(b.dataset.columnMenu,b.closest('th'),{keyboard:e.detail===0});}});
 headerRoot.addEventListener('contextmenu',e=>{const h=e.target.closest('th[data-key]');if(h){e.preventDefault();columnMenu(h.dataset.key,h);}});
 let columnDropIndicator=null,columnDragPreview=null,columnDragStyle=null,columnDragPointer=null;
 function clearColumnDropIndicator(){columnDropIndicator?.remove();columnDropIndicator=null;}
@@ -1276,7 +1356,7 @@ $('#table-scroll').addEventListener('keydown',e=>{
 listen(document,'keydown',e=>{if(moduleSuspended)return;if(e.key==='Escape'){cancelExpandedPreview();if(S.selectedColumns.size){clearColumnSelection();paintSelection();}if(S.menu){closePopup();return;}if($('#main-dialog').open)return;if($('#record-detail-page')&&!$('#record-detail-page').hidden){hideRecordPage();return;}if(S.query){clearSearch();return;}S.range=null;S.focus=null;S.copied=null;paintSelection();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'&&!$('#main-dialog').open&&!$('main').classList.contains('detail-open')){e.preventDefault();$('#search').focus();$('#search').select();}});
 listen(document,'pointerdown',e=>{cancelExpandedPreview();if(S.menu?.dataset.attachmentList&&S.menu.popupAnchor?.contains(e.target))return;if(S.menu&&!S.menu.contains(e.target)&&!S.menu.columnManager?.owns(e.target)&&!e.target.closest('[data-popup-trigger]')&&!(isExpandedPreview()&&e.target.closest('[data-resize]')))closePopup();},true);
 listen(window,'focus',()=>{if(!moduleSuspended&&relativeDateFilterStamp()!==S.dateFilterStamp)refresh();});
-listen(window,'resize',()=>{if(moduleSuspended)return;if(!isExpandedPreview()&&!S.menu?.dataset.ruleManager&&!S.menu?.dataset.filterPanel&&!S.menu?.dataset.columnManager&&!S.menu?.floatingPopover)closePopup();renderHeader();renderRows(true);positionExpandedCell();positionRuleManager();positionFilterPanel();});
+listen(window,'resize',()=>{if(moduleSuspended)return;if(!isExpandedPreview()&&!S.menu?.dataset.ruleManager&&!S.menu?.dataset.filterPanel&&!S.menu?.dataset.columnManager&&!S.menu?.floatingPopover&&!S.menu?.dataset.filterFirst)closePopup();renderHeader();renderRows(true);if(S.menu?.dataset.filterFirst)positionColumnMenu();positionExpandedCell();positionRuleManager();positionFilterPanel();});
 const searchTrigger=open=>e=>{e.preventDefault();if(e.currentTarget.getAttribute('aria-expanded')==='true')closePopup();else open(e.currentTarget);};$('#search-values-chip').onclick=searchTrigger(multiSearchPanel);
 // Pasting always adds: to the list, or to a single value that was itself pasted. Editing typed text stays native.
 let pastedSearch='';

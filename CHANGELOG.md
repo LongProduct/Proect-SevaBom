@@ -1,5 +1,37 @@
 # Changelog
 
+## Shared Component Synchronization · Column Menu, 2026-12-26 (FIX · documentation)
+
+- **FIX · `SEVAGO_GRID`** (`src/grid.js`, `positionColumnMenu`): the Column Menu opens for a visible column that stands before a
+  pinned column. The full width of all pinned columns was subtracted even when a pinned column was not stuck at the left
+  edge yet, so the menu closed at once (example: Nhân sự › Nhân viên đã xóa › Người thao tác). Older than Filter First.
+- Impact analysis: every Master Table is created by the shared host; no page copy, own column menu or opt-out exists. All pages
+  inherit the new menu, no module code changed. Per-page result and exceptions: Adoption Matrix.
+- New `tests/column-menu-global-regression.cjs`: pages from the runtime module registry; Filter, Sort, Group, Pin, Resize, Hide,
+  Reorder, Saved View, tabs, record pages, multi-level tables and small viewports on the real pages.
+- Rule (AGENTS.md, Page Redesign Standard §8): Impact Analysis, Global Synchronization, Regression Testing and Documentation Update
+  are part of every Shared Component change, for every AI coding agent.
+
+## Optimize Master Table Column Menu, 2026-12-26 (ENHANCEMENT, Pending Product Design Review)
+
+- **ENHANCEMENT · `SEVAGO_GRID`** (`src/grid.js`): “Di chuyển sang trái”, “Di chuyển sang phải”, “Tạo nhóm với cột này / Quản lý
+  nhóm” and their divider leave the Column Menu. Order: Filter Area → sort → pin → fit, reset width, hide. Only the entries are
+  gone: header drag & drop, Quản lý cột (move, column groups), Toolbar Group By and saved configuration are unchanged.
+- Filter First is now the shared default, so every table with a column menu inherits it without module code.
+  `columnMenu:{filterFirst:false}` keeps the separate filter popover.
+- Tests: `tests/filter-first-column-menu.cjs`, `tests/column-menu-global-regression.cjs` (every module page). No Handoff publish.
+
+## Filter First Column Menu, 2026-12-26 (ENHANCEMENT, Pending Product Design Review)
+
+- **ENHANCEMENT · `SEVAGO_GRID`** (`src/grid.js`, `src/grid.css`): renders the existing Column
+  Filter inside the Column Menu (header with collapse → filter → all existing actions). Same filter state, conditions and
+  position logic; draft until “Áp dụng”. Date uses the shared date conditions, numeric columns the Advanced Filter
+  operators with the Shared Number Field, long value lists a virtual scroll.
+- Internal reuse: `applyColumnCondition` and `invalidCondition` are shared by the Column and Advanced Filter (no rule changed).
+- Demo: Component › Master Table Demo › Table Features › Filter First Column Menu. No Handoff publish.
+- Tests: `tests/filter-first-column-menu.cjs`. Older suites that open the separate filter popover in the Master Table Demo
+  now use `?columnMenu=classic`.
+
 ## List Overview Panel · Filter Indicator removed, 2026-12-25 (FIX)
 
 - **FIX · `SEVAGO_LIST_OVERVIEW`**: the Active Filter chip (“Đang lọc: …” + clear button) in the chart's top row is removed

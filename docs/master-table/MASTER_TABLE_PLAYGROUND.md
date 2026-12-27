@@ -279,6 +279,14 @@ Short and long Tags in Multi-select, Group, Priority, Label and Status columns. 
 slider and Mở rộng (360px) resize these columns together; manual column resize works as usual.
 
 
+## Table Features → Filter First Column Menu — 2026-12-26
+
+The menu is the shared default, so every scenario uses it. The scenario
+adds a control bar: number of values (60 / 200 / 1.000 / 10.000), column by field type, “Mở menu cột”, a sample applied
+filter (Trạng thái + Số lượng) and a real List Overview Panel on the same records. `Mã Demo` is the frozen column with one
+value per record; `Image` shows a column without a filter. Collapse, Cancel, Apply and Clear are used in the menu itself.
+`?columnMenu=classic` opens the same demo with the former menu, for comparison and regression only.
+
 ## UPDATE31 — Performance evidence
 
 Run `tests/performance-update31.cjs before|after` against the preserved baseline and
