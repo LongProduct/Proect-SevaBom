@@ -114,3 +114,29 @@ The Bag tab demonstrates the [shared standard](../../../components/SHARED_COMPON
 Chỉnh sửa; other statuses keep all four. A copy of an ended Bag starts at `Chờ sản xuất`.
 Viewer sees only Mở chi tiết. `worker-team-5` shows the temporary lock. The status mapping is
 not a confirmed business workflow. Browsers with saved Bag demo data need Reset Demo Data.
+
+## Detail Layout — 2026-12-28
+
+Primary tab **Detail Layout** (key `layouts`, after the six CRUD configurations). Status: Draft · Pending Product Design
+Review. Page Header actions of the CRUD tabs (Demo Controls, Thêm mới, Reset Demo Data) are hidden on this tab; the scope
+label reads *Shared Record Layout · Draft*. Secondary tabs: 01 Standard (Worker Team), 02 Profile (Nhân viên, shared
+`SEVAGO_HRM_DATA`), 03 Transaction (Đề nghị mua hàng), 04 Operational (Bag, shared `SEVAGO_BAG_DATA`), 05 Approval
+(Đề xuất mua hàng), 06 Comparison (Điều chuyển nhân sự), 07 Split View (8 proposals), Information Grid, People Components,
+Approval Workflow, Record History, UI States & Responsive, Hướng dẫn & Handoff.
+
+- Every record view is `SEVAGO_RECORD_LAYOUT`; Demo Controls are `SEVAGO_FORM_FIELDS` (Context Panel, Information Grid columns,
+  label orientation, preview width 1920/1440/1366/1024, role, workflow preset/type/rule, approvers 1/3/12/50/200; on UI
+  States: pattern, state, Editable, Locked, no related data, long name, long text, many sections/tabs/tables).
+- Mock only: approval decisions are kept in memory per proposal (Reset workflow); no storage key, no CRUD data touched.
+  Bag weights keep the Bag module format (plain number, 4 decimals, no unit — unit not verified, STD-NUM-001).
+- Page API for tests: `window.SEVAGO_RECORD_LAYOUT_DEMO` (`views`, `show(view)`, `options()`, `setOptions(o)`, `snapshot()`);
+  `SEVAGO_RECORD_DEMO.snapshot()` returns `{tab:'layouts', layoutDemo}` on this tab.
+- Test: `tests/master-record-layout.cjs`. Specification: [MASTER_RECORD_LAYOUT.md](../../../components/MASTER_RECORD_LAYOUT.md).
+- **Record History (2026-12-28, Draft · Pending Product Design Review):** secondary tab `history`. Demo Controls: Demo
+  (01 Nhân sự → Profile, 02 Mua hàng → Transaction, 03 Bag → Operational, 04 Đề xuất → Approval DX-2026-00047, 05 UI States →
+  Standard), Trigger position (Record Header / Page Actions), Drawer 480 / 640, preview width; on 05: number of events
+  (0 / 1 / 12 / 120), load state (ready / loading / error / 403), event type, permission (full / restricted / none). Every
+  Detail Layout pattern has the History Trigger; 05 Approval and Split View read approval events from the same in-memory
+  workflow log as the record's *Lịch sử phê duyệt* tab. Mock events only (`SEVAGO_RECORD_HISTORY_DEMO_DATA`). Page API:
+  `SEVAGO_RECORD_LAYOUT_DEMO.openHistory()`. Test: `tests/master-record-history.cjs`. Specification:
+  [MASTER_RECORD_HISTORY.md](../../../components/MASTER_RECORD_HISTORY.md).

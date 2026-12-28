@@ -6,7 +6,7 @@ window.SEVAGO_MODAL_PORTAL=(()=>{
  let session=null,closeTimer;
  function finish(){
   if(!session)return;clearTimeout(closeTimer);const previous=session;session=null;
-  dialog.close();dialog.classList.remove('is-closing');if(active===controller)active=null;onClose?.();
+  dialog.close();dialog.classList.remove('is-closing');if(active===controller)active=previous.parent?.isOpen()?previous.parent:null;onClose?.();
   document.documentElement.style.overflow=previous.htmlOverflow;document.body.style.overflow=previous.bodyOverflow;
   previous.owner?.removeEventListener('wheel',previous.blockScroll,true);
   previous.owner?.removeEventListener('touchmove',previous.blockScroll,true);
@@ -28,9 +28,12 @@ window.SEVAGO_MODAL_PORTAL=(()=>{
  dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();request();}else{onKeyDown?.(e);
    // Keys stop at the modal; its own Buttons still answer their shortcuts (Modal scope).
    window.SEVAGO_SHORTCUTS?.handle(e);}});
- const controller=Object.freeze({element:dialog,close,closeForDocument(owner){if(session?.owner===owner)close(true);},open({sourceCell}){
-  active?.close(true);const owner=sourceCell?.ownerDocument,scroll=owner?.querySelector('#table-scroll'),blockScroll=e=>e.preventDefault();
-  session={sourceCell,sourceId:sourceCell?.id,owner,scroll,scrollTop:scroll?.scrollTop,scrollLeft:scroll?.scrollLeft,htmlOverflow:document.documentElement.style.overflow,bodyOverflow:document.body.style.overflow,blockScroll};
+ // stack (opt-in, 2026-12-28): keep the active modal open underneath (one level, e.g. Detail Dialog over a Drawer);
+ // without it the active modal closes first (unchanged). Wheel/touch inside an open Global Modal is never blocked (FIX:
+ // a modal opened from a top-document control could not be scrolled with the wheel).
+ const controller=Object.freeze({element:dialog,close,isOpen:()=>Boolean(session),closeForDocument(owner){if(session?.owner===owner)close(true);},open({sourceCell,stack=false}){
+  const parent=stack&&active&&active!==controller?active:null;if(!parent)active?.close(true);const owner=sourceCell?.ownerDocument,scroll=owner?.querySelector('#table-scroll'),blockScroll=e=>{if(!e.target?.closest?.('.sevago-global-modal[open]'))e.preventDefault();};
+  session={sourceCell,sourceId:sourceCell?.id,owner,scroll,scrollTop:scroll?.scrollTop,scrollLeft:scroll?.scrollLeft,htmlOverflow:document.documentElement.style.overflow,bodyOverflow:document.body.style.overflow,blockScroll,parent};
   active=controller;document.documentElement.style.overflow=document.body.style.overflow='hidden';owner?.addEventListener('wheel',blockScroll,{capture:true,passive:false});owner?.addEventListener('touchmove',blockScroll,{capture:true,passive:false});
   dialog.classList.remove('is-closing');dialog.showModal();dialog.querySelector('[data-modal-close]')?.focus({preventScroll:true});
  }});return controller;

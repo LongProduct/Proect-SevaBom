@@ -1,0 +1,81 @@
+/* Master Record Demo › Detail Layout — demo frame only (controls bar, preview stage, guide). Never restyles the
+   Shared Record Layout or People components; every record region inside .rld-stage is SEVAGO_RECORD_LAYOUT. */
+.rld-page{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1 1 auto;padding:12px 16px 16px;background:var(--surface-subtle,#f5f6f8)}
+.mr-demo-page[data-record-tab="layouts"] .mr-demo-tables{display:none}
+[data-record-layout-demo]{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+[data-record-layout-demo][hidden]{display:none}
+.rld-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;padding:10px 12px;border:1px solid var(--border-default,#e3e6ea);border-radius:8px;background:#fff}
+.rld-controls-panel{flex:none}.rld-controls-panel[hidden]{display:none}
+.rld-controls-panel>summary{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 4px;font-size:13px;font-weight:600;color:#07554b;cursor:pointer;list-style:none}
+.rld-controls-panel>summary::before{content:'▸';font-size:11px}.rld-controls-panel[open]>summary::before{content:'▾'}
+.rld-controls-panel>summary::-webkit-details-marker{display:none}
+.rld-control{width:176px;min-width:0}
+.rld-control.rld-check{width:auto;align-self:center}
+.rld-stage-wrap{flex:1 1 auto;min-height:0;display:flex;justify-content:center;overflow:auto}
+.rld-stage{width:100%;min-height:520px;height:calc(100dvh - 240px);display:flex;flex-direction:column;border:1px solid var(--border-default,#e3e6ea);border-radius:8px;background:#fff;overflow:hidden}
+.rld-stage-wrap:not([data-width="auto"]) .rld-stage{flex:0 0 auto;box-shadow:0 0 0 4px rgba(16,24,40,.04)}
+.rld-stage>*{flex:1 1 auto;min-height:0}
+.rld-stage.rld-stage-scroll{height:auto;min-height:0;overflow:visible;border:0;background:transparent}
+.rld-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
+.rld-card{min-width:0}
+.rld-card .sr-help{margin:0 0 8px}
+.rld-wide{grid-column:1/-1}
+.rld-resize{resize:horizontal;overflow:hidden;width:100%;max-width:100%;min-width:120px;padding:8px;border:1px dashed var(--border-default,#d0d5dd);border-radius:6px}
+.rld-size-row{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px;min-height:44px}
+.rld-embed{min-height:0}
+.rld-table-wrap{overflow:auto;margin:0 0 8px}
+.rld-table{width:100%;border-collapse:collapse;font-size:13px;line-height:18px}
+.rld-table th,.rld-table td{padding:8px 10px;border-bottom:1px solid var(--border-default,#eaecf0);text-align:left;vertical-align:top}
+.rld-table th{background:var(--surface-subtle,#f9fafb);font-weight:600;white-space:nowrap}
+/* Guide */
+/* The guide fills the preview stage: Section Navigation and Handoff Content are the only two scroll areas, so the
+   document, Page Header and tabs never move (FIX 2026-12-28). position:relative keeps absolutely positioned
+   descendants (sr-only labels) inside the scroll area instead of overflowing the document. */
+.rld-guide{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;height:100%;min-height:0;overflow:hidden}
+.rld-guide-nav{display:flex;flex-direction:column;gap:2px;min-height:0;padding:8px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--border-default,#e3e6ea);border-radius:8px;background:#fff}
+.rld-guide-nav a{flex:none;padding:6px 8px;border-radius:6px;color:inherit;text-decoration:none;font-size:13px}
+.rld-guide-nav a:hover,.rld-guide-nav a:focus-visible{background:var(--surface-subtle,#f2f4f7)}
+.rld-guide-nav a[aria-current="true"]{background:#e6f2f0;color:#07554b}
+.rld-guide-body{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.rld-guide-body>*{flex:none}
+.rld-guide-section{scroll-margin-top:8px}
+.rld-guide-section p{margin:0 0 8px;font-size:14px;line-height:20px}
+.rld-guide-section code{font-size:12px;padding:1px 4px;border-radius:4px;background:var(--surface-subtle,#f2f4f7)}
+.rld-list,.rld-tree{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:22px}
+.rld-anatomy{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin-bottom:12px}
+.rld-wf-box{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--border-default,#e3e6ea);border-radius:8px;background:var(--surface-subtle,#f9fafb);font-size:12px;line-height:16px}
+.rld-wf-row{display:flex;gap:6px;min-width:0}
+.rld-wf-row>*{min-width:0}
+.rld-grow{flex:1 1 auto}
+.rld-wf-box [class^="rld-wf-"]{padding:8px;border-radius:6px;border:1px solid #d0d5dd;background:#fff}
+.rld-wf-h{border-left:3px solid #2e90fa!important}.rld-wf-i{border-left:3px solid #7a5af8!important}.rld-wf-t{border-left:3px solid #12b76a!important}
+.rld-wf-c{min-height:56px}.rld-wf-p{flex:0 0 30%;background:#f4f3ff!important}.rld-wf-f{border-left:3px solid #667085!important}.rld-wf-l{flex:0 0 28%;background:#f0f9ff!important}
+.rld-wf-box .rld-bad{border:1px dashed #f04438!important;background:#fef3f2!important}
+.rld-tall{min-height:120px}
+.rld-dodont{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px}
+.rld-dd h3,.rld-check-card h3{margin:0 0 8px;font-size:14px;line-height:20px;font-weight:600}
+.rld-dd-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rld-dd figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.rld-dd figcaption{font-size:12px;font-weight:600}
+.rld-do figcaption{color:#067647}.rld-dont figcaption{color:#b42318}
+.rld-code{border:1px solid var(--border-default,#e3e6ea);border-radius:6px;margin:0 0 8px}
+.rld-code summary{padding:8px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.rld-code pre{margin:0;padding:12px;overflow:auto;background:#101828;color:#f2f4f7;border-radius:0 0 6px 6px;font-size:12px;line-height:18px}
+.rld-code pre code{background:none;padding:0;color:inherit}
+.rld-checklists{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rld-check-card{padding:12px;border:1px solid var(--border-default,#e3e6ea);border-radius:8px}
+.rld-check-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:18px}
+.rld-check-card label{display:flex;gap:8px;align-items:flex-start}
+.rld-examples{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.rld-example{display:flex;flex-direction:column;gap:4px;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:12px;text-align:left;border:1px solid var(--border-default,#e3e6ea);border-radius:8px;background:#fff;cursor:pointer;font:inherit}
+.rld-example b{font-size:14px}.rld-example span{font-size:12px;color:var(--text-secondary,#667085)}
+.rld-example:hover,.rld-example:focus-visible{border-color:var(--primary,#07554b)}
+@media (max-width:1100px){.rld-guide{grid-template-columns:184px minmax(0,1fr)}.rld-anatomy{grid-template-columns:1fr}.rld-dodont{grid-template-columns:1fr}}
+@media (max-width:720px){.rld-guide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.rld-guide-nav{flex-direction:row;overflow:auto hidden}.rld-guide-nav-title{display:none}.rld-page{padding:8px}.rld-control{width:calc(50% - 6px)}.rld-dd-pair{grid-template-columns:1fr}}
+/* Record History demo + guide (2026-12-28) */
+.rld-hint{flex:1 1 100%;margin:0}
+.rld-guide-part{margin:8px 0 0;font-size:16px;line-height:24px;font-weight:600;color:#303434}
+.rld-guide-nav-title{margin-top:8px;padding:6px 8px 2px;font-size:12px;line-height:18px;font-weight:600;color:#5f6666}
+.rld-history-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+.rld-history-gallery>div{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;border:1px solid #e4e6e6;border-radius:8px}
+.rld-history-gallery h3{margin:0;font-size:14px;line-height:20px;font-weight:600}

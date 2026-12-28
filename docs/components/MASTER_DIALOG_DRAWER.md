@@ -195,3 +195,15 @@ Open decisions for Product Design: size tokens; inline guard labels / styling vs
 Danger); “Đóng” as secondary when the primary starts with “Hủy”; drawer read-only grid columns (2 ≥ 440px body);
 large image preview as a hand-off (one modal at a time); Embedded Table keeps an empty row-action column and link-style
 primary key in read-only dialogs (engine behaviour, outside this scope).
+
+## 14. Stacked Detail Dialog + Modal Portal wheel FIX (2026-12-28)
+
+- **ENHANCEMENT (opt-in):** `SEVAGO_MASTER_DIALOG.open({stacked:true})` keeps the active modal open underneath (one level) and
+  makes it active again on close. Used only by the Master Record History Detail Dialog over the History Drawer. Without
+  `stacked` the rule is unchanged: opening a modal closes the active one. `ctl.setWidth(px)` changes the width at runtime
+  (History Drawer expand 480 ↔ 640).
+- `SEVAGO_MODAL_PORTAL.open({sourceCell, stack})` + `isOpen()` back the option; Esc / backdrop act on the top modal only.
+- **FIX:** the scroll blocker registered on the opener document also blocked wheel / touch inside the modal when the modal was
+  opened from a top-document control (e.g. a Page Header button) — the body could not be scrolled with the mouse wheel. Wheel /
+  touch inside an open `.sevago-global-modal` is no longer blocked; the page behind stays locked (`overflow:hidden`).
+- Spec of the consumer: [MASTER_RECORD_HISTORY.md](MASTER_RECORD_HISTORY.md). Pending Product Design Review.

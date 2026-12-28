@@ -40,7 +40,7 @@ window.SEVAGO_MASTER_DIALOG=(()=>{
   // Focus stays inside the modal: Tab / Shift+Tab wrap between the first and last focusable controls.
   function wrapTab(e){if(e.key!=='Tab')return;const list=[...d.querySelectorAll(focusable)].filter(n=>n.getClientRects().length&&!n.closest('[inert]'));if(!list.length)return;const first=list[0],last=list[list.length-1],a=document.activeElement;
    if(e.shiftKey&&(a===first||a===d)){e.preventDefault();last.focus();}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}}
-  function finish(){if(closed)return;closed=true;try{content?.destroy?.();}catch(e){console.error(e);}d.remove();if(current===ctl)current=null;o.onClose?.(result);resolve(result);}
+  function finish(){if(closed)return;closed=true;try{content?.destroy?.();}catch(e){console.error(e);}d.remove();if(current===ctl)current=parent?.inspect().open?parent:null;o.onClose?.(result);resolve(result);}
   function close(value){if(closed)return;if(value!==undefined)result=value;portal.close();}
   function setStatus(text,kind=''){status.textContent=text||'';status.dataset.kind=kind;}
   function setError(text,{retry}={}){error=text||'';feedback.hidden=!error;feedback.replaceChildren();if(!error)return;feedback.append(el('span','smd-feedback-text',error));if(retry){const b=SEVAGO_RECORD.button('Thử lại','refresh');b.dataset.smdRetry='';b.onclick=()=>{setError('');retry();};feedback.append(b);}}
@@ -65,16 +65,17 @@ window.SEVAGO_MASTER_DIALOG=(()=>{
    if(mode==='body'){if(content?.focus){content.focus();if(d.contains(document.activeElement)&&document.activeElement!==d)return;}const t=[...body.querySelectorAll(focusable)].find(n=>n.getClientRects().length);if(t){t.focus();return;}}
    closeBtn.focus({preventScroll:true});}
   const ctl={element:d,body,footer,result:promise,close,setStatus,setError,setBusy:v=>setBusy(Boolean(v)),
-   setTitle(t){title.textContent=t;title.title=t;},setActions(next){actions=next||[];if(!guard)paintActions();},
+   setTitle(t){title.textContent=t;title.title=t;},setWidth(px){d.style.setProperty('--smd-width',Number(px)+'px');d.dataset.smdSize='custom';},setActions(next){actions=next||[];if(!guard)paintActions();},
    setBodyState(kind,{title:t='',message='',retry}={}){body.querySelector(':scope>.smd-state')?.remove();for(const c of body.children)c.hidden=Boolean(kind&&kind!=='ready');if(!kind||kind==='ready')return;const s=el('div','smd-state');s.dataset.smdBodyState=kind;s.setAttribute('role',kind==='error'?'alert':'status');
     if(kind==='loading')s.innerHTML=SEVAGO_LOADING.markup();else{s.append(icon(kind==='error'?'warning':'description',24),el('strong','',t||(kind==='error'?'Không thể tải dữ liệu':'Chưa có dữ liệu')));if(message)s.append(el('p','',message));if(retry){const b=SEVAGO_RECORD.button('Thử lại','refresh');b.dataset.smdRetry='';b.onclick=retry;s.append(b);}}body.append(s);},
    isDirty:()=>Boolean(o.isDirty?.()),isBusy:()=>busy,
    inspect:()=>({open:!closed,kind:d.dataset.smdKind,presentation,size:d.dataset.smdSize,width,title:title.textContent,dirty:Boolean(o.isDirty?.()),busy,guard,error,status:status.textContent,actions:[...bar.querySelectorAll('button')].map(b=>({id:b.dataset.smdAction||(b.matches('[data-smd-discard]')?'discard':b.matches('[data-smd-keep]')?'keep':''),label:b.textContent.trim(),disabled:b.disabled,kind:b.classList.contains('sr-danger')?'danger':b.classList.contains('primary')?'primary':'secondary'})),
     rect:(({width:w,height:h,left,top})=>({width:Math.round(w),height:Math.round(h),left:Math.round(left),top:Math.round(top)}))(d.getBoundingClientRect())})};
-  current?.close(false);current=ctl;
+  // stacked (opt-in): a Detail Dialog opened from a Drawer keeps the Drawer open; one level only.
+  const parent=o.stacked&&current&&!current.stackParent?current:null;ctl.stackParent=parent;if(!parent)current?.close(false);current=ctl;
   if(o.description)body.append(el('p','sr-help smd-description',o.description));
   paintActions();
-  portal.open({sourceCell:o.returnFocus||document.activeElement});
+  portal.open({sourceCell:o.returnFocus||document.activeElement,stack:Boolean(parent)});
   try{content=o.render?.(body,ctl)||null;if(typeof o.html==='string')body.insertAdjacentHTML('beforeend',o.html);}catch(err){console.error(err);ctl.setBodyState('error',{message:err.message});}
   requestAnimationFrame(()=>focusStart());
   return ctl;

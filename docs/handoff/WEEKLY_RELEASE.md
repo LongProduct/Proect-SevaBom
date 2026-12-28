@@ -57,6 +57,8 @@ tracked in the Adoption Matrix alone.
 
 | Item | Type | Accepted | Evidence | Handoff sections | Notes |
 | --- | --- | --- | --- | --- | --- |
+| Master Record Detail Layout — `SEVAGO_RECORD_LAYOUT` 1.0-draft + `SEVAGO_PEOPLE` 1.0-draft (7 patterns, Information Grid, People Components, Approval Workflow, UI States) | NEW (+ ENHANCEMENT additive `SEVAGO_PERSON.avatarURL`, `SEVAGO_FORM_FIELDS.tooltip`) | **Pending Product Design Review** (UI review on dev, 2026-12-28) | `tests/master-record-layout.cjs` 2026-12-28 · [spec](../components/MASTER_RECORD_LAYOUT.md) | To decide at release: new Record Layout + People entries (no existing ID changed) | Not published; no module migrated; 8 open PD decisions in spec §13 |
+| Master Record History — `SEVAGO_RECORD_HISTORY` 1.0-draft (Trigger, Drawer, Activity Timeline, Event Item, Field Change Diff, Table Change Log, Detail Dialog; Record Layout `history`) | NEW (+ ENHANCEMENT opt-in Master Dialog `stacked`, Modal Portal `stack`; FIX Modal Portal wheel inside modal) | **Pending Product Design Review** (UI review on dev; not Ready for Release) | `master-record-history` 22/22 · 2026-12-28 | Master Record Detail Layout › Master Record History (new), Master Dialog & Drawer | Spec `docs/components/MASTER_RECORD_HISTORY.md`; no module migrated; not published |
 
 ## Release notes template
 

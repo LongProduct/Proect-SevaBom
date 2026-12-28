@@ -1,0 +1,44 @@
+/* SEVAGO People Components · v1.0-draft (2026-12-28). Avatar sizes are one property: 24 | 28 | 32 | 40px.
+   Colours reuse the Person Cell initials surface and the Shared Tag tones; no table row height is changed. */
+.sp-avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--sp-size,32px);height:var(--sp-size,32px);border-radius:50%;overflow:hidden;background:#e6eeed;color:#07554b;box-sizing:border-box}
+.sp-initials{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:500 calc(var(--sp-size,32px)*.38)/1 Inter,Arial,sans-serif;letter-spacing:0}
+.sp-initials .ico{width:calc(var(--sp-size,32px)*.55);height:calc(var(--sp-size,32px)*.55)}
+.sp-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}.sp-photo[hidden]{display:none}
+
+/* Person List: 48px rows with a subtitle, 40px basic. Text truncates, status / meta / action never wrap under it. */
+.sp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sp-row{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 0;box-sizing:border-box;min-width:0;border-bottom:1px solid #f0f1f1}
+.sp-row:last-child{border-bottom:0}.sp-row[data-sp-variant=basic]{min-height:40px}
+.sp-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.sp-primary{font-size:14px;line-height:20px;color:#303434;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-secondary{font-size:12px;line-height:18px;color:#737676;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-note{font-size:12px;line-height:18px;color:#4c4d4d;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+.sp-side{flex:0 1 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0;max-width:48%}
+.sp-status{flex:none;display:flex;max-width:100%}.sp-status .cell-chip{display:inline-flex;align-items:center;gap:4px}.sp-status .cell-chip .ico{width:14px;height:14px}
+.sp-meta{flex:none;max-width:100%;font-size:12px;line-height:18px;color:#737676;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-action{width:28px;height:28px;padding:0;flex:none;justify-content:center}
+.sp-more{align-self:flex-start;margin-top:4px;height:28px;padding:0 8px;font-size:13px;color:#07554b}
+.sp-empty{margin:0;font-size:13px;line-height:20px;color:#737676}
+.sp-full{display:flex;flex-direction:column;gap:8px;min-height:0}.sp-full-list{max-height:min(480px,calc(100dvh - 260px));overflow:auto;overscroll-behavior:contain}.sp-count{margin:0;font-size:12px;color:#737676}.sp-count:empty{display:none}
+
+/* Avatar Group: one component, three layouts. */
+.sp-avatar-group{display:flex;align-items:center;min-width:0;max-width:100%;gap:4px}
+.sp-avatar-group.is-disabled{opacity:.5;pointer-events:none}
+.sp-member{display:inline-flex;align-items:center;gap:6px;min-width:0;border-radius:999px;outline:none}
+.sp-member:focus-visible{box-shadow:0 0 0 2px #07554b}
+.sp-avatar-group[data-sp-layout=stacked]{gap:0}
+.sp-avatar-group[data-sp-layout=stacked]>.sp-member{margin-left:calc(var(--sp-overlap,-8px))}
+.sp-avatar-group[data-sp-layout=stacked]>.sp-member:first-child{margin-left:0}
+.sp-avatar-group[data-sp-layout=stacked] .sp-avatar{box-shadow:0 0 0 2px #fff}
+.sp-avatar-group[data-sp-layout=stacked]>:is(.sp-more-badge,.sp-add){margin-left:4px}
+.sp-avatar-group[data-sp-layout=inline]{flex-wrap:nowrap;gap:8px}
+.sp-avatar-group[data-sp-layout=inline] .sp-member{max-width:120px;padding-right:8px;background:#f6f8f7}
+.sp-avatar-group[data-sp-layout=inline] .sp-member-text{min-width:0}.sp-avatar-group[data-sp-layout=inline] .sp-primary{font-size:13px}
+.sp-avatar-group[data-sp-layout=grid]{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.sp-avatar-group[data-sp-layout=grid] .sp-member{border-radius:6px;padding:6px 8px;border:1px solid #eef0ef;min-height:48px;box-sizing:border-box}
+.sp-avatar-group[data-sp-layout=grid] .sp-member-text{display:flex;flex-direction:column;min-width:0}
+.sp-more-badge,.sp-add{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--sp-size,28px);height:var(--sp-size,28px);min-width:var(--sp-size,28px);padding:0;border-radius:50%;font:500 12px/1 Inter,Arial,sans-serif;box-sizing:border-box}
+.sp-more-badge{border:1px solid #dce7e4;background:#f0f6f4;color:#07554b}.sp-more-badge:hover{background:#e6eeed}
+.sp-add{border:1px dashed #9fb8b2;background:#fff;color:#07554b}.sp-add:hover:not(:disabled){background:#f3f7f6}
+.sp-avatar-group[data-sp-layout=grid]>:is(.sp-more-badge,.sp-add){width:100%;height:48px;border-radius:6px;font-size:13px}
+.sp-more-badge:focus-visible,.sp-add:focus-visible{outline:2px solid #07554b;outline-offset:1px}

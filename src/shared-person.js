@@ -21,5 +21,5 @@ window.SEVAGO_PERSON=(()=>{
   const fallback=initials(value),photo=avatarURL(value);
   return `<span class="person-cell" aria-label="${esc(label)}"><span class="person-avatar" aria-hidden="true"><span class="initials">${fallback?esc(fallback):icon('person')}</span>${photo?`<img class="avatar person-avatar-photo" src="${esc(photo)}" alt="" decoding="async">`:''}</span><span class="person-label">${p.employeeId?`<span class="person-code clip">[${marked(p.employeeId)}]</span>`:''}${p.employeeId&&p.fullName?'<span class="person-separator"> - </span>':''}${p.fullName?`<span class="person-name clip">${marked(p.fullName)}</span>`:''}</span>${type!=='person'?icon(type==='createdby'?'plus':'edit','system-icon'):''}</span>`;
  }
- return Object.freeze({isType:type=>types.has(type),normalize,format,terms,initials,render});
+ return Object.freeze({isType:type=>types.has(type),normalize,format,terms,initials,render,avatarURL});
 })();

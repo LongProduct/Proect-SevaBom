@@ -2266,3 +2266,33 @@ the same counts. Never compute numbers from a separate store; never hard-code va
 in the table schema (hidden columns allowed) so the filter is visible in the Filter panel.
 Placement is fixed for every consumer: panel first in the main content, toggle as the first Page Header action
 (see *Placement*); do not put the panel between the tabs and the table or inside the toolbar.
+
+## Master Record Detail Layout — Shared Record Layout + People Components, v1.0-draft, 2026-12-28
+
+Status: **Draft · NEW · Pending Product Design Review** (Component Development & Review). Full specification and Handoff
+guidance (11.1–11.9): [MASTER_RECORD_LAYOUT.md](MASTER_RECORD_LAYOUT.md). Live: Component → **Master Record Demo** →
+primary tab **Detail Layout** (patterns 01–07, Information Grid, People Components, Approval Workflow, UI States &
+Responsive, Hướng dẫn & Handoff).
+
+- `SEVAGO_RECORD_LAYOUT` (`src/shared-record-layout.js` / `.css`): one engine for Record Detail regions A Header · B Highlights ·
+  C Navigation · D Content (section registry) · E Context Panel · F Action Footer, plus `split()` Record List Panel. Patterns
+  Standard, Profile, Transaction, Operational, Approval, Comparison and Split Record View are configurations, not renderers.
+- `SEVAGO_PEOPLE` (`src/shared-people.js` / `.css`): Avatar, Person List (Basic / With Subtitle / With Status / With Action),
+  Avatar Group (Stacked / Inline / Grid, 24/28/32/40, adaptive overflow, +N, Add via Common Selection Dialog, read-only,
+  disabled), Followers Panel, Approval Participant List.
+- Additive exports (ENHANCEMENT, no behaviour change): `SEVAGO_PERSON.avatarURL`, `SEVAGO_FORM_FIELDS.tooltip` (Shared Tooltip `.ff-tip`).
+- Coexists with `SEVAGO_RECORD` 2.0 (CRUD Master Record engine): the existing six Master Record configurations are unchanged;
+  `SEVAGO_RECORD_LAYOUT` reuses its section card, tabs, button and Sticky Footer classes. No module migrated.
+
+## Master Record History — `SEVAGO_RECORD_HISTORY` v1.0-draft, 2026-12-28
+
+Status: **Draft · NEW · Pending Product Design Review**. Specification: [MASTER_RECORD_HISTORY.md](MASTER_RECORD_HISTORY.md).
+Live: Component → **Master Record Demo** → **Detail Layout** → **Record History** (Demo 01 Nhân sự · 02 Mua hàng · 03 Bag ·
+04 Đề xuất · 05 UI States) and the History Trigger on all 7 Detail Layout patterns; guide H.1–H.16 in *Hướng dẫn & Handoff*.
+
+- Components: RecordHistoryTrigger (`trigger`), RecordHistoryDrawer (`open`, Master Drawer 480 / 640), ActivityTimeline
+  (`timeline`), HistoryEventItem (`eventItem`), FieldChangeDiff (`diff`, Shared Value Renderer), TableChangeLog (`tableLog`),
+  HistoryDetailDialog (`detail`, Master Dialog stacked); `memoryProvider` implements the proposed API contract for Mock data.
+- Record Layout: opt-in `history` configuration (Trigger in the Record Header Page Actions; Drawer closes on record change).
+- Shared changes: Master Dialog `stacked` + `setWidth` (ENHANCEMENT, opt-in), Modal Portal `stack` (ENHANCEMENT, opt-in) and
+  wheel-inside-modal FIX. No new Dialog/Drawer/Table engine, no backend audit service, no module migrated.

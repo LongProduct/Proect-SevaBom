@@ -1,5 +1,56 @@
 # Changelog
 
+## Master Record Detail · Hướng dẫn & Handoff navigation, 2026-12-28 (FIX · PAGE_ONLY)
+
+- **FIX:** Section Navigation (11.1–11.9, H.1–H.16) no longer scrolls the document. Cause: `scrollIntoView` scrolled
+  every ancestor, and absolutely positioned sr-only labels escaped the stage scroll area, which made the document
+  ~12 000 px tall. The guide now fills the preview stage, with Navigation and Content as two independent scroll areas.
+  `position:relative` contains the labels, and a click scrolls only `.rld-guide-body`. The active link
+  (`aria-current`) follows click and manual scroll and stays visible in the navigation. Example card text wraps
+  (no horizontal overflow at 1024 px). Demo frame only: `record-layout-demo-guide.js`, `record-layout-demo.css`.
+  Content, typography and Master Record History are unchanged.
+- **Tests:** `master-record-layout` 28/28 (new MRL-22 × 1920·1440·1366·1024: 25 links, unique sections, header/tabs
+  fixed, document scroll 0, active state), `master-record-history` 22/22.
+
+## Master Record History, 2026-12-28 (NEW · Pending Product Design Review)
+
+- **NEW · `SEVAGO_RECORD_HISTORY` 1.0-draft** (`src/shared-record-history.js` / `.css`): RecordHistoryTrigger (icon 32 × 32,
+  tooltip *Lịch sử thay đổi*, no count), RecordHistoryDrawer (Master Drawer 480 / 640, Tabs Tất cả · Thay đổi · Hoạt động ·
+  Phê duyệt by configuration, Search + Filters with Form Fields, Load more, states), ActivityTimeline (newest first, Hôm nay /
+  Hôm qua / date), HistoryEventItem, FieldChangeDiff (Shared Value Renderer, Trước/Sau labels, empty ≠ 0, no rounding),
+  TableChangeLog (business key, summary for many rows), HistoryDetailDialog (Master Dialog 640 / 960, read-only) and
+  `memoryProvider` for the proposed API contract. Spec: `docs/components/MASTER_RECORD_HISTORY.md`.
+- **ENHANCEMENT (opt-in):** Record Layout `history` (Trigger in the Record Header, Drawer closes on record change);
+  Master Dialog `stacked` + `setWidth`; Modal Portal `open({stack})` + `isOpen()`. Defaults unchanged.
+- **FIX · Modal Portal:** wheel / touch inside a modal opened from a top-document control was blocked (body not scrollable
+  with the mouse wheel). Now allowed inside an open Global Modal; page behind stays locked.
+- **FIX (demo data, Detail Layout draft):** Approval preset *rejected / returned* no longer lands on a skipped conditional step.
+- Master Record Demo › Detail Layout: new secondary tab **Record History** (Demo 01 Nhân sự, 02 Mua hàng, 03 Bag, 04 Đề xuất,
+  05 UI States); History Trigger on all 7 patterns; guide *Master Record History* H.1–H.16 in Hướng dẫn & Handoff.
+- Tests (fresh, 2026-12-28): `master-record-history` 22/22, `master-record-layout` 24/24 (MRL-01 / MRL-20 updated for the
+  13th view and the appended guide), `master-record-update391` 23, `master-dialog-drawer` 18/0, `selection-dialog` 20/20,
+  `embedded-table` 36/36, `global-image-preview` 6, `fixed-image-modal` 4, `keyboard-shortcuts` 12/12, `form-fields-demo` 15,
+  `record-tab-indicator` 3/3. Same as the pre-change baseline (pre-existing): `barcode-preview` 3 FAIL, `shared-attachments-update33` 9 FAIL.
+  No module migrated; not published.
+
+## Master Record Detail Layout, 2026-12-28 (NEW · Pending Product Design Review)
+
+- **NEW · `SEVAGO_RECORD_LAYOUT` 1.0-draft** (`src/shared-record-layout.js` / `.css`): one Shared Record Layout for Record Detail —
+  Header, Highlights, Navigation, Content section registry (info, text, rich, media, table, summary, comparison, related,
+  attachments, timeline, approval-history, discussion, audit, people, person-list, participants, workflow, metrics, custom),
+  Context Panel (toggle, collapse rail, own scroll, overlay when narrow), Sticky Footer for Create / Edit, states and
+  `split()` Record List Panel. Patterns 01 Standard … 07 Split Record View are configurations of the same engine.
+- **NEW · `SEVAGO_PEOPLE` 1.0-draft** (`src/shared-people.js` / `.css`): Person List (4 variants), Avatar Group (Stacked / Inline /
+  Grid, 24/28/32/40, adaptive +N, full list with search, Add via Common Selection Dialog), Followers Panel, Approval
+  Participant List.
+- **ENHANCEMENT (additive):** `SEVAGO_PERSON.avatarURL`, `SEVAGO_FORM_FIELDS.tooltip` exported; no behaviour change for consumers.
+- Master Record Demo: new primary tab **Detail Layout** (12 views incl. Approval Workflow demo, UI States & Responsive and the
+  Handoff guide 11.1–11.9). The six CRUD configurations are unchanged. Spec: `docs/components/MASTER_RECORD_LAYOUT.md`.
+- **FIX · Record Title** (Detail Layout, all 7 patterns): the record title now uses the shared Page Title typography —
+  16px / 24px, #303434, inherited family and weight. Cause: a scoped 20/28px override in `shared-record-layout.css` and the
+  legacy `--text:#000` inherited through `.srl`. Fixed in the new component only; Page Title and global typography unchanged.
+- Test `tests/master-record-layout.cjs` (MRL-01…MRL-21). No module migrated; not published (Pending Handoff, Weekly Release).
+
 ## Weekly Component Release 2026-W53 · Filter First Column Menu, 2026-12-28 (RELEASE)
 
 - UI accepted by Product Design (release request 28/12/2026): Filter First Column Menu and the shorter Column Menu are

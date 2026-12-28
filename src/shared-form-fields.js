@@ -459,5 +459,7 @@ window.SEVAGO_FORM_FIELDS=(()=>{
   scan();return Object.freeze({scan,destroy(){if(disposed)return;disposed=true;observer.disconnect();life.abort();win.cancelAnimationFrame(frame);live.forEach(x=>x.destroy());live.clear();}});
  }
  const sourceOf=n=>{const h=n?.closest?.('.ff-attached');return h?owners.get(h)||null:null;};
- return Object.freeze({types:Object.freeze(Object.keys(TYPES)),create,form,validate,resolve,isEmpty,fitChips,pathCandidates,attach,watch,sourceOf});
+ return Object.freeze({types:Object.freeze(Object.keys(TYPES)),create,form,validate,resolve,isEmpty,fitChips,pathCandidates,attach,watch,sourceOf,
+  // Shared Tooltip (additive 2026-12-28): the same .ff-tip surface and delays for any host, e.g. Avatar Group.
+  tooltip:({host,text,signal,at,className=''})=>overflowTip({host,text:typeof text==='function'?text:()=>text,truncated:()=>true,signal,at,className})});
 })();
