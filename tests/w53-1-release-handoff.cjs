@@ -1,0 +1,49 @@
+// Component Handoff · Weekly Release 2026-W53.1 (Master Record Detail Layout, People Components, Master Record History).
+// node tests/w53-1-release-handoff.cjs FILE_OR_URL BASELINE.html
+// Checks: every existing ID kept in order, only N-01…N-03 added, no duplicate; Component Handoff build (no business module);
+// full guideline sections + measurements; every demo button puts the real Master Record Demo into its state; existing
+// demos still run; extended sections on K-01, K-02, D-09, G-02, F-01; every anchor renders; no JavaScript errors.
+const {chromium}=require('/Users/longho04157/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const path=require('path'),{pathToFileURL}=require('url');
+const input=process.argv[2],baseline=process.argv[3],href=x=>/^https?:/.test(x)?x:pathToFileURL(path.resolve(x)).href;
+const NEW=['N-01','N-02','N-03'];
+const SECTIONS={'N-01':['Demo tương tác trực tiếp','Component Overview','Component Anatomy','Variant Selection Guide','Layout & Styling','Configuration','Interaction Behavior','Do & Don’t','UI States & Responsive','Acceptance Checklist','Implementation Status','Version','UI Specification'],
+ 'N-02':['Demo tương tác trực tiếp','API','Kích thước','Implementation Status','Version','UI Specification'],
+ 'N-03':['Demo tương tác trực tiếp','Component Overview','Layout, Typography & Tokens','Categories & Actions','Display Rules','Interaction & Keyboard','Configuration','Data / API Contract (đề xuất)','Permission & Visibility','Decision Guide · History vs Business History','Do & Don’t','Shared changes (W53.1)','Acceptance Checklist','Implementation Status','Version','UI Specification']};
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true}),results=[],errors=[];
+const test=async(name,fn)=>{try{await fn();results.push('PASS '+name);}catch(e){results.push('FAIL '+name+' — '+String(e.message||e).split('\n')[0].slice(0,400));}};
+const ok=(c,m)=>{if(!c)throw new Error(m);};
+const base=await b.newPage();await base.goto(href(baseline));const before=await base.evaluate(()=>[...HANDOFF.meta.components,...HANDOFF.meta.features].map(x=>x.id));await base.close();
+const p=await b.newPage({viewport:{width:1800,height:1200}});p.on('pageerror',e=>errors.push(e.message));await p.goto(href(input));await p.evaluate(()=>HANDOFF.ready);await p.evaluate(()=>HANDOFF.setWidth(1440,900));
+const app=await(await p.locator('#app').elementHandle()).contentFrame();
+const ids=await p.evaluate(()=>[...HANDOFF.meta.components,...HANDOFF.meta.features].map(x=>x.id));
+const state=()=>app.evaluate(()=>{const api=window.SEVAGO_RECORD_LAYOUT_DEMO,s=api?.snapshot(),d=document.querySelector('.srh-drawer'),open=[...document.querySelectorAll('dialog[open]')];
+ return {route:SEVAGO_SHELL.snapshot().route||'',view:s?.view,engine:s?.layout?.engine,history:s?.options?.historyDemo,hstate:s?.options?.historyState,drawer:d?Math.round(d.getBoundingClientRect().width):0,
+  events:document.querySelectorAll('.srh-drawer .srh-event').length,dstate:d?.querySelector('[data-history-state]')?.dataset.historyState||'',modals:open.length,detail:!!document.querySelector('dialog.smd-dialog:not(.srh-drawer)[open]'),
+  guide:document.querySelector('.rld-guide-nav [aria-current="true"]')?.dataset.guideLink||'',people:document.querySelectorAll('[data-record-layout-demo] .sp-avatar').length,docScroll:document.scrollingElement.scrollTop};});
+await test('W531-01 Existing IDs kept in order; only N-01…N-03 added; no duplicate',()=>{ok(JSON.stringify(ids.filter(x=>before.includes(x)))===JSON.stringify(before),'existing IDs changed');ok(JSON.stringify(ids.filter(x=>!before.includes(x)))===JSON.stringify(NEW),'new '+ids.filter(x=>!before.includes(x)));ok(new Set(ids).size===ids.length,'duplicate IDs');});
+await test('W531-02 Embedded app = Component Handoff build (Module Component only) with the new shared components',async()=>{const g=await app.evaluate(()=>({profile:window.SEVAGO_BUILD_PROFILE,biz:['SEVAGO_HRM_MODULE','SEVAGO_PLANNING_PAGE','SEVAGO_PERMISSION_MODULE','SEVAGO_BAG_PAGE','SEVAGO_ATTENDANCE_OPS_PAGE','SEVAGO_FACTORY_MONITOR_PAGE'].filter(k=>window[k]),have:['SEVAGO_RECORD_LAYOUT','SEVAGO_PEOPLE','SEVAGO_RECORD_HISTORY'].map(k=>window[k]?.version||'')}));
+ ok(g.profile==='component-handoff','profile '+g.profile);ok(!g.biz.length,'business modules '+g.biz);ok(g.have.every(Boolean),'versions '+g.have);});
+await test('W531-03 Release note on home view',async()=>{await p.evaluate(()=>{location.hash='home';});await p.waitForTimeout(200);ok(await p.locator('#doc').getByText('Weekly Release 2026-W53.1').count(),'no W53.1 update');});
+for(const id of NEW)await test(`W531-04 ${id} has every guideline section and its measurements`,async()=>{await p.evaluate(id=>{location.hash=id;},id);await p.waitForTimeout(250);const h=await p.locator('#doc h2').allInnerTexts();const miss=SECTIONS[id].filter(s=>!h.includes(s));ok(!miss.length,'missing '+miss);
+ const m=await p.evaluate(id=>HANDOFF.meta.measurements[id],id),r=l=>m.rows.find(x=>x.label===l);ok(m&&m.rows.length,'no measurements');
+ if(id==='N-01')ok(r('Record Title').font==='16px / 24px / 600'&&r('Record Title').h===24,JSON.stringify(r('Record Title')));
+ if(id==='N-02')ok(r('Avatar').w===32&&r('Avatar').h===32,JSON.stringify(r('Avatar')));
+ if(id==='N-03')ok(r('History Trigger').w===32&&r('History Trigger').h===32&&r('Drawer').w===480&&r('Avatar / marker').w===32,JSON.stringify(m.rows.map(x=>[x.label,x.w,x.h])));});
+for(const [id,check] of [['N-01',s=>s.view==='standard'&&s.engine==='shared-record-layout-v1'],['N-02',s=>s.view==='people'&&s.people>0],['N-03',s=>s.view==='history'&&s.drawer===480&&s.events>0]])
+ await test(`W531-05 ${id} run puts the real Master Record Demo into its state`,async()=>{await p.evaluate(id=>{location.hash=id;},id);await p.evaluate(id=>HANDOFF.run(id,{quick:true}),id);await p.waitForTimeout(900);const s=await state();ok(/master-record-demo/.test(s.route)&&check(s),JSON.stringify(s));});
+const go=async(id,arg)=>{await p.evaluate(id=>{location.hash=id;},id);await p.waitForTimeout(150);await p.locator(`#doc [data-rldgo="${arg}"]`).click();await p.waitForTimeout(/detail/.test(arg)?3600:/loading/.test(arg)?2200:1800);return state();};
+const CASES=[['N-01','standard',s=>s.view==='standard'&&s.engine&&!s.drawer],['N-01','profile',s=>s.view==='profile'],['N-01','transaction',s=>s.view==='transaction'],['N-01','operational',s=>s.view==='operational'],['N-01','approval',s=>s.view==='approval'],['N-01','comparison',s=>s.view==='comparison'],['N-01','split',s=>s.view==='split'],['N-01','info-grid',s=>s.view==='info-grid'],['N-01','workflow',s=>s.view==='workflow'],['N-01','states',s=>s.view==='states'],['N-01','guide overview',s=>s.view==='guide'&&s.guide==='overview'&&s.docScroll===0],
+ ['N-02','people',s=>s.view==='people'&&s.people>0],['N-02','approval',s=>s.view==='approval'],['N-02','workflow',s=>s.view==='workflow'],
+ ['N-03','history open historyDemo=hr',s=>s.history==='hr'&&s.drawer===480&&s.events>0],['N-03','history open historyDemo=purchase',s=>s.history==='purchase'&&s.events>0],['N-03','history open historyDemo=bag',s=>s.history==='bag'&&s.events>0],['N-03','history open historyDemo=proposal',s=>s.history==='proposal'&&s.events>0],
+ ['N-03','history open historyDemo=states historyCount=120',s=>s.history==='states'&&s.events===20],['N-03','history open historyDemo=states historyCount=0',s=>s.events===0&&s.drawer===480],['N-03','history open historyDemo=states historyState=loading',s=>s.hstate==='loading'&&s.events===0&&s.drawer===480],
+ ['N-03','history open historyDemo=states historyState=error',s=>s.hstate==='error'&&s.dstate==='error'],['N-03','history open historyDemo=states historyState=permission',s=>s.hstate==='permission'&&s.events===0&&s.drawer===480],
+ ['N-03','history open historyDemo=states historyVisibility=restricted',s=>s.events>0],['N-03','history open historyDemo=hr historySize=L',s=>s.drawer===640],['N-03','history detail historyDemo=purchase',s=>s.drawer===480&&s.detail],['N-03','guide h-overview',s=>s.view==='guide'&&s.guide==='h-overview'&&s.docScroll===0]];
+for(const [id,arg,check] of CASES)await test(`W531-06 ${id} demo button "${arg}"`,async()=>{const s=await go(id,arg);ok(check(s)&&s.docScroll===0,JSON.stringify(s));});
+await test('W531-07 Demo buttons leave no stale Drawer / Dialog behind',async()=>{await go('N-01','standard');const s=await state();ok(!s.drawer&&s.modals===0,JSON.stringify(s));});
+await test('W531-08 K-01, K-02, D-09, G-02, F-01 extended in place',async()=>{const t=await p.evaluate(()=>Object.fromEntries(['K-01','K-02','D-09','G-02','F-01'].map(id=>[id,HANDOFF.meta.components.find(c=>c.id===id).sections.map(s=>s.title)])));
+ ok(t['K-01'].includes('W53.1 · Stacked Dialog')&&t['K-02'].includes('W53.1 · Drawer mở rộng')&&t['D-09'].includes('W53.1 · Modal Portal')&&t['G-02'].includes('W53.1 · Master Record Detail Layout')&&t['F-01'].includes('W53.1 · Shared Tooltip'),JSON.stringify(t));});
+for(const id of ['C-16','M-01','K-01','J-01'])await test(`W531-09 Existing demo ${id} still runs`,async()=>{await p.evaluate(id=>{location.hash=id;},id);await p.evaluate(id=>HANDOFF.run(id,{quick:true}),id);await p.waitForTimeout(700);ok((await p.locator('#spot').count())>0,'no spotlight host');});
+await test('W531-10 Every anchor renders',async()=>{const bad=[];for(const id of ids){await p.evaluate(id=>{location.hash=id;},id);await p.waitForTimeout(30);if(!(await p.locator('#doc').innerText()).includes(id))bad.push(id);}ok(!bad.length,'not rendered '+bad);});
+await test('W531-11 No JavaScript errors',()=>ok(!errors.length,errors.join(' | ')));
+await b.close();console.log(results.join('\n'));const f=results.filter(r=>r.startsWith('FAIL')).length;console.log(`${results.length-f} PASS / ${f} FAIL`);process.exit(f?1:0);})().catch(e=>{console.error(e);process.exit(1);});

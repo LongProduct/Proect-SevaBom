@@ -2269,7 +2269,7 @@ Placement is fixed for every consumer: panel first in the main content, toggle a
 
 ## Master Record Detail Layout — Shared Record Layout + People Components, v1.0-draft, 2026-12-28
 
-Status: **Draft · NEW · Pending Product Design Review** (Component Development & Review). Full specification and Handoff
+Status: **v1.0 · NEW · Accepted 2026-12-28 · Released (Handoff 2026-W53.1, N-01 / N-02)**. Full specification and Handoff
 guidance (11.1–11.9): [MASTER_RECORD_LAYOUT.md](MASTER_RECORD_LAYOUT.md). Live: Component → **Master Record Demo** →
 primary tab **Detail Layout** (patterns 01–07, Information Grid, People Components, Approval Workflow, UI States &
 Responsive, Hướng dẫn & Handoff).
@@ -2286,7 +2286,7 @@ Responsive, Hướng dẫn & Handoff).
 
 ## Master Record History — `SEVAGO_RECORD_HISTORY` v1.0-draft, 2026-12-28
 
-Status: **Draft · NEW · Pending Product Design Review**. Specification: [MASTER_RECORD_HISTORY.md](MASTER_RECORD_HISTORY.md).
+Status: **v1.0 · NEW · Accepted 2026-12-28 · Released (Handoff 2026-W53.1, N-03)**. Specification: [MASTER_RECORD_HISTORY.md](MASTER_RECORD_HISTORY.md).
 Live: Component → **Master Record Demo** → **Detail Layout** → **Record History** (Demo 01 Nhân sự · 02 Mua hàng · 03 Bag ·
 04 Đề xuất · 05 UI States) and the History Trigger on all 7 Detail Layout patterns; guide H.1–H.16 in *Hướng dẫn & Handoff*.
 

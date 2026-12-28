@@ -57,8 +57,6 @@ tracked in the Adoption Matrix alone.
 
 | Item | Type | Accepted | Evidence | Handoff sections | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Master Record Detail Layout — `SEVAGO_RECORD_LAYOUT` 1.0-draft + `SEVAGO_PEOPLE` 1.0-draft (7 patterns, Information Grid, People Components, Approval Workflow, UI States) | NEW (+ ENHANCEMENT additive `SEVAGO_PERSON.avatarURL`, `SEVAGO_FORM_FIELDS.tooltip`) | **Pending Product Design Review** (UI review on dev, 2026-12-28) | `tests/master-record-layout.cjs` 2026-12-28 · [spec](../components/MASTER_RECORD_LAYOUT.md) | To decide at release: new Record Layout + People entries (no existing ID changed) | Not published; no module migrated; 8 open PD decisions in spec §13 |
-| Master Record History — `SEVAGO_RECORD_HISTORY` 1.0-draft (Trigger, Drawer, Activity Timeline, Event Item, Field Change Diff, Table Change Log, Detail Dialog; Record Layout `history`) | NEW (+ ENHANCEMENT opt-in Master Dialog `stacked`, Modal Portal `stack`; FIX Modal Portal wheel inside modal) | **Pending Product Design Review** (UI review on dev; not Ready for Release) | `master-record-history` 22/22 · 2026-12-28 | Master Record Detail Layout › Master Record History (new), Master Dialog & Drawer | Spec `docs/components/MASTER_RECORD_HISTORY.md`; no module migrated; not published |
 
 ## Release notes template
 
@@ -74,6 +72,33 @@ Handoff commit: <sha> · Live verified: <date, check>
 ```
 
 ## Release history
+
+### 2026-W53.1 — 28/12/2026
+
+Handoff commit: `1802099` · App: `main` of LongProduct/Proect-SevaBom = `4d9a505` (components) + release documentation commit · Live verified: 28/12/2026 (Playwright, both sites)
+
+Release requested by the Product Design Lead on 28/12/2026 after accepting Master Record Detail Layout, People Components and
+Master Record History. Second release of week 53 (2026-W53 shipped the Filter First Column Menu the same day). The values listed as
+Product Design decisions in the specifications ship as implemented. Tools: `docs/handoff/tools/component/sync_w53_1_release.py`,
+`measure-w53-1.cjs`, catalog `components.txt` (N-01…N-03); test `tests/w53-1-release-handoff.cjs`.
+
+- New Components: N-01 Master Record Detail Layout (`SEVAGO_RECORD_LAYOUT`, 7 patterns) · N-02 People Components
+  (`SEVAGO_PEOPLE`) · N-03 Master Record History (`SEVAGO_RECORD_HISTORY`: Trigger, Drawer, Activity Timeline, Event Item, Field
+  Change Diff, Table Change Log, Detail Dialog). Each entry has the full guideline (overview, anatomy, variants / decision guide,
+  layout & tokens, configuration, API contract, interaction, Do & Don’t, states, acceptance checklist), measured UI
+  Specification (1440 × 900) and interactive demo buttons on the real Master Record Demo (section type `rlive`).
+- Improvements: K-01 Master Dialog `stacked` + `setWidth` · K-02 Drawer expand 480 ↔ 640 · D-09 Modal Portal `stack` + `isOpen()` ·
+  G-02 Record Title = Page Title 16 / 24 #303434, Detail Layout · F-01 `SEVAGO_FORM_FIELDS.tooltip`
+- Bug Fixes: D-09 mouse-wheel / touch scrolling inside a modal opened from a page control · Detail Layout guide navigation
+  scrolls only the guide content (demo frame)
+- Breaking Changes: none (all shared changes are opt-in or additive)
+
+| Item (Pending row) | Type | Released as |
+| --- | --- | --- |
+| Master Record Detail Layout + People Components (+ `SEVAGO_PERSON.avatarURL`, `SEVAGO_FORM_FIELDS.tooltip`) | NEW · ENHANCEMENT | N-01, N-02, G-02, F-01 |
+| Master Record History (+ Master Dialog `stacked`, Modal Portal `stack`, FIX Modal Portal wheel) | NEW · ENHANCEMENT · FIX | N-03, K-01, K-02, D-09 |
+
+Status of every row: `RELEASED`.
 
 ### 2026-W53 — 28/12/2026
 
@@ -148,6 +173,7 @@ Released before this policy, each published right after implementation (no versi
 
 | Date | Handoff commit | Content |
 | --- | --- | --- |
+| 2026-12-28 | `1802099` | 2026-W53.1 (see above): New N-01 Master Record Detail Layout, N-02 People Components, N-03 Master Record History; Improvements K-01, K-02, D-09, G-02, F-01; FIX D-09 wheel in modal |
 | 2026-12-28 | `7a7e545` | 2026-W53 (see above): C-16 Filter First Column Menu, C-18, QRY-05, C-02; FIX M-01 chip |
 | 2026-12-25 | `990a051` | Publish scope: embedded app = Component Handoff build (Module Component only; no business modules / Sidebar / catalog); all 196 IDs, anchors, measurements kept. FIX: M-01 chart tooltip (Shared Tooltip, own width) |
 | 2026-12-25 | `8906e3c` | 2026-W52 (see above): New I-01…I-03, J-01, J-02, K-01, K-02, L-01, L-02, M-01; Improvements A-10, C-02, D-01, D-09, F-01, F-07, G-02 |

@@ -1,6 +1,6 @@
 # Master Record History — v1.0-draft (2026-12-28)
 
-**Status:** NEW · Draft — **Pending Product Design Review** (Pending Handoff, not published). Scope GLOBAL_SHARED.
+**Status:** NEW · v1.0 — **Accepted by Product Design 2026-12-28 · Released (Handoff 2026-W53.1, N-03)**. Scope GLOBAL_SHARED.
 **Source:** `src/shared-record-history.js` / `.css` (`SEVAGO_RECORD_HISTORY`). **Live:** Component → Master Record Demo →
 **Detail Layout → Record History** (`#/apps/component/master-record-demo`), Trigger also on all 7 Detail Layout patterns.
 **Guide:** Detail Layout → *Hướng dẫn & Handoff* → *Master Record History* (H.1–H.16). **Test:** `tests/master-record-history.cjs`.
@@ -158,3 +158,4 @@ colours and the action tone table. 6. Detail Dialog sizes 640 / 960 (no fullscre
 | Version | Date | Change |
 |---|---|---|
 | 1.0-draft | 2026-12-28 | NEW — Trigger, Drawer, Activity Timeline, Event Item, Field Change Diff, Table Change Log, Detail Dialog; Record Layout `history`; Master Dialog `stacked`; Modal Portal FIX. No module migrated. |
+| 2026-W53.1 | 2026-12-28 | Accepted by Product Design; released in the Component Handoff (N-03). Values of §12 kept as implemented. |

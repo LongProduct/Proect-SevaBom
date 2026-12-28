@@ -957,3 +957,36 @@ r Mặc định Disabled: chỉ render khi Page Configuration có enabled + modu
 e Nhiều nhóm: gộp "Khác (n nhóm)", legend cuộn, chiều cao 144px không đổi ;; Card cha / con (Đang làm việc / Chính thức): chỉ card cụ thể nhất active
 a Nhấn Card / Segment / Legend lọc bảng, nhấn lại bỏ lọc ;; Đổi tiêu chí phân loại bỏ lọc segment cũ ;; Trang không cấu hình giữ nguyên Master Table
 x page list-overview-demo combined
+
+@N-01|N. Master Record Detail & History|Master Record Detail Layout|P0|cells/all|src/shared-record-layout.js, src/shared-record-layout.css
+d SEVAGO_RECORD_LAYOUT: một engine trang chi tiết bản ghi cho mọi module, 7 pattern (01 Standard, 02 Profile, 03 Transaction, 04 Operational, 05 Approval, 06 Comparison, 07 Split Record View). Module chỉ khai báo header, field, section, action, quyền và dữ liệu; engine không chứa nghiệp vụ. Read-only dùng Shared Value Renderer, không dùng input disabled.
+n A Record Header (Back · Mã · Tên = Page Title 16/24 · Status Badges · Page Actions · More) → B Highlights (avatar / ảnh, facts, metrics) → C Navigation (Tabs, Secondary Tabs, Section Navigation) → D Content (section theo thứ tự khai báo) → E Context Panel (cuộn riêng) → F Action Footer (Create / Edit)
+m Record Header=a:[data-record-layout-demo] .rld-stage .srl-header ;; Record Title=a:[data-record-layout-demo] .rld-stage .srl-header .sevago-page-title ;; Status Badge=a:[data-record-layout-demo] .rld-stage .srl-status ;; Section=a:[data-record-layout-demo] .rld-stage .srl-section ;; Information row=a:[data-record-layout-demo] .rld-stage .srl-info-item
+s Section=a:[data-record-layout-demo] .rld-stage .srl-section
+v 01 Standard ;; 02 Profile ;; 03 Transaction ;; 04 Operational ;; 05 Approval ;; 06 Comparison ;; 07 Split Record View ;; Information Grid (auto · 1 · 2 · 3 cột) ;; UI States: ready · loading · error · empty · not-found · permission · locked · edit
+r Không lặp thông tin của Header trong Content ;; Context Panel chỉ khi cần, có thể tắt / thu gọn 40px, overlay khi container ≤ 1023px ;; Embedded Table không mang toolbar của Master Table, hàng 36px ;; Không tạo tab cho nội dung ngắn ;; Không hiện Phê duyệt / Từ chối khi không có quyền hoặc workflow đã kết thúc ;; Footer chỉ ở Create / Edit ;; Record Title dùng typography Page Title (16px / 24px, #303434)
+e Tên rất dài: ellipsis + tooltip ;; Nhiều section: Section Navigation tự bật (≥ 6) ;; Nhiều người duyệt: danh sách giới hạn + “Xem tất cả” ;; 1024px: Split View tự thu Record List, Context Panel overlay
+a Click mã = sao chép (Toast) ;; Tabs ← → Home End; Record List ↑ ↓ Home End ;; Escape đóng Context Panel overlay và trả focus ;; Từ chối / Yêu cầu bổ sung mở Master Dialog có lý do bắt buộc ;; Không tràn ngang ở 1920 / 1440 / 1366 / 1024
+x rld standard
+
+@N-02|N. Master Record Detail & History|People Components|P1|cells/all|src/shared-people.js, src/shared-people.css, src/shared-person.js
+d SEVAGO_PEOPLE: Avatar, Person List, Avatar Group, Followers Panel và Approval Participant List dùng chung cho mọi màn hình có người (người phụ trách, người theo dõi, người duyệt). Nhãn người theo định dạng Shared Person “[MSNV] - Họ tên”; chọn người bằng People Picker (Common Selection Dialog).
+n Avatar (ảnh → chữ viết tắt → icon) ;; Person List: avatar + tên + phụ đề / trạng thái / hành động ;; Avatar Group: stacked · inline · grid + “+N” (tooltip + danh sách đầy đủ) + Thêm ;; Participant List: trạng thái duyệt bằng icon + chữ
+m Avatar=a:[data-record-layout-demo] .sp-avatar ;; Person row=a:[data-record-layout-demo] .sp-row ;; Avatar Group=a:[data-record-layout-demo] .sp-avatar-group ;; Xem tất cả=a:[data-record-layout-demo] .sp-more
+s Person row=a:[data-record-layout-demo] .sp-row
+v Avatar 24 · 28 · 32 · 40px ;; Person List basic · subtitle · status · action ;; Avatar Group stacked · inline · grid ;; Followers Panel ;; Participants: waiting · current · approved · rejected · returned · skipped · overdue
+r Ảnh lỗi rơi về chữ viết tắt (hydrate) ;; Danh sách dài giới hạn maxVisible, “Xem tất cả n người” mở Master Dialog, có tìm kiếm khi > 8 ;; Trạng thái luôn có icon + chữ, không chỉ màu ;; Không tạo picker riêng: dùng People Picker
+e 1 / 3 / 12 / 50 / 200 người: không vỡ khung, +N tự tính theo độ rộng (ResizeObserver) ;; Tên dài: ellipsis + tooltip Shared Tooltip
+a Tooltip avatar và +N dùng Shared Tooltip (.ff-tip) ;; Thêm / bỏ người qua People Picker, read-only ẩn nút Thêm ;; Tab và Enter mở danh sách đầy đủ
+x rld people
+
+@N-03|N. Master Record Detail & History|Master Record History|P1|cells/all|src/shared-record-history.js, src/shared-record-history.css, src/shared-record-layout.js, src/shared-master-dialog.js, src/shared-modal-portal.js
+d SEVAGO_RECORD_HISTORY: lịch sử thay đổi của một bản ghi, chỉ hiện khi người dùng yêu cầu. Nút History (32 × 32, tooltip “Lịch sử thay đổi”) trong Record Header mở Master Drawer bên phải 480 / 640px: Tabs Tất cả · Thay đổi · Hoạt động · Phê duyệt (theo cấu hình), tìm kiếm, bộ lọc, Activity Timeline theo ngày, Field Change Diff, Table Change Log và History Detail Dialog. Module khai báo history + provider theo recordId.
+n Drawer: Header “Lịch sử” · Mở rộng 480 ↔ 640 · Đóng → mã + tên bản ghi → Tabs → Tìm kiếm + Bộ lọc → (thông báo hạn chế) → dòng kết quả → Timeline cuộn riêng (nhãn ngày dính) → Tải thêm ;; Event: avatar 32 / icon hệ thống + badge 14 · người thực hiện (+ Tự động) · giờ · hành động · nội dung · lý do · Xem chi tiết
+m History Trigger=a:[data-record-layout-demo] [data-record-history-trigger] ;; Drawer=a:.srh-drawer ;; Drawer Header=a:.srh-drawer .dialog-header ;; Tabs=a:.srh-drawer .srh-tabs ;; Search=a:.srh-drawer [data-history-search] ;; Day label=a:.srh-drawer .srh-day-label ;; Event=a:.srh-drawer .srh-event ;; Avatar / marker=a:.srh-drawer .srh-marker ;; Giá trị trước=a:.srh-drawer .srh-old ;; Giá trị sau=a:.srh-drawer .srh-new
+s Event=a:.srh-drawer .srh-event ;; Xem chi tiết=a:.srh-drawer .srh-detail-btn
+v Trigger header (icon) · overflow (nhãn, vào More) ;; Drawer 480 · 640 ;; Timeline người dùng · hệ thống · phê duyệt ;; Field diff inline · bảng ;; Table Change Log từng dòng · tóm tắt ;; Detail Dialog 640 · 960 ;; States: 0 · 1 · nhiều · 120 · loading · error/retry · no results · restricted · 403 · không quyền (ẩn nút)
+r Mới nhất trước, nhóm Hôm nay / Hôm qua / ngày ;; Một lần lưu = một sự kiện; field không đổi không ghi ;; Trống khác 0; không đổi đơn vị, không làm tròn (Numeric Standard) ;; Trước / Sau có nhãn và kiểu chữ, không chỉ màu ;; Dòng bảng theo business key ổn định ;; Không có Phê duyệt cho module không có workflow ;; Không khôi phục / sửa / xóa trong lịch sử ;; Không bao giờ hiện lịch sử của bản ghi khác (đổi bản ghi đóng Drawer, bỏ phản hồi cũ)
+e Nhiều trường: “Đã thay đổi N trường” + tên 3 trường đầu ;; Nội dung dài: không render toàn bộ, mở Detail Dialog ;; > 3 dòng: “Thêm mới: N dòng · Cập nhật: N dòng · Xóa: N dòng” ;; 120 sự kiện: trang 20 + Tải thêm ;; Viewport < 480px: Drawer 100vw
+a Esc / nút Đóng / backdrop đóng Drawer, trả focus về nút History ;; Detail Dialog mở chồng lên Drawer (stacked), đóng trả focus về đúng “Xem chi tiết” ;; Tìm theo người, trường, nội dung (không khớp giá trị bị hạn chế) ;; Lọc người thực hiện, loại, nguồn, khoảng thời gian; Xóa bộ lọc ;; Bộ lọc chỉ ảnh hưởng Drawer
+x rld history open

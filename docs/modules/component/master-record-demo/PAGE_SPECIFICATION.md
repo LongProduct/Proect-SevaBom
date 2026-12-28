@@ -132,7 +132,7 @@ Approval Workflow, Record History, UI States & Responsive, Hướng dẫn & Hand
 - Page API for tests: `window.SEVAGO_RECORD_LAYOUT_DEMO` (`views`, `show(view)`, `options()`, `setOptions(o)`, `snapshot()`);
   `SEVAGO_RECORD_DEMO.snapshot()` returns `{tab:'layouts', layoutDemo}` on this tab.
 - Test: `tests/master-record-layout.cjs`. Specification: [MASTER_RECORD_LAYOUT.md](../../../components/MASTER_RECORD_LAYOUT.md).
-- **Record History (2026-12-28, Draft · Pending Product Design Review):** secondary tab `history`. Demo Controls: Demo
+- **Record History (2026-12-28, accepted · Released 2026-W53.1):** secondary tab `history`. Demo Controls: Demo
   (01 Nhân sự → Profile, 02 Mua hàng → Transaction, 03 Bag → Operational, 04 Đề xuất → Approval DX-2026-00047, 05 UI States →
   Standard), Trigger position (Record Header / Page Actions), Drawer 480 / 640, preview width; on 05: number of events
   (0 / 1 / 12 / 120), load state (ready / loading / error / 403), event type, permission (full / restricted / none). Every

@@ -1,5 +1,19 @@
 # Changelog
 
+## Weekly Component Release 2026-W53.1, 2026-12-28 (RELEASE)
+
+- Product Design accepted Master Record Detail Layout (`SEVAGO_RECORD_LAYOUT`), People Components (`SEVAGO_PEOPLE`) and Master
+  Record History (`SEVAGO_RECORD_HISTORY`). App `main` fast-forwarded to `4d9a505` (GitHub Pages), Component Handoff `1802099`:
+  new N-01, N-02, N-03 with full guideline, measurements and live demos; K-01, K-02, D-09, G-02, F-01 extended; 196 existing IDs
+  kept (199 total). Tools `sync_w53_1_release.py`, `measure-w53-1.cjs`; test `tests/w53-1-release-handoff.cjs`.
+- Regression on `4d9a505` (port 5173): master-record-layout 28/28, master-record-history 22/22, master-record-update391 23,
+  master-dialog-drawer 18, selection-dialog 20/20, embedded-table 36/36, global-image-preview 6, fixed-image-modal 4,
+  keyboard-shortcuts 12/12, form-fields-demo 15, record-tab-indicator 3/3, person-cell 14, hrm-module 16/16,
+  permission-module 11/11, permission-role-create 11/11, attendance-configuration 33, attendance-standard-calendar 25.
+  Same failures as the W53 baseline `d90b8d5` (pre-existing, port 5174): form-fields-standard 2, form-fields-migration 3,
+  module-business-regression 5, attendance-operations 3.
+- Handoff: `w53-1-release-handoff` 44/44 and `component-handoff-scope` 8/8 (199 anchors and demos), local and live.
+
 ## Master Record Detail · Hướng dẫn & Handoff navigation, 2026-12-28 (FIX · PAGE_ONLY)
 
 - **FIX:** Section Navigation (11.1–11.9, H.1–H.16) no longer scrolls the document. Cause: `scrollIntoView` scrolled

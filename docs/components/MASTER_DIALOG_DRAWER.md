@@ -206,4 +206,4 @@ primary key in read-only dialogs (engine behaviour, outside this scope).
 - **FIX:** the scroll blocker registered on the opener document also blocked wheel / touch inside the modal when the modal was
   opened from a top-document control (e.g. a Page Header button) — the body could not be scrolled with the mouse wheel. Wheel /
   touch inside an open `.sevago-global-modal` is no longer blocked; the page behind stays locked (`overflow:hidden`).
-- Spec of the consumer: [MASTER_RECORD_HISTORY.md](MASTER_RECORD_HISTORY.md). Pending Product Design Review.
+- Spec of the consumer: [MASTER_RECORD_HISTORY.md](MASTER_RECORD_HISTORY.md). Accepted and released 2026-12-28 (Handoff 2026-W53.1, K-01 / K-02 / D-09).

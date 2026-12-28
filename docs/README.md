@@ -42,9 +42,9 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
   [Selection Dialog API](components/SELECTION_DIALOG.md) · [Selection Components playground](modules/component/README.md#selection-components--2026-12-23).
 - **Master Dialog & Drawer Standard (2026-12-24, Draft — Pending Product Design Review):** [specification — variants, size tokens, actions, close / dirty rules](components/MASTER_DIALOG_DRAWER.md) ·
   [Demo](modules/component/README.md#master-dialog--drawer-demo--2026-12-24).
-- **Master Record Detail Layout (2026-12-28, Draft — Pending Product Design Review):** [specification + Handoff guidance — patterns, anatomy, People Components, approval workflow](components/MASTER_RECORD_LAYOUT.md) ·
+- **Master Record Detail Layout (2026-12-28, v1.0 — Released 2026-W53.1):** [specification + Handoff guidance — patterns, anatomy, People Components, approval workflow](components/MASTER_RECORD_LAYOUT.md) ·
   [Master Record Demo › Detail Layout](modules/component/master-record-demo/PAGE_SPECIFICATION.md#detail-layout--2026-12-28).
-- **Master Record History (2026-12-28, Draft — Pending Product Design Review):** [specification — Trigger, Drawer, timeline, diff, table change log, API contract, permission](components/MASTER_RECORD_HISTORY.md)
+- **Master Record History (2026-12-28, v1.0 — Released 2026-W53.1):** [specification — Trigger, Drawer, timeline, diff, table change log, API contract, permission](components/MASTER_RECORD_HISTORY.md)
 - [App Launcher and icons](components/APP_LAUNCHER.md): Figma menu and icon registry.
 - [Master Table Checklist](master-table/MASTER_TABLE_CHECKLIST.md): feature acceptance/status.
 - [Master Table Playground](master-table/MASTER_TABLE_PLAYGROUND.md): test/demo scenarios.

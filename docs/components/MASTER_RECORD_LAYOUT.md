@@ -1,10 +1,10 @@
 # SEVAGO — Master Record Detail Layout (Shared Record Layout + People Components)
 
-Status: **v1.0-draft · NEW · Pending Product Design Review** (2026-12-28). Phase: Component Development & Review.
+Status: **v1.0 · NEW · Accepted by Product Design 2026-12-28 · Released (Handoff 2026-W53.1, N-01 / N-02)**.
 Live page: `#/apps/component/master-record-demo` → primary tab **Detail Layout** (12 secondary tabs).
 Principle: **One Master Record — Multiple Layout Patterns — Independent Business Configuration.**
 
-Not migrated to any module; not published to GitHub Pages / Component Handoff (UI acceptance phase).
+Not migrated to any module yet (one page at a time after this release). Published: GitHub Pages (`main` 4d9a505) and Component Handoff 2026-W53.1.
 
 ## 1. Sources
 
