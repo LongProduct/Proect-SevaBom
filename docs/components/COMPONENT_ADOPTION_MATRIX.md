@@ -47,7 +47,7 @@ Acceptance follows the [Weekly Release](../handoff/WEEKLY_RELEASE.md) list.
 | List Overview Panel | `SEVAGO_LIST_OVERVIEW` (`shared-list-overview.js`) + `SEVAGO_GRID` option `onFiltersChange` | 1.0-draft (2026-12-25) | NEW · ENHANCEMENT (engine callback, additive) | Released (Handoff 2026-W52, M-01) |
 | Page Actions · `leading` item / Shared Button · `ghost` variant | `shared-page-actions.js` / `SEVAGO_RECORD.button` (`shared-record.css`) | 2026-12-25 | ENHANCEMENT (additive, opt-in; used by the Overview Toggle) | Released (Handoff 2026-W52, A-10 / D-01) |
 | Filter First Column Menu | `SEVAGO_GRID` option `columnMenu.filterFirst` | 1.0 (accepted 2026-12-28) | ENHANCEMENT (shared default; opt-out `filterFirst:false`) · FIX (menu of a column before a pinned column) | Released (Handoff 2026-W53, C-16, C-18, QRY-05) |
-| Shared Record Layout (Master Record Detail Layout) | `SEVAGO_RECORD_LAYOUT` (`shared-record-layout.js`) | 1.0 (accepted 2026-12-28) | NEW | Released (Handoff 2026-W53.1, N-01; G-02) |
+| Shared Record Layout (Master Record Detail Layout) | `SEVAGO_RECORD_LAYOUT` (`shared-record-layout.js`) | 1.0 (accepted 2026-12-28) · 2026-12-28 Business Demos sync: Record Header 56px, section gap 8px, opt-in `header.back.shortcut` | NEW · ENHANCEMENT (2026-12-28 sync, Pending Product Design Review) | Released 1.0 (Handoff 2026-W53.1, N-01; G-02); sync in the Pending Handoff Changelog |
 | People Components (Person List, Avatar Group, Followers Panel, Approval Participant List) | `SEVAGO_PEOPLE` (`shared-people.js`) + additive `SEVAGO_PERSON.avatarURL`, `SEVAGO_FORM_FIELDS.tooltip` | 1.0 (accepted 2026-12-28) | NEW · ENHANCEMENT (additive exports) | Released (Handoff 2026-W53.1, N-02; F-01) |
 | Master Record History (Trigger, Drawer, Activity Timeline, Event Item, Field Change Diff, Table Change Log, Detail Dialog) | `SEVAGO_RECORD_HISTORY` (`shared-record-history.js`) + Record Layout `history`; Master Dialog `stacked` / Modal Portal `stack` (opt-in) | 1.0 (accepted 2026-12-28) | NEW · ENHANCEMENT (opt-in) · FIX (Modal Portal wheel) | Released (Handoff 2026-W53.1, N-03; K-01, K-02, D-09) |
 
@@ -73,9 +73,10 @@ dialogs (`SEVAGO_RECORD.dialogs().ask`), **GD** grid `showDialog` (in-iframe leg
 | Page | Component | Revision | Status | Migration Required | Regression Test | Exception / note |
 | --- | --- | --- | --- | --- | --- | --- |
 | Master Record Demo | MR, KS | MR 2.0 | Verified | No | `record-tab-indicator` RT-02, `keyboard-shortcuts` · 2026-12-23 | — |
-| Master Record Demo | ET, SD, FF, Numeric | ET 1.1 · SD 1.1-draft | Applied | No | `master-record-update391` 23 PASS · 2026-12-24; `master-record-update39` stops at its first (outdated) case, HEAD = same | Verified needs `update39` fixed |
-| Master Record Demo · Related Table (`related` section) | ET | 1.1 | Pending Review | Yes | — | Demo of the Record related slot (ADT); `master-record-update39/391` assert that variant. Migrate only after Product Design decides what the Record demo shows |
-| Master Record Demo · Detail Layout (tab `layouts`) | RL, PPL, FF, ET, SD, MD, Person, Value Renderer, Numeric | RL 1.0-draft · PPL 1.0-draft | Verified | No | `master-record-layout` MRL-01…MRL-22 (28 cases) · 2026-12-28 | Component accepted 2026-12-28 (Released 2026-W53.1); Mock data (shared `SEVAGO_HRM_DATA`, `SEVAGO_PERMISSION_DATA`, `SEVAGO_BAG_DATA`); no module migrated |
+| Master Record Demo | ET, SD, FF, Numeric | ET 1.1 · SD 1.1-draft | Applied | No | `master-record-update391` 23 PASS · 2026-12-28 (view assertions now on the Record Layout Detail); `master-record-update39` stops at its first (outdated) case, HEAD `66a22c3` = same | Verified needs `update39` fixed |
+| Master Record Demo · Related Table (`related` section) | ET | 1.1 | Pending Review | Yes | — | Detail (Bag) now shows it as a Record Layout `table` section (Embedded Table, 2026-12-28). The Edit form still uses the Record related slot (ADT); migrate only after Product Design decides |
+| Master Record Demo · Detail Layout (tab `layouts`) | RL, PPL, FF, ET, SD, MD, Person, Value Renderer, Numeric | RL 1.0-draft · PPL 1.0-draft | Verified | No | `master-record-layout` MRL-01…MRL-22 (28 cases) · 2026-12-28 (re-run after 11.10, header 56 / gap 8) | Component accepted 2026-12-28 (Released 2026-W53.1); Mock data (shared `SEVAGO_HRM_DATA`, `SEVAGO_PERMISSION_DATA`, `SEVAGO_BAG_DATA`); no module migrated |
+| Master Record Demo · Business Demos (Detail of the 6 CRUD tabs + Đề xuất mua hàng, Điều chuyển nhân sự, Danh sách xét duyệt) | RL, PPL, RH, ET, MD, SD, FF, Value Renderer, Status Badge, KS | RL 1.0 · RH 1.0 | Verified | Config | `master-record-business-demos` MRB-01…MRB-14 (19 cases) · `master-record-update391` 23 · `keyboard-shortcuts` 12/12 · `record-tab-indicator` 3/3 · 2026-12-28 | Draft · Pending Product Design Review; configuration only (`record-demo-detail.js`, `record-business-demo.js`); Create / Edit keep MR form; Mock data; no business module migrated |
 | Master Record Demo · Detail Layout · Record History (tab `history` + Trigger on 7 patterns) | RH, RL, MD (Drawer + stacked Dialog), FF, Value Renderer, Numeric, People | RH 1.0-draft | Verified | No | `master-record-history` MRH-01…MRH-19 (22 cases) · 2026-12-28 | Component accepted 2026-12-28 (Released 2026-W53.1); Mock events; no module migrated |
 | Form Fields Demo | FF; MR tabs (Secondary pill tabs) | 2026-12-23 | Verified | No | `form-fields-demo` 15 PASS · `record-tab-indicator` RT-03 · 2026-12-24 | — |
 | Embedded Table Demo | ET | 1.1 | Verified | No | `embedded-table` ET-01…ET-36 · 2026-12-23 | Component itself still Pending Review |
@@ -297,7 +298,23 @@ and row actions can cover every other column.
 | 2026-12-26 | Column Menu optimized: Move left / right and group entries removed; Filter First becomes the shared default, all pages inherit | ENHANCEMENT | register, Filter First Column Menu consumers |
 | 2026-12-26 | Global synchronization of the Column Menu: per-page rows from the runtime registry (42 pages Verified); FIX menu of a column before a pinned column | FIX | Filter First Column Menu consumers |
 | 2026-12-28 | Filter First Column Menu accepted → 1.0, Released (Handoff 2026-W53: C-16, C-18, QRY-05, C-02); List Overview chip FIX Released (M-01). Fresh regression: see *Evidence 2026-12-28* | RELEASE | register, Filter First Column Menu consumers |
+| 2026-12-28 | Master Record Business Demos: Detail of Worker Team / Bag / Sản phẩm / Nhân viên / Phiếu nhập / BOM on Shared Record Layout (patterns 01 / 04 / 02 / 02 / 03 / 01 + ET), new Đề xuất mua hàng (05), Điều chuyển nhân sự (06), Danh sách xét duyệt (07); guide 11.10; Record Layout header 56px / gap 8px / back shortcut. Regression: see *Evidence 2026-12-28 · Master Record Business Demos* | MIGRATION (demo pages) · ENHANCEMENT (RL, additive) | register, Component |
 | 2026-12-28 | Shared Record Layout + People Components registered (Draft); Master Record Demo › Detail Layout added. Candidate consumers after acceptance (one page at a time, none migrated): HRM Nhân sự (hồ sơ), Thực thi sản xuất (Bag detail), Mua hàng (đề nghị), Đề xuất / phê duyệt, Kế hoạch sản xuất (MO), Hệ thống · Phân quyền (bộ quyền), HRM Chấm công (đơn từ) | NEW | Component register; Component · Master Record Demo |
+
+### Evidence 2026-12-28 · Master Record Business Demos (Draft · Pending Product Design Review)
+
+Fresh runs on the working build (`http://127.0.0.1:5173`, Chrome headless); baseline = unchanged `66a22c3` (worktree, port 5174):
+`master-record-business-demos` 19/19 (MRB-01…MRB-14: tabs, 6 Detail patterns + metrics 56 / 16 / 8 / 32 / 36, pattern regions,
+Edit → Save → Detail + Record History event, locked / ended, Duplicate / Delete, Approval, Reject reason + notice + list, viewer
+role, Comparison, Split View + action + Full view, Reset, guide 11.10, Playground 13 views, 1024 / 1366, 0 page errors) ·
+`master-record-update391` 23/23 · `master-record-layout` 28/28 · `master-record-history` 22/22 · `keyboard-shortcuts` 12/12 ·
+`record-tab-indicator` 3/3 · `embedded-table` 36/36 · `master-dialog-drawer` 18/18 · `selection-dialog` 20/20 ·
+`form-fields-demo` 15 · `hrm-module` 16/16 · `person-cell` 14 · `master-table-playground` 9. Same as baseline (pre-existing):
+`master-record-update39` (first case). Tests updated for the intended change: `master-record-update391` (view helpers →
+Record Layout Detail, tab list, form header 56), `master-record-layout` (tab list, 26 guide links, 11.10 code blocks counted
+separately), `keyboard-shortcuts` (Detail mode), `record-tab-indicator` RT-02 (BOM Detail has no tabs now → Sản phẩm).
+Component Handoff build: the business tabs run with fixtures only, 0 errors. Not run: `component-handoff-scope`,
+`w53-1-release-handoff` (publish tools; need a Handoff baseline, no release requested).
 
 ### Evidence 2026-12-28 · Master Record History (v1.0-draft)
 

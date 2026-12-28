@@ -2283,6 +2283,10 @@ Responsive, Hướng dẫn & Handoff).
 - Additive exports (ENHANCEMENT, no behaviour change): `SEVAGO_PERSON.avatarURL`, `SEVAGO_FORM_FIELDS.tooltip` (Shared Tooltip `.ff-tip`).
 - Coexists with `SEVAGO_RECORD` 2.0 (CRUD Master Record engine): the existing six Master Record configurations are unchanged;
   `SEVAGO_RECORD_LAYOUT` reuses its section card, tabs, button and Sticky Footer classes. No module migrated.
+- **2026-12-28 Business Demos (Draft · Pending Product Design Review):** the Read-only Detail of the six Master Record Demo
+  configurations and three new demo pages (Đề xuất mua hàng, Điều chuyển nhân sự, Danh sách xét duyệt) use
+  `SEVAGO_RECORD_LAYOUT`; Create / Edit stay on `SEVAGO_RECORD`. Engine ENHANCEMENT (additive): Record Header 56px, section gap
+  8px, opt-in `header.back.shortcut`. Guide 11.10 Real-world Application Examples. Details: MASTER_RECORD_LAYOUT.md §16.
 
 ## Master Record History — `SEVAGO_RECORD_HISTORY` v1.0-draft, 2026-12-28
 

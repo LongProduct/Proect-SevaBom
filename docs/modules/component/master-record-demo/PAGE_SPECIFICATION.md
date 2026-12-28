@@ -140,3 +140,32 @@ Approval Workflow, Record History, UI States & Responsive, Hướng dẫn & Hand
   workflow log as the record's *Lịch sử phê duyệt* tab. Mock events only (`SEVAGO_RECORD_HISTORY_DEMO_DATA`). Page API:
   `SEVAGO_RECORD_LAYOUT_DEMO.openHistory()`. Test: `tests/master-record-history.cjs`. Specification:
   [MASTER_RECORD_HISTORY.md](../../../components/MASTER_RECORD_HISTORY.md).
+
+## Business Demos — 2026-12-28 (Draft · Pending Product Design Review)
+
+Request *Update — Master Record Business Demos* (MODULE_ONLY). Primary tabs: Worker Team, Bag, Sản phẩm, Nhân viên, Phiếu nhập,
+BOM, **Đề xuất mua hàng**, **Điều chuyển nhân sự**, **Danh sách xét duyệt** (new), Detail Layout (Playground, unchanged).
+
+- **Read-only Detail** of the six CRUD tabs = `SEVAGO_RECORD_LAYOUT` with the business pattern: Worker Team → 01 Standard,
+  Bag → 04 Operational, Sản phẩm / Nhân viên → 02 Profile, Phiếu nhập → 03 Transaction, BOM → 01 Standard + Embedded Table.
+  Mapping and regions: [MASTER_RECORD_LAYOUT.md §16](../../../components/MASTER_RECORD_LAYOUT.md#16-business-demos--real-world-application-examples-2026-12-28--draft--pending-product-design-review).
+  Configuration: `src/modules/record-demo-detail.js` (`SEVAGO_RECORD_DEMO_DETAIL`).
+- **Create / Edit unchanged:** `SEVAGO_RECORD` form, validation, editable lines, upload, Sticky Footer, unsaved / Save Error /
+  storage failure / stale version handling, Cancel → list. After a successful Save the record returns to its Detail.
+  Data adapters, storage keys, seeds, permissions, row actions, Duplicate / Delete / Reset / Demo Controls scenarios
+  (Loading, Empty, Not Found, Permission, Save Error) are kept. The old read view of `SEVAGO_RECORD` is no longer shown on this
+  page (the engine still supports it).
+- **New pages** (Mock, memory only, no storage key): Đề xuất mua hàng (7 proposals, Master Table list → 05 Approval Detail),
+  Điều chuyển nhân sự (5 transfers, list → 06 Comparison Detail), Danh sách xét duyệt (07 Split Record View of all 12, waiting
+  first). Data + configuration: `src/modules/record-business-demo.js` (`SEVAGO_RECORD_BUSINESS_DEMO`). Demo Controls adds
+  *Vai trò phê duyệt* (Người gửi / Người xét duyệt đang đến lượt / Người xét duyệt khác / Người theo dõi); Reset Demo Data
+  on these tabs restores the approval decisions only. Thêm mới is hidden on them (no CRUD).
+- **Guideline sync:** Record Header 56px (Detail and the Create / Edit form header of this page), Back 32px, Record Title 16/24
+  #303434, section gap 8px, Embedded Table row 36px, Form Field 32px, no breadcrumb, History Trigger in the Header, Business
+  History as a tab / section, Context Panel only for Bag / Đề xuất / Điều chuyển. The list Page Header (Master Layout) stays 48px.
+- **Shortcuts:** F4 Chỉnh sửa, Esc Back in the Detail (Record Layout opt-in `header.back.shortcut`); Detail takes focus when it
+  is opened from the table.
+- **Record History:** session log per record (seed *Khởi tạo bản ghi Mock* + every Create / Edit / Duplicate made in the demo
+  with field-level before / after); proposals and transfers use `SEVAGO_RECORD_HISTORY_DEMO_DATA` with the live approval log.
+- Page API: `SEVAGO_RECORD_DEMO.snapshot()` adds `pattern`, `view` (Detail state) and, on business tabs, `business`,
+  `approvalRole`, `split`. Test: `tests/master-record-business-demos.cjs`.

@@ -18,7 +18,7 @@ const dialog=()=>p.locator('[data-smd-actions]').last();
 const noHorizontalOverflow=()=>p.evaluate(()=>{const s=document.querySelector('.rld-stage');return [...s.querySelectorAll('.srl-main,.srl-context-body,.srl-list,.srl-header')].every(e=>e.scrollWidth<=e.clientWidth+2)&&document.documentElement.scrollWidth<=innerWidth+1;});
 
 await test('MRL-01 Detail Layout tab: 13 views (incl. Record History), all patterns use the same Shared Record Layout engine, existing configs kept',async()=>{await open();
- const tabs=await p.locator('[data-page-id="master-record-demo"] [data-primary-tab]').evaluateAll(b=>b.map(x=>x.dataset.primaryTab));assert.deepEqual(tabs,['worker-team','bag','product','employee','receipt','bom','layouts']);
+ const tabs=await p.locator('[data-page-id="master-record-demo"] [data-primary-tab]').evaluateAll(b=>b.map(x=>x.dataset.primaryTab));assert.deepEqual(tabs,['worker-team','bag','product','employee','receipt','bom','purchase-proposal','hr-transfer','review-list','layouts']);
  const views=await p.evaluate(()=>SEVAGO_RECORD_LAYOUT_DEMO.views.map(v=>v[0]));assert.equal(views.length,13);assert.ok(views.includes('history'));
  for(const v of ['standard','profile','transaction','operational','approval','comparison']){await p.locator(`[data-secondary-tab="${v}"]`).click();await settle(500);const s=await snap();assert.equal(s.layout.engine,'shared-record-layout-v1',v);assert.equal(s.layout.pattern,v);assert.equal(await stage().locator('.srl').count(),1,v+' one layout');assert.equal(await stage().locator('.srl-header').count(),1,v+' one header');assert.equal(await p.locator(`[data-secondary-tab="${v}"]`).getAttribute('aria-selected'),'true');}
  await p.locator('[data-secondary-tab="split"]').click();await settle(600);const s=await snap();assert.equal(s.layout.engine,'shared-record-layout-v1');assert.equal(s.split.total,8);
@@ -145,7 +145,7 @@ for(const [w,h] of [[1920,1080],[1440,900],[1366,768],[1024,600]])await test(`MR
 
 await test('MRL-20 Guide: 11.1–11.9 sections, Do & Don’t pairs, checklists for 4 roles, interactive examples drive the demo',async()=>{await open('guide');
  for(const k of ['overview','anatomy','variants','spec','config','interaction','dodont','checklist','examples'])assert.equal(await stage().locator(`[data-guide="${k}"]`).count(),1,k);
- assert.equal(await stage().locator('[data-guide]:not([data-guide^="h-"]) .rld-dd').count(),8);assert.equal(await stage().locator('[data-guide]:not([data-guide^="h-"]) .rld-check-card').count(),4);assert.equal(await stage().locator('[data-guide]:not([data-guide^="h-"]) .rld-code').count(),6); // Master Record History guide (h-*) is counted in master-record-history
+ assert.equal(await stage().locator('[data-guide]:not([data-guide^="h-"]) .rld-dd').count(),8);assert.equal(await stage().locator('[data-guide]:not([data-guide^="h-"]) .rld-check-card').count(),4);assert.equal(await stage().locator('[data-guide]:not([data-guide^="h-"]):not([data-guide="business"]) .rld-code').count(),6);assert.equal(await stage().locator('[data-guide="business"] .rld-code').count(),3); // Master Record History guide (h-*) is counted in master-record-history
  await stage().locator('.rld-example:has-text("Đổi trạng thái phê duyệt")').click();await settle(800);const s=await snap();assert.equal(s.view,'approval');assert.match(await stage().locator('.srl-notice').textContent(),/từ chối/i);});
 
 await test('MRL-21 Lifecycle: switching module pages suspends/destroys without errors; returning keeps view',async()=>{await open('comparison');
@@ -156,7 +156,7 @@ await test('MRL-21 Lifecycle: switching module pages suspends/destroys without e
 for(const [w,h] of [[1920,1080],[1440,900],[1366,768],[1024,600]])await test(`MRL-22 Guide navigation ${w}×${h}: 11.x + H.1–H.16 scroll only the content container, active state in sync, no document scroll`,async()=>{await open('guide');
  const fixed=()=>p.evaluate(()=>['[data-page-id="master-record-demo"] .sevago-page-header','[data-primary-tab="layouts"]','[data-secondary-tab="guide"]','.rld-guide-nav','.rld-guide-body'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().top)).concat(document.scrollingElement.scrollTop,document.body.scrollTop).join());
  const base=await fixed(),keys=await p.locator('.rld-guide-nav [data-guide-link]').evaluateAll(a=>a.map(x=>x.dataset.guideLink));
- assert.equal(keys.length,25);assert.equal(new Set(keys).size,25);assert.ok(keys.includes('h-overview')&&keys.includes('h-changelog'));
+ assert.equal(keys.length,26);assert.equal(new Set(keys).size,26);assert.ok(keys.includes("business"),"11.10 Real-world Application Examples");assert.ok(keys.includes('h-overview')&&keys.includes('h-changelog'));
  assert.equal(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth),true,'document must not overflow');
  const rest=async()=>{let last=-1;for(let i=0;i<40;i++){const y=await p.evaluate(()=>document.querySelector('.rld-guide-body').scrollTop);if(y===last)return;last=y;await p.waitForTimeout(120);}};
  for(const k of keys){await p.locator(`.rld-guide-nav [data-guide-link="${k}"]`).click();await rest();

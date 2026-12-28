@@ -1,7 +1,8 @@
 # SEVAGO — Master Record Detail Layout (Shared Record Layout + People Components)
 
 Status: **v1.0 · NEW · Accepted by Product Design 2026-12-28 · Released (Handoff 2026-W53.1, N-01 / N-02)**.
-Live page: `#/apps/component/master-record-demo` → primary tab **Detail Layout** (12 secondary tabs).
+Live page: `#/apps/component/master-record-demo` → primary tab **Detail Layout** (Playground, 13 secondary tabs) and the
+**Business Demos** (the other nine primary tabs, §16).
 Principle: **One Master Record — Multiple Layout Patterns — Independent Business Configuration.**
 
 Not migrated to any module yet (one page at a time after this release). Published: GitHub Pages (`main` 4d9a505) and Component Handoff 2026-W53.1.
@@ -47,7 +48,7 @@ suspend() · resume() · destroy()`. `register(type, render)` adds a section typ
 | A Record Header | Yes | Back, Code (click = copy), H1 name, Status Badges (each with optional caption, e.g. *Phê duyệt* / *Thực hiện*), Business Actions, More | Shared Page Header; actions allocated by `priority`; no title or action repeated in Content |
 | B Highlights | No | Avatar (`media.person`) or image (`media.src`, opens Image Preview), subtitle, 3–6 facts, metrics (value, unit, tone, progress) | Do not repeat Header fields other than code + name |
 | C Navigation | No | `tabs` (Master Tabs, count), `secondaryTabs[tab]`, `sectionNav` (`true` / `'auto'` ≥ 6 sections) | No tab for short content |
-| D Content | Yes | Sections in declared order; `collapsible`, `span:'full'`, `actions`, `description`, `count` | Section gap 12px |
+| D Content | Yes | Sections in declared order; `collapsible`, `span:'full'`, `actions`, `description`, `count` | Section gap 8px (2026-12-28) |
 | E Context Panel | No | `context:{enabled, collapsed, title, sections}` — people, workflow, timeline, info, related… | Toggle, collapse to a 40px rail, own scroll; overlay when the container is ≤ 1023px |
 | F Action Footer | Create / Edit only | `footer.actions` (Hủy, Lưu, special) | Shared Sticky Footer; never in Read-only |
 | Record List Panel | Split only | Search (Form Fields), list with status, ↑ ↓ Home End | Collapses to 40px; Full view hides it and keeps the selection |
@@ -74,10 +75,10 @@ identity with long groups → 02 · otherwise 01.
 
 | Property | Implemented | Note / to confirm |
 | --- | --- | --- |
-| Page Header | Master Layout Page Header, hug (48px default) | Request says 56px → **Product Design to confirm**; Master Layout not changed |
+| Record Header | Shared Page Header with `.srl-header{min-height:56px}`; Back 32 × 32 | 56px per *Update — Master Record Business Demos* (2026-12-28). Record Header only: the Master Layout Page Header (list pages) stays 48px |
 | Record Title | 16px / 24px · #303434; font family and weight inherit the shared Page Title | Aligned with Page Title 2026-12-28 (PD decision) |
 | Content padding | 16px | |
-| Section gap / padding | 12px / 16px (card radius 8, border) | |
+| Section gap / padding | 8px / 16px (card radius 8, border); Main ↔ Context Panel gap 8px | 12px → 8px on 2026-12-28 (Business Demos guideline sync) |
 | Section title | 16px / 24px · 600 | |
 | Body | 14px / 20px | |
 | Info row | min 32px (Vertical Stacked: 52px); label column `minmax(96px, 38%)` | No fixed label width |
@@ -158,7 +159,7 @@ Viewports verified: 1920×1080, 1440×900, 1366×768, 1024×600 (no horizontal o
 
 ## 13. Pending Product Design decisions
 
-1. Page Header 48px (Master Layout) vs 56px in the request. 2. ~~Record Title 20px~~ — resolved 2026-12-28: Record Title uses Page Title 16/24, #303434. 3. Context Panel
+1. ~~Page Header 48px vs 56px~~ — 2026-12-28: Record Header 56px (Record Layout only; Master Layout list header unchanged 48px). 2. ~~Record Title 20px~~ — resolved 2026-12-28: Record Title uses Page Title 16/24, #303434. 3. Context Panel
 320/280px and overlay breakpoint. 4. Header status captions (*Phê duyệt*, *Thực hiện*) hidden in narrow containers.
 5. Avatar Group stacked overlap (−8px) and +N tooltip content. 6. Participant row shows step · time instead of job title.
 7. Loading state = shared Loading markup (no skeleton). 8. Whether Split View stays a pattern or becomes a page mode.
@@ -176,3 +177,36 @@ HRM Chấm công (requests).
 Opt-in `history` configuration adds the History Trigger to the Record Header (Page Actions) and opens the Master Record History
 Drawer. Specification: [MASTER_RECORD_HISTORY.md](MASTER_RECORD_HISTORY.md). API additions: `openHistory()`, `history()`,
 `snapshot().history`. The Drawer closes when the record changes, on `suspend()` and on `destroy()`.
+
+## 16. Business Demos · Real-world Application Examples (2026-12-28 · Draft · Pending Product Design Review)
+
+Scope MODULE_ONLY (Module Component / Master Record Demo). The Business Demos apply the patterns to the demo pages so Product
+Design, BA, Dev and QC see the component in business use. **No business module is migrated**; global layout and Design System
+are unchanged. Detail Layout Playground (component, configuration, variants, states, responsive) is kept as is; both areas
+call the same `SEVAGO_RECORD_LAYOUT`.
+
+| Primary tab | Pattern | Detail regions | Data |
+| --- | --- | --- | --- |
+| Worker Team | 01 Standard | Thông tin nhóm · Phân công · Thông tin tạo và cập nhật; no tab, no Context Panel | CRUD Mock adapter (unchanged) |
+| Bag | 04 Operational | Badges *Sản xuất* / *Thực thi*, Highlights + 3 metrics, PAUSE Notice, execution first, Custom Slot, files, related Embedded Table; Context Panel (Người phụ trách, Mốc thời gian) | CRUD Mock adapter |
+| Sản phẩm | 02 Profile | Image Highlights (SKU, khối lượng, giá, trạng thái), tabs Thông tin chung / Thông số / Hình ảnh & Tệp (Media Gallery + Attachments) | CRUD Mock adapter |
+| Nhân viên | 02 Profile | Avatar Highlights (MSNV, quản lý, ngày tham gia), tabs Hồ sơ / Thông tin bổ sung | CRUD Mock adapter |
+| Phiếu nhập | 03 Transaction | Thông tin phiếu, Dòng hàng (Embedded Table + total row), Tổng hợp giá trị (Summary), chứng từ | CRUD Mock adapter |
+| BOM | 01 Standard + Embedded Table | Định nghĩa BOM, Thành phần (Embedded Table + total row), tài liệu, Ghi chú cấu hình (Custom Slot); no tab | CRUD Mock adapter |
+| Đề xuất mua hàng (new) | 05 Approval | Badges *Phê duyệt* / *Thực hiện*, Notice, tabs Nội dung / Thảo luận / **Lịch sử phê duyệt** (Business History), Context Panel Tiến trình + Người xét duyệt | 7 Mock proposals, in memory |
+| Điều chuyển nhân sự (new) | 06 Comparison | Thông tin điều chuyển, So sánh trước / sau (9 rows, only-changes toggle), Lịch sử phê duyệt; Context Panel Tiến trình | 5 Mock transfers (before = shared `SEVAGO_HRM_DATA`), in memory |
+| Danh sách xét duyệt (new) | 07 Split Record View | `split()` list of all 12 proposals + transfers (waiting first); Detail keeps the pattern of each record | Same in-memory store |
+
+Rules applied: configuration only (`src/modules/record-demo-detail.js`, `src/modules/record-business-demo.js`); values go
+through `SEVAGO_RECORD_FIELDS.cell` (same renderer as the list); Header fields (code, name, status) are not repeated in the
+content; Master Record History is the Header Trigger (`history`), Business History stays a tab / section; Context Panel only on
+Bag, Đề xuất, Điều chuyển; Create / Edit keep the existing `SEVAGO_RECORD` form (validation, editable lines, upload, Sticky
+Footer) and Save returns to the Detail; actions follow the existing permission contract (hidden when never allowed, disabled
+with the reason while locked). Shortcuts kept: F4 Chỉnh sửa, Esc Back (opt-in `header.back.shortcut`, additive engine option;
+the narrow Context Panel overlay closes first). Approval decisions use the Detail Layout demo workflow model
+(`SEVAGO_RECORD_LAYOUT_DEMO_DATA`), Master Dialog (reason required for Từ chối / Yêu cầu bổ sung) and Common Selection Dialog;
+*Vai trò phê duyệt* in Demo Controls; Reset Demo Data restores the in-memory decisions only.
+
+Handoff guide: *Hướng dẫn & Handoff → 11.10 Real-world Application Examples* (mapping table with open buttons, 9 visual examples
+for the 7 patterns, three configuration examples, Do & Don't, BA / Dev decision guide). Test: `tests/master-record-business-demos.cjs`
+(MRB-01…MRB-14). Not published: waits for Product Design acceptance (Weekly Release).

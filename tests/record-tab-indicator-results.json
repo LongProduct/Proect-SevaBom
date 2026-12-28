@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T17:11:19.257Z",
+ "generated": "2026-12-28T17:08:58.242Z",
  "url": "http://127.0.0.1:5173",
  "results": [
   {
@@ -7,7 +7,7 @@
    "status": "PASS"
   },
   {
-   "name": "RT-02 Detail and Edit (Master Record Demo · BOM): same indicator in view and edit modes",
+   "name": "RT-02 Detail and Edit (Master Record Demo · Sản phẩm (Detail = Shared Record Layout 02 Profile, Edit = Shared Record form)): same indicator in view and edit modes",
    "status": "PASS"
   },
   {

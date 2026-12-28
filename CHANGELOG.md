@@ -1,5 +1,24 @@
 # Changelog
 
+## Master Record Business Demos, 2026-12-28 (MIGRATION demo pages · ENHANCEMENT · Draft · Pending Product Design Review)
+
+- **Scope MODULE_ONLY · Module Component / Master Record Demo.** Read-only Detail of the six CRUD tabs now uses the shared
+  `SEVAGO_RECORD_LAYOUT` with the business pattern: Worker Team → 01 Standard, Bag → 04 Operational, Sản phẩm / Nhân viên →
+  02 Profile, Phiếu nhập → 03 Transaction, BOM → 01 Standard + Embedded Table. Configuration only
+  (`src/modules/record-demo-detail.js`); Create / Edit keep the `SEVAGO_RECORD` form, data adapters, permissions, row actions,
+  Demo Controls scenarios and Reset; Save returns to the Detail. Header fields are not repeated in the content.
+- **New demo pages** (`src/modules/record-business-demo.js`, Mock, memory only): Đề xuất mua hàng (05 Approval, 7 proposals),
+  Điều chuyển nhân sự (06 Comparison, 5 transfers on shared HRM demo data), Danh sách xét duyệt (07 Split Record View, 12
+  records). Approve / Reject / Return (required reason) / Recall / Reassign through Master Dialog and Common Selection Dialog;
+  *Vai trò phê duyệt* in Demo Controls; Business History = tab *Lịch sử phê duyệt*; Master Record History = Header Trigger.
+- **ENHANCEMENT · Shared Record Layout (additive):** Record Header 56px, section / main / context gap 8px (was 12px),
+  opt-in `header.back.shortcut` (Read-only; the narrow Context Panel overlay closes first on Esc). Playground uses the same
+  engine and shows the new spacing. Master Layout list header unchanged (48px).
+- **Handoff guide:** *Hướng dẫn & Handoff → 11.10 Real-world Application Examples* (mapping, 9 visual examples, configuration,
+  Do & Don't, BA / Dev guide); Ready for Release entry prepared — **not published** (waits for Product Design acceptance).
+- **Tests:** new `tests/master-record-business-demos.cjs` 19/19; regression listed in the Adoption Matrix *Evidence 2026-12-28 ·
+  Master Record Business Demos*.
+
 ## Weekly Component Release 2026-W53.1, 2026-12-28 (RELEASE)
 
 - Product Design accepted Master Record Detail Layout (`SEVAGO_RECORD_LAYOUT`), People Components (`SEVAGO_PEOPLE`) and Master

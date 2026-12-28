@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T17:23:12.555Z",
+ "at": "2026-12-28T16:56:46.015Z",
  "url": "http://127.0.0.1:5173",
  "results": [
   {
@@ -11,15 +11,15 @@
    "status": "PASS"
   },
   {
+   "name": "Menu, route, eight tabs and all requested types",
+   "status": "PASS"
+  },
+  {
    "name": "Date and time: calendar, range error, typed time, month, year, duration",
    "status": "PASS"
   },
   {
    "name": "Reference: person avatar, product image, bag status and Production Scope",
-   "status": "PASS"
-  },
-  {
-   "name": "Menu, route, eight tabs and all requested types",
    "status": "PASS"
   },
   {
@@ -35,11 +35,11 @@
    "status": "PASS"
   },
   {
-   "name": "Selection: keyboard, clear, multi, async search, no result, tree and cascade",
+   "name": "Demo Controls change properties and states live",
    "status": "PASS"
   },
   {
-   "name": "Demo Controls change properties and states live",
+   "name": "Selection: keyboard, clear, multi, async search, no result, tree and cascade",
    "status": "PASS"
   },
   {

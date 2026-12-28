@@ -3,7 +3,7 @@
 .srl{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;color:var(--text,#303434);font:14px/20px Inter,Arial,sans-serif;container:srl / inline-size;outline:none}
 .srl [hidden]{display:none!important}
 /* A. Record Header (Shared Page Header): back, code, title (Page Title 16/24), status badges, actions + More. */
-.srl-header .sevago-page-header-left{gap:8px;min-width:0}
+.srl-header{min-height:56px}.srl-header .sevago-page-header-left{gap:8px;min-width:0} /* Record Header 56px (PD decision 2026-12-28, Record Header only; Master Layout unchanged) */
 .srl-back{width:32px;height:32px;flex:none;padding:0;justify-content:center}
 .srl-code{flex:none;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:20px;color:#5f6666;padding:2px 6px;border:1px solid #e4e6e6;border-radius:4px;background:#f6f8f7;cursor:copy}
 .srl-code:hover,.srl-code:focus-visible{border-color:#9fb8b2;outline:none}
@@ -16,9 +16,9 @@
 .srl-notice[data-kind=error]{border-color:#fecaca;background:#fef3f2;color:#b42318}.srl-notice[data-kind=warning]{border-color:#fedf89;background:#fffaeb;color:#93370d}
 .srl-notice p{margin:2px 0 0;color:#303434;white-space:pre-wrap;overflow-wrap:anywhere}.srl-notice small{display:block;margin-top:2px;font-size:12px;color:#737676}.srl-notice>.ico{flex:none;margin-top:1px}
 /* Body: Main Content and Context Panel scroll independently; a long panel never pushes the content down. */
-.srl-body{position:relative;flex:1;min-height:0;display:flex;gap:12px}
-.srl-main{flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
-.srl-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.srl-body{position:relative;flex:1;min-height:0;display:flex;gap:8px}
+.srl-main{flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.srl-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start} /* Section gap 8px (2026-12-28) */
 .srl-section{min-width:0}.srl-section.sr-form-section{padding:16px}
 .srl-section-heading.sr-section-heading{margin-bottom:12px;justify-content:flex-start;min-height:24px}
 .srl-section-heading h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T17:06:46.517Z",
+ "generatedAt": "2026-12-28T16:58:09.435Z",
  "url": "http://127.0.0.1:5173",
  "results": [
   {
@@ -86,33 +86,33 @@
  "perf": [
   {
    "records": 10,
-   "openMs": 45,
-   "searchMs": 10,
-   "selectAllMs": 41
+   "openMs": 44,
+   "searchMs": 11,
+   "selectAllMs": 39
   },
   {
    "records": 200,
-   "openMs": 44,
-   "searchMs": 11,
-   "selectAllMs": 40
+   "openMs": 32,
+   "searchMs": 12,
+   "selectAllMs": 38
   },
   {
    "records": 1500,
-   "openMs": 49,
+   "openMs": 34,
    "searchMs": 12,
    "selectAllMs": 40
   },
   {
    "records": 2000,
-   "openMs": 48,
-   "searchMs": 15,
-   "selectAllMs": 44
+   "openMs": 47,
+   "searchMs": 9,
+   "selectAllMs": 41
   },
   {
    "records": 5000,
-   "openMs": 65,
-   "searchMs": 28,
-   "selectAllMs": 37
+   "openMs": 62,
+   "searchMs": 9,
+   "selectAllMs": 40
   }
  ]
 }

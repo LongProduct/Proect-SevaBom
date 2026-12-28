@@ -79,3 +79,18 @@
 .rld-history-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
 .rld-history-gallery>div{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;border:1px solid #e4e6e6;border-radius:8px}
 .rld-history-gallery h3{margin:0;font-size:14px;line-height:20px;font-weight:600}
+/* Business Demos (Master Record Demo, 2026-12-28 · Draft): Detail host only. Record spacing comes from the shared
+   Record Layout; Create / Edit Record Header aligned with the Detail Record Header (56px) inside this page only. */
+.mr-demo-detail{height:100%;min-height:0;display:flex;flex-direction:column}
+.mr-demo-detail>.mr-demo-view,.mr-demo-detail>.sevago-record-layout{flex:1 1 auto;min-height:0}
+.mr-demo-detail>.mr-demo-view{padding:0 8px}
+.mr-demo-detail>.sevago-record-layout>.sevago-page-header{min-height:56px}
+.mr-demo-review>.srl-split{flex:1 1 auto;min-height:0}
+/* 11.10 Real-world Application Examples */
+.rld-h3{margin:16px 0 8px;font-size:14px;line-height:20px;font-weight:600}
+.rld-real{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.rld-real-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;border:1px solid var(--border-default,#e3e6ea);border-radius:8px;background:#fff}
+.rld-real-head{display:flex;flex-direction:column;gap:2px}.rld-real-head span{font-size:12px;color:var(--text-secondary,#667085)}
+.rld-real-card .rld-business-open{align-self:flex-start}
+.rld-guide [data-guide="business"] .rld-table td{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.rld-guide [data-guide="business"] .rld-table td:last-child{white-space:nowrap}

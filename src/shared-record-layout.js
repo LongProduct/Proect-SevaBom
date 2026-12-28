@@ -172,6 +172,8 @@ window.SEVAGO_RECORD_LAYOUT=(()=>{
    if(next&&narrow())aside.querySelector('.srl-context-collapse')?.focus({preventScroll:true});config.onContextToggle?.(next);}
   function paintHeader(){const h=config.header||{},m=config.mode||'view';header.titleElement.textContent=h.title||'';header.titleElement.title=h.title||'';code.textContent=h.code||'';code.hidden=!h.code;code.title=h.code?'Mã bản ghi · bấm để sao chép':'';
    back.hidden=h.back===false;back.onclick=()=>h.back?.run?h.back.run(api):config.onBack?.(api);if(h.back?.label)back.setAttribute('aria-label',h.back.label);
+   // Opt-in keyboard shortcut for Back in Read-only mode (e.g. header.back.shortcut 'Escape'); none by default (2026-12-28).
+   window.SEVAGO_SHORTCUTS?.configure?.(back,{shortcut:m==='view'&&!back.hidden&&h.back?.shortcut?h.back.shortcut:''});
    statuses.innerHTML=(h.statuses||[]).map(s=>`<span class="srl-status" data-kind="${esc(s.kind||'record')}">${s.caption?`<small>${esc(s.caption)}</small>`:''}${tag(s.label,s.tone)}</span>`).join('');
    const actions=m==='view'?(h.actions||[]).filter(a=>flag(a.visible,ctx())).map(a=>{const b=SEVAGO_RECORD.button(a.label,a.icon,Boolean(a.primary),a.shortcut?{shortcut:a.shortcut}:undefined);b.dataset.recordAction=a.id;b.disabled=flag(a.disabled,ctx(),false);if(b.disabled&&a.disabledReason)b.title=a.disabledReason;if(a.danger)b.classList.add('sr-danger');b.onclick=()=>a.run?a.run(api):ctx().action(a.id,{});return {element:b,priority:a.priority??(a.primary?100:10),primary:Boolean(a.primary)};}):[];
    const hist=m==='view'?historyAction():null;element.dataset.history=hist?config.history.placement||'header':'off';
@@ -192,7 +194,7 @@ window.SEVAGO_RECORD_LAYOUT=(()=>{
    paintHeader();if(paintState())return;paintFooter();clear();paintMain();if(contextOpen==null&&config.context?.enabled)toggleContext(config.context.collapsed?false:!narrow()); else if(config.context?.enabled)toggleContext(contextOpen);}
   function setTab(key){if(config.tab===key)return;config.tab=key;config.secondary=null;paintMain();config.onTabChange?.(key);}
   ctxToggle.onclick=()=>toggleContext();code.onclick=()=>config.header?.code&&copy(config.header.code,element);code.setAttribute('role','button');code.tabIndex=0;code.onkeydown=e=>{if(e.key==='Enter')code.click();};
-  element.addEventListener('keydown',e=>{if(e.key==='Escape'&&narrow()&&element.dataset.context==='open'){toggleContext(false);ctxToggle.focus();}},{signal});
+  element.addEventListener('keydown',e=>{if(e.key==='Escape'&&narrow()&&element.dataset.context==='open'){e.stopPropagation();toggleContext(false);ctxToggle.focus();}},{signal}); // one layer per Esc: the overlay closes before a Back shortcut
   const ro=new ResizeObserver(()=>{element.dataset.width=element.clientWidth>=1360?'wide':element.clientWidth>=1024?'medium':'narrow';});ro.observe(element);
   const api={element,
    update(next={}){if('context' in next&&next.context?.enabled!==config.context?.enabled)contextOpen=null;const before=historyId();config={...config,...next};if(historyCtl&&(historyId()!==before||config.history?.enabled===false))historyCtl.close();render();return api;},

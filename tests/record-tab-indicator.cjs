@@ -13,7 +13,7 @@ function check(list,label){assert.ok(list.length>=2,label+' tabs');const on=list
 try{
 await test('RT-01 Create (Tạo bộ quyền): straight 2px indicator, radius 0, height / padding / typography kept',async()=>{await p.goto(URL+'/#/apps/system/role-create');await p.waitForTimeout(1800);const t=await tabs();check(t,'create');assert.equal(t[0].pad,'0px 16px');
  await p.locator('.prm-role-create [data-record-tab=permissions]').click();await p.waitForTimeout(500);check(await tabs(),'create switched');});
-await test('RT-02 Detail and Edit (Master Record Demo · BOM): same indicator in view and edit modes',async()=>{await p.goto(URL+'/#/apps/component/master-record-demo');await p.waitForTimeout(2500);await p.locator('[data-primary-tab="bom"]:visible').click();await p.waitForTimeout(1500);
+await test('RT-02 Detail and Edit (Master Record Demo · Sản phẩm (Detail = Shared Record Layout 02 Profile, Edit = Shared Record form)): same indicator in view and edit modes',async()=>{await p.goto(URL+'/#/apps/component/master-record-demo');await p.waitForTimeout(2500);await p.locator('[data-primary-tab="product"]:visible').click();await p.waitForTimeout(1500);
  const f=await (await p.locator('main iframe:visible').first().elementHandle()).contentFrame();await f.locator('tr.record-row td.data-cell').first().dblclick();await p.waitForTimeout(1500);check(await tabs(),'detail');
  await p.keyboard.press('F4');await p.waitForTimeout(1200);check(await tabs(),'edit');});
 await test('RT-03 Primary Tabs keep their straight underline; Secondary pill tabs unchanged',async()=>{await p.goto(URL+'/#/apps/component/form-fields-demo');await p.waitForTimeout(2500);

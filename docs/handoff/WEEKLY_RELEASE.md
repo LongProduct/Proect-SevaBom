@@ -57,6 +57,7 @@ tracked in the Adoption Matrix alone.
 
 | Item | Type | Accepted | Evidence | Handoff sections | Notes |
 | --- | --- | --- | --- | --- | --- |
+| Master Record Business Demos + guide 11.10 Real-world Application Examples; Record Layout Record Header 56px, section gap 8px, opt-in `header.back.shortcut` | ENHANCEMENT · MIGRATION (demo pages) | Pending Product Design Review (`IN_PROGRESS` until accepted) | `master-record-business-demos` 19/19, `master-record-layout` 28/28, `master-record-update391` 23/23, `keyboard-shortcuts` 12/12 · 2026-12-28 | N-01 (Layout & Styling values, new Real-world Application Examples) | Not published; prepare the N-01 sync with the handoff tools only after acceptance |
 
 ## Release notes template
 

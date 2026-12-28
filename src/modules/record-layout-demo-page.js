@@ -1,7 +1,7 @@
 /* Master Record Demo › Detail Layout (2026-12-28, Pending Product Design Review).
    Every view is SEVAGO_RECORD_LAYOUT with a configuration from SEVAGO_RECORD_LAYOUT_DEMO_DATA. Demo Controls change the
    configuration only; the page never renders a record region itself. Approval decisions are kept per proposal (Mock). */
-window.SEVAGO_RECORD_LAYOUT_DEMO_PAGE=Object.freeze({create({host,onView}){
+window.SEVAGO_RECORD_LAYOUT_DEMO_PAGE=Object.freeze({create({host,onView,onBusiness}){
  // strict: module scope
  const D=SEVAGO_RECORD_LAYOUT_DEMO_DATA,L=SEVAGO_RECORD_LAYOUT,P=SEVAGO_PEOPLE,esc=SEVAGO_RECORD.escape;
  const VIEWS=[['standard','01 Standard'],['profile','02 Profile'],['transaction','03 Transaction'],['operational','04 Operational'],['approval','05 Approval'],['comparison','06 Comparison'],['split','07 Split View'],['info-grid','Information Grid'],['people','People Components'],['workflow','Approval Workflow'],['history','Record History'],['states','UI States & Responsive'],['guide','Hướng dẫn & Handoff']];
@@ -109,7 +109,7 @@ window.SEVAGO_RECORD_LAYOUT_DEMO_PAGE=Object.freeze({create({host,onView}){
   return cfg;}
  function guideView(){const g=document.createElement('article');g.className='rld-guide';stage.append(g);g.innerHTML=SEVAGO_RECORD_LAYOUT_GUIDE.html({esc,badge:P.badge});
   const HG=window.SEVAGO_RECORD_HISTORY_GUIDE;if(HG){g.querySelector('.rld-guide-nav')?.insertAdjacentHTML('beforeend',HG.nav());g.querySelector('.rld-guide-body')?.insertAdjacentHTML('beforeend',HG.html({esc}));extras.push(HG.mount(g,{}));}
-  SEVAGO_RECORD_LAYOUT_GUIDE.mount(g,{show:v=>{view=v;onView?.(v);show(v);},set:(o,v)=>{const {_open,_query,...rest}=o;Object.assign(opts,rest);approvals.clear();view=v;onView?.(v);show(v);
+  SEVAGO_RECORD_LAYOUT_GUIDE.mount(g,{business:k=>onBusiness?.(k),show:v=>{view=v;onView?.(v);show(v);},set:(o,v)=>{const {_open,_query,...rest}=o;Object.assign(opts,rest);approvals.clear();view=v;onView?.(v);show(v);
    if(_open)requestAnimationFrame(()=>{const h=api.openHistory();if(h&&_query)setTimeout(()=>{const i=h.element.querySelector('[data-history-search] input');if(i){i.value=_query;i.dispatchEvent(new Event('input',{bubbles:true}));}},50);});}});}
 
  /* ---------- view switching ---------- */
