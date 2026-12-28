@@ -480,7 +480,7 @@ Evidence: `tests/shared-table-export-update16.cjs`; [report](../reports/TABLE_EX
 
 Evidence: `tests/shared-column-filter-update17.cjs`; [report](../reports/COLUMN_FILTER_UPDATE_17_20261207.md).
 
-## Filter First Column Menu, 2026-12-26 (shared default, Pending Product Design Review)
+## Filter First Column Menu, 2026-12-26 (shared default, Released 2026-W53)
 
 | Check | Status |
 | --- | --- |
@@ -499,7 +499,7 @@ Evidence: `tests/shared-column-filter-update17.cjs`; [report](../reports/COLUMN_
 | Every module page with a table, its tabs and first record page; multi-level tables | PASS |
 | Visible column before a pinned column opens its menu | PASS |
 
-Evidence: `tests/filter-first-column-menu.cjs`, `tests/column-menu-global-regression.cjs`. Screen readers and real touch devices were not tested.
+Evidence: `tests/filter-first-column-menu.cjs`, `tests/column-menu-global-regression.cjs` (re-run 2026-12-28 for the W53 release: 16/16, 42 pages PASS). Screen readers and real touch devices were not tested.
 
 ## Update 18 — Adaptive Tag / Badge ellipsis, 2026-12-07
 

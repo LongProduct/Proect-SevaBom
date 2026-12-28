@@ -1,5 +1,16 @@
 # Changelog
 
+## Weekly Component Release 2026-W53 · Filter First Column Menu, 2026-12-28 (RELEASE)
+
+- UI accepted by Product Design (release request 28/12/2026): Filter First Column Menu and the shorter Column Menu are
+  released as revision **1.0**. No source change in this release; the app on `main` gains the commit of 2026-12-26/27.
+- Component Handoff 2026-W53 (`7a7e545`): C-16 Column Context Menu updated in place (specification, interactive demo on the
+  real Master Table Demo, measurements), C-18, QRY-05, C-02 (option `columnMenu.filterFirst`); M-01 FIX Active Filter chip
+  removed (Product Design decision 28/12/2026). Embedded app = current Component Handoff build; 196 IDs kept, no new component.
+- Tools: `docs/handoff/tools/component/sync_w53_release.py`, `measure-w53.cjs`; test `tests/w53-release-handoff.cjs`.
+- Fresh regression 2026-12-28: `filter-first-column-menu` 16/16, `column-menu-global-regression` 42 pages PASS; 25 table / module
+  suites equal to the `96dc0ba` baseline (pre-existing failures only, see Adoption Matrix *Evidence 2026-12-28*).
+
 ## Shared Component Synchronization · Column Menu, 2026-12-26 (FIX · documentation)
 
 - **FIX · `SEVAGO_GRID`** (`src/grid.js`, `positionColumnMenu`): the Column Menu opens for a visible column that stands before a

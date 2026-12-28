@@ -1065,7 +1065,10 @@ and `filterable: false` columns open the Advanced Filter instead. The popover re
 Non-date programmatic filters may use `in` / `notin` with an array; `''` means empty,
 dates compare by day and numbers by value.
 
-## Filter First Column Menu — 2026-12-26 (ENHANCEMENT, Pending Product Design Review)
+## Filter First Column Menu — 2026-12-26 (ENHANCEMENT, Released 2026-W53)
+
+UI accepted by Product Design and released in the Component Handoff 2026-W53 (28/12/2026): C-16 Column Context Menu
+(full specification, interactive demo), C-18, QRY-05. No new Handoff component.
 
 The Column Menu with the Column Filter rendered inside it: one click reaches the filter. Shared default of every
 `SEVAGO_GRID` table with a column menu; a page needs no option. `columnMenu:{filterFirst:false}` keeps the former menu with

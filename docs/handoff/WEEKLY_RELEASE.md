@@ -57,8 +57,6 @@ tracked in the Adoption Matrix alone.
 
 | Item | Type | Accepted | Evidence | Handoff sections | Notes |
 | --- | --- | --- | --- | --- | --- |
-| List Overview Panel · Active Filter chip removed (highlighted Card / Segment + Master Table Filter count / Column Header remain the indicators) | FIX | — (chờ Product Design kiểm tra) | `tests/list-overview.cjs` LOP-02…04, LOP-15 | M-01 (anatomy, rules, Version) | Catalog `components.txt` đã cập nhật; không publish Handoff trước Weekly Release |
-| Filter First Column Menu + bỏ Di chuyển / Tạo nhóm khỏi Column Menu (mặc định mọi bảng) | ENHANCEMENT | — (chờ Product Design nghiệm thu) | `tests/filter-first-column-menu.cjs`, `tests/column-menu-global-regression.cjs` | CMP-columnFilter, C-02 (option), Column Menu | `IN_PROGRESS` đến khi nghiệm thu; đã đồng bộ module; gồm FIX menu của cột đứng trước cột ghim; không publish trước Weekly Release |
 
 ## Release notes template
 
@@ -74,6 +72,31 @@ Handoff commit: <sha> · Live verified: <date, check>
 ```
 
 ## Release history
+
+### 2026-W53 — 28/12/2026
+
+Handoff commit: `7a7e545` · App: `main` of LongProduct/Proect-SevaBom (commit “Weekly Component Release 2026-W53”) · Live verified: 28/12/2026 (Playwright, both sites)
+
+Release requested by the Product Design Lead on 28/12/2026 for the Filter First Column Menu (UI accepted). The M-01 chip
+FIX ships with it by Product Design decision, because the embedded build already contains it. Tools:
+`docs/handoff/tools/component/sync_w53_release.py`, `measure-w53.cjs`; test `tests/w53-release-handoff.cjs`.
+
+- New Components: none (the Column Menu entries are updated in place)
+- Improvements: C-16 Column Context Menu (Filter First): Filter Area in the menu, collapse, search, select / clear all, counts,
+  independent value list scroll, fixed controls, Xóa bộ lọc / Hủy / Áp dụng, full specification and interactive demo ·
+  C-18 Column Filter Popover (inside the menu; separate popover only with `filterFirst:false`) · QRY-05 flow · C-02 option
+  `columnMenu.filterFirst`
+- Bug Fixes: C-16 menu of a visible column before a pinned column · M-01 Active Filter chip removed
+- Breaking Changes: “Di chuyển sang trái / phải” and “Tạo nhóm với cột này / Quản lý nhóm” are no longer in the Column Menu;
+  use header drag & drop, Quản lý cột and the Toolbar Group By (unchanged). `columnMenu:{filterFirst:false}` restores the
+  separate filter popover only, not the removed entries.
+
+| Item (Pending row) | Type | Released as |
+| --- | --- | --- |
+| Filter First Column Menu + bỏ Di chuyển / Tạo nhóm khỏi Column Menu (+ FIX cột trước cột ghim) | ENHANCEMENT · FIX | C-16, C-18, QRY-05, C-02 |
+| List Overview Panel · Active Filter chip removed | FIX | M-01 |
+
+Status of every row: `RELEASED`.
 
 ### 2026-W52 — 25/12/2026
 
@@ -123,6 +146,7 @@ Released before this policy, each published right after implementation (no versi
 
 | Date | Handoff commit | Content |
 | --- | --- | --- |
+| 2026-12-28 | `7a7e545` | 2026-W53 (see above): C-16 Filter First Column Menu, C-18, QRY-05, C-02; FIX M-01 chip |
 | 2026-12-25 | `990a051` | Publish scope: embedded app = Component Handoff build (Module Component only; no business modules / Sidebar / catalog); all 196 IDs, anchors, measurements kept. FIX: M-01 chart tooltip (Shared Tooltip, own width) |
 | 2026-12-25 | `8906e3c` | 2026-W52 (see above): New I-01…I-03, J-01, J-02, K-01, K-02, L-01, L-02, M-01; Improvements A-10, C-02, D-01, D-09, F-01, F-07, G-02 |
 | 2026-12-22 | `e094670` | New: H-01…H-03 Numeric Components (STD-NUM-001). Improvement: F-04 Number Input gains Gold Weight, Gold Purity, Custom Number (F-04.08–10). Bug fix: Editable Lines number cell input disappeared on typing |

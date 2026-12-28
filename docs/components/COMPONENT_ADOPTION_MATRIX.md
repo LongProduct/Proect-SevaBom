@@ -46,7 +46,7 @@ Acceptance follows the [Weekly Release](../handoff/WEEKLY_RELEASE.md) list.
 | Form Fields · label inside `<dialog>` | `shared-form-fields.css` | 2026-12-24 | FIX (required mark on its own line in every dialog / drawer) | Released (Handoff 2026-W52, D-09 / K-01) |
 | List Overview Panel | `SEVAGO_LIST_OVERVIEW` (`shared-list-overview.js`) + `SEVAGO_GRID` option `onFiltersChange` | 1.0-draft (2026-12-25) | NEW · ENHANCEMENT (engine callback, additive) | Released (Handoff 2026-W52, M-01) |
 | Page Actions · `leading` item / Shared Button · `ghost` variant | `shared-page-actions.js` / `SEVAGO_RECORD.button` (`shared-record.css`) | 2026-12-25 | ENHANCEMENT (additive, opt-in; used by the Overview Toggle) | Released (Handoff 2026-W52, A-10 / D-01) |
-| Filter First Column Menu | `SEVAGO_GRID` option `columnMenu.filterFirst` | 1.0-draft (2026-12-26) | ENHANCEMENT (shared default; opt-out `filterFirst:false`) | Pending Product Design Review |
+| Filter First Column Menu | `SEVAGO_GRID` option `columnMenu.filterFirst` | 1.0 (accepted 2026-12-28) | ENHANCEMENT (shared default; opt-out `filterFirst:false`) · FIX (menu of a column before a pinned column) | Released (Handoff 2026-W53, C-16, C-18, QRY-05) |
 
 ## Adoption by module and page
 
@@ -197,10 +197,10 @@ acceptance (`LOP` = List Overview Panel).
 | Thực thi sản xuất | LOP | — | Not Applicable | No | — | Has the Shared Dashboard (Control Center) |
 | Embedded Tables, dialogs, Component demos other than List Overview Demo | LOP | — | Not Applicable | No | — | Panel is for page-level Master Tables only |
 
-### Filter First Column Menu consumers (2026-12-26, 1.0-draft)
+### Filter First Column Menu consumers (2026-12-26, released 2026-W53)
 
 Shared default of `SEVAGO_GRID`: pages inherit the menu without module code. The menu has no Move / Group entry; those functions
-stay in header drag & drop, Quản lý cột and the Toolbar. Product Design acceptance is still pending.
+stay in header drag & drop, Quản lý cột and the Toolbar. UI accepted and released 2026-12-28 (Handoff 2026-W53).
 
 Impact analysis 2026-12-26 (whole `src/` + runtime module registry: 27 modules, 71 pages): one table factory
 (`SEVAGO_UI.createTable` → `SEVAGO_GRID_HOST` → `SEVAGO_GRID`); wrappers `SEVAGO_EMBEDDED_TABLE`, `SEVAGO_HIERARCHY_TABLE` and
@@ -290,6 +290,21 @@ and row actions can cover every other column.
 | 2026-12-26 | Filter First Column Menu 1.0-draft (engine option `columnMenu.filterFirst`), enabled in Master Table Demo only; consumer list Pending Review | ENHANCEMENT | register, Filter First Column Menu consumers |
 | 2026-12-26 | Column Menu optimized: Move left / right and group entries removed; Filter First becomes the shared default, all pages inherit | ENHANCEMENT | register, Filter First Column Menu consumers |
 | 2026-12-26 | Global synchronization of the Column Menu: per-page rows from the runtime registry (42 pages Verified); FIX menu of a column before a pinned column | FIX | Filter First Column Menu consumers |
+| 2026-12-28 | Filter First Column Menu accepted → 1.0, Released (Handoff 2026-W53: C-16, C-18, QRY-05, C-02); List Overview chip FIX Released (M-01). Fresh regression: see *Evidence 2026-12-28* | RELEASE | register, Filter First Column Menu consumers |
+
+### Evidence 2026-12-28
+
+Fresh runs, macOS Chrome headless, build of `04fe576` (rebuilt, identical output); baseline = `96dc0ba` served from a separate worktree.
+`filter-first-column-menu` 16/16 · `column-menu-global-regression` 42 PASS / 0 FAIL, 2 embedded only, 26 no table, opt-out none
+(known non-menu errors: planning `Missing Field Type: quantity`) · new = baseline (PASS/FAIL): advanced-filter-ui 10/0,
+master-table-cell-types-update35 9/0, master-table-v12 15/0, person-cell 14/0, shared-column-filter-update17 12/0,
+shared-column-structure-update28 21/0, shared-date-filter-update34 12/0, shared-number-format-update30 14/0,
+shared-tag-ellipsis-update18 7/0, master-table-playground 9/0, column-selection 15/0, conditional-formatting 10/0, embedded-table 36/0,
+hrm-module 16/0, list-overview 21/0, summary-row 12/0, multi-value-search 8/0, hierarchy-expandable-table 15/0, planning 38/0,
+permission-module 11/0; pre-existing failures, identical lines in the baseline: shared-column-management-update27 16/1,
+shared-table-export-update16 6/3, attendance-operations 39/3, module-business-regression 1/5, grid-acceptance 1/24.
+Not run: `shared-priority-update36` (needs its own earlier baseline file, hangs without it). Handoff: `w53-release-handoff` 24/24,
+`component-handoff-scope` 8/8, `w52-release-handoff` 32/32.
 
 ### Evidence 2026-12-24
 

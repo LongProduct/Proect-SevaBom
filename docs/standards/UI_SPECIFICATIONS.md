@@ -506,9 +506,9 @@ temporarily blocked ones stay disabled with a reason
 
 [Verification and rules](../reports/COLUMN_FILTER_UPDATE_17_20261207.md).
 
-## Filter First Column Menu — 2026-12-26 (Pending Product Design Review)
+## Filter First Column Menu — 2026-12-26 (Released 2026-W53)
 
-Default of every table with a column menu; [behavior](../components/SHARED_COMPONENTS.md#filter-first-column-menu--2026-12-26-enhancement-pending-product-design-review).
+Default of every table with a column menu; [behavior](../components/SHARED_COMPONENTS.md#filter-first-column-menu--2026-12-26-enhancement-released-2026-w53).
 
 | Surface | Value |
 | --- | --- |

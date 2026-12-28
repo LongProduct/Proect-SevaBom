@@ -26,6 +26,7 @@ Component. The SEVA BOM website (`index.html`, GitHub Pages of the project) keep
 python3 build.py                                     # index.html + build/component-handoff-app.html
 cd docs/handoff/tools/component
 python3 sync_component_scope.py FILE.html            # swap the embedded app, keep IDs / anchors / measurements
+python3 sync_w53_release.py FILE.html [--measurements JSON]  # 2026-W53 Filter First Column Menu (C-16, C-18, QRY-05, C-02, M-01)
 node ../../../../tests/component-handoff-scope.cjs FILE.html BEFORE.html
 ```
 

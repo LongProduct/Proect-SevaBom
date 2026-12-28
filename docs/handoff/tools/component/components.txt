@@ -327,13 +327,15 @@ r Mục không hợp lệ bị khóa ;; ESC đóng menu con trước, panel sau 
 a Rộng 222px ;; Không bị danh sách cắt ;; Không tràn viewport
 x click t:#columns ;; click t:[data-column-more=c_number]
 
-@C-16|C. Master Table|Column Context Menu|P1|features/query|src/grid.js
-d Menu của cột mở từ Dropdown hoặc chuột phải trên header.
-n Tên cột, thu gọn bộ lọc → Filter Area → Sắp xếp → Ghim → Độ rộng, Ẩn
-m Menu=t:.popover[data-column-key] ;; Dòng=t:.popover[data-column-key] .menu-option
-r Bám theo header khi cuộn ngang; header bị che thì đóng ;; Cùng state với Quản lý cột
-a Thao tác ở menu cập nhật ngay panel Quản lý cột ;; Không chọn nhầm cột khi mở
-x menu c_number
+@C-16|C. Master Table|Column Context Menu (Filter First)|P1|features/filter-first|src/grid.js, src/grid.css
+d Menu của cột, mở từ nút Dropdown hoặc chuột phải trên header. Filter Area hiện sẵn ở đầu menu (Filter First, mặc định của mọi Master Table): một lần bấm là lọc được.
+n Header 40px: tên cột, trạng thái "Đang lọc" / "Chưa áp dụng", nút thu gọn 24px ;; Filter Area: Tìm giá trị → Chọn / Bỏ chọn tất cả + số lượng → danh sách giá trị có số lần xuất hiện → Xóa bộ lọc / Hủy / Áp dụng ;; Sắp xếp: tăng dần, giảm dần, bỏ sắp xếp ;; Ghim: cột này, từ đầu đến cột này, bỏ ghim tất cả ;; Hiển thị: tự khớp độ rộng, đặt lại độ rộng, ẩn cột
+m Menu=t:.popover[data-column-key] ;; Header=t:.column-menu-first>.popover-head ;; Filter Area=t:.column-menu-filter ;; Tìm giá trị=t:.column-menu-filter .ff-control ;; Dòng giá trị=t:.column-filter-value ;; Footer=t:.column-menu-filter .filter-footer ;; Dòng thao tác=t:.popover[data-column-key] .menu-option
+v Filter Area mở (mặc định) ;; Filter Area thu gọn ;; Value list (Text, Status, Tag, Person, Boolean, Multi Select) ;; Date (điều kiện ngày dùng chung) ;; Number / Currency (toán tử + Shared Number Field) ;; Cột không hỗ trợ lọc (không có Filter Area)
+r Một trạng thái lọc: Filter Area ghi vào config.filters như Bộ lọc nâng cao; số đếm, icon header, Saved View, Export, List Overview theo cùng ;; Draft: không áp dụng trước khi bấm Áp dụng; Hủy, Escape, click ngoài và mọi thao tác cột bỏ draft ;; Thu gọn chỉ ẩn Filter Area; draft giữ tới khi đóng menu, không lưu vào Saved View ;; Danh sách giá trị cuộn riêng; Header, tìm kiếm, Chọn tất cả và nút Áp dụng đứng yên ;; Giá trị lấy từ mọi bản ghi đã tải trong phạm vi, không theo trang hiện tại ;; Bám theo header khi cuộn ngang; mở cho mọi cột người dùng nhìn thấy, chỉ đóng khi cột bị che hoàn toàn ;; Không có Di chuyển sang trái / phải và Tạo nhóm: kéo thả header, Quản lý cột và Group By trên Toolbar thay thế ;; Cùng state với Quản lý cột
+e Cột không hỗ trợ lọc (Image): không có Filter Area, giữ dòng "Lọc theo…" mở Bộ lọc nâng cao ;; Điều kiện trong nhóm hoặc Hoặc với cột khác: giữ nguyên, sửa ở Bộ lọc nâng cao ;; Viewport thấp: danh sách co lại trước, sau đó danh sách thao tác cuộn, cuối cùng cả menu cuộn với Header và Áp dụng luôn thấy ;; Trên 200 giá trị: chỉ render các dòng đang thấy, không phân trang, không giới hạn số giá trị
+a Mở menu thấy ngay Filter Area, không cần bấm "Lọc theo…" ;; Thu gọn / mở lại Filter Area không mất lựa chọn đang chọn ;; Tìm giá trị, Chọn tất cả (theo kết quả tìm), Bỏ chọn tất cả hoạt động đúng ;; Mỗi giá trị hiện số lần xuất hiện; bộ đếm "đã chọn / tổng" đúng ;; Danh sách dài cuộn riêng, Header và nút giữ cố định ;; Áp dụng mới lọc; Hủy / Escape / click ngoài không đổi dữ liệu; Xóa bộ lọc bỏ điều kiện của cột ngay ;; Sort, Pin, Resize (tự khớp / đặt lại), Hide hoạt động như trước ;; Không còn Di chuyển sang trái / phải và Tạo nhóm trong menu; kéo thả cột và Group By trên Toolbar vẫn dùng được ;; Menu luôn nằm trong viewport của bảng ở mọi kích thước ;; Thao tác ở menu cập nhật ngay panel Quản lý cột ;; Không chọn nhầm cột khi mở
+x menu c_text
 
 @C-17|C. Master Table|Advanced Filter Popover|P0|features/query|src/grid.js, src/grid.css
 d Bộ lọc nhiều điều kiện.
@@ -344,11 +346,11 @@ r Chỉnh trên bản nháp, bấm Áp dụng mới lọc ;; Điều kiện thi�
 a Hủy hoặc ESC không đổi dữ liệu ;; Control 32px, thẳng hàng
 x click t:#filter ;; click t:#add-filter
 
-@C-18|C. Master Table|Column Filter Popover|P1|features/query|src/grid.js, src/grid.css
-d Lọc nhanh một cột ngay trong Column Menu (Filter First).
+@C-18|C. Master Table|Column Filter Popover|P1|features/filter-first|src/grid.js, src/grid.css
+d Lọc nhanh một cột ngay trong Column Menu (Filter First, C-16). Bảng tắt Filter First (columnMenu.filterFirst:false) vẫn mở popover riêng như UPDATE 17.
 n Tìm giá trị → Chọn / Bỏ chọn tất cả → Danh sách có số lượng → Xóa bộ lọc / Hủy / Áp dụng
 m Filter Area=t:.column-menu-filter ;; Dòng giá trị=t:.column-filter-value
-r Hiện sẵn khi mở menu cột ;; Ghi chung điều kiện với Bộ lọc nâng cao
+r Hiện sẵn khi mở menu cột ;; Ghi chung điều kiện với Bộ lọc nâng cao ;; Không có giá trị khớp: "Không có giá trị phù hợp." ;; Cột chưa có giá trị: "Cột chưa có giá trị để lọc."
 a Số lượng đúng theo phạm vi hiện tại ;; Tìm giá trị không làm mất lựa chọn
 x menu ttOrder
 
