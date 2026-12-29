@@ -1683,6 +1683,12 @@ record.message('Đã lưu','success'); record.setState('loading');
 record.close(); record.resume(); record.destroy();
 ```
 
+**Master Record UI Standard (2026-12-29, opt-in):** `SEVAGO_RECORD.create({…, spacing:'record'})` sets
+`data-record-spacing="record"` and applies the root tokens of `src/shared-record.css` (`:root`): `--sevago-record-header-height` 48px · `--sevago-record-title-size` / `--sevago-record-title-line` 16px / 24px · `--sevago-record-section-padding` 12px · `--sevago-record-section-gap` 8px.
+The Master Record Detail Layout (`SEVAGO_RECORD_LAYOUT`) always reads the same tokens. Master Record Demo passes the option once in
+its shared controller (`record-demo-page.js`), so every current and future tab follows it. Forms without the option (HRM, Phân quyền,
+Kế hoạch, Chấm công, Embedded Table Demo) keep 16px section padding and 12px gap — candidates for a per-page migration.
+
 - `create/view/edit` share Section/Field Schema and ordering. View is label/value.
   Header, controls, Date Picker, Modal Portal and Sticky Footer retain the existing
   systems. Saving/reading files disables relevant controls; failure retains draft.
@@ -1845,6 +1851,7 @@ form.validate(); form.getValue(); form.destroy();
 | `numberFormat`, `min`, `max`, `step` | Shared Number Format configuration |
 | `maxFiles`, `maxBytes`, `accept` | Upload limits |
 | `fields`, `dependsOn`, `compute` | Composite, dependent and calculated fields |
+| `rows`, `maxLength`, `autoResize`, `maxHeight`, `plain`, `counter: false` (textarea, 2026-12-29, additive) | `autoResize` grows with the content up to `maxHeight` (default 240px) then scrolls; `plain` drops the textarea's own border / padding / resize handle for a composite container that owns the border (Compact Comment Composer); `counter:false` hides the built-in counter when the container shows it. `maxLength` stays a validation rule |
 
 - `create({element, field, value, onChange, onError, bare})` mounts one field.
 - Values are raw: dates `YYYY-MM-DD`, month `YYYY-MM`, time `HH:mm`, duration in minutes,
@@ -2010,6 +2017,10 @@ nothing is removed from the engine.
 | Delete Row, Import, Paste, Validation | per permission / `allowImport` / `allowPaste` / rules | same | — | `editable` |
 | Copy Cell Value, Full Content Preview, Image Preview, Shared Cell Renderers | On | On | On | engine |
 | Total Row, Row Detail Action | per configuration | same | same | `summary` (same-unit columns only) / `rowActions` |
+
+**Shared Counter Badge** (2026-12-29): the Record Count is `.sevago-embedded-count`, one rule with the reusable
+`.sevago-count-badge` (20px, 12px / 500, radius 10, min-width 20, tabular numerals, empty = hidden). It sits inside the
+section title, gap 8px, Hug Content; Master Record Layout section counts (Attachments, Related, Discussion) use the same badge.
 
 Read-only shows only Section Title, Record Count, header, STT, rows (shared renderers, copy, preview) and the
 optional Total Row / Row Detail Action. Layout: height hugs content, no strip reserved for a disabled
@@ -2214,6 +2225,10 @@ stays in the Page Header; filters are unchanged. Additive shared support used by
 - **Page Actions** (`shared-page-actions.js`) item option `leading: true`: rendered first and not counted in the
   single secondary slot (default allocation “1 secondary + primary + More” unchanged without it); on narrow headers
   the ordinary secondary moves to More first, then the leading item.
+- **Page Actions** opt-in `[data-header-keep]` (2026-12-29, Record Header only): header-left elements with the marker
+  (Back, Code, Status Group of `SEVAGO_RECORD_LAYOUT`) are reserved at full width plus a title of up to 72px, so actions
+  move to More instead of letting those elements shrink or overlap. Headers without the marker keep the original
+  reservation (min(96, scope) + min(72, title)); no module Page Header is affected.
 - **Shared Button** `SEVAGO_RECORD.button(label, icon, false, {variant:'ghost'})` → `.btn.btn-ghost` (same 32px
   geometry, transparent until hover `#f3f3f6`, 2px brand focus ring).
 
@@ -2277,7 +2292,15 @@ Responsive, Hướng dẫn & Handoff).
 - `SEVAGO_RECORD_LAYOUT` (`src/shared-record-layout.js` / `.css`): one engine for Record Detail regions A Header · B Highlights ·
   C Navigation · D Content (section registry) · E Context Panel · F Action Footer, plus `split()` Record List Panel. Patterns
   Standard, Profile, Transaction, Operational, Approval, Comparison and Split Record View are configurations, not renderers.
+  Approval uses the Single Page Layout (no tabs) and the Approval Participants Panel: section type `approvers` (x/y đã duyệt,
+  Approval Participant Item, *Xem tiến trình phê duyệt* → Master Drawer); Approval History lives in Master Record History. Context Panel 320px.
 - `SEVAGO_PEOPLE` (`src/shared-people.js` / `.css`): Avatar, Person List (Basic / With Subtitle / With Status / With Action),
+  Approval Participant Item / Approvers List (2026-12-29, Draft): `approvers(el,{items,title,maxVisible,sort})`, `approverItem`,
+  `statusIcon(state)` (20px slot + tooltip + aria-label; approved / rejected = Filled Circle 20px in the tone colour with a
+  white 14px glyph, waiting = static Neutral Dot 10px, overdue / returned / skipped = outline icon 20, 2026-12-29; `current` = 10px pulse dot in a 24px box, 1800ms ease-out,
+  reduced motion static, 2026-12-29), `progressCounter(done,total)` (Compact Progress Counter 24px / 12px / radius 4 + tooltip,
+  2026-12-29), `byRank` (HRM rank desc, stable), `opinions` (Shared Popover /
+  Master Drawer); `fullList` accepts `render` / `bind`.
   Avatar Group (Stacked / Inline / Grid, 24/28/32/40, adaptive overflow, +N, Add via Common Selection Dialog, read-only,
   disabled), Followers Panel, Approval Participant List.
 - Additive exports (ENHANCEMENT, no behaviour change): `SEVAGO_PERSON.avatarURL`, `SEVAGO_FORM_FIELDS.tooltip` (Shared Tooltip `.ff-tip`).
@@ -2285,8 +2308,8 @@ Responsive, Hướng dẫn & Handoff).
   `SEVAGO_RECORD_LAYOUT` reuses its section card, tabs, button and Sticky Footer classes. No module migrated.
 - **2026-12-28 Business Demos (Draft · Pending Product Design Review):** the Read-only Detail of the six Master Record Demo
   configurations and three new demo pages (Đề xuất mua hàng, Điều chuyển nhân sự, Danh sách xét duyệt) use
-  `SEVAGO_RECORD_LAYOUT`; Create / Edit stay on `SEVAGO_RECORD`. Engine ENHANCEMENT (additive): Record Header 56px, section gap
-  8px, opt-in `header.back.shortcut`. Guide 11.10 Real-world Application Examples. Details: MASTER_RECORD_LAYOUT.md §16.
+  `SEVAGO_RECORD_LAYOUT`; Create / Edit stay on `SEVAGO_RECORD`. Engine ENHANCEMENT (additive): Record Header 48px (2026-12-29, was 56px), section gap
+  8px, section padding 12px, opt-in `header.back.shortcut`. Guide 11.10 Real-world Application Examples. Details: MASTER_RECORD_LAYOUT.md §16.
 
 ## Master Record History — `SEVAGO_RECORD_HISTORY` v1.0-draft, 2026-12-28
 

@@ -1,6 +1,6 @@
 /* Master Record Demo › Detail Layout — demo frame only (controls bar, preview stage, guide). Never restyles the
    Shared Record Layout or People components; every record region inside .rld-stage is SEVAGO_RECORD_LAYOUT. */
-.rld-page{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1 1 auto;padding:12px 16px 16px;background:var(--surface-subtle,#f5f6f8)}
+.rld-page{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1 1 auto;padding:12px 0 0;background:var(--surface-subtle,#f5f6f8)}
 .mr-demo-page[data-record-tab="layouts"] .mr-demo-tables{display:none}
 [data-record-layout-demo]{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 [data-record-layout-demo][hidden]{display:none}
@@ -71,7 +71,7 @@
 .rld-example b{font-size:14px}.rld-example span{font-size:12px;color:var(--text-secondary,#667085)}
 .rld-example:hover,.rld-example:focus-visible{border-color:var(--primary,#07554b)}
 @media (max-width:1100px){.rld-guide{grid-template-columns:184px minmax(0,1fr)}.rld-anatomy{grid-template-columns:1fr}.rld-dodont{grid-template-columns:1fr}}
-@media (max-width:720px){.rld-guide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.rld-guide-nav{flex-direction:row;overflow:auto hidden}.rld-guide-nav-title{display:none}.rld-page{padding:8px}.rld-control{width:calc(50% - 6px)}.rld-dd-pair{grid-template-columns:1fr}}
+@media (max-width:720px){.rld-guide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.rld-guide-nav{flex-direction:row;overflow:auto hidden}.rld-guide-nav-title{display:none}.rld-page{padding:8px 0 0}.rld-control{width:calc(50% - 6px)}.rld-dd-pair{grid-template-columns:1fr}}
 /* Record History demo + guide (2026-12-28) */
 .rld-hint{flex:1 1 100%;margin:0}
 .rld-guide-part{margin:8px 0 0;font-size:16px;line-height:24px;font-weight:600;color:#303434}
@@ -80,12 +80,11 @@
 .rld-history-gallery>div{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;border:1px solid #e4e6e6;border-radius:8px}
 .rld-history-gallery h3{margin:0;font-size:14px;line-height:20px;font-weight:600}
 /* Business Demos (Master Record Demo, 2026-12-28 · Draft): Detail host only. Record spacing comes from the shared
-   Record Layout; Create / Edit Record Header aligned with the Detail Record Header (56px) inside this page only. */
+   Record Layout. Create / Edit keep the shared Page Header (48px), the same height as the Detail Record Header (2026-12-29). */
 .mr-demo-detail{height:100%;min-height:0;display:flex;flex-direction:column}
 .mr-demo-detail>.mr-demo-view,.mr-demo-detail>.sevago-record-layout{flex:1 1 auto;min-height:0}
-.mr-demo-detail>.mr-demo-view{padding:0 8px}
-.mr-demo-detail>.sevago-record-layout>.sevago-page-header{min-height:56px}
-.mr-demo-review>.srl-split{flex:1 1 auto;min-height:0}
+/* FIX 2026-12-29 double padding: Main Content (.sm-content) already gives 0 8px 8px; the Detail / Playground wrappers add none. */
+/* Danh sách xét duyệt (2026-12-29): Proposal List is a Shared Advanced Data Table; the Quick Approval Workspace (Split) mounts in .mr-demo-detail. */
 /* 11.10 Real-world Application Examples */
 .rld-h3{margin:16px 0 8px;font-size:14px;line-height:20px;font-weight:600}
 .rld-real{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}

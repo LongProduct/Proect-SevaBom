@@ -1,5 +1,193 @@
 # Changelog
 
+## Master Record Layout · Section Title & Counter, 2026-12-29 (FIX · Pending Product Design Review)
+
+- Section heading: the title `h2` no longer grows (`flex:1` removed) — the count used to be pushed to the far right
+  (e.g. *Hồ sơ đính kèm … 2*). Title text + **Shared Counter Badge** now sit together inside the `h2`, Hug Content,
+  gap 8px; badge 20px / 12px. The right side of the heading is only for Section Actions.
+- Shared Counter Badge = `.sevago-count-badge`, one CSS rule with the Embedded Table count (`.sevago-embedded-count`,
+  `shared-embedded-table.css`) — reused, not a new style. Embedded Table sections keep their own badge in the same title.
+- Default counts: Attachments (files), Related Records (items), Discussion (comments + replies, updates after Gửi);
+  `count:n` overrides, `count:false` hides. Approval Progress Counter (2/5) stays right-aligned (approved standard).
+- All Master Record Demo views (7 Detail Layout patterns, CRUD Detail, Business Demos, Quick Approval Workspace).
+  Guide 11.4 / 11.10, MASTER_RECORD_LAYOUT, SHARED_COMPONENTS, Adoption Matrix; test MRL-34.
+
+## Master Record Detail · Record Title sizing = Hug Content, 2026-12-29 (FIX · Pending Product Design Review)
+
+- `h1.sevago-page-title` in the Record Header (`.srl-header`): removed `min-width:min(160px,30%)`, which made short titles
+  160px wide and pushed the Status Group away. Title = Hug Content (`flex:0 1 auto`, no width / min-width / grow), gap to the
+  Status Group 8px, 16px / 24px / 600, long title = ellipsis + full tooltip.
+- `shared-page-actions.js` opt-in `[data-header-keep]`: Record Layout marks Back, Code and Status Group; their full width is
+  reserved so Business Actions move to More first and the Status Group never shrinks or overlaps the actions (e.g. Split
+  View detail at 1024px: before, the title was 0px and the statuses overlapped the actions by 129px). Headers without the
+  marker are unchanged — no module Page Title / Page Header changed.
+- Applies to every Detail of Master Record Demo (7 Detail Layout patterns, CRUD Detail, Business Demos, Quick Approval
+  Workspace). Guide 11.2 / 11.4, MASTER_RECORD_LAYOUT, SHARED_COMPONENTS, Adoption Matrix; test MRL-33.
+
+## Master Record Demo · Nhân viên synced with Module Nhân sự profile, 2026-12-29 (PAGE_ONLY · ENHANCEMENT · Pending Product Design Review)
+
+- Component → Master Record Demo → Nhân viên: schema, groups and Mock follow the HRM profile — 6 tabs, 22 groups, 48 fields,
+  9 repeated / related tables (Người thân, Học vấn & đào tạo, Quá trình công tác, Công việc kiêm nhiệm, Hợp đồng, Lịch sử lương,
+  Điều chuyển ca, Lịch sử công việc / Vận hành, Lịch sử hồ sơ), same names, order and data types; catalogs from
+  `SEVAGO_HRM_DATA.options`. 5 Mock employees (NV013, NV007, NV001, NV021, NV027) from the HRM seed + synthetic personal data.
+- Detail 02 Profile = Shared Information Grid + Value Renderers + Embedded Table + Attachment; Create tabs 1–2, Edit 6 tabs.
+  New config file `src/modules/record-demo-employee.js` (build list); no CSS / component; Module Nhân sự untouched.
+- Tests: `master-record-employee-hrm` MRE-01…06 (new); `master-record-business-demos` (6 tabs), `master-record-update391`
+  (read-only guards on the new fields), `shared-cell-renderer-hotfix` (Quản lý trực tiếp, Email công ty) updated.
+
+## Shared Approval Status Icon · Filled Circle, Pulse, Neutral Dot, 2026-12-29 (ENHANCEMENT · Pending Product Design Review)
+
+- `SEVAGO_PEOPLE.statusIcon` / `STATUS_ICON` (new `shape`): status slot 20px. Đã phê duyệt / Đã từ chối = Filled Circle 20px
+  in the existing semantic tone colour (green #16794a / red #b42318) with a white 14px glyph (Check / X), replacing the outline
+  Circle Check / Circle X. Đang đến lượt = pulse dot (box 24, −2px margin). Chưa đến lượt = static Neutral Dot 10px (#8a9090).
+  Quá hạn / Yêu cầu bổ sung / Không cần duyệt keep outline icons at 20px. Tooltip and `role="img"` + aria-label unchanged.
+- Applies to every Approval Participant Item in Master Record Demo (05 Approval, Comparison, People view, Business Demos,
+  Quick Approval Workspace, Xem tất cả list). Guide 11.11 states table + anatomy; MASTER_RECORD_LAYOUT, SHARED_COMPONENTS;
+  tests MRL-32 (new), MRL-26 / MRL-31 (slot 20).
+
+## Approval Participants Panel · Compact Progress Counter + Pulse for Đang đến lượt, 2026-12-29 (ENHANCEMENT · Pending Product Design Review)
+
+- `SEVAGO_PEOPLE.progressCounter(done,total)` (NEW export): Compact Progress Counter with Check Circle icon, height 24,
+  font 12/500, radius 4, tooltip / aria *Đã phê duyệt x/y người*. Section `approvers` puts it on the *Người xét duyệt* title
+  row (right-aligned) and drops the *x/y đã duyệt* line + progress bar.
+- `SEVAGO_PEOPLE.statusIcon('current')`: 10px dot in a 24px box (−4px margin → the 16px status slot and row height are
+  unchanged) with a pulse ring scale 1 → 2.4, opacity .45 → 0, 1800ms ease-out, infinite. Only the ring animates (no Avatar /
+  Person Row animation); other states stay static; a state change redraws the item with a static icon, so the pulse stops;
+  `prefers-reduced-motion: reduce` = static ring. Overdue keeps the static red clock.
+- Applies everywhere the shared `approvers` section / Approval Participant Item is used in Master Record Demo: 05 Approval,
+  Comparison, People view, Business Demos (Đề xuất mua hàng, Điều chuyển nhân sự), Quick Approval Workspace.
+- Guide 11.11 (Counter & Status Motion table, status icon table); MASTER_RECORD_LAYOUT, SHARED_COMPONENTS; test MRL-31,
+  MRL-26 updated.
+
+## Master Record Detail Layout · Panels without Collapse / Expand, 2026-12-29 (ENHANCEMENT · Pending Product Design Review)
+
+- `SEVAGO_RECORD_LAYOUT`: Record List Panel (Split) and Context Panel are always open. Removed: header chevron buttons, the
+  collapsed state and the 40px rail of both panels; panel headers keep 16px padding on both sides (no empty icon slot).
+- Widths unchanged (Context Panel 320px; Record List 300px / 260px ≤ 1199px); each panel keeps its own scroll.
+- Narrow (replaces overlay + rail, which needed the removed button): Context Panel stacks under Main when the record container
+  is ≤ 1023px (unless `contextInline`), the record body scrolls; Split list sits above the Detail at ≤ 719px (40% height,
+  own scroll). Escape no longer closes the Context Panel.
+- Removed API (no consumer outside the demo): `toggleContext`, `context.collapsed`, `onContextToggle`, `split().setList`,
+  split `snapshot().list`. Demo Control *Context Panel*: *Thu gọn* option removed.
+- Applies to the whole Master Record Demo: Detail Layout 01–07 (incl. 05 Approval, 07 Split), Business Demos and the Quick
+  Approval Workspace. Guide 11.2 / 11.4 / 11.5 / 11.6 / 11.8–11.12 text, MASTER_RECORD_LAYOUT; tests MRL-07, MRL-24 (1440 / 1024 / 768).
+
+## Master Record Layout · Compact Comment Composer, 2026-12-29 (ENHANCEMENT · Pending Product Design Review)
+
+- Section `discussion` (`SEVAGO_RECORD_LAYOUT`): the composer is one container (`.srl-composer-box`) with the only border
+  (1px, radius 6, padding 8px, min-height 80px). No “Bình luận” label (textarea keeps `aria-label`). Textarea has no nested
+  border and grows with the content (up to 240px, then scrolls).
+- Counter `n/1000` and primary **Gửi** (32px) sit in one row, right-aligned inside the container. Gửi is disabled when the
+  content is empty / whitespace or over the 1000-character limit (unchanged limit, `maxLength`).
+- Ctrl / Cmd + Enter sends; Enter inserts a new line. Comment and Reply flows unchanged; Reply reuses the same composer
+  (`data-composer="reply"`, *Trả lời <tên>* + Hủy trả lời in the footer). No toolbar or extra action.
+- Shared Form Fields textarea, additive options: `autoResize`, `maxHeight`, `plain`, `counter:false` (defaults off; existing
+  textareas unchanged). Form Fields Demo sample *Ghi chú tự giãn (autoResize)*; catalog tool updated.
+- Applies to every Master Record Demo screen using `discussion`: 05 Approval, Split / States / Record History demos
+  (approval config), Business Demo Đề xuất mua hàng and the Quick Approval Workspace.
+- Guide 11.13 (anatomy, spec, Do & Don't); MASTER_RECORD_LAYOUT, SHARED_COMPONENTS, FORM_FIELDS_GUIDELINE; test MRL-30.
+
+## Master Record Demo · Danh sách xét duyệt: Proposal List → Quick Approval Workspace, 2026-12-29 (FIX · Pending Product Design Review)
+
+- The tab no longer opens a Split View by default: it shows **Danh sách đề xuất** on the Shared Advanced Data Table (Toolbar,
+  Filter, Search, Sort, Pagination as-is). Columns: STT, Mã đề xuất, Tên đề xuất, Loại đề xuất, Người đề xuất, Phòng ban,
+  Ngày đề xuất, Hạn phê duyệt (Mock dates), Người đang xét duyệt (current step), Trạng thái, Thao tác (Mở chi tiết).
+- A row opens the **Quick Approval Workspace** = Pattern 07 Split Record View: left = the table's current rows (filter,
+  search, sort, all pages), middle = Detail Single Page, right = Approval Participants Panel; the clicked record is active.
+- Back (Record Header, Esc) returns to the same table instance: filter / search / sort / page kept, scroll restored.
+  Approve / Reject syncs the mini list and the table (business status sync no longer resets the table page); no auto-advance.
+- Shared, opt-in: `SEVAGO_RECORD_LAYOUT.split({back})` (Header Back in split mode) and `contextInline` (split default 880px:
+  the Context Panel stays inline in the workspace at 1440px; default 1024 unchanged). No new table engine.
+- Guide 11.12 (flow, Do & Don't), 11.10 mapping + config; MASTER_RECORD_LAYOUT business table; tests MRB-10 rewritten,
+  MRB-14 + workspace, MRB-15 new (state restore, sync, no auto-advance, Esc).
+
+## Master Record Approval Detail · Single Page + Approval Participants Panel, 2026-12-29 (ENHANCEMENT · NEW item · Pending Product Design Review)
+
+- **Single Page (default).** Approval Pattern Detail has no tabs (Nội dung đề xuất / Thảo luận / Lịch sử phê duyệt). Order:
+  Thông tin đề xuất → Nội dung nghiệp vụ → Embedded Table (if any) → Tài liệu đính kèm (if any) → Thảo luận; optional
+  Chứng từ liên quan / Audit Log follow. Mốc thời gian and Độ ưu tiên moved from the Context Panel into Thông tin đề xuất (05 Approval).
+- **Approval Participants Panel (NEW section type `approvers`, `SEVAGO_RECORD_LAYOUT`).** Context Panel = *Người xét duyệt*
+  (+ Người theo dõi if configured). No section collapse icon (the whole panel still collapses to the 40px rail and reopens).
+  Shows overview *x/y đã duyệt* (display only — completion always comes from the business state), the approvers list
+  (max 8, *Xem tất cả* with search) and *Xem tiến trình phê duyệt* → Master Drawer with the full workflow (sequential,
+  parallel All / Any / Minimum, conditional, current / waiting / skipped levels). The workflow timeline, duplicate
+  *Người xét duyệt* list, *Ý kiến phê duyệt* timeline are no longer shown together in the panel.
+- **Approval Participant Item (NEW, `SEVAGO_PEOPLE.approvers / approverItem / statusIcon / byRank / opinions`).** Avatar 32
+  (photo `avatarUrl`, initials fallback) · name 14/500 (truncate + Shared Tooltip) · title 12 · comment icon 16 + counter
+  (only when > 0, > 99 → 99+, tooltip “Xem n ý kiến phê duyệt”) · status icon 16 (Circle Check success, Clock warning,
+  Circle X error, Circle neutral, Return warning; tooltip + aria-label from the existing `APPROVAL` labels — system mapping
+  unchanged). Padding 8px 0, gap 8px, height follows the two lines (≈ 54px). No long status badge per person.
+- **Opinions per approver.** Click the comment icon → that person's approval opinions (content, author, time, related
+  decision): one short opinion → Shared Popover (`SEVAGO_FLOATING_POPOVER`), several / long → Master Drawer. No navigation,
+  list layout unchanged, Esc closes and returns focus. Labelled “Ý kiến phê duyệt”, separate from Thảo luận.
+- **Sorting.** `rank` (organizational rank from HRM) high → low; same or missing rank keeps the configured order; never by
+  approval state; workflow execution order unchanged. Demo rank is a Mock table keyed by the HRM job level (cấp bậc) —
+  Pending BA for the real HRM rank field.
+- **Approval History → Master Record History** (category Phê duyệt, already fed by the same workflow log). The main-area
+  Lịch sử phê duyệt section is removed from 06 Comparison / Điều chuyển nhân sự as well.
+- **Shared changes.** Context Panel width 320px at every wide container (the 280px step ≤ 1359px is removed); workflow step
+  overflow `+N người` is a button opening the full list; `SEVAGO_PEOPLE.fullList` accepts `render` / `bind` (same dialog for
+  Approval Participant Item). Icons: Material Symbols Rounded `circle`, `comment` added (no Seva Line equivalent; registry
+  records source + hash). Record Header 48 / Title 16 / buttons 32 / no “Thông tin” button unchanged.
+- **Applied:** 05 Approval, 07 Split View detail, UI States (Approval), Record History demo 04, 06 Comparison, Business Demo
+  Đề xuất mua hàng, Điều chuyển nhân sự, Danh sách xét duyệt. Approval actions / permissions / workflow model / data unchanged
+  (actions hidden without permission or before the user's turn). Demo Control *Ảnh đại diện* (Mock) shows photo + fallback.
+- Docs: guide 11.11 (Anatomy, Dimensions, Tokens, Variants & States, Sorting, Interaction, Data Contract, Permission,
+  Responsive, Do & Don't, Interactive Examples, Checklist, Changelog), 11.2 / 11.3 / 11.4 / 11.7 / 11.9 / 11.10,
+  MASTER_RECORD_LAYOUT, SHARED_COMPONENTS, Adoption Matrix, Weekly Release. Tests: MRL-09 / 10 / 11 / 20 / 22 updated,
+  MRL-25…29 new; MRB-07 / 08 / 09 updated.
+
+## Master Record Detail Layout · Context Panel toggle removed from the Record Header, 2026-12-29 (ENHANCEMENT · Pending Product Design Review)
+
+- Removed the “Thông tin” button (`.srl-context-toggle`, shown in containers ≤ 1023px) from the Record Header of
+  `SEVAGO_RECORD_LAYOUT`; Page Actions no longer receive it, so no empty slot is left.
+- The Context Panel stays on the right and collapses / expands only from its own header button. Narrow containers (≤ 1023px):
+  collapsed = 40px rail kept in the flow (before: hidden, reopenable only from the removed button), open = overlay with the rail
+  space reserved; Escape closes the overlay to the rail and focuses the panel button. Wide containers unchanged (rail 40px,
+  Main Content grows).
+- Shared engine only (`shared-record-layout.js` / `.css`); Master Record Demo tabs and the 7 patterns inherit. Docs: guide 11.2 /
+  11.4 / 11.6, MASTER_RECORD_LAYOUT §3 / §5 / §9. Test: MRL-24.
+
+## Master Record Demo · Double padding FIX, 2026-12-29 (FIX · Pending Product Design Review)
+
+- Main Content (`.sm-content`, padding `0 8px 8px`) is the only page inset. Removed `.mr-demo-detail>.mr-demo-view{padding:0 8px}`
+  (Detail total 16px → 8px) and the side / bottom padding of the Detail Layout Playground frame `.rld-page` (`12px 16px 16px` →
+  `12px 0 0`; ≤ 720px `8px` → `8px 0 0`; total 24px → 8px). Section padding 12px, Section gap 8px, Record Header 48px unchanged.
+- Checked at 1920 / 1440 / 1366 / 1024: list, Detail and Edit of Worker Team, Bag, Sản phẩm, Nhân viên, Phiếu nhập, BOM; Đề xuất mua
+  hàng, Điều chuyển nhân sự, Danh sách xét duyệt; 7 patterns + Record History (92 checks: 8px each side, aligned with the Page
+  Header). Only Master Record Demo CSS (`record-layout-demo.css`); no other module or shared component touched.
+- Docs: guide 11.4 (Page inset), MASTER_RECORD_LAYOUT §5.
+
+## Master Record UI Standard · Master Record Demo, 2026-12-29 (ENHANCEMENT opt-in · Pending Product Design Review)
+
+- **Root design tokens** (`:root`, `src/shared-record.css`): `--sevago-record-header-height` 48px, `--sevago-record-title-size` /
+  `--sevago-record-title-line` 16px / 24px, `--sevago-record-section-padding` 12px, `--sevago-record-section-gap` 8px.
+- **Master Record Detail Layout** (`shared-record-layout.css`) reads the tokens (Record Header, Title, Section padding, Section /
+  Main / Context gap) — values unchanged from the previous step (48 / 16 / 12 / 8).
+- **SEVAGO_RECORD form engine** (ENHANCEMENT, opt-in): `create({spacing:'record'})` applies the tokens to the form header, title,
+  `.sr-form-section` padding and `.sr-record-body` gap. Default (no option) unchanged, so HRM, Phân quyền, Kế hoạch, Chấm công and
+  the Embedded Table Demo keep 16px / 12px.
+- **Master Record Demo:** the shared controller passes the option once → Create / Edit of Worker Team, Bag, Sản phẩm, Nhân viên,
+  Phiếu nhập, BOM (before: section 16px, gap 12px) now match the Detail; later demo tabs inherit. No per-page CSS.
+- Docs: guide 11.4 (Design tokens row), MASTER_RECORD_LAYOUT §5, SHARED_COMPONENTS (`spacing` option), PAGE_SPECIFICATION, Adoption
+  Matrix, Weekly Release pending row. Test: MRB-04 checks the form tokens.
+
+## Master Record Detail Layout · Record Header 48px + Section padding 12px, 2026-12-29 (ENHANCEMENT · Pending Product Design Review)
+
+- **Record Header** (`.sevago-page-header.srl-header`, `src/shared-record-layout.css`): height 48px (was 56px), padding 8px 0,
+  `box-sizing:border-box`, content centred vertically; Back and Action buttons 32px; Record Title unchanged (16px / 24px).
+- **Record Section** (`.srl-section.sr-form-section`): padding 12px (was 16px; an 8px step on the same day was revised to 12px by
+  Product Design); section gap 8px kept. Audit: no nested wrapper
+  padding inside sections (metric tiles, callouts and comparison cells keep their own content padding); Context Panel sections
+  unchanged (12px 16px divider list).
+- Shared source only. Removed the page override `.mr-demo-detail>.sevago-record-layout>.sevago-page-header{min-height:56px}`
+  (Master Record Demo Create / Edit now use the shared 48px Page Header, same as the Detail). Global Header, Sidebar, Master
+  Table and Master Layout Page Headers unchanged.
+- Applies to the 7 Detail Layout patterns, Record History and every Business Demo (Worker Team, Bag, Sản phẩm, Nhân viên,
+  Phiếu nhập, BOM, Đề xuất mua hàng, Điều chuyển nhân sự, Danh sách xét duyệt).
+- Docs: guide 11.2 / 11.4 / 11.8, MASTER_RECORD_LAYOUT §3 / §5 / §13, PAGE_SPECIFICATION, SHARED_COMPONENTS, Weekly Release
+  pending row. Tests: new MRL-23 (1440, 1024); MRB-02 / MRB-04 expect 48px.
+
 ## Master Record Business Demos, 2026-12-28 (MIGRATION demo pages · ENHANCEMENT · Draft · Pending Product Design Review)
 
 - **Scope MODULE_ONLY · Module Component / Master Record Demo.** Read-only Detail of the six CRUD tabs now uses the shared

@@ -6,7 +6,7 @@ COMMON='label, placeholder, help, tooltip, required, disabled, readOnly, validat
 # control -> anatomy, properties, interaction, overflow
 CONTROL={
 'text':('Icon / Prefix → Input → Suffix → Clear','maxLength, minLength, pattern, prefix, suffix, prefixIcon','Gõ, dán, Clear; kiểm tra khi rời trường','Cuộn ngang khi nhập; … khi rời trường; Tooltip và copy đủ'),
-'textarea':('Textarea → Bộ đếm','maxLength, rows','Enter xuống dòng; kéo góc để tăng chiều cao','Xuống dòng, cuộn bên trong'),
+'textarea':('Textarea → Bộ đếm','maxLength, rows, autoResize, maxHeight, plain, counter','Enter xuống dòng; kéo góc để tăng chiều cao (autoResize: tự giãn theo nội dung)','Xuống dòng, cuộn bên trong (autoResize: cuộn khi vượt maxHeight)'),
 'richtext':('Thanh định dạng → Vùng soạn thảo','maxLength','Đậm, nghiêng, gạch chân, danh sách; dán được làm sạch','Xuống dòng, tự cao theo nội dung'),
 'number':('Input căn phải → Đơn vị','numberFormat, min, max, step','↑ ↓ tăng giảm; định dạng khi rời trường; không làm tròn','Không cắt số: hiện #### và dòng Giá trị đầy đủ'),
 'numberrange':('Từ → Đến → Đơn vị','numberFormat, min, max','Kiểm tra đủ hai đầu và Từ ≤ Đến','Hai ô xuống hàng khi hẹp; không cắt số'),

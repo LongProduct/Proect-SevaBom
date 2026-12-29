@@ -8,7 +8,7 @@ function mount({element,left}){
  const originals=new WeakMap();
  const setClass=(node,name,on)=>{if(node.classList.contains(name)!==on)node.classList.toggle(name,on);};
  function original(node){if(!originals.has(node))originals.set(node,{primary:node.classList.contains('primary'),btn:node.classList.contains('btn'),role:node.getAttribute('role'),tabindex:node.getAttribute('tabindex')});return originals.get(node);}
- function normal(item,index){const node=item?.nodeType?item:item?.element||item?.node;if(!node||node.tagName!=='BUTTON')throw Error('Page action requires an existing Button element');const saved=original(node);return {node,priority:Number(item?.nodeType?node.dataset.actionPriority:item.priority??node.dataset.actionPriority)||0,primary:item?.nodeType?saved.primary:item.primary??saved.primary,visible:item?.nodeType?true:item.visible??true,leading:item?.nodeType?false:item.leading===true,index};}
+ function normal(item,index){const node=item?.nodeType?item:item?.element||item?.node;if(!node||node.tagName!=='BUTTON')throw Error('Page action requires an existing Button element');const saved=original(node);return {node,priority:Number(item?.nodeType?node.dataset.actionPriority:item.priority??node.dataset.actionPriority)||0,primary:item?.nodeType?saved.primary:item.primary??saved.primary,visible:item?.nodeType?true:item.visible??true,leading:item?.nodeType?false:item.leading===true,overflow:item?.nodeType?false:item.overflow===true,index};}
  const available=e=>(typeof e.visible==='function'?e.visible()===true:e.visible!==false)&&!e.node.hidden&&e.node.getAttribute('aria-hidden')!=='true'&&win.getComputedStyle(e.node).display!=='none';
  const ordered=()=>entries.filter(available).sort((a,b)=>b.priority-a.priority||a.index-b.index);
  function restoreRole(node){const s=original(node);for(const [key,value]of [['role',s.role],['tabindex',s.tabindex]])if(value==null){if(node.hasAttribute(key))node.removeAttribute(key);}else if(node.getAttribute(key)!==value)node.setAttribute(key,value);}
@@ -28,14 +28,17 @@ function mount({element,left}){
   if(!element.getClientRects().length)close();if(element.parentElement&&!observedParents){observedParents=true;for(let n=element.parentElement;n;n=n.parentElement)lifecycle.observe(n,{attributes:true,attributeFilter:['hidden','class']});}
   // Additive (2026-12-25): `leading:true` items (page view controls such as the Overview Toggle) render first and do not
   // take the single secondary slot; without leading items the allocation is unchanged.
-  const valid=ordered(),leading=valid.filter(e=>e.leading&&!e.primary),rest=valid.filter(e=>!leading.includes(e)),primary=rest.find(e=>e.primary),preferred=[...leading,...(primary?[...rest.filter(e=>e!==primary).slice(0,1),primary]:rest.slice(0,2))];
+  // Additive (2026-12-29, Detail Layout V2): `overflow:true` items always stay in More (never take a direct slot).
+  const valid=ordered(),leading=valid.filter(e=>e.leading&&!e.primary),rest=valid.filter(e=>!leading.includes(e)&&!e.overflow),primary=rest.find(e=>e.primary),preferred=[...leading,...(primary?[...rest.filter(e=>e!==primary).slice(0,1),primary]:rest.slice(0,2))];
   for(const e of entries){const node=e.node;setClass(node,'primary',e===primary);setClass(node,'btn',e!==primary);node.dataset.headerAction=e===primary?'primary':'secondary';}
   if(!valid.length){close();for(const e of entries)if(e.node.parentElement!==bank){restoreRole(e.node);bank.append(e.node);}slot?.remove();slot=trigger=null;rendering=false;return;}
   ensureSlot();
   // The bank renders only for intrinsic measurement; inert/aria-hidden/visibility
   // keep it out of navigation and layout. No cloned business action exists.
   const widths=new Map(valid.map(e=>{e.node.dataset.headerMeasuring='';const width=Math.ceil(e.node.getBoundingClientRect().width);delete e.node.dataset.headerMeasuring;return [e,width];}));
-  const room=element.clientWidth,scope=left.querySelector('.sevago-page-scope'),scopeWidth=scope&&!scope.hidden?Math.min(96,scope.scrollWidth)+12:0,titleWidth=Math.min(72,left.querySelector('h1')?.scrollWidth||0),reserve=Math.min(Math.max(32,titleWidth+scopeWidth),Math.max(0,room-40));
+  const room=element.clientWidth,scope=left.querySelector('.sevago-page-scope'),scopeWidth=scope&&!scope.hidden?Math.min(96,scope.scrollWidth)+12:0,titleWidth=Math.min(72,left.querySelector('h1')?.scrollWidth||0),keep=[...left.querySelectorAll('[data-header-keep]')].filter(n=>!n.hidden&&n.getClientRects().length),reserve=keep.length?Math.min(keep.reduce((sum,n)=>sum+Math.ceil(n.scrollWidth)+8,0)+titleWidth,Math.max(0,room-40)):Math.min(Math.max(32,titleWidth+scopeWidth),Math.max(0,room-40));
+  // Opt-in (2026-12-29, Record Header): elements marked [data-header-keep] (Back, Code, Status Group) never shrink, so their full
+  // width is reserved and extra actions move to More first. Headers without the marker keep the reservation above unchanged.
   const direct=[...preferred],needed=()=>direct.reduce((sum,e)=>sum+widths.get(e),0)+Math.max(0,direct.length-1)*8+(valid.length>direct.length?32+(direct.length?8:0):0);
   while(direct.length&&needed()+reserve+12>room){const secondary=direct.findIndex(e=>e!==primary&&!e.leading),lead=direct.findIndex(e=>e.leading);direct.splice(secondary>=0?secondary:lead>=0?lead:0,1);}
   for(const e of entries){const inDirect=direct.includes(e);if(inDirect){restoreRole(e.node);if(e.node.parentElement!==slot)slot.append(e.node);}else if(!menu?.contains(e.node)&&e.node.parentElement!==bank){restoreRole(e.node);bank.append(e.node);}}

@@ -9,8 +9,8 @@
 .sevago-embedded-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;min-width:0}
 .sevago-embedded-title{display:flex;align-items:center;gap:8px;min-width:0;margin:0;font-size:16px;line-height:24px;font-weight:600;color:#303434}
 .sevago-embedded-title-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sevago-embedded-count{flex:none;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#eef0ef;color:#5f6666;font-size:12px;line-height:20px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums}
-.sevago-embedded-count:empty{display:none}
+.sevago-count-badge,.sevago-embedded-count{flex:none;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#eef0ef;color:#5f6666;font-size:12px;line-height:20px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums}
+.sevago-count-badge:empty,.sevago-embedded-count:empty{display:none}
 .sevago-embedded-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none;margin-left:auto}
 .sevago-embedded-actions button{height:32px;padding:6px 12px;gap:8px;font-size:14px}
 .sevago-embedded-error:empty{display:none}

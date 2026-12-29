@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-29T11:40:49.112Z",
+  "url": "http://127.0.0.1:5174",
+  "results": [
+    {
+      "name": "MDV2-01 CRUD demos: stable Page Title, header = Back + title + History/Edit/More, identity first section, no Approval Action Bar",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-02 Employee identity: avatar, name, MSNV once, two independent Status Groups, key facts",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-03 Code copy: tooltip + toast feedback; the code-only document keeps the code as identity title",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-04 Đề xuất pending (approver): Approval Action Bar Phê duyệt · Chuyển tiếp · Từ chối, 32px, gap 8, equal widths; Hoàn trả in More; nothing twice",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-05 Đã phê duyệt: no Approval Action Bar; Post-Approval Actions automatic / manual / scheduled; manual task runs (Mock)",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-06 Đã từ chối shows result + reason, no bar; viewer role (chưa đến lượt) has no bar and no empty container",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-07 Điều chuyển nhân sự: Page Title, Phê duyệt + Hiệu lực groups, Approval Action Bar",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-08 Layout Playground: page titles per pattern; only approval records show the bar",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-09 Responsive 1920: header 48 without overlap, identity wraps, bar fits; Quick Approval list · detail · participants reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-09 Responsive 1440: header 48 without overlap, identity wraps, bar fits; Quick Approval list · detail · participants reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-09 Responsive 1366: header 48 without overlap, identity wraps, bar fits; Quick Approval list · detail · participants reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-09 Responsive 1024: header 48 without overlap, identity wraps, bar fits; Quick Approval list · detail · participants reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-10 Vertical Information Grid 1920: label above value, columns follow the content width (4/3/2/1), no overlap / overflow; Split View 2–3 columns",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-10 Vertical Information Grid 1440: label above value, columns follow the content width (4/3/2/1), no overlap / overflow; Split View 2–3 columns",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-10 Vertical Information Grid 1280: label above value, columns follow the content width (4/3/2/1), no overlap / overflow; Split View 2–3 columns",
+      "status": "PASS"
+    },
+    {
+      "name": "MDV2-10 Vertical Information Grid 1024: label above value, columns follow the content width (4/3/2/1), no overlap / overflow; Split View 2–3 columns",
+      "status": "PASS"
+    }
+  ]
+}

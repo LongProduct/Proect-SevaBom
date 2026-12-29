@@ -1,0 +1,26 @@
+[
+ {
+  "name": "MRE-01 Employee Demo schema = HRM profile: 6 tabs, 22 groups, 48 fields, 9 repeated/related tables, same names and order",
+  "status": "PASS"
+ },
+ {
+  "name": "MRE-02 Detail 02 Profile: Highlights, 6 tabs, every group = Information Grid / Embedded Table with the Mock values",
+  "status": "PASS"
+ },
+ {
+  "name": "MRE-03 Create shows tabs 1–2 (HRM create), Edit 6 tabs; HRM format rules, calculated Thâm niên / Khối / Chuỗi quản lý; read-only guards",
+  "status": "PASS"
+ },
+ {
+  "name": "MRE-04 Mock is synthetic only: no real-looking identifiers, *.invalid e-mail, salary marked Mock",
+  "status": "PASS"
+ },
+ {
+  "name": "MRE-05 No page-specific UI: Detail uses Shared Record Layout / Embedded Table / Attachment only; no employee CSS",
+  "status": "PASS"
+ },
+ {
+  "name": "MRE-06 Module Nhân sự and other demo pages unchanged: HRM store keeps empty PII; Detail Layout 02 Profile keeps 4 tabs",
+  "status": "PASS"
+ }
+]

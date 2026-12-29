@@ -84,6 +84,10 @@ touch, and 1440 / 1024 / 768px. Run `tests/form-fields-demo.cjs`,
    and add the change to [Weekly Release](../handoff/WEEKLY_RELEASE.md). Publish only when the
    Product Design Lead asks for a release. Report untested parts and assumptions.
 
+Textarea options `autoResize` / `maxHeight` / `plain` / `counter:false` (2026-12-29, ENHANCEMENT, additive): sample
+*Ghi chú tự giãn (autoResize)* in the Text group of Form Fields Demo; first consumer: Master Record Layout Compact Comment
+Composer. Existing textareas are unchanged (options default off).
+
 ## 7. Adoption status
 
 - In use on every running screen: Master Table panels (filter, sort, rules, columns, record

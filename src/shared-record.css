@@ -7,6 +7,14 @@
 .sevago-record-layout .sevago-page-header-left>.btn{width:32px;height:32px;flex:none;padding:0}.sevago-record-layout .sevago-page-header-left{gap:8px}
 .sr-feedback{padding:8px 12px;margin:0 0 8px;border:1px solid #c6ded8;background:#eef6f4;border-radius:6px;font-size:13px;line-height:20px;color:#07554b;flex:none;overflow-wrap:anywhere}.sr-feedback[data-kind=error]{border-color:#fecaca;background:#feecec;color:#b42318}
 .sr-record-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:12px;overscroll-behavior:contain}
+/* Master Record UI Standard tokens (PD 2026-12-29): Record Header 48px, Record Title 16/24, Section padding 12px, Section gap 8px.
+   Source of truth for Master Record Detail (SEVAGO_RECORD_LAYOUT, always) and SEVAGO_RECORD forms that opt in with
+   create({spacing:'record'}). Forms without the option keep their current spacing (16px / 12px). */
+:root{--sevago-record-header-height:48px;--sevago-record-title-size:16px;--sevago-record-title-line:24px;--sevago-record-section-padding:12px;--sevago-record-section-gap:8px}
+.sevago-record-layout[data-record-spacing="record"]>.sevago-page-header{box-sizing:border-box;min-height:var(--sevago-record-header-height)}
+.sevago-record-layout[data-record-spacing="record"]>.sevago-page-header .sevago-page-title{font-size:var(--sevago-record-title-size);line-height:var(--sevago-record-title-line)}
+.sevago-record-layout[data-record-spacing="record"] .sr-record-body{gap:var(--sevago-record-section-gap);padding-bottom:var(--sevago-record-section-gap)}
+.sevago-record-layout[data-record-spacing="record"] .sr-form-section{padding:var(--sevago-record-section-padding)}
 .sr-form-section{box-sizing:border-box;min-width:0;flex:none;background:#fff;border:1px solid #e4e6e6;border-radius:8px;padding:16px}
 .sr-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.sr-section-heading h2{margin:0;font-size:16px;line-height:24px;font-weight:600;color:#303434}
 .sr-form-grid{display:grid;grid-template-columns:repeat(var(--record-columns,2),minmax(0,1fr));gap:16px 24px}.sr-field{display:flex;flex-direction:column;gap:6px;min-width:0}.sr-full{grid-column:1/-1}

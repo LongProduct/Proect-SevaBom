@@ -3,37 +3,63 @@
 .srl{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;color:var(--text,#303434);font:14px/20px Inter,Arial,sans-serif;container:srl / inline-size;outline:none}
 .srl [hidden]{display:none!important}
 /* A. Record Header (Shared Page Header): back, code, title (Page Title 16/24), status badges, actions + More. */
-.srl-header{min-height:56px}.srl-header .sevago-page-header-left{gap:8px;min-width:0} /* Record Header 56px (PD decision 2026-12-28, Record Header only; Master Layout unchanged) */
+.srl-header{box-sizing:border-box;height:var(--sevago-record-header-height,48px);min-height:var(--sevago-record-header-height,48px);padding:8px 0;align-items:center}.srl-header .sevago-page-header-left{gap:8px;min-width:0;align-items:center} /* Record Header 48px = 8 + 32 + 8, content centred (PD 2026-12-29, Record Header only; Master Layout unchanged) */
 .srl-back{width:32px;height:32px;flex:none;padding:0;justify-content:center}
-.srl-code{flex:none;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:20px;color:#5f6666;padding:2px 6px;border:1px solid #e4e6e6;border-radius:4px;background:#f6f8f7;cursor:copy}
-.srl-code:hover,.srl-code:focus-visible{border-color:#9fb8b2;outline:none}
 /* Title keeps the shared Page Title typography (16/24, weight, family). Colour is pinned because .srl inherits the legacy --text:#000. */
-.srl-header .sevago-page-title{color:#303434;min-width:min(160px,30%);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.srl-statuses{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:nowrap}
-.srl-header .sevago-page-scope:has(.srl-statuses){flex:none;max-width:none}.srl-statuses .srl-status{flex:none}.srl-statuses .cell-chip{max-width:none}
+/* Page Title (V2 2026-12-29): stable page name (e.g. "Chi tiết hồ sơ"), Hug Content, ellipsis only when space runs out. */
+.srl-header .sevago-page-title{flex:0 1 auto;width:auto;min-width:0;max-width:100%;font-size:var(--sevago-record-title-size,16px);line-height:var(--sevago-record-title-line,24px);font-weight:600;color:#303434;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srl-statuses{display:flex;align-items:center;gap:8px 12px;min-width:0;flex-wrap:wrap}.srl-statuses .srl-status{flex:none}.srl-statuses .cell-chip{max-width:none}
 .srl-status{display:inline-flex;align-items:center;gap:4px;min-width:0}.srl-status small{font-size:11px;line-height:16px;color:#737676;white-space:nowrap}
 .srl-notice{display:flex;gap:10px;align-items:flex-start;flex:none;margin:0 0 8px;padding:10px 12px;border:1px solid #c6ded8;background:#eef6f4;border-radius:8px;color:#07554b}
 .srl-notice[data-kind=error]{border-color:#fecaca;background:#fef3f2;color:#b42318}.srl-notice[data-kind=warning]{border-color:#fedf89;background:#fffaeb;color:#93370d}
 .srl-notice p{margin:2px 0 0;color:#303434;white-space:pre-wrap;overflow-wrap:anywhere}.srl-notice small{display:block;margin-top:2px;font-size:12px;color:#737676}.srl-notice>.ico{flex:none;margin-top:1px}
 /* Body: Main Content and Context Panel scroll independently; a long panel never pushes the content down. */
-.srl-body{position:relative;flex:1;min-height:0;display:flex;gap:8px}
-.srl-main{flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
-.srl-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start} /* Section gap 8px (2026-12-28) */
-.srl-section{min-width:0}.srl-section.sr-form-section{padding:16px}
+.srl-body{position:relative;flex:1;min-height:0;display:flex;gap:var(--sevago-record-section-gap,8px)}
+.srl-main{flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--sevago-record-section-gap,8px);padding-bottom:var(--sevago-record-section-gap,8px)}
+.srl-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sevago-record-section-gap,8px);align-content:start} /* Section gap 8px (2026-12-28) */
+.srl-section{min-width:0}.srl-section.sr-form-section{padding:var(--sevago-record-section-padding,12px)} /* Master Record UI Standard tokens (shared-record.css) */
 .srl-section-heading.sr-section-heading{margin-bottom:12px;justify-content:flex-start;min-height:24px}
-.srl-section-heading h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Section Title & Counter (2026-12-29): title + Shared Counter Badge hug their content, gap 8px; Section Actions take the right side. */
+.srl-section-heading h2{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+.srl-section-title-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srl-section-heading h2>.sevago-count-badge,.srl-section-heading h2>.sevago-embedded-count{flex:none}
 .srl-section-actions{display:flex;gap:8px;flex:none;margin-left:auto}
 .srl-section.is-collapsed>.srl-section-body{display:none}.srl-section.is-collapsed>.srl-section-heading{margin-bottom:0}
 .srl-collapse{width:24px;height:24px;padding:0;flex:none;border:0;background:none;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;order:-1}
 .srl-collapse:hover{background:#f3f7f6}.srl-collapse[aria-expanded=false] .ico{transform:rotate(-90deg)}
 .srl-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:#f0f1f3;color:#4c4d4d;font-size:12px;line-height:20px;font-weight:500;flex:none}
 .srl-muted{color:#737676;font-size:12px;line-height:18px}
-/* B. Highlights (optional) */
-.srl-highlights{display:flex;align-items:center;gap:16px;flex:none;padding:16px;background:#fff;border:1px solid #e4e6e6;border-radius:8px;min-width:0}
+/* B. Record Identity (Detail Layout V2, Draft 2026-12-29): first section of Main — media, title (16/600/24, Hug Content, wraps),
+   copyable code, Status Groups, subtitle, key facts, metrics; then C. Approval Action Bar and Post-Approval Actions in the same card. */
+.srl-identity{display:flex;flex-direction:column;gap:12px;flex:none;padding:var(--sevago-record-section-padding,12px);background:#fff;border:1px solid #e4e6e6;border-radius:8px;min-width:0}
+.srl-id-top{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.srl-id-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.srl-id-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
+.srl-id-title{flex:0 1 auto;min-width:0;margin:0;font-size:var(--sevago-record-title-size,16px);line-height:var(--sevago-record-title-line,24px);font-weight:600;color:#303434;overflow-wrap:anywhere}
+.srl-id-code{display:inline-flex;align-items:center;gap:4px;flex:none;max-width:100%;height:24px;padding:0 6px;border:1px solid #e4e6e6;border-radius:4px;background:#f6f8f7;color:#5f6666;font:inherit;font-size:12px;line-height:18px;cursor:copy}
+.srl-id-code>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srl-id-code .ico{flex:none;color:#737676}
+.srl-id-code.is-icon{width:24px;padding:0;justify-content:center;border-color:transparent;background:none}
+.srl-id-code:hover,.srl-id-code:focus-visible{border-color:#9fb8b2;outline:none;color:#07554b}
+.srl-id-subtitle{margin:0;font-size:12px;line-height:18px;color:#737676;overflow-wrap:anywhere}
+.srl-status small{font-size:12px;line-height:18px;color:#737676;white-space:nowrap}
+.srl-identity .srl-hl-metrics{align-self:center}
+/* C. Approval Action Bar: 32px buttons, gap 8, equal widths; Primary · Secondary Outline · Danger Outline. */
+.srl-approval-bar{display:flex;gap:8px;min-width:0}
+.srl-approval-bar>button{box-sizing:border-box;flex:1 1 0;width:0;min-width:0;padding:0 12px;border-width:1px;border-style:solid;height:32px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srl-approval-bar>button.primary{border-color:transparent} /* same padding + border on every variant → truly equal widths */
+.srl-approval-bar>button[data-variant=danger]{background:#fff;border-color:#b42318;color:#b42318}
+.srl-approval-bar>button[data-variant=danger]:hover:not(:disabled){background:#fef3f2}
+/* Post-Approval Actions (mock): follow-up tasks after approval — automatic / manual / scheduled. */
+.srl-post-approval{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid #eef0ef}
+.srl-post-head{display:flex;align-items:center;gap:8px;min-width:0}.srl-post-head h3{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.srl-post-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.srl-post-item{display:flex;align-items:center;gap:8px;min-width:0;min-height:36px;padding:6px 8px;border:1px solid #eef0ef;border-radius:6px;background:#fafbfb}
+.srl-post-icon{flex:none;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:#e6eeed;color:#07554b}
+.srl-post-main{flex:1;min-width:0;display:flex;flex-direction:column}.srl-post-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srl-post-main small{font-size:12px;line-height:18px;color:#737676}
+.srl-post-item>.cell-chip,.srl-post-item>button{flex:none}
+/* Highlights parts reused by the Record Identity */
 .srl-hl-media{flex:none;width:96px;height:96px;padding:0;border:1px solid #e4e6e6;border-radius:8px;overflow:hidden;background:#f6f8f7}.srl-hl-media img{width:100%;height:100%;object-fit:cover;display:block}
 .srl-hl-media.is-avatar{width:auto;height:auto;border:0;background:none}
-.srl-hl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
-.srl-hl-title{display:flex;flex-direction:column;min-width:0}.srl-hl-title strong{font-size:16px;line-height:24px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srl-hl-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}.srl-hl-facts>div{min-width:0;max-width:260px}.srl-hl-facts dt{font-size:12px;line-height:18px;color:#737676}.srl-hl-facts dd{margin:0;font-size:14px;line-height:22px;display:flex;align-items:center;gap:6px;min-width:0}
 .srl-hl-metrics,.srl-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;flex:0 1 auto;min-width:0}
 .srl-hl-metrics{flex:0 1 560px}
@@ -50,21 +76,25 @@
 .srl-tabs~.srl-section-nav{top:46px}
 .srl-section-nav button{height:28px;padding:0 10px;border:0;border-radius:4px;background:none;font-size:13px;color:#4c4d4d;white-space:nowrap}
 .srl-section-nav button:hover{background:#f3f7f6}.srl-section-nav button.active{background:#e6eeed;color:#07554b;font-weight:500}
-/* D. Information Grid: horizontal compact (label | value, 32px rows) or vertical stacked; 1 / 2 / 3 / auto columns. */
-.srl-info{display:grid;grid-template-columns:repeat(var(--srl-cols,2),minmax(0,1fr));gap:0 24px;margin:0}
+/* D. Vertical Information Grid (Draft 2026-12-29, Read-only Detail): Label 13/400/18 secondary above Value 14/400/20 primary, gap 4,
+   field min-height 42 (grows with content), row gap 12, column gap 24; no label width, no divider, no per-field background.
+   Columns follow the section's own width: 4 (≥1100) · 3 (≥640) · 2 (≥400) · 1; `columns` 1–4 caps them. Span 2 / 3 / full by config. */
+.srl-section-body{container:srl-sec / inline-size}
+.srl-info{--srl-cols:4;display:grid;grid-template-columns:repeat(var(--srl-cols),minmax(0,1fr));gap:12px 24px;margin:0}
 .srl-info[data-columns="1"]{--srl-cols:1}.srl-info[data-columns="2"]{--srl-cols:2}.srl-info[data-columns="3"]{--srl-cols:3}
-.srl-info[data-columns=auto]{--srl-cols:3}
-.srl-info-item{min-width:0;display:grid;grid-template-columns:minmax(96px,38%) minmax(0,1fr);column-gap:12px;align-items:start;min-height:32px;padding:4px 0;border-bottom:1px dashed #eef0ef;box-sizing:border-box;position:relative}
-.srl-info-item.is-full{grid-column:1/-1;grid-template-columns:minmax(96px,calc((100% - 48px)/var(--srl-cols,2)*.38)) minmax(0,1fr)}
-.srl-info-label{font-size:13px;line-height:24px;color:#5f6666;overflow-wrap:anywhere;margin:0}
-.srl-info-value{margin:0;min-width:0;display:flex;align-items:flex-start;gap:4px;font-size:14px;line-height:24px}
+.srl-info[data-columns="1"] .srl-info-item[data-span],.srl-info[data-columns="2"] .srl-info-item[data-span="3"],.srl-context .srl-info-item[data-span]{grid-column:1/-1}
+.srl-info-item{min-width:0;display:flex;flex-direction:column;gap:4px;min-height:42px;box-sizing:border-box;position:relative}
+.srl-info-item[data-span="2"]{grid-column:span 2}.srl-info-item[data-span="3"]{grid-column:span 3}.srl-info-item.is-full{grid-column:1/-1}
+.srl-info-label{margin:0;font-size:13px;font-weight:400;line-height:18px;color:#5f6666;overflow-wrap:anywhere}
+.srl-info-value{margin:0;min-width:0;display:flex;align-items:flex-start;gap:4px;font-size:14px;font-weight:400;line-height:20px;color:#303434}
+@container srl-sec (max-width:1099px){.srl-info[data-columns="4"],.srl-info[data-columns=auto]{--srl-cols:3}}
+@container srl-sec (max-width:639px){.srl-info:not([data-columns="1"]){--srl-cols:2}.srl-info-item[data-span="3"]{grid-column:1/-1}}
+@container srl-sec (max-width:399px){.srl-info{--srl-cols:1!important}.srl-info-item[data-span]{grid-column:1/-1}}
 .srl-value{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;white-space:pre-wrap;overflow-wrap:anywhere}
 .srl-value .clip{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .srl-value .person-cell{width:auto;flex:0 1 auto;white-space:normal}.srl-value .person-label{white-space:normal;flex-wrap:wrap}
 .srl-value .numeric{margin-left:0}
 .srl-persons{display:flex;flex-direction:column;gap:6px}
-.srl-info[data-orientation=vertical] .srl-info-item{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:8px 0;min-height:52px}
-.srl-info[data-orientation=vertical] .srl-info-label{font-size:12px;line-height:18px}
 .srl-copy{width:24px;height:24px;padding:0;flex:none;border:0;background:none;border-radius:4px;opacity:0;display:inline-flex;align-items:center;justify-content:center;color:#5f6666}
 .srl-info-item:hover .srl-copy,.srl-copy:focus-visible{opacity:1}.srl-copy:hover{background:#f3f7f6}
 .srl-info-edit{flex:1;min-width:0}
@@ -74,6 +104,13 @@
 .srl-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--srl-clamp,6);overflow:hidden;overflow-wrap:anywhere}
 .srl-text.is-open{display:block}.srl-text p,.srl-rich p{margin:0 0 8px}.srl-text p:last-child{margin-bottom:0}
 .srl-more{height:28px;margin-top:4px;padding:0 8px;color:#07554b;font-size:13px}
+/* Workflow step overflow (+N người → full list). */
+.srl-step-more{height:24px;padding:0 6px;color:#07554b;font-size:12px}
+/* Approvers (Approval Participants Panel): overview + list + Xem tiến trình phê duyệt (Master Drawer). */
+/* Compact Progress Counter sits on the "Người xét duyệt" title row, right-aligned (2026-12-29). */
+.srl-section[data-section-type=approvers]>.srl-section-heading>.sp-progress-counter{margin-left:auto}
+.srl-approvers-flow{--sevago-icon-color:currentColor;display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.srl-flow-drawer{min-width:0}
 .srl-rich h3{font-size:14px;line-height:20px;margin:12px 0 4px}.srl-rich h3:first-child{margin-top:0}.srl-rich ul,.srl-rich ol{margin:0 0 8px;padding-left:20px}
 .srl-rich blockquote{margin:0 0 8px;padding:8px 12px;border-left:3px solid #9fb8b2;background:#f6f8f7}
 .srl-callout{display:flex;gap:8px;padding:8px 12px;border-radius:6px;background:#eff8ff;color:#175cd3}
@@ -124,7 +161,16 @@
 .srl-reason{display:flex;gap:6px;align-items:flex-start;padding:6px 8px;border-radius:6px;background:#fef3f2;color:#b42318}.srl-reason .ico{flex:none;margin-top:3px}
 .srl-dialog-scroll{max-height:min(560px,calc(100dvh - 220px));overflow:auto}
 .srl-discussion{display:flex;flex-direction:column;gap:12px}
-.srl-composer{display:flex;flex-direction:column;gap:8px}.srl-composer-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}.srl-composer-actions .srl-muted{margin-right:auto}
+/* Compact Comment Composer (2026-12-29): one border, padding 8, min-height 80, auto-resize, footer right-aligned. */
+.srl-composer{display:flex;flex-direction:column}
+.srl-composer-box{box-sizing:border-box;display:flex;flex-direction:column;gap:8px;min-height:80px;padding:8px;border:1px solid #cfd4d3;border-radius:6px;background:#fff;cursor:text}
+.srl-composer-box:hover{border-color:#9b9c9c}.srl-composer-box:focus-within{border-color:#07554b;box-shadow:0 0 0 1px #07554b}
+.srl-composer-input{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}.srl-composer-input .ff-textarea{min-height:24px}
+.srl-composer-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;cursor:default}
+.srl-composer-hint{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:18px;color:#5f6666}
+.srl-composer-cancel{height:32px;padding:0 8px;font-size:13px}
+.srl-composer-count{font-size:12px;line-height:18px;color:#737676;font-variant-numeric:tabular-nums}.srl-composer-count[data-over=true]{color:#b42318}
+.srl-composer-send{--sevago-icon-color:currentColor;box-sizing:border-box;height:32px;min-height:32px;display:inline-flex;align-items:center;gap:4px;padding:0 12px}
 .srl-comment{display:flex;gap:10px;padding:8px 0;border-top:1px solid #f0f1f1}.srl-comment.is-reply{border-top:0;padding:8px 0 0}
 .srl-comment-body{flex:1;min-width:0}.srl-comment-body p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .srl-comment-files{display:flex;align-items:center;gap:4px;font-size:12px;color:#5f6666}
@@ -145,47 +191,40 @@
 .srl-step-people{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .srl-step-people>li{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px}.srl-step-people>li>span:not(.sp-avatar):not(.cell-chip){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .srl-step-people .cell-chip{height:20px;line-height:14px;font-size:11px;padding:2px 6px;display:inline-flex;gap:3px;align-items:center}.srl-step-people .cell-chip .ico{width:12px;height:12px}
-/* E. Context Panel: 320px (record ≥ 1360px) / 280px; collapses to a 40px rail; overlay below 1024px. */
+/* E. Context Panel: 320px, always open (no collapse / rail, 2026-12-29); stacks under Main below 1024px (or contextInline). */
 .srl-context{flex:none;width:320px;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e4e6e6;border-radius:8px;overflow:hidden}
 .srl[data-context=off] .srl-context{display:none}
-.srl-context-head{display:flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 8px 0 16px;border-bottom:1px solid #e4e6e6}
+.srl-context-head{display:flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 16px;border-bottom:1px solid #e4e6e6}
 .srl-context-head h2{flex:1;margin:0;color:#303434;font-size:14px;line-height:20px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.srl-context-collapse{width:28px;height:28px;padding:0;flex:none;border:0;border-radius:4px;background:none;display:inline-flex;align-items:center;justify-content:center}
-.srl-context-collapse:hover{background:#f3f7f6}.srl-context-collapse:focus-visible{outline:2px solid #07554b;outline-offset:-2px}
 .srl-context-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
 .srl-context .srl-section.sr-form-section{border:0;border-bottom:1px solid #eef0ef;border-radius:0;padding:12px 16px}
 .srl-context .srl-section-heading.sr-section-heading{margin-bottom:8px}.srl-context .srl-section-heading h2{font-size:14px;line-height:20px}
 .srl-context .srl-info{--srl-cols:1!important}
-.srl[data-context=collapsed] .srl-context{width:40px}
-.srl[data-context=collapsed] .srl-context-head{flex-direction:column;height:auto;padding:8px 6px;border-bottom:0}
-.srl[data-context=collapsed] .srl-context-head h2{writing-mode:vertical-rl;transform:rotate(180deg);order:2;margin-top:8px;overflow:visible}
-.srl[data-context=collapsed] .srl-context-body{display:none}
-.srl-context-toggle{display:none}
 /* F. Footer (Create / Edit only) */
 .srl-footer{margin-top:8px}
 /* States */
 .srl-skeleton{flex:1;display:flex;align-items:center;justify-content:center;min-height:240px;background:#fff;border:1px solid #e4e6e6;border-radius:8px}
 .srl-state{flex:1}
 /* Responsive by record width */
-@container srl (max-width:1359px){.srl-context{width:280px}}
-@container srl (max-width:1199px){.srl-info[data-columns=auto]{--srl-cols:2}}
-@container srl (max-width:959px){.srl-info[data-columns="3"]{--srl-cols:2}}
+/* Context Panel width 320px at every wide container (2026-12-29: the 280px step ≤ 1359px is removed). */
 @container srl (max-width:1023px){
- .srl-context-toggle{display:inline-flex}
- .srl[data-context] .srl-context{position:absolute;top:0;right:0;bottom:0;z-index:20;width:min(320px,calc(100% - 24px));box-shadow:-8px 0 24px rgba(25,62,48,.16)}
- .srl[data-context=collapsed] .srl-context{display:none}
- .srl-highlights{flex-wrap:wrap}.srl-hl-metrics{flex:1 1 100%}
+ /* Narrow (2026-12-29, no collapse): Main and Context Panel stack in one column; the body scrolls so both stay reachable. */
+ .srl[data-context=open]:not([data-context-inline]) .srl-body{flex-direction:column;overflow:auto;overscroll-behavior:contain}
+ .srl[data-context=open]:not([data-context-inline]) .srl-main{flex:none;overflow:visible;min-height:auto}
+ .srl[data-context=open]:not([data-context-inline]) .srl-context{width:auto;flex:none;overflow:visible}
+ .srl[data-context=open]:not([data-context-inline]) .srl-context-body{overflow:visible}
+ .srl-id-top{flex-wrap:wrap}.srl-identity .srl-hl-metrics{flex:1 1 100%}
+ /* contextInline (opt-in): wide enough for list · detail · panel → the panel stays beside Main (the stack rule above does not apply). */
 }
 @container srl (max-width:719px){
- .srl-info{--srl-cols:1!important}.srl-info-item.is-full{grid-template-columns:minmax(96px,38%) minmax(0,1fr)}
  .srl-compare-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.srl-compare-row.is-head{display:none}.srl-compare-label{grid-column:1/-1;font-weight:500;background:#fafbfb}.srl-compare-before{border-left:0!important}.srl-compare-cap{display:block}
  .srl-related>li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:6px 0}.srl-related-type,.srl-related>li>.srl-muted{display:none}
- .srl-code{max-width:120px}.srl-status small{display:none}
+ .srl-approval-bar{flex-wrap:wrap}.srl-approval-bar>button{flex:1 1 120px}
 }
-/* Split Record View: list 300px | detail (its own Context Panel). Full view hides the list. */
-.srl-split{height:100%;min-height:0;display:flex;gap:12px;container:srls / inline-size}
+/* Split Record View: list 300px (260px ≤ 1199px) | detail (its own Context Panel). No list collapse (2026-12-29). Full view hides the list. */
+.srl-split{height:100%;min-height:0;display:flex;flex-wrap:wrap;align-content:stretch;gap:12px;container:srls / inline-size}
 .srl-list{flex:none;width:300px;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e4e6e6;border-radius:8px;overflow:hidden}
-.srl-list-head{display:flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 16px;border-bottom:1px solid #e4e6e6;flex:none}.srl-list-head h2{margin:0;font-size:14px;line-height:20px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srl-list-head{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-bottom:1px solid #e4e6e6;flex:none}.srl-list-head h2{margin:0;font-size:14px;line-height:20px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srl-list-search{padding:8px 12px;flex:none}
 .srl-list-items{list-style:none;margin:0;padding:0 0 8px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 .srl-list-items>li[data-split-id]{display:flex;flex-direction:column;gap:2px;padding:8px 12px 8px 16px;border-left:3px solid transparent;cursor:pointer;outline:none}
@@ -195,10 +234,9 @@
 .srl-list-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.srl-list-code{font-size:12px;color:#5f6666}
 .srl-list-title{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srl-split-detail{flex:1;min-width:0;min-height:0}
-.srl-split[data-list=collapsed] .srl-list{width:40px}.srl-split[data-list=collapsed] .srl-list>:not(.srl-list-head){display:none}
-.srl-split[data-list=collapsed] .srl-list-head{flex-direction:column;height:auto;padding:8px 6px;border:0}.srl-split[data-list=collapsed] .srl-list-head h2{writing-mode:vertical-rl;transform:rotate(180deg);order:2;margin-top:8px}.srl-split[data-list=collapsed] .srl-list-head .srl-count{display:none}
 .srl-split[data-view=full] .srl-list{display:none}
 @container srls (max-width:1199px){.srl-list{width:260px}}
+/* Very narrow split: list above detail (max 40% height, own scroll) so both stay reachable without a collapse. */
+@container srls (max-width:719px){.srl-list,.srl-split-detail{flex:1 1 100%;width:auto}.srl-list{height:calc(40% - 6px)}.srl-split-detail{height:calc(60% - 6px)}}
 /* Neutralise the legacy global `aside` rule (Figma v1 sidebar: brand background, white text, min-height). */
 .srl aside.srl-context,.srl-split aside.srl-list{color:#303434;min-height:0}
-.srl[data-width=narrow] .srl-status small{display:none}

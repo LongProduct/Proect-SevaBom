@@ -112,7 +112,7 @@ await test('MRH-10 System and approval events: Tự động tag + system icon; �
  assert.match(await drawer().locator('.srh-event[data-tone=red] .srh-reason').first().innerText(),/Ngân sách quý I/);});
 
 await test('MRH-11 Live approval: Phê duyệt in 05 Approval adds one approval event to the same record history',async()=>{await openView('approval',{role:'approver'});await openDrawer();const before=(await hs()).counts.approval;await p.keyboard.press('Escape');await settle(300);
- await stage().locator('.srl-header [data-record-action="approve"]').click();await settle(400);await p.locator('[data-smd-action="confirm"]').click();await settle(700);
+ await stage().locator('.srl-approval-bar [data-record-action="approve"]').click();await settle(400);await p.locator('[data-smd-action="confirm"]').click();await settle(700);
  await openDrawer();const s=await hs();assert.equal(s.counts.approval,before+1);assert.equal(await events().first().locator('.srh-action').textContent(),'Đã phê duyệt');assert.equal(await events().first().locator('.srh-day-label, time').first().evaluate(e=>e.closest('.srh-day').querySelector('.srh-day-label').textContent),'Hôm nay');});
 
 await test('MRH-12 No mixing between records: Split View switch, programmatic switch closes the Drawer, stale/other-record responses ignored',async()=>{await openView('split');await openDrawer();

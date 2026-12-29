@@ -16,7 +16,7 @@ permissions and calculations below are explicitly **Mock**, not production rules
 | worker-team / Worker Team | Standard | General/assignment; Person/Multiple Persons, native Multi-select, Radio, Switch/Checkbox, conditional overtime reason, Date Range | 5 initial records |
 | bag / Bag | Complex | General/Execution/Documents; separate current/execution status, DateTime, reference, calculated progress, Related Table and route content slot | 5 initial records |
 | product / Sản phẩm | Complex | General/Specifications/Media; generated SKU, Decimal/Weight/Currency/Percentage, Image and Attachment | 5 initial records |
-| employee / Nhân viên | Standard | Profile/Additional; Organization, manager, email/date, conditional disabled salary, permanent disabled/read-only fields and avatar | 5 initial records |
+| employee / Nhân viên | Complex | Module Nhân sự profile structure (2026-12-29): 6 tabs, 22 groups, 48 fields, 9 repeated / related tables — see *Nhân viên · HRM sync* below | 5 initial records (NV013, NV007, NV001, NV021, NV027) |
 | receipt / Phiếu nhập | Transaction | General fields + Upload; separately configured editable receipt lines and VND summary | 5 initial records |
 | bom / BOM | Transaction | General/Components/Documents tabs; references, range, reviewers, BOM lines/summary and custom notes slot | 5 initial records |
 
@@ -105,7 +105,7 @@ this update. The already-published Shared Toast hotfix remains preserved.
 
 List columns are derived from Record Fields, so list, Record View and read-only lines use
 the same [registry](../../../components/SHARED_COMPONENTS.md#shared-cell-renderer-registry--hotfix-2026-12-15).
-`Người phụ trách` (Worker Team, Bag, Phiếu nhập) and `Quản lý` (Nhân viên) are Person Cells.
+`Người phụ trách` (Worker Team, Bag, Phiếu nhập) and `Quản lý trực tiếp` (Nhân viên) are Person Cells.
 
 ## Row Actions by status — 2026-12-15
 
@@ -160,7 +160,7 @@ BOM, **Đề xuất mua hàng**, **Điều chuyển nhân sự**, **Danh sách x
   first). Data + configuration: `src/modules/record-business-demo.js` (`SEVAGO_RECORD_BUSINESS_DEMO`). Demo Controls adds
   *Vai trò phê duyệt* (Người gửi / Người xét duyệt đang đến lượt / Người xét duyệt khác / Người theo dõi); Reset Demo Data
   on these tabs restores the approval decisions only. Thêm mới is hidden on them (no CRUD).
-- **Guideline sync:** Record Header 56px (Detail and the Create / Edit form header of this page), Back 32px, Record Title 16/24
+- **Guideline sync (updated 2026-12-29):** Record Header 48px, padding 8px 0, centred (Detail; the Create / Edit form header uses the shared 48px Page Header, no page override), Back / Action 32px, Section padding 12px, gap 8px, Record Title 16/24
   #303434, section gap 8px, Embedded Table row 36px, Form Field 32px, no breadcrumb, History Trigger in the Header, Business
   History as a tab / section, Context Panel only for Bag / Đề xuất / Điều chuyển. The list Page Header (Master Layout) stays 48px.
 - **Shortcuts:** F4 Chỉnh sửa, Esc Back in the Detail (Record Layout opt-in `header.back.shortcut`); Detail takes focus when it
@@ -169,3 +169,45 @@ BOM, **Đề xuất mua hàng**, **Điều chuyển nhân sự**, **Danh sách x
   with field-level before / after); proposals and transfers use `SEVAGO_RECORD_HISTORY_DEMO_DATA` with the live approval log.
 - Page API: `SEVAGO_RECORD_DEMO.snapshot()` adds `pattern`, `view` (Detail state) and, on business tabs, `business`,
   `approvalRole`, `split`. Test: `tests/master-record-business-demos.cjs`.
+
+## Master Record UI Standard (2026-12-29, Pending Product Design Review)
+
+Every view of this page (Worker Team, Bag, Sản phẩm, Nhân viên, Phiếu nhập, BOM, Đề xuất mua hàng, Điều chuyển nhân sự, Danh sách
+xét duyệt, the 7 Detail Layout patterns and any later demo tab) uses Record Header 48px, Record Title 16px / 24px, Section padding
+12px and Section gap 8px from the root tokens of `src/shared-record.css`. Detail: `SEVAGO_RECORD_LAYOUT` (always). Create / Edit:
+the shared controller passes `SEVAGO_RECORD.create({spacing:'record'})` once. No CSS per demo page. List Page Header (Master Layout,
+48px / 16px) unchanged.
+
+## Nhân viên · HRM sync (2026-12-29, PAGE_ONLY · Pending Product Design Review)
+
+The Nhân viên tab no longer uses the small Mock profile. Its schema follows the Module Nhân sự profile
+(`SEVAGO_HRM_PAGES` profile, [HRM profiles spec](../../hrm/profiles/PAGE_SPECIFICATION.md#record-tabs)): same tabs, group names,
+field labels, order, data types, repeated lists and related tables. Catalogs (chức danh, phòng ban, pháp nhân, địa giới,
+ngân hàng, 3P, giới tính, tình trạng, trạng thái làm việc) are read from `SEVAGO_HRM_DATA.options` (read-only).
+Configuration + Mock: `src/modules/record-demo-employee.js` (`SEVAGO_RECORD_DEMO_EMPLOYEE`), assembled in
+`record-demo-config.js`; storage key `sevago-component-master-record-employee-hrm-v3` (the old `-v2` Mock is ignored).
+
+| Tab | Groups (fields / table) |
+| --- | --- |
+| Thông tin cá nhân | Thông tin cơ bản (8) · Định danh (3) · Địa chỉ (4, cascade) · Thuế & Bảo hiểm (2) · Ngân hàng (2) · Liên hệ khẩn cấp (4) · Người thân (table) · Học vấn & đào tạo (table) · Quá trình công tác (table) · Hồ sơ đính kèm (1 attachment) |
+| Thông tin làm việc | Vai trò & cấp bậc (7) · Đơn vị (7) · Công việc kiêm nhiệm (table) · 3P · Công đoạn – Vị trí – Bậc (3, cascade) · Ghi chú (1) |
+| Hồ sơ sức khỏe | Hồ sơ sức khỏe (quyền riêng) (3) |
+| Hợp đồng & Lương | Hợp đồng (table) · Lịch sử lương (table) |
+| Ca làm việc & Vận hành | Lịch làm việc & Ca (3) · Điều chuyển ca (table) · Lịch sử công việc / Vận hành (table) |
+| Lịch sử hồ sơ | Lịch sử hồ sơ (audit, bất biến) (table) + Thông tin tạo và cập nhật |
+
+- **Detail** = 02 Profile (`SEVAGO_RECORD_DEMO_DETAIL`): avatar Highlights (MSNV, Quản lý trực tiếp, Ngày vào làm, Thâm niên,
+  Pháp nhân), header statuses *Làm việc* + *Tình trạng*, every field group = Shared Information Grid with the Shared Value
+  Renderers, every list = Embedded Table (read-only), files = Attachment section. MSNV, Họ và tên and Trạng thái làm việc are
+  shown in the Record Header only (Do & Don't 11.7).
+- **Create** shows tabs 1–2 (as HRM create) without the tables; **Edit** shows all 6 tabs, the tables read-only (the HRM module
+  edits its lists in its own drawers). Calculated as in HRM: Thâm niên (demo date = HRM `AS_OF`), Khối (from Phòng ban),
+  Chuỗi quản lý; read-only: Trạng thái tài khoản, Ngày chính thức. Format rules of the HRM profile (SĐT nội bộ, CCCD, MST,
+  BHXH, số tài khoản; Ngày sinh < Ngày vào làm) via the configuration `validate`.
+- **Mock:** identities, organisation, contracts, salary decisions, operations, shift transfer DC-001 and audit come from the HRM
+  Mock seed. The HRM seed keeps personal data empty (`pii_fixture_policy: empty_or_synthetic_only`), so personal values are
+  synthetic and visibly fake (999… identifiers, `*.invalid` e-mail, *Demo* names). NV001 / NV007 contracts and salary
+  decisions are synthetic additions (the HRM seed has none for them). The HRM store itself is never written.
+- No CSS, component or HRM UI copied; Module Nhân sự and the other demo tabs are unchanged.
+- Test: `tests/master-record-employee-hrm.cjs` MRE-01…MRE-06 (MRE-01 reads the live HRM profile NV013 and compares tabs,
+  groups, field labels and order with the Employee Demo Edit form).

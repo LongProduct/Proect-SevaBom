@@ -2058,6 +2058,34 @@
           "sha256": "ce4086b7aec0d9dcc3c859339c54a712a9ee3ef77b60862441071d725cc67e9b"
         }
       }
+    },
+    "circle": {
+      "semanticName": "circle",
+      "source": "Material Symbols",
+      "originalName": "circle",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/circle.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No neutral empty-circle Line icon in the supplied Seva section (Approval status Chưa đến lượt)",
+      "sha256": "17449fb312fc7248de2917a1fa4facf8cc2b619640819b39dec67cf3efb71144",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/circle/materialsymbolsrounded/circle_20px.svg"
+    },
+    "comment": {
+      "semanticName": "comment",
+      "source": "Material Symbols",
+      "originalName": "comment",
+      "style": "Rounded",
+      "asset": "assets/icons/material-rounded/comment.svg",
+      "fill": 0,
+      "weight": 400,
+      "grade": 0,
+      "opticalSize": 20,
+      "fallbackReason": "No comment / message Line icon in the supplied Seva section (Approval comment indicator)",
+      "sha256": "8e6e901ca5cef8a552581ed8f8cd0e82231b94539c518804309e10aff7fa2925",
+      "sourceURL": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web/comment/materialsymbolsrounded/comment_20px.svg"
     }
   },
   "legacyAssets": {
