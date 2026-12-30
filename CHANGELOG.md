@@ -1,5 +1,17 @@
 # Changelog
 
+## Master Component Governance, 2026-12-30 (DOCUMENTATION_ONLY · Approved — Product Design Lead directive)
+
+- New [Component Governance](docs/standards/COMPONENT_GOVERNANCE.md): Component Module = Single Source of Truth for
+  SEVAGO UI/UX; 10 mandatory rules (check Demo + Guideline first, reuse Shared Components, modules configure only data /
+  permissions / business logic, missing components proposed in the Component Module, no change of an approved component
+  for a single case, Product Design Lead confirmation for Guideline / Handoff / wide rollout).
+- Four statuses **Draft / In Review / Approved / Ready for Development**, mapped to the labels already used
+  (`-draft`, Pending Product Design Review, Component accepted, Released in Handoff). Existing entries were not relabelled.
+- Demo page and standards-by-topic index; compliance checklist for new modules and redesigns.
+- Linked from AGENTS.md, docs index, Page Redesign Standard and the page specification template. No source, build or
+  Handoff change.
+
 ## Master Record Layout · Section Title & Counter, 2026-12-29 (FIX · Pending Product Design Review)
 
 - Section heading: the title `h2` no longer grows (`flex:1` removed) — the count used to be pushed to the far right

@@ -6,6 +6,9 @@ not a substitute for fresh checks. Application source/assets/tests remain in pla
 
 ## Standards
 
+- [Master Component Governance](standards/COMPONENT_GOVERNANCE.md) (Approved 2026-12-30): Component Module = Single
+  Source of Truth; 10 mandatory rules, statuses Draft / In Review / Approved / Ready for Development, demo pages and
+  standards by topic, compliance checklist for new modules and redesigns.
 - [Page Redesign Standard](standards/PAGE_REDESIGN_STANDARD.md): PAGE_ONLY workflow; §8 mandatory
   [Shared Component lifecycle and synchronization](standards/PAGE_REDESIGN_STANDARD.md#8-shared-component-lifecycle-and-synchronization)
   (7 steps, FIX / ENHANCEMENT / MIGRATION / NEW, weekly Handoff).

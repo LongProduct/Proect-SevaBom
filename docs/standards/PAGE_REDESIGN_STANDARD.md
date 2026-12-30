@@ -8,6 +8,8 @@ Consult only affected sections of [Master Layout](MASTER_LAYOUT.md),
 [Master Table Checklist](../master-table/MASTER_TABLE_CHECKLIST.md) when the task has
 that dependency. Do not read every specification/report by default. Explicit user
 instructions take precedence; this document does not authorize new shared features.
+Every redesign and new module follows [Master Component Governance](COMPONENT_GOVERNANCE.md) and completes its
+[compliance checklist](COMPONENT_GOVERNANCE.md#5-compliance-checklist--new-module-or-redesign).
 
 ## 1. Audit and scope
 

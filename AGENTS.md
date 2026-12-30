@@ -23,6 +23,15 @@ Do not request a document again without checking the index and repository paths.
   section of the [Development Contract](docs/standards/DEVELOPMENT_CONTRACT.md).
   Reports, changelog and backups are historical evidence; do not load them by default.
 
+## Master Component Governance (mandatory)
+
+The Component Module is the Single Source of Truth for SEVAGO UI/UX. Before any screen or feature, check the
+Component Demo and Guidelines; reuse real Shared Components; modules configure only data, permissions and business
+logic. A missing component is proposed in the Component Module, never built in a module; an approved component is
+not changed for one business case. Status: **Draft → In Review → Approved → Ready for Development**; Draft / In Review
+are not standards for wide rollout. Rules, status mapping and compliance checklist:
+[Component Governance](docs/standards/COMPONENT_GOVERNANCE.md).
+
 ## Redesign references
 
 Every redesign reuses three foundations. **One Field Type — One Shared Component.

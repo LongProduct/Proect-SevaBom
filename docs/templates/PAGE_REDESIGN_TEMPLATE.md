@@ -16,6 +16,8 @@
 
 - Production URL / supplied image / existing page specification:
 - Verified evidence / unavailable evidence:
+- [Component Governance checklist](../standards/COMPONENT_GOVERNANCE.md#5-compliance-checklist--new-module-or-redesign):
+  Shared Components used + status (Draft / In Review / Approved / Ready for Development), missing components proposed:
 
 ## Tabs
 
