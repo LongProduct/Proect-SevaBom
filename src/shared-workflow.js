@@ -70,7 +70,9 @@ window.SEVAGO_WORKFLOW=(()=>{
    if(['image','images','file','files','attachment','camera'].includes(f.type))return {key:f.key,label:f.label,type:'text',value:Array.isArray(v)?v.map(x=>x?.name||x).join(', '):v?.name||v,span:2};
    return {key:f.key,label:f.label,type:f.type,numberFormat:f.numberFormat,value:v,span:f.span===2?2:f.readSpan};});}
   function linesSection(sec,s,mode){return {id:sec.id,type:'custom',title:sec.title,description:sec.description,render(body){const host=el('div','wf-lines');body.append(host);let ctl=null,dead=false;const heading=body.closest('.srl-section')?.querySelector('.srl-section-heading');
-   const rows=clone((mode==='view'?state.data[s.id]?.[sec.key]:work[sec.key])||[]);
+   // Calculated columns (field.compute) are derived on load too, not only after an edit: saved / seeded rows always show them.
+   const derive=r=>{const n={...r};for(const f of sec.fields||[])if(typeof f.compute==='function')n[f.key]=f.compute(n);return n;};
+   const rows=clone((mode==='view'?state.data[s.id]?.[sec.key]:work[sec.key])||[]).map(derive);
    SEVAGO_EMBEDDED_TABLE.create(host,{id:id+'-'+sec.id,primaryKey:'id',schema:sec.schema,data:rows,moduleId:cfg.moduleId||'component',pageId:cfg.pageId||'master-workflow-demo',userId:cfg.userId||'workflow-demo-user',summary:sec.summary,
     embedded:{context:mode==='view'?'readonly':'edit',headingTarget:heading,count:true,maxHeight:sec.maxHeight??360,emptyText:sec.emptyText||'Chưa có dòng dữ liệu.',...(mode==='view'||sec.readOnly?{}:{editable:{fields:sec.fields,itemLabel:sec.itemLabel||'dòng',addLabel:sec.addLabel||'Thêm dòng',createRow:sec.createRow,validateRow:sec.validateRow,validate:sec.validate,entryMode:sec.entryMode||'dialog',canCreate:sec.canCreate??true,canDelete:sec.canDelete??true,onChange:r=>{work[sec.key]=r;markDirty();}}})}})
     .then(c=>{if(dead){c.destroy();return;}ctl=c;if(mode!=='view'&&!sec.readOnly)tables.push(c);}).catch(e=>{host.innerHTML=`<p class="sr-validation">${esc(e.message)}</p>`;});

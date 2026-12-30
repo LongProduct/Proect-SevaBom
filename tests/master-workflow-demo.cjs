@@ -19,6 +19,7 @@ const URL=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:5173',out=process.env.S
  const radio=async(key,label)=>{await p.locator(D+' [data-ff-field="'+key+'"] label.ff-choice').filter({hasText:new RegExp('^\\s*'+label.replace(/[()\/]/g,'\\$&')+'\\s*$')}).click();};
  const num=async(key,v)=>{const i=p.locator(D+' [data-ff-field="'+key+'"] input.ff-number');await i.fill(String(v));await i.press('Tab');};
  const confirmDialog=async()=>{const d=p.locator('[data-smd-actions]').last();await d.waitFor();await d.locator('[data-smd-action="confirm"]').click();await settle(400);};
+ const frameTexts=()=>Promise.all(p.frames().map(f=>f.evaluate(()=>document.body?.innerText||'').catch(()=>'')));
  const stepState=async()=>Object.fromEntries((await wf()).steps.map(s=>[s.id,s.state]));
  try{
 
@@ -114,7 +115,9 @@ const URL=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:5173',out=process.env.S
   await p.locator(D+' [data-embedded-action="add"],'+D+' button:has-text("Thêm sản phẩm")').first().click();await settle(400);const dlg=p.locator('dialog[open],.smd-dialog,[data-embedded-form]').last();assert.ok(await dlg.count(),'row editor opens (Embedded Table)');await p.keyboard.press('Escape');await settle(300);
   await setValues({items:[{id:'i1',product:'SP-RING-18K-010240',qty:5,gold:'0.3125',price:'4500000',amount:'22500000'},{id:'i2',product:'SP-BRAC-18K-010400',qty:2,gold:'1.2000',price:'9800000',amount:'19600000'}]});await settle(800);
   await act('previous').click();await settle(300);assert.match(await p.locator(D+' .srl-sections').innerText(),/Lý Ngọc Thẩm/);await act('goto-current').click();await settle(800);assert.equal((await p.evaluate(()=>SEVAGO_WORKFLOW_DEMO.page().workflow().values())).items.length,2,'data kept on Back');
-  await act('continue').click();await settle(800);assert.equal((await wf()).viewing,'review');assert.match(await p.locator(D+' .srl-sections').innerText(),/Tiệm vàng Ngọc Thẩm[\s\S]*42,100,000/);
+  await act('continue').click();await settle(800);assert.equal((await wf()).viewing,'review');assert.match(await p.locator(D+' .srl-sections').innerText(),/Tiệm vàng Ngọc Thẩm/);
+  // 2026-12-30 Embedded Table Integration: the order total is the Summary Row of the product table (no separate summary card).
+  assert.ok((await frameTexts()).some(t=>/Tổng cộng[\s\S]*42,100,000/.test(t)),'review: Summary Row total 42,100,000');
   assert.equal((await snap()).rows.filter(r=>/^DH-2026-/.test(r.code)).length,0,'no order before the end');
   await setValues({checked:true});await settle(300);await act('continue').click();await settle(500);assert.equal((await wf()).viewing,'confirm');await act('complete').click();await confirmDialog();await settle(500);
   const w=await wf();assert.equal(w.completed,true);assert.match(await p.locator(D+' .srl-identity').innerText(),/DH-2026-0411[\s\S]*Đã tạo đơn/);await p.locator(D+' .srl-back').click();await settle(400);
@@ -167,6 +170,27 @@ const URL=process.env.SEVAGO_TEST_URL||'http://127.0.0.1:5173',out=process.env.S
   await p.setViewportSize({width:1440,height:900});await p.keyboard.press('Escape');await settle(300);
   await setValues({items:[{id:'i1',product:'SP-RING-18K-010240',qty:5,gold:'0.3125',price:'4500000',amount:'22500000'}]});await settle(800);await editRow();await settle(500);await check('Sửa sản phẩm',1440);
   await p.keyboard.press('Escape');await settle(300);});
+
+ // Embedded Table Integration (2026-12-30): same configuration as Embedded Table Demo — Summary Row inside the table, calculated
+ // columns read-only and derived on load, row editor = shared Record Dialog + Form Fields + Numeric; related table in the Record form.
+ await test('MWD-16 Embedded Table Integration: Chênh lệch / Thành tiền read-only calculated (ƒx) in Thêm / Sửa, derived on load; Summary Row replaces the summary card; Bag form related = Embedded Table',async()=>{
+  await home();await openRow('TN-2026-0102');if((await wf()).viewing!=='weight')await p.evaluate(()=>SEVAGO_WORKFLOW_DEMO.page().workflow().go('weight'));await settle(600);
+  assert.ok(!/Tổng hợp trọng lượng/.test(await p.locator(D+' .srl-sections').innerText()),'no separate summary card');
+  await setValues({lines:[{id:'a',material:'au24',color:'yellow',purity:'99.99',declared:'1.0000',actual:'1.0125'},{id:'b',material:'ag925',color:'white',purity:'92.5',declared:'15.0000',actual:'14.9875'}]});await settle(900);
+  const t=(await frameTexts()).find(x=>/Chênh lệch/.test(x))||'';assert.match(t,/0\.0125/,'diff derived on load');assert.match(t,/-0\.0125/);assert.match(t,/Tổng cộng[\s\S]*16\.0000 L[\s\S]*16\.0000 L[\s\S]*0\.0000/,'Summary Row');
+  await p.locator(D+' button:has-text("Thêm nguyên liệu")').first().click();await settle(500);const dlg='dialog[open]';
+  const diff=await p.locator(dlg+' [data-ff-field="diff"]').evaluate(f=>({computed:Boolean(f.querySelector('.ff-computed')),editable:[...f.querySelectorAll('input,textarea')].some(i=>!i.readOnly&&!i.disabled)}));assert.deepEqual(diff,{computed:true,editable:false});
+  for(const [k,v] of [['declared','2'],['actual','2.0125']]){const i=p.locator(dlg+' [data-ff-field="'+k+'"] input.ff-number');await i.fill(v);await i.press('Tab');}await settle(200);
+  assert.match(await p.locator(dlg+' [data-ff-field="diff"]').evaluate(f=>f.querySelector('input')?.value||f.textContent),/0[.,]0125/,'diff recalculated in the dialog');
+  await p.keyboard.press('Escape');await settle(300);
+  await home();await tab('wizard');await p.locator('[data-workflow-create]').click();await settle(500);await setValues({customer:'KH-0045',contact:'Lý Ngọc Thẩm',deliveryDate:'2027-01-25'});await settle(300);await act('continue').click();await settle(700);
+  await p.locator(D+' button:has-text("Thêm sản phẩm")').first().click();await settle(500);
+  assert.deepEqual(await p.locator('dialog[open] [data-ff-field="amount"]').evaluate(f=>({computed:Boolean(f.querySelector('.ff-computed')),editable:[...f.querySelectorAll('input')].some(i=>!i.readOnly&&!i.disabled)})),{computed:true,editable:false});await p.keyboard.press('Escape');await settle(300);
+  await p.goto(URL+'/#/apps/component/master-record-demo');await p.waitForFunction(()=>window.SEVAGO_RECORD_DEMO?.snapshot()?.table);await p.locator('.mr-demo-list [data-primary-tab="bag"]').click();await settle(800);
+  const f=await(await p.locator('.mr-demo-table:not([hidden]) iframe').elementHandle()).contentFrame();await f.locator('[data-row-action=open]').first().click();await p.waitForFunction(()=>document.querySelector('.mr-demo-detail')?.dataset.recordView==='ready');
+  await p.keyboard.press('F4');await p.waitForFunction(()=>document.querySelector('.mr-demo-detail')?.dataset.recordMode==='edit');await p.locator('.mr-demo-detail .sr-record-tabs [role=tab]').last().click();await settle(1000);
+  const r=await p.evaluate(()=>{const x=document.querySelector('.mr-demo-related');return x?{embedded:Boolean(x.querySelector('iframe')),count:x.closest('section')?.querySelector('.sr-section-heading')?.innerText.replace(/\s+/g,' ').trim(),legacy:document.querySelectorAll('.sr-related-slot').length}:null;});
+  assert.deepEqual(r,{embedded:true,count:'Bản ghi liên quan Mock 1',legacy:0});});
 
  await test('MWD-14 Isolation: no Production module touched; Master Record Demo Split View and Detail still render',async()=>{await home();
   await p.goto(URL+'/#/apps/component/master-record-demo');await p.waitForFunction(()=>window.SEVAGO_RECORD_DEMO?.snapshot()?.table);await p.locator('.mr-demo-list [data-primary-tab="purchase-proposal"]').click();await settle(800);

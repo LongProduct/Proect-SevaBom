@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T04:16:40.558Z",
+  "generatedAt": "2026-12-30T15:53:24.991Z",
   "url": "http://127.0.0.1:5173",
   "results": [
     {
@@ -72,6 +72,10 @@
     },
     {
       "name": "MWD-15 Thêm / Sửa popups (Thêm nguyên liệu, Thêm sản phẩm, Sửa sản phẩm): 560px centred, max calc(100vw - 32px), 2 columns minmax(0,1fr) gap 12, input 32, padding 16, nothing clipped; 1 column when narrow",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-16 Embedded Table Integration: Chênh lệch / Thành tiền read-only calculated (ƒx) in Thêm / Sửa, derived on load; Summary Row replaces the summary card; Bag form related = Embedded Table",
       "status": "PASS"
     },
     {
