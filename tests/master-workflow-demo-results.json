@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-30T04:16:40.558Z",
+  "url": "http://127.0.0.1:5173",
+  "results": [
+    {
+      "name": "MWD-01 Menu: Master Workflow Demo under Master Record Demo; 5 demos; Master Record Demo unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-02 Anatomy & sizes: Page Header 48 [Back][Title] … [History][More]; Record Identity; Stepper under identity (28 · 16 · 14 · gap 8 · padding 12 · min 48); Action Bar 32 / gap 8 / one primary; spacing 8 / 12 / 8",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-03 Linear: validation (error state + field errors) → fill → Continue saves the step → Back reviews read-only (Completed kept) → step 3 rule → Complete (confirm) → read-only",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-04 Draft & resume: unsaved warning on exit; Lưu nháp keeps values; exit + reopen restores the same step and values; reload restores (persistence)",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-05 Edit a completed step (Trưởng ca): later completed steps → “Cần kiểm tra lại” (data kept) → Xác nhận đã kiểm tra; Nhân viên cannot edit",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-06 Conditional: undecided → Có điều kiện; Không đạt → Xử lý lỗi required; Đạt → Bỏ qua; editing the result updates the Stepper; completed steps unchanged when reviewed",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-07 Multi-stage: waiting for QC (no inputs, Lưu & thoát, tooltip) → Mô phỏng QC xác nhận → editable; blocked stage (lò bảo trì) → Lò sẵn sàng; stage results viewable with time + performer",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-08 Many steps (1440): 10-stage workflow fits the content container (compact when needed), “Bước x/y” kept, no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-08 Many steps (1024): 10-stage workflow fits the content container (compact when needed), “Bước x/y” kept, no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-09 Create Wizard: required per step, lines add/edit/delete via Embedded Table, data kept on Back, review read-only, Tạo đơn hàng creates the Mock order only at the end; draft resumes at step 2",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-10 Completed Workflow (data of Demo 01): Master Record Detail read-only, Vertical Information Grid, results per step, result table, timeline; History Drawer holds the audit",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-11 Responsive 1920: header 48, stepper inside the container, no page overflow; tables scroll on their own",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-11 Responsive 1440: header 48, stepper inside the container, no page overflow; tables scroll on their own",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-11 Responsive 1280: header 48, stepper inside the container, no page overflow; tables scroll on their own",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-11 Responsive 1024: header 48, stepper inside the container, no page overflow; tables scroll on their own",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-12 Demo Controls: every scenario opens the expected record and state by real actions",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-13 Reset Demo Data restores all 5 demos; demos keep independent data (Demo 01 changes do not touch Demo 05)",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-15 Thêm / Sửa popups (Thêm nguyên liệu, Thêm sản phẩm, Sửa sản phẩm): 560px centred, max calc(100vw - 32px), 2 columns minmax(0,1fr) gap 12, input 32, padding 16, nothing clipped; 1 column when narrow",
+      "status": "PASS"
+    },
+    {
+      "name": "MWD-14 Isolation: no Production module touched; Master Record Demo Split View and Detail still render",
+      "status": "PASS"
+    }
+  ]
+}

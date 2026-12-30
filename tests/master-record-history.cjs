@@ -14,7 +14,7 @@ async function openView(view='history',opts){await p.goto(URL+'/#/apps/component
 const drawer=()=>p.locator('dialog.srh-drawer[open]');
 const hs=()=>p.evaluate(()=>SEVAGO_RECORD_LAYOUT_DEMO.controller()?.history()?.snapshot()||null);
 async function ready(){await p.waitForFunction(()=>{const s=SEVAGO_RECORD_LAYOUT_DEMO.controller()?.history()?.snapshot();return s&&s.state&&s.state!=='loading';});await settle(150);}
-async function openDrawer(){const t=stage().locator('.srl-header [data-record-history-trigger]').first();if(await t.isVisible())await t.click();else{await stage().locator('.srl-header .sevago-page-action-overflow').click();await p.locator('[role=menu] [data-record-history-trigger]').click();}await drawer().waitFor();await ready();}
+async function openDrawer(){const t=stage().locator(':is(.srl-header,.srl-id-titlebar) [data-record-history-trigger]:visible').first();if(await t.count())await t.click();else{await stage().locator(':is(.srl-header,.srl-id-titlebar) .sevago-page-action-overflow:visible').first().click();await p.locator('[role=menu] [data-record-history-trigger]').click();}await drawer().waitFor();await ready();}
 const events=()=>drawer().locator('.srh-event');
 async function pick(key,label){await drawer().locator(`[data-history-filter="${key}"] .ff-trigger`).click();await settle(200);await p.locator(`[role=option]:has-text("${label}")`).first().click();await settle(500);await ready();}
 const noOverflow=()=>p.evaluate(()=>{const d=document.querySelector('dialog.srh-drawer[open]');const ok=n=>!n||n.scrollWidth<=n.clientWidth+1;return ok(d?.querySelector('.srh-scroll'))&&ok(d?.querySelector('.srh-top'))&&ok(d)&&document.documentElement.scrollWidth<=innerWidth+1;});

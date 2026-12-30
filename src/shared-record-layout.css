@@ -35,6 +35,22 @@
 .srl-id-top{display:flex;align-items:flex-start;gap:12px;min-width:0}
 .srl-id-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .srl-id-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
+/* Split Record View (2026-12-30): Record Identity is the record header — title row [title + code] … [History][Mở toàn trang][More],
+   actions 32px, gap 8, right-aligned; a long title wraps instead of pushing the actions out. */
+.srl[data-header=identity]>.srl-header{display:none}
+.srl-id-titlebar{display:flex;align-items:flex-start;gap:8px;min-width:0}
+/* Status Message inside the Record Identity (2026-12-30): under the Status Row (gap 8 from .srl-id-main), padding 8, radius 4,
+   icon 16 + gap 8, text 14 / meta 12, semantic surface, no border / no extra card; long reasons wrap, never truncate. */
+.srl-id-message{box-sizing:border-box;width:100%;display:flex;align-items:flex-start;gap:8px;padding:8px;border-radius:4px;background:var(--semantic-info-surface,#e7f0ff);color:#303434;font-size:14px;line-height:20px}
+.srl-id-message>svg,.srl-id-message>.sevago-icon{flex:none;width:16px;height:16px;margin-top:2px;color:var(--semantic-info-text,#175cd3);--sevago-icon-color:var(--semantic-info-text,#175cd3)}
+.srl-id-message[data-kind=error]{background:var(--semantic-error-surface,#feecec)}.srl-id-message[data-kind=error]>svg{color:var(--semantic-error-text,#b42318);--sevago-icon-color:var(--semantic-error-text,#b42318)}
+.srl-id-message[data-kind=warning]{background:var(--semantic-warning-surface,#fff7e0)}.srl-id-message[data-kind=warning]>svg{color:var(--semantic-warning-text,#946200);--sevago-icon-color:var(--semantic-warning-text,#946200)}
+.srl-id-message-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere;white-space:normal}
+.srl-id-message-body p{margin:0}.srl-id-message-body small{font-size:12px;line-height:16px;color:#5f6666}
+.srl-id-titlebar>.srl-id-head{flex:1 1 auto;min-height:32px}
+.srl-id-titlebar>.sevago-page-actions{margin-left:auto}
+.sevago-page-actions>button.srl-icon-action{width:32px;min-width:32px;padding:0}
+.srl-list-head:has(>.srl-list-back:not([hidden])){padding-left:8px}.srl-list-back[hidden]{display:none}
 .srl-id-title{flex:0 1 auto;min-width:0;margin:0;font-size:var(--sevago-record-title-size,16px);line-height:var(--sevago-record-title-line,24px);font-weight:600;color:#303434;overflow-wrap:anywhere}
 .srl-id-code{display:inline-flex;align-items:center;gap:4px;flex:none;max-width:100%;height:24px;padding:0 6px;border:1px solid #e4e6e6;border-radius:4px;background:#f6f8f7;color:#5f6666;font:inherit;font-size:12px;line-height:18px;cursor:copy}
 .srl-id-code>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srl-id-code .ico{flex:none;color:#737676}
@@ -158,6 +174,23 @@
 .srl-timeline>li[data-kind=approved] .srl-dot{background:#12b76a}.srl-timeline>li[data-kind=rejected] .srl-dot{background:#f04438}.srl-timeline>li[data-kind=returned] .srl-dot{background:#f79009}
 .srl-tl-body{flex:1;min-width:0}.srl-tl-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:24px}.srl-tl-head strong{font-weight:500}
 .srl-tl-head time{margin-left:auto;white-space:nowrap}.srl-tl-body p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+/* Business Activity Timeline (2026-12-30, NEW · Draft): one compact list, no nested cards; dot + line, title 14/20 500 + status,
+   meta 12/16 (time · actor), refs row (document link · "n mặt hàng" 24px). Scrolls with the Context Panel body. */
+.srl-activity{position:relative;isolation:isolate;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-width:0}
+.srl-activity>li{position:relative;display:flex;gap:8px;padding:0 0 12px;min-width:0}.srl-activity>li:last-child{padding-bottom:0}
+/* Connector (FIX 2026-12-30): behind the dots (z 0 < 1), centred on the 10px dot axis, from this dot's centre to the next dot's centre
+   (bottom:-10px reaches into the next item), so it adapts to each item's height and never passes the last dot. */
+.srl-activity>li:not(:last-child)::before{content:"";position:absolute;z-index:0;left:5px;top:10px;bottom:-10px;width:1px;transform:translateX(-50%);background:var(--border,#e4e6e6)}
+.srl-activity .srl-dot{position:relative;z-index:1;width:10px;height:10px;margin-top:5px;box-shadow:none}
+.srl-activity>li[data-tone=green] .srl-dot{background:#12b76a}.srl-activity>li[data-tone=blue] .srl-dot{background:#2e90fa}.srl-activity>li[data-tone=amber] .srl-dot{background:#f79009}.srl-activity>li[data-tone=red] .srl-dot{background:#f04438}
+.srl-act-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.srl-act-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}.srl-act-head>.cell-chip,.srl-act-head>span{flex:none}
+.srl-act-title{min-width:0;font-size:14px;line-height:20px;font-weight:500;color:#303434;overflow-wrap:anywhere}
+.srl-act-meta{display:flex;flex-wrap:wrap;gap:0 6px;font-size:12px;line-height:16px}.srl-act-meta>*+*::before{content:"·";margin-right:6px}
+.srl-act-refs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;line-height:16px}
+.srl-act-refs .srl-link{font-size:12px;line-height:16px}
+.srl-act-text{margin:0;font-size:13px;line-height:18px;color:#4c5252;white-space:pre-line;overflow-wrap:anywhere}
+.srl-act-items{--sevago-icon-color:currentColor;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 6px;font-size:12px;line-height:16px;color:#07554b}
 .srl-reason{display:flex;gap:6px;align-items:flex-start;padding:6px 8px;border-radius:6px;background:#fef3f2;color:#b42318}.srl-reason .ico{flex:none;margin-top:3px}
 .srl-dialog-scroll{max-height:min(560px,calc(100dvh - 220px));overflow:auto}
 .srl-discussion{display:flex;flex-direction:column;gap:12px}
@@ -200,6 +233,19 @@
 .srl-context .srl-section.sr-form-section{border:0;border-bottom:1px solid #eef0ef;border-radius:0;padding:12px 16px}
 .srl-context .srl-section-heading.sr-section-heading{margin-bottom:8px}.srl-context .srl-section-heading h2{font-size:14px;line-height:20px}
 .srl-context .srl-info{--srl-cols:1!important}
+/* Compact Context Panel (opt-in context.compact, 2026-12-30): sections padding 12, 8px between sections + one divider, titles flush left. */
+.srl-context[data-compact=true]>.srl-context-body{gap:8px}
+.srl-context[data-compact=true] .srl-section.sr-form-section{border:0;padding:12px}
+.srl-context[data-compact=true] .srl-section.sr-form-section+.srl-section{border-top:1px solid #eef0ef}
+/* Compact Approval Panel (2026-12-30): Panel Header 40px · padding 0 12 · title 16/24 semibold · Progress Counter 24px right-aligned;
+   one divider under the header; body padding 12; reviewers 8px apart (avatar 32, name 14, job title 12, status 20 from SEVAGO_PEOPLE). */
+.srl-context[data-panel=approvers]>.srl-context-head{height:40px;padding:0 12px;box-sizing:border-box}
+.srl-context[data-panel=approvers]>.srl-context-head h2{font-size:16px;line-height:24px;font-weight:600}
+.srl-context[data-panel=approvers]>.srl-context-head>.sp-progress-counter{margin-left:auto}
+.srl-context[data-panel=approvers] .srl-section.sr-form-section{border:0;padding:12px}.srl-context[data-panel=approvers] .srl-section.sr-form-section+.srl-section{border-top:1px solid #eef0ef}
+.srl-context[data-panel=approvers] .srl-section>.srl-section-heading[hidden]{display:none}
+.srl-context[data-panel=approvers] .sp-approver-list{gap:8px}
+.srl-context[data-panel=approvers] .sp-approver{padding:0}
 /* F. Footer (Create / Edit only) */
 .srl-footer{margin-top:8px}
 /* States */
@@ -222,9 +268,11 @@
  .srl-approval-bar{flex-wrap:wrap}.srl-approval-bar>button{flex:1 1 120px}
 }
 /* Split Record View: list 300px (260px ≤ 1199px) | detail (its own Context Panel). No list collapse (2026-12-29). Full view hides the list. */
-.srl-split{height:100%;min-height:0;display:flex;flex-wrap:wrap;align-content:stretch;gap:12px;container:srls / inline-size}
+.srl-split{box-sizing:border-box;height:100%;min-height:0;display:flex;flex-wrap:wrap;align-content:stretch;gap:var(--sevago-record-section-gap,8px);padding-top:var(--sevago-split-top,8px);container:srls / inline-size}
+/* Split Record View spacing (2026-12-30): panels 8px apart; no Page Header row, so the split wrapper adds only the missing 8px top —
+   the page content already gives 8px right/bottom/left (no stacked padding, no per-panel margin); all three panels share one top edge. */
 .srl-list{flex:none;width:300px;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e4e6e6;border-radius:8px;overflow:hidden}
-.srl-list-head{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-bottom:1px solid #e4e6e6;flex:none}.srl-list-head h2{margin:0;font-size:14px;line-height:20px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srl-list-head{box-sizing:border-box;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-bottom:1px solid #e4e6e6;flex:none}.srl-list-head h2{margin:0;font-size:14px;line-height:20px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srl-list-search{padding:8px 12px;flex:none}
 .srl-list-items{list-style:none;margin:0;padding:0 0 8px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 .srl-list-items>li[data-split-id]{display:flex;flex-direction:column;gap:2px;padding:8px 12px 8px 16px;border-left:3px solid transparent;cursor:pointer;outline:none}
@@ -237,6 +285,6 @@
 .srl-split[data-view=full] .srl-list{display:none}
 @container srls (max-width:1199px){.srl-list{width:260px}}
 /* Very narrow split: list above detail (max 40% height, own scroll) so both stay reachable without a collapse. */
-@container srls (max-width:719px){.srl-list,.srl-split-detail{flex:1 1 100%;width:auto}.srl-list{height:calc(40% - 6px)}.srl-split-detail{height:calc(60% - 6px)}}
+@container srls (max-width:719px){.srl-list,.srl-split-detail{flex:1 1 100%;width:auto}.srl-list{height:calc(40% - 4px)}.srl-split-detail{height:calc(60% - 4px)}}
 /* Neutralise the legacy global `aside` rule (Figma v1 sidebar: brand background, white text, min-height). */
 .srl aside.srl-context,.srl-split aside.srl-list{color:#303434;min-height:0}

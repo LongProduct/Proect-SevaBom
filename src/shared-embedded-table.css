@@ -20,7 +20,13 @@
 .sr-section-heading h2:has(>.sevago-embedded-count){display:flex;align-items:center;gap:8px}
 .sevago-embedded-table.in-section{gap:0}
 .sevago-embedded-table.in-section>.sevago-embedded-error:not(:empty){margin-bottom:8px}
-.sevago-embedded-form{min-width:min(560px,80vw)}
+/* Row editor dialog (FIX 2026-12-30): the form used to force min-width:min(560px,80vw) inside the 480px shared record dialog and
+   overflowed it. The dialog now grows to 560px (max-width calc(100vw - 32px) kept) and the form fills it: 2 columns minmax(0,1fr),
+   gap 12/12, 1 column when the dialog is narrow. Scoped by :has() so delete / import dialogs on the same portal keep 480px. */
+.sevago-record-dialog:has([data-embedded-form]){box-sizing:border-box;width:560px}
+.sevago-embedded-form{container-type:inline-size;min-width:0}
+.sevago-embedded-form>.ff-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@container (max-width:419px){.sevago-embedded-form>.ff-form{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sevago-embedded-head{flex-wrap:wrap}.sevago-embedded-actions{margin-left:0}}
 .sevago-embedded-table[data-embedded-disabled=true]>.sevago-embedded-body{opacity:.56;cursor:not-allowed}
 /* Data entry (v1.1, Draft · Pending Handoff). The cell editor sits exactly over the engine cell (36px row);

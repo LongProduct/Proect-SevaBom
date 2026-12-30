@@ -1,198 +1,237 @@
-/* Layout Nhà máy — UI V1.5 (internal version name). Replaces the V1 monitoring UI on the SAME route
-   (#/apps/manufacturing-execution/factory-layout); no menu, route or page is added. V1 business data,
-   scope rules (Site → Unit → Line → WC → Seat, WC outside Line), KPI definitions, runtime status enum,
-   search, filters, resource lists, Seat detail and Bag modal are kept; only the presentation changes:
-   scope panel + Tổng quan / Bản đồ logic + docked inspector. No XY floor plan, editor or new engine.
-   Rollback: localStorage 'sevago-factory-layout-ui' = 'v1' mounts the untouched legacy page.
-   Spec: docs/modules/manufacturing-execution/factory-monitor/LAYOUT_V1_5.md */
+/* Layout Nhà máy — UI V1.5 (internal version name) on the SAME route (#/apps/manufacturing-execution/factory-layout).
+   Update 2026-12-30 “Factory Layout V1.5”: Navigation Panel (Site → Xưởng → Line → WC) + Factory Canvas that keeps the
+   configured parent-relative coordinates (Site → Xưởng → Line → WC → Seat), Current Scope + compact Summary Bar,
+   one Filter group, redesigned Seat Card, Line Cards on Tổng quan. V1 business rules are kept: runtime status enum and
+   colours, Bag mẹ KPI, resource lists (AVAILABLE + chờ điều phối), Seat detail, read-only Bag modal, read-only Chỉnh sửa.
+   No write / dispatch / status action. Layout Nhà máy 2 is not touched. Rollback: localStorage
+   'sevago-factory-layout-ui' = 'v1' mounts the untouched legacy page. Spec: docs/modules/manufacturing-execution/
+   factory-monitor/LAYOUT_V1_5.md */
 window.SEVAGO_FACTORY_MONITOR_V15_PAGE=Object.freeze({create({section,state,data}){
- data.layout??=SEVAGO_FACTORY_DEMO({extended:true});const d=data.layout;
- const s=state.v15??={view:'overview',mode:'monitor',siteId:'site-1',unitId:'',lineId:'',wcId:'',seatId:'',statusFilter:'',resourceFilter:'',selected:null,inspectorTab:'bags',zoom:1,scrollLeft:0,scrollTop:0,scopeOpen:true,collapsed:{},resources:false,resourceTab:0,resourceSearch:'',connected:true,scenario:'normal',role:'manager',unitQuery:''};
- if(s.scopeOpen===true&&!s.scopeInitialized){s.scopeOpen=window.innerWidth>1100;s.scopeInitialized=true;}
- let active=true,searchTimer=null,searchResults=[],resultIndex=-1,focusIds=new Set(),loadToken=0,loading=false,drag=null,dragMoved=false,miniFrame=0,lastSeatButton=null;
+ data.layoutV15??=SEVAGO_FACTORY_DEMO_V15();const d=data.layoutV15;
+ const s=state.v15??={view:'map',mode:'monitor',siteId:'site-1',unitId:'',lineId:'',wcId:'',selected:null,inspectorTab:'bags',cam:null,navOpen:window.innerWidth>1100,navQuery:'',expanded:{'site-1':true},
+  filters:{status:[],flags:[],mode:''},mine:false,resources:false,resourceTab:0,resourceSearch:'',connected:true,scenario:'normal',role:'manager'};
+ let active=true,searchTimer=null,searchResults=[],resultIndex=-1,focusIds=new Set(),loadToken=0,loading=false,drag=null,blockClick=false,miniFrame=0,filterOpen=false,animTimer=0;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
  const icon=(name,size=16)=>SEVAGO_ICON.create({name,size}).outerHTML;
- // Runtime status enum and colours are the V1 source (IN / SETUP / ON / OFF / OUT); everything else is neutral “Khác”.
- const colors={IN:'#d9a51c',SETUP:'#3984e8',ON:'#32a06a',OFF:'#e58b3a',OUT:'#9ca5a0'},NEUTRAL='#a3aaa6',STATUSES=['IN','SETUP','ON','OFF','OUT','PLUGIN','PAUSE','PENDING'];
- const statusLabel=v=>colors[v]?v:v==='—'?'Chưa có Bag':'Khác';
+ const fmt=n=>SEVAGO_NUMBER.format(n,{semanticType:'quantity'});
+ /* Runtime status: V1 enum and accent colours (IN / SETUP / ON / OFF / OUT). PAUSE / PLUGIN / PENDING keep their own label
+    with the neutral colour (no colour defined by BA). MIXED = several parent-Bag statuses (no priority rule), NONE = no Bag. */
+ const ST={IN:{a:'#d9a51c',bg:'#fdf6e3',fg:'#7a5600'},SETUP:{a:'#3984e8',bg:'#eaf2fd',fg:'#1f5fb8'},ON:{a:'#32a06a',bg:'#e8f6ee',fg:'#1d7148'},OFF:{a:'#e58b3a',bg:'#fdf0e4',fg:'#9a4d0e'},OUT:{a:'#9ca5a0',bg:'#eff1f0',fg:'#4f5753'}},NEUTRAL={a:'#a3aaa6',bg:'#f1f3f2',fg:'#5f6666'};
+ const ORDER=['IN','SETUP','ON','OFF','OUT','PAUSE','PLUGIN','PENDING','MIXED','NONE'],LABEL={MIXED:'Nhiều trạng thái',NONE:'Chưa có Bag'};
+ const label=k=>LABEL[k]||k,tone=k=>ST[k]||NEUTRAL,toneVars=k=>{const t=tone(k);return `--fm-a:${t.a};--fm-bg:${t.bg};--fm-fg:${t.fg}`;};
+ const FLAGS=[['alert','Có cảnh báo'],['weigh','Có Bag cần cân'],['no-worker','Chưa có nhân sự'],['no-machine','Chưa gán máy']];
  const byId=(list,id)=>list.find(r=>r.id===id);
  const seatBags=id=>d.bags.filter(b=>b.seatId===id&&!b.parentId),children=id=>d.bags.filter(b=>b.parentId===id);
  const worker=seat=>byId(d.workers,seat.workerId),machine=seat=>byId(d.machines,seat.machineId);
- function runtime(seat){const list=[...new Set(seatBags(seat.id).map(b=>b.status))];return list.length===1?list[0]:list.length?'MIXED':'—';}
- // Scope rules are the V1 rules verbatim: '' = all; Line '' also covers WC outside Line.
- function scoped(r){return r.siteId===s.siteId&&(!s.unitId||r.unitId===s.unitId||r.id===s.unitId)&&(!s.lineId||r.lineId===s.lineId||r.id===s.lineId)&&(!s.wcId||r.wcId===s.wcId||r.id===s.wcId)&&(!s.seatId||r.id===s.seatId||r.seatId===s.seatId);}
- const units=()=>d.units.filter(u=>u.siteId===s.siteId&&(!s.unitId||u.id===s.unitId));
- const lines=()=>d.lines.filter(l=>l.siteId===s.siteId&&(!s.unitId||l.unitId===s.unitId)&&(!s.lineId||l.id===s.lineId));
- const wcs=()=>d.workcenters.filter(w=>w.siteId===s.siteId&&(!s.unitId||w.unitId===s.unitId)&&(!s.lineId||w.lineId===s.lineId)&&(!s.wcId||w.id===s.wcId));
+ function runtime(seat){const list=[...new Set(seatBags(seat.id).map(b=>b.status))];return list.length===1?list[0]:list.length?'MIXED':'NONE';}
+ const weighCount=seat=>d.bags.filter(b=>b.seatId===seat.id&&b.needsWeighing).length;
+ const isMine=line=>line?.owner?.employeeId===d.currentUser?.employeeId;
+ /* Scope: Site → Xưởng → Line → WC. WC outside a Line belongs to its Xưởng only (V1 rule). */
+ const scoped=r=>r.siteId===s.siteId&&(!s.unitId||r.unitId===s.unitId)&&(!s.lineId||r.lineId===s.lineId)&&(!s.wcId||r.wcId===s.wcId);
+ const scopedWC=w=>w.siteId===s.siteId&&(!s.unitId||w.unitId===s.unitId)&&(!s.lineId||w.lineId===s.lineId)&&(!s.wcId||w.id===s.wcId);
  const seats=()=>d.seats.filter(scoped);
- function matches(seat){return (!s.statusFilter||seatBags(seat.id).some(b=>b.status===s.statusFilter))&&(!s.resourceFilter||(s.resourceFilter==='empty'?!seat.workerId&&!seat.machineId:seat.executionMode===s.resourceFilter))&&(!focusIds.size||focusIds.has(seat.id));}
- const filtering=()=>Boolean(s.statusFilter||s.resourceFilter||focusIds.size);
- const canEdit=()=>s.role==='manager';const permitted=()=>s.scenario!=='no-permission';
+ function matches(seat){const f=s.filters,st=runtime(seat);
+  if(f.status.length&&!f.status.includes(st)&&!(st==='MIXED'&&seatBags(seat.id).some(b=>f.status.includes(b.status))))return false;
+  if(f.flags.length&&!f.flags.some(k=>k==='alert'?seat.alerts?.length:k==='weigh'?weighCount(seat):k==='no-worker'?!seat.workerId:seat.executionMode==='HUMAN_MACHINE'&&!seat.machineId))return false;
+  if(f.mode&&seat.executionMode!==f.mode)return false;return !focusIds.size||focusIds.has(seat.id);}
+ const filterCount=()=>s.filters.status.length+s.filters.flags.length+(s.filters.mode?1:0);
+ const filtering=()=>Boolean(filterCount()||focusIds.size);
+ const canEdit=()=>s.role==='manager',permitted=()=>s.scenario!=='no-permission';
+ /* Absolute world boxes from the configured parent-relative coordinates (read-only projection, source never mutated). */
+ const abs=new Map();
+ for(const u of d.units)abs.set(u.id,{x:u.x,y:u.y,w:u.w,h:u.h});
+ for(const l of d.lines){const p=abs.get(l.unitId);abs.set(l.id,{x:p.x+l.x,y:p.y+l.y,w:l.w,h:l.h});}
+ for(const w of d.workcenters){const p=abs.get(w.parent_id);abs.set(w.id,{x:p.x+w.x,y:p.y+w.y,w:w.w,h:w.h});}
+ for(const r of d.seats){const p=abs.get(r.wcId);abs.set(r.id,{x:p.x+r.x,y:p.y+r.y,w:r.w,h:r.h});}
+ const union=boxes=>{if(!boxes.length)return null;const x=Math.min(...boxes.map(b=>b.x)),y=Math.min(...boxes.map(b=>b.y));return {x,y,w:Math.max(...boxes.map(b=>b.x+b.w))-x,h:Math.max(...boxes.map(b=>b.y+b.h))-y};};
+ const siteBox=()=>union(d.units.filter(u=>u.siteId===s.siteId).map(u=>abs.get(u.id)));
+ const scopeBox=()=>abs.get(s.wcId||s.lineId||s.unitId)||siteBox();
 
- /* Shell: shared Page Header (title, Giám sát / Chỉnh sửa / Toàn màn hình) + shared primary tabs Tổng quan | Bản đồ. */
- const layout=SEVAGO_UI.createDataPage({section,title:'Layout Nhà máy',primaryTabs:{label:'Chế độ hiển thị giám sát',items:[{key:'overview',label:'Tổng quan'},{key:'map',label:'Bản đồ'}],onChange:key=>setView(key,{fromTab:true})}});
+ /* Shell: shared Page Header (title + Chỉnh sửa / Toàn màn hình); single workspace directly below it. */
+ const layout=SEVAGO_UI.createDataPage({section,title:'Layout Nhà máy'});
+ s.view='map';// Unified View: one workspace (Factory Canvas); no primary tabs / view switcher.
  section.classList.add('fm15-page');section.dataset.fmUi='1.5';
  const headerButtons={monitor:SEVAGO_RECORD.button('Giám sát','eye'),builder:SEVAGO_RECORD.button('Chỉnh sửa','edit'),fullscreen:SEVAGO_RECORD.button('Toàn màn hình','fullscreen')};
  headerButtons.monitor.dataset.mode='monitor';headerButtons.builder.dataset.mode='builder';headerButtons.fullscreen.dataset.fm='fullscreen';
- // Shared Page Header rule (≤ 2 direct actions): the mode button shows the other mode (Chỉnh sửa ↔ Giám sát).
- let headerMode=null;function headerActions(){const monitor=s.mode==='monitor';if(headerMode===s.mode)return;headerMode=s.mode;layout.header.setActions([{element:monitor?headerButtons.builder:headerButtons.monitor,priority:2},{element:headerButtons.fullscreen,priority:1}]);}
- const scopeOptions=['siteId','unitId','lineId','wcId','seatId'];
+ let headerMode=null;function headerActions(){if(headerMode===s.mode)return;headerMode=s.mode;layout.header.setActions([{element:s.mode==='monitor'?headerButtons.builder:headerButtons.monitor,priority:2},{element:headerButtons.fullscreen,priority:1}]);}
+ const legend=[...Object.keys(ST).map(k=>`<span style="${toneVars(k)}"><i class="fm15-dot"></i>${k}</span>`),`<span style="${toneVars('PAUSE')}" title="PAUSE / PLUGIN / PENDING: chưa có màu nghiệp vụ riêng"><i class="fm15-dot"></i>PAUSE · PLUGIN · PENDING</span>`,`<span style="${toneVars('MIXED')}"><i class="fm15-dot"></i>Nhiều trạng thái</span>`,`<span><i class="fm15-dot is-none"></i>Chưa có Bag</span>`,`<span class="is-weigh">${icon('scale',14)}Bag cần cân</span>`,`<span class="is-alert">${icon('warning',14)}Cảnh báo</span>`].join('');
  layout.slot.innerHTML=`<div class="fm15-root">
- <div class="fm15-banner" data-banner="builder" hidden>Chỉnh sửa · Chỉ xem cấu trúc Layout trong giai đoạn này (như V1). Chưa hỗ trợ thay đổi vị trí, gán nguồn lực hoặc lưu cấu hình.</div>
- <div class="fm15-banner" data-banner="disconnected" role="status" hidden><span>Mất kết nối mô phỏng · Dữ liệu có thể đã trễ. Tự động cập nhật đang tạm dừng.</span><button class="btn" data-fm="reconnect">Thử kết nối lại</button></div>
+ <div class="fm15-banner" data-banner="builder" hidden>${icon('info')}<span>Chỉnh sửa · Chỉ xem cấu trúc Layout trong giai đoạn này. Chưa hỗ trợ thay đổi vị trí, gán nguồn lực hoặc lưu cấu hình.</span></div>
+ <div class="fm15-banner" data-banner="disconnected" role="status" hidden>${icon('wifi_off')}<span>Mất kết nối mô phỏng · Dữ liệu có thể đã trễ. Tự động cập nhật đang tạm dừng.</span><button class="btn" data-fm="reconnect">Thử kết nối lại</button></div>
  <div class="fm15-body">
-  <section class="fm15-scope" aria-label="Phạm vi Layout">
-   <div class="fm15-panel-head"><span>Phạm vi</span><button class="btn fm15-icon" data-fm="scope" aria-label="Thu gọn phạm vi" title="Thu gọn phạm vi">${icon('left')}</button></div>
-   <div class="fm15-scope-fields"><label class="fm15-field">Site<select data-scope="siteId" aria-label="Site"></select></label>
-    <span class="ff-control" data-ff-text="search"><input class="ff-input" data-unit-search aria-label="Tìm Production Unit" placeholder="Tìm xưởng, Line, WC…" autocomplete="off"></span></div>
-   <div class="fm15-tree" role="tree" aria-label="Layout Explorer"></div>
-   <details class="fm15-demo"><summary>Demo controls</summary><label class="fm15-field">Kịch bản<select data-scenario aria-label="Kịch bản demo"><option value="normal">Demo: bình thường</option><option value="empty">Demo: trống</option><option value="disconnected">Demo: mất kết nối</option><option value="error">Demo: lỗi API</option><option value="no-permission">Demo: không có quyền trang</option></select></label><label class="fm15-field">Vai trò demo<select data-role aria-label="Vai trò demo"><option value="manager">Quản lý Layout</option><option value="monitor">Chỉ giám sát</option></select></label><p>Dữ liệu demo · không kết nối Production.</p></details>
-  </section>
-  <button class="btn fm15-scope-open" data-fm="scope" aria-label="Mở phạm vi" title="Mở phạm vi" hidden>${icon('right')}</button>
+  <nav class="fm15-nav" aria-label="Điều hướng phạm vi Layout">
+   <div class="fm15-panel-head"><span>Phạm vi nhà máy</span><button class="btn fm15-icon" data-fm="nav" aria-label="Thu gọn điều hướng" title="Thu gọn điều hướng">${icon('panel_left')}</button></div>
+   <div class="fm15-nav-search"><span class="ff-control" data-ff-text="search"><input class="ff-input" data-nav-search aria-label="Tìm Xưởng, Line, Workcenter" placeholder="Tìm Xưởng, Line, WC…" autocomplete="off"></span></div>
+   <div class="fm15-tree" role="tree" aria-label="Site, Xưởng, Line, Workcenter"></div>
+   <details class="fm15-demo"><summary>Demo controls</summary><label class="fm15-field">Kịch bản<select data-scenario aria-label="Kịch bản demo"><option value="normal">Demo: bình thường</option><option value="empty">Demo: Site chưa cấu hình</option><option value="disconnected">Demo: mất kết nối</option><option value="error">Demo: lỗi API</option><option value="no-permission">Demo: không có quyền trang</option></select></label><label class="fm15-field">Vai trò demo<select data-role aria-label="Vai trò demo"><option value="manager">Quản lý Layout</option><option value="monitor">Chỉ giám sát</option></select></label><p>Dữ liệu demo · không kết nối Production. Bag cần cân và cảnh báo là dữ liệu giả lập.</p></details>
+  </nav>
+  <div class="fm15-rail"><button class="btn fm15-icon" data-fm="nav" aria-label="Mở điều hướng phạm vi" title="Mở điều hướng phạm vi">${icon('panel_left')}</button></div>
   <div class="fm15-main">
-   <div class="fm15-kpis" aria-label="Chỉ số theo phạm vi"></div>
-   <div class="fm15-tools"><div class="fm15-toolbar" data-view-only="map">
-    <div class="fm15-search"><span class="ff-control" data-ff-text="search"><input class="ff-input" data-search aria-label="Tìm trong layout" placeholder="Tìm Line, WC, Seat, NV, máy, MO…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fm15-results"></span><div class="fm15-results" id="fm15-results" role="listbox" hidden></div></div>
-    <div class="fm15-result-nav" hidden><button class="btn fm15-icon" data-fm="prev" aria-label="Kết quả trước">${icon('left')}</button><span data-result-count></span><button class="btn fm15-icon" data-fm="next" aria-label="Kết quả tiếp">${icon('right')}</button></div>
-    <select data-scope="lineId" aria-label="Production Line"></select><select data-scope="wcId" aria-label="Workcenter"></select><select data-scope="seatId" aria-label="Seat"></select>
-    <select data-status-filter aria-label="Lọc trạng thái"><option value="">Mọi trạng thái</option>${STATUSES.map(x=>`<option>${x}</option>`).join('')}</select>
-    <select data-resource-filter aria-label="Lọc nguồn lực"><option value="">Mọi nguồn lực</option><option value="HUMAN_ONLY">Người</option><option value="HUMAN_MACHINE">Người & máy</option><option value="empty">Seat chưa gán</option></select>
+   <div class="fm15-scopebar"><nav class="fm15-crumbs" aria-label="Phạm vi hiện tại"></nav><div class="fm15-summary" role="group" aria-label="Chỉ số theo phạm vi"></div></div>
+   <div class="fm15-toolbar" data-view-only="map">
+    <div class="fm15-search"><span class="ff-control" data-ff-text="search"><input class="ff-input" data-search aria-label="Tìm trong layout" placeholder="Tìm Line, WC, Seat, nhân viên, máy, Bag, MO…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fm15-results"></span><div class="fm15-results" id="fm15-results" role="listbox" hidden></div></div>
+    <div class="fm15-result-nav" hidden><button class="btn fm15-icon" data-fm="prev" aria-label="Kết quả trước">${icon('chevron_left')}</button><span data-result-count></span><button class="btn fm15-icon" data-fm="next" aria-label="Kết quả tiếp">${icon('chevron_right')}</button></div>
+    <div class="fm15-filter"><button class="btn" data-fm="filter" aria-label="Bộ lọc" aria-expanded="false" aria-haspopup="dialog">${icon('filter')}<span class="fm15-btn-label">Bộ lọc</span><span class="fm15-count-badge" data-filter-count hidden></span></button><div class="fm15-filter-pop" role="dialog" aria-label="Bộ lọc Seat" hidden></div></div>
+    <button class="btn" data-fm="resources" aria-label="Nguồn lực" aria-expanded="false">${icon('users')}<span class="fm15-btn-label">Nguồn lực</span></button>
+    <button class="btn" data-fm="refresh" aria-label="Làm mới" title="Tải lại dữ liệu; giữ zoom, vị trí xem và Seat đang chọn">${icon('refresh')}<span class="fm15-btn-label">Làm mới</span></button>
+    <span class="fm15-muted fm15-grow" data-refreshed></span><span class="fm15-count" data-result-total></span>
    </div>
-   <div class="fm15-actions-row"><span class="fm15-count" data-view-only="map" data-result-total></span><button class="btn" data-fm="reset-filters" data-view-only="map" title="Xóa tìm kiếm và bộ lọc Line / WC / Seat / trạng thái / nguồn lực">Đặt lại lọc</button><button class="btn" data-fm="resources" aria-expanded="false">${icon('users')}Nguồn lực</button><button class="btn" data-fm="refresh" title="Tải lại dữ liệu theo phạm vi; giữ Seat đang chọn nếu còn hợp lệ">${icon('refresh')}Làm mới</button><span class="fm15-muted" data-refreshed></span></div></div>
    <div class="fm15-stage">
     <div class="fm15-state" hidden></div>
-    <div class="fm15-overview" data-view-only="overview" tabindex="-1"></div>
     <div class="fm15-map-wrap" data-view-only="map">
-     <div class="fm15-canvas" tabindex="0" aria-label="Bản đồ logic: Unit, Line, Workcenter, Seat. Kéo nền để di chuyển."><div class="fm15-map"></div></div>
-     <div class="fm15-zoom"><button class="btn fm15-icon" data-fm="zoom-out" aria-label="Thu nhỏ">${icon('minus')}</button><span data-zoom></span><button class="btn fm15-icon" data-fm="zoom-in" aria-label="Phóng to">${icon('plus')}</button><button class="btn" data-fm="fit">Vừa khung</button></div>
-     <svg class="fm15-minimap" role="img" aria-label="Minimap bản đồ logic"><g data-mini-nodes></g><rect data-mini-view fill="#316bff14" stroke="#316bff" stroke-width="2"/></svg>
+     <div class="fm15-canvas" tabindex="0" aria-label="Sơ đồ nhà máy theo tọa độ cấu hình. Kéo để di chuyển, Ctrl + cuộn để thu phóng."><div class="fm15-world"></div></div>
+     <div class="fm15-zoom" role="group" aria-label="Điều khiển sơ đồ"><button class="btn fm15-icon" data-fm="zoom-out" aria-label="Thu nhỏ" title="Thu nhỏ">${icon('minus')}</button><span data-zoom aria-live="polite"></span><button class="btn fm15-icon" data-fm="zoom-in" aria-label="Phóng to" title="Phóng to">${icon('plus')}</button><button class="btn fm15-icon" data-fm="fit" aria-label="Vừa khung theo phạm vi" title="Vừa khung theo phạm vi">${icon('fullscreen_exit')}</button></div>
+     <svg class="fm15-minimap" role="img" aria-label="Mini map: khung xanh là vùng đang xem; bấm để di chuyển"><g data-mini-nodes></g><rect data-mini-view/></svg>
+     <div class="fm15-legend" aria-label="Chú thích trạng thái">${legend}</div>
     </div>
    </div>
-   <div class="fm15-legend" data-view-only="map">${Object.entries(colors).map(([k,c])=>`<span style="--fm-status:${c}"><i class="fm15-dot"></i>${k}</span>`).join('')}<span><i class="fm15-dot"></i>Khác / chưa xác minh</span><span class="fm15-muted">Viền trái = trạng thái thực thi của Bag tại Seat</span></div>
    <section class="fm15-resource" hidden aria-label="Nguồn lực"><div class="fm15-panel-head">Nguồn lực · Chỉ xem<div class="fm15-resource-filters"><select data-resource-line aria-label="Line nguồn lực"></select><select data-resource-wc aria-label="WC nguồn lực"></select><button class="btn fm15-icon" data-fm="resources" aria-label="Đóng nguồn lực">${icon('close')}</button></div></div><div class="fm15-resource-tabs"></div><div class="fm15-resource-content"></div></section>
   </div>
   <div class="fm15-backdrop" data-fm="close-inspector" hidden></div>
   <section class="fm15-inspector" hidden aria-label="Chi tiết Seat" tabindex="-1"></section>
  </div></div>`;
  const $=q=>section.querySelector(q),$$=q=>[...section.querySelectorAll(q)];
- const watchers=['.fm15-scope','.fm15-toolbar','.fm15-resource'].map(q=>SEVAGO_FORM_FIELDS.watch($(q)));
- const canvas=$('.fm15-canvas'),map=$('.fm15-map'),search=$('[data-search]');
+ const watchers=['.fm15-nav','.fm15-toolbar','.fm15-resource'].map(q=>SEVAGO_FORM_FIELDS.watch($(q)));
+ const canvas=$('.fm15-canvas'),world=$('.fm15-world'),search=$('[data-search]');
 
- /* Scope controls and Layout Explorer (one tree: Unit → Line → WC, including WC directly under a Unit). */
- function options(select,items,value,all){select.innerHTML=(all?`<option value="">${all}</option>`:'')+items.map(r=>`<option value="${esc(r.id)}">${esc(r.code)}${r.name?' · '+esc(r.name):''}</option>`).join('');select.value=value;if(select.value!==value)select.value='';}
- function scopeControls(){options($('[data-scope=siteId]'),d.sites,s.siteId);
-  options($('[data-scope=lineId]'),d.lines.filter(r=>r.siteId===s.siteId&&(!s.unitId||r.unitId===s.unitId)),s.lineId,'Tất cả / WC ngoài Line');
-  options($('[data-scope=wcId]'),d.workcenters.filter(r=>r.siteId===s.siteId&&(!s.unitId||r.unitId===s.unitId)&&(!s.lineId||r.lineId===s.lineId)),s.wcId,'Tất cả WC');
-  options($('[data-scope=seatId]'),d.seats.filter(r=>r.siteId===s.siteId&&(!s.unitId||r.unitId===s.unitId)&&(!s.lineId||r.lineId===s.lineId)&&(!s.wcId||r.wcId===s.wcId)),s.seatId,'Tất cả Seat');
-  $('[data-status-filter]').value=s.statusFilter;$('[data-resource-filter]').value=s.resourceFilter;$('[data-scenario]').value=s.scenario;$('[data-role]').value=s.role;}
- function renderTree(){const q=norm(s.unitQuery).trim(),all=d.units.filter(u=>u.siteId===s.siteId);
-  const hit=r=>!q||norm(r.code+' '+(r.name||'')).includes(q);
-  const node=(r,type,level,extra='')=>{const current=type==='unit'?s.unitId===r.id&&!s.lineId&&!s.wcId:type==='line'?s.lineId===r.id&&!s.wcId:s.wcId===r.id;
-   return `<button role="treeitem" aria-level="${level}" class="fm15-node" data-tree="${type}" data-target="${esc(r.id)}" aria-current="${current}" title="${esc(r.code)}${r.name?' · '+esc(r.name):''}" style="--level:${level}">${extra}<span class="fm15-clip">${esc(r.code)}${r.name?' · '+esc(r.name):''}</span></button>`;};
-  let html=`<button role="treeitem" aria-level="1" class="fm15-node" data-tree="all" aria-current="${!s.unitId}" style="--level:1"><span class="fm15-clip">Tất cả Unit</span><span class="fm15-badge">${all.length}</span></button>`;
-  for(const u of all){const ls=d.lines.filter(l=>l.unitId===u.id),ws=d.workcenters.filter(w=>w.unitId===u.id),open=s.unitId===u.id||Boolean(q);
-   const childHits=[...ls,...ws].filter(hit);if(q&&!hit(u)&&!childHits.length)continue;
-   html+=node(u,'unit',1).replace('</button>',`<span class="fm15-badge" title="Seat trong xưởng">${d.seats.filter(r=>r.unitId===u.id).length}</span></button>`);
-   if(!open)continue;
-   for(const l of ls){if(q&&!hit(l)&&!ws.some(w=>w.lineId===l.id&&hit(w)))continue;html+=node(l,'line',2);for(const w of ws.filter(w=>w.lineId===l.id&&hit(w)))html+=node(w,'wc',3);}
-   for(const w of ws.filter(w=>!w.lineId&&hit(w)))html+=node(w,'wc',2,'<span class="fm15-type">Ngoài Line</span>');}
-  $('.fm15-tree').innerHTML=all.length?html:'<p class="fm15-muted fm15-pad">Site chưa có khu vực được cấp quyền.</p>';}
+ /* Summary (one row) — every number follows the current scope only (filters do not change it). Bag = Bag mẹ (V1 KPI). */
+ function summary(){const list=seats(),ids=new Set(list.map(r=>r.id));
+  return {workcenters:d.workcenters.filter(scopedWC).length,seats:list.length,workers:d.workers.filter(scoped).length,machines:d.machines.filter(scoped).length,parentBags:d.bags.filter(b=>ids.has(b.seatId)&&!b.parentId).length,weigh:d.bags.filter(b=>ids.has(b.seatId)&&b.needsWeighing).length,alerts:list.filter(r=>r.alerts?.length).length};}
+ function renderScope(){const site=byId(d.sites,s.siteId),unit=byId(d.units,s.unitId),line=byId(d.lines,s.lineId),wc=byId(d.workcenters,s.wcId);
+  const crumb=(type,id,text,extra='')=>`<button class="fm15-crumb" data-nav="${type}" data-target="${esc(id)}" title="${esc(text)}">${extra}<span class="fm15-clip">${esc(text)}</span></button>`;
+  const parts=[crumb('site',site?.id,site?`${site.code} · ${site.name}`:'—',icon('factory',14))];if(unit)parts.push(crumb('unit',unit.id,unit.name));
+  if(line)parts.push(`<span class="fm15-crumb-current" aria-current="${!wc}"><strong class="fm15-clip" title="${esc(line.name)}">${esc(line.name)}</strong><span class="fm15-code-muted">${esc(line.code)}</span>${isMine(line)?'<span class="fm15-mine">Line của tôi</span>':''}</span>`);
+  else if(!wc&&unit)parts[parts.length-1]=`<span class="fm15-crumb-current" aria-current="true"><strong class="fm15-clip">${esc(unit.name)}</strong><span class="fm15-code-muted">${esc(unit.code)}</span></span>`;
+  if(wc)parts.push(`<span class="fm15-crumb-current fm15-crumb-wc" aria-current="true"><strong class="fm15-clip" title="${esc(wc.code)} · ${esc(wc.name)}">${esc(wc.name)}</strong><span class="fm15-code-muted">${esc(wc.code)} · ${wc.executionMode==='HUMAN_MACHINE'?'Người & máy':'Người'}${wc.lineId?'':' · Ngoài Line'}</span></span>`);
+  $('.fm15-crumbs').innerHTML=parts.join(`<span class="fm15-sep" aria-hidden="true">/</span>`);
+  const k=summary(),item=(key,l,n)=>`<span class="fm15-kpi" data-metric="${key}"><span class="fm15-kpi-label">${l}</span><span class="fm15-kpi-val">${fmt(n)}</span></span>`;
+  // Semantic metrics: click filters + highlights Seats via the existing Seat flags filter (map view only); otherwise read-only.
+  const flag=(key,fk,l,n,cls)=>{const on=s.filters.flags.includes(fk),inner=`<span class="fm15-kpi-label">${l}</span><span class="fm15-kpi-val">${fmt(n)}</span>`;
+   if(s.view==='map'&&s.mode==='monitor'&&(n||on))return `<button type="button" class="fm15-kpi is-flag ${n?cls:''}${on?' is-on':''}" data-metric="${key}" data-summary-flag="${fk}" aria-pressed="${on}" title="${on?'Bỏ lọc':'Lọc và highlight Seat: '+l}">${inner}</button>`;
+   return `<span class="fm15-kpi is-flag is-static ${n?cls:''}" data-metric="${key}">${inner}</span>`;};
+  $('.fm15-summary').innerHTML=item('workcenters','Workcenter',k.workcenters)+item('seats','Seat',k.seats)+item('workers','Nhân sự',k.workers)+item('machines','Máy',k.machines)+item('parentBags','Bag mẹ',k.parentBags)+flag('weigh','weigh','Bag cần cân',k.weigh,'is-weigh')+(k.alerts||s.filters.flags.includes('alert')?flag('alerts','alert','Seat cảnh báo',k.alerts,'is-alert'):'');}
 
- /* KPI: the five V1 indicators, same definitions and scope (Bag mẹ = parent Bags at Seats in scope). */
- function kpis(){const list=seats(),ids=new Set(list.map(r=>r.id));return {workcenters:wcs().length,seats:list.length,workers:d.workers.filter(scoped).length,machines:d.machines.filter(scoped).length,parentBags:d.bags.filter(b=>ids.has(b.seatId)&&!b.parentId).length};}
- function renderKpis(){const k=kpis();$('.fm15-kpis').innerHTML=[['Workcenter',k.workcenters],['Seat',k.seats],['Nhân sự',k.workers],['Máy',k.machines],['Bag mẹ',k.parentBags]].map(([l,n])=>`<div class="fm15-kpi"><span>${l}</span><strong>${n}</strong></div>`).join('');}
- const statusChips=list=>{const counts={};for(const seat of list){const r=runtime(seat);if(r==='—')continue;const k=colors[r]?r:'Khác';counts[k]=(counts[k]||0)+1;}const keys=[...Object.keys(colors),'Khác'].filter(k=>counts[k]);return keys.length?`<span class="fm15-chips">${keys.map(k=>`<span class="fm15-chip" style="--fm-status:${colors[k]||NEUTRAL}" title="${counts[k]} Seat ${k}"><i class="fm15-dot"></i>${k} ${counts[k]}</span>`).join('')}</span>`:'<span class="fm15-muted">Chưa có Bag tại Seat</span>';};
+ /* Navigation Panel: Site → Xưởng → Line → WC (WC outside Line directly under its Xưởng), Seat counts, search auto-expands parents. */
+ function ensureExpanded(){s.expanded[s.siteId]=true;if(s.unitId)s.expanded[s.unitId]=true;if(s.lineId&&s.wcId)s.expanded[s.lineId]=true;}
+ function renderTree(){const q=norm(s.navQuery).trim(),hit=r=>!q||norm(r.code+' '+r.name).includes(q),count=f=>d.seats.filter(f).length;
+  const node=(type,r,level,{kids=false,open=false,badge=0,extra='',cls=''}={})=>`<div role="treeitem" aria-level="${level}" ${kids?`aria-expanded="${open}"`:''} class="fm15-node ${cls}" data-node="${type}" data-id="${esc(r.id)}" style="--level:${level}">${kids?`<button class="fm15-twisty" data-toggle="${esc(r.id)}" aria-label="${open?'Thu gọn':'Mở rộng'} ${esc(r.name)}" tabindex="-1">${icon(open?'expand_more':'chevron_right',16)}</button>`:'<span class="fm15-twisty" aria-hidden="true"></span>'}<button class="fm15-node-label" data-nav="${type}" data-target="${esc(r.id)}" title="${esc(r.code)} · ${esc(r.name)}">${extra}<span class="fm15-clip">${esc(type==='wc'?`${r.code} · ${r.name}`:r.name)}</span></button><span class="fm15-badge" title="${badge} Seat">${badge}</span></div>`;
+  let html='';
+  for(const site of d.sites){const us=d.units.filter(u=>u.siteId===site.id);const unitHit=u=>hit(u)||d.lines.some(l=>l.unitId===u.id&&hit(l))||d.workcenters.some(w=>w.unitId===u.id&&hit(w));
+   if(q&&!hit(site)&&!us.some(unitHit))continue;const siteOpen=Boolean(q)||Boolean(s.expanded[site.id]);
+   html+=node('site',{...site,name:`${site.code} · ${site.name}`},1,{kids:us.length>0,open:siteOpen,badge:count(r=>r.siteId===site.id),extra:icon('factory',14),cls:s.siteId===site.id&&!s.unitId?'is-active':s.siteId===site.id?'is-context':''});
+   if(!siteOpen)continue;
+   for(const u of us){if(q&&!hit(site)&&!unitHit(u))continue;const ls=d.lines.filter(l=>l.unitId===u.id),out=d.workcenters.filter(w=>w.unitId===u.id&&!w.lineId),uOpen=Boolean(q)||Boolean(s.expanded[u.id]);
+    html+=node('unit',u,2,{kids:ls.length+out.length>0,open:uOpen,badge:count(r=>r.unitId===u.id),cls:s.unitId===u.id&&!s.lineId&&!s.wcId?'is-active':s.unitId===u.id?'is-context':''});
+    if(!uOpen)continue;
+    for(const l of ls){const ws=d.workcenters.filter(w=>w.lineId===l.id);if(q&&!hit(u)&&!hit(l)&&!ws.some(hit))continue;const lOpen=(Boolean(q)&&ws.some(w=>hit(w)&&!hit(l)))||Boolean(s.expanded[l.id]);
+     html+=node('line',l,3,{kids:ws.length>0,open:lOpen,badge:count(r=>r.lineId===l.id),extra:isMine(l)?`<span class="fm15-mine-dot" title="Line của tôi">${icon('user_check',14)}</span>`:'',cls:s.lineId===l.id?(s.wcId?'is-context':'is-active'):''});
+     if(lOpen)for(const w of ws)if(!q||hit(w)||hit(l)||hit(u))html+=node('wc',w,4,{badge:count(r=>r.wcId===w.id),cls:s.wcId===w.id?'is-selected':''});}
+    for(const w of out)if(!q||hit(w)||hit(u))html+=node('wc',w,3,{badge:count(r=>r.wcId===w.id),extra:'<span class="fm15-type">Ngoài Line</span>',cls:s.wcId===w.id?'is-selected':''});
+    if(!ls.length&&!out.length)html+=`<p class="fm15-tree-note" style="--level:3">Chưa cấu hình Layout</p>`;}
+   if(!us.length&&!q)html+=`<p class="fm15-tree-note" style="--level:2">Site chưa cấu hình Layout</p>`;}
+  $('.fm15-tree').innerHTML=html||'<p class="fm15-muted fm15-pad">Không tìm thấy Xưởng, Line hoặc WC phù hợp.</p>';}
 
- /* View A — Tổng quan. */
- function renderOverview(){const host=$('.fm15-overview'),us=units();
-  const scopeTitle=s.unitId?`${esc(byId(d.units,s.unitId).code)} · ${esc(byId(d.units,s.unitId).name)}`:`Tất cả Unit · ${esc(byId(d.sites,s.siteId)?.code||'')}`;
-  const card=(kind,r,list,extra='')=>{const ws=kind==='line'?d.workcenters.filter(w=>w.lineId===r.id):[r],bags=list.reduce((n,x)=>n+seatBags(x.id).length,0);
-   return `<article class="fm15-card" data-card="${kind}" data-id="${esc(r.id)}"><div class="fm15-card-head"><span class="fm15-clip" title="${esc(r.code)} · ${esc(r.name)}"><strong>${esc(r.code)}</strong> · ${esc(r.name)}</span>${extra}</div>
-    <dl class="fm15-facts">${kind==='line'?`<div><dt>Workcenter</dt><dd>${ws.length}</dd></div>`:''}<div><dt>Seat</dt><dd>${list.length}</dd></div><div><dt>Nhân sự</dt><dd>${d.workers.filter(w=>list.some(x=>x.id===w.seatId)).length}</dd></div><div><dt>Bag mẹ</dt><dd>${bags}</dd></div></dl>
-    ${statusChips(list)}<button class="btn" data-open-map="${kind}" data-target="${esc(r.id)}">${icon('map')}Xem trong bản đồ</button></article>`;};
-  let html=`<div class="fm15-ov-head"><div><h2>${scopeTitle}</h2><span class="fm15-type">${s.unitId?'Production Unit':'Site'}</span></div>${idleSummary()}</div>`;
-  if(!us.length)html+=`<div class="fm15-empty-block">Site chưa có khu vực trong phạm vi được cấp quyền.</div>`;
-  for(const u of us){const ls=d.lines.filter(l=>l.unitId===u.id),outside=d.workcenters.filter(w=>w.unitId===u.id&&!w.lineId);
-   html+=`<section class="fm15-ov-unit" data-unit="${esc(u.id)}">${s.unitId?'':`<div class="fm15-ov-unit-head"><h3 class="fm15-clip" title="${esc(u.code)} · ${esc(u.name)}">${esc(u.code)} · ${esc(u.name)}</h3><button class="btn" data-open-map="unit" data-target="${esc(u.id)}">${icon('map')}Xem xưởng trong bản đồ</button></div>`}`;
-   if(!ls.length&&!outside.length){html+=`<div class="fm15-empty-block">Xưởng chưa có Production Line / Workcenter.</div></section>`;continue;}
-   html+=`<h4>Trong Production Line <span class="fm15-badge">${ls.length}</span></h4>`+(ls.length?`<div class="fm15-cards">${ls.map(l=>card('line',l,d.seats.filter(r=>r.lineId===l.id))).join('')}</div>`:`<p class="fm15-muted">Không có Production Line trong xưởng này.</p>`);
-   html+=`<h4>Ngoài Production Line <span class="fm15-badge">${outside.length}</span></h4>`+(outside.length?`<div class="fm15-cards">${outside.map(w=>card('wc',w,d.seats.filter(r=>r.wcId===w.id),'<span class="fm15-type">Trực thuộc Unit</span>')).join('')}</div>`:`<p class="fm15-muted">Không có Workcenter ngoài Line.</p>`);
-   html+='</section>';}
-  host.innerHTML=html;}
- // “Danh sách rảnh” = the V1 resource rule (AVAILABLE + waitingDispatch); opens the same lists.
- function idleSummary(){const w=d.workers.filter(r=>scoped(r)&&r.waitingDispatch&&r.resourceStatus==='AVAILABLE').length,m=d.machines.filter(r=>scoped(r)&&r.waitingDispatch&&r.resourceStatus==='AVAILABLE').length;
-  return `<div class="fm15-idle"><span class="fm15-muted">Rảnh chờ điều phối</span><button class="btn" data-open-resource="0">${w} công nhân</button><button class="btn" data-open-resource="1">${m} máy</button></div>`;}
+ /* Tổng quan: Xưởng sections with Line Cards (V1 KPI definitions; status counts are real runtime statuses, no idle inference). */
 
- /* View B — Bản đồ logic: Unit → Line → WC → Seat (WC outside Line in its own group). Stable keys = real IDs. */
- function seatCard(seat){const status=runtime(seat),bags=seatBags(seat.id),w=worker(seat),m=machine(seat),builder=s.mode==='builder';
-  const color=builder?NEUTRAL:colors[status]||NEUTRAL,who=seat.executionMode==='HUMAN_MACHINE'?(m?.code||'Chưa gán máy'):(w?.name||'Chưa gán người');
-  const sub=seat.executionMode==='HUMAN_MACHINE'?(w?.name||'Không có phiên Worker'):'Người vận hành';
-  return `<button class="fm15-seat ${!builder&&filtering()&&!matches(seat)?'is-dim':''} ${focusIds.has(seat.id)?'is-hit':''} ${s.selected===seat.id?'is-selected':''}" data-seat="${esc(seat.id)}" style="--fm-status:${color}" aria-pressed="${s.selected===seat.id}" aria-label="Seat ${esc(seat.code)} · ${esc(builder?seat.configurationStatus:statusLabel(status))} · ${bags.length} Bag mẹ" title="${esc(seat.code)} · ${esc(seat.name)}&#10;${esc(who)} · ${bags.length} Bag mẹ">
-   <span class="fm15-seat-top"><span class="fm15-clip fm15-code">${esc(seat.code)}</span>${builder?`<span class="fm15-tag">${esc(seat.configurationStatus)}</span>`:`<span class="fm15-status"><i class="fm15-dot"></i>${esc(statusLabel(status))}</span>`}</span>
-   <span class="fm15-seat-who fm15-clip ${(seat.executionMode==='HUMAN_MACHINE'?m:w)?'':'is-empty'}">${seat.executionMode==='HUMAN_MACHINE'?'▣ ':'● '}${esc(who)}</span>
-   <span class="fm15-seat-bottom"><span class="fm15-clip">${esc(builder?seat.executionMode:sub)}</span><strong>${bags.length} Bag</strong></span></button>`;}
- function renderMap(){const list=seats(),ids=new Set(list.map(r=>r.id));let html='';
-  for(const u of units()){const uw=wcs().filter(w=>w.unitId===u.id),useats=list.filter(r=>r.unitId===u.id);if(!uw.length&&(s.lineId||s.wcId))continue;
-   html+=`<section class="fm15-unit" data-unit="${esc(u.id)}"><header class="fm15-group-head"><strong class="fm15-clip" title="${esc(u.code)} · ${esc(u.name)}">${esc(u.code)} · ${esc(u.name)}</strong><span class="fm15-muted">${uw.length} WC · ${useats.length} Seat</span></header>`;
-   if(!uw.length){html+=`<div class="fm15-empty-block">Xưởng chưa có Production Line / Workcenter.</div></section>`;continue;}
-   const groups=[...lines().filter(l=>l.unitId===u.id).map(l=>({id:l.id,key:'line',title:`${l.code} · ${l.name}`,wcs:uw.filter(w=>w.lineId===l.id)})),{id:'outside-'+u.id,key:'outside',title:'Ngoài Production Line',wcs:uw.filter(w=>!w.lineId)}].filter(g=>g.wcs.length);
-   for(const g of groups){const gseats=list.filter(r=>g.wcs.some(w=>w.id===r.wcId)),closed=Boolean(s.collapsed[g.id]);
-    html+=`<section class="fm15-line ${g.key==='outside'?'is-outside':''}" data-line="${esc(g.id)}"><header class="fm15-group-head"><button class="fm15-toggle" data-collapse="${esc(g.id)}" aria-expanded="${!closed}" aria-label="${closed?'Mở':'Thu gọn'} ${esc(g.title)}">${icon(closed?'chevron_right':'expand_more')}</button><strong class="fm15-clip" title="${esc(g.title)}">${esc(g.title)}</strong><span class="fm15-muted">${g.wcs.length} WC · ${gseats.length} Seat</span>${statusChips(gseats)}</header>`;
-    if(!closed)html+=`<div class="fm15-wcs">${g.wcs.map(w=>{const ws=list.filter(r=>r.wcId===w.id);return `<section class="fm15-wc" data-wc="${esc(w.id)}"><header><span class="fm15-clip" title="${esc(w.code)} · ${esc(w.name)}"><strong>${esc(w.code)}</strong> · ${esc(w.name)}</span><span class="fm15-muted">${ws.length} Seat</span></header><div class="fm15-seats">${ws.map(seatCard).join('')||'<p class="fm15-muted">Không có Seat.</p>'}</div></section>`;}).join('')}</div>`;
-    html+='</section>';}
-   html+='</section>';}
-  map.innerHTML=html;map.style.zoom=s.zoom;$('[data-zoom]').textContent=Math.round(s.zoom*100)+'%';
-  const shown=list.filter(r=>!filtering()||matches(r)).length;$('[data-result-total]').textContent=`${shown} / ${list.length} vị trí`;
-  if(s.selected&&!ids.has(s.selected))closeInspector(false);
-  scheduleMini();}
- // Minimap: boxes measured from the rendered logical map (no coordinates are stored or invented).
+ /* Factory Canvas: zones and Seat Cards at their configured coordinates (no re-packing). */
+ function seatCard(seat){const st=runtime(seat),bags=seatBags(seat.id),w=worker(seat),m=machine(seat),builder=s.mode==='builder',b=abs.get(seat.id),weigh=weighCount(seat),alerts=seat.alerts||[];
+  const longest=bags.map(x=>x.elapsed).sort().at(-1),machineMode=seat.executionMode==='HUMAN_MACHINE';
+  const cls=['fm15-seat',!builder&&filtering()&&!matches(seat)?'is-dim':'',focusIds.has(seat.id)?'is-hit':'',s.selected===seat.id?'is-selected':'',!inScopeSeat(seat)?'is-out':'',st==='NONE'?'is-nobag':'',alerts.length?'has-alert':''].filter(Boolean).join(' ');
+  const person=w?`<span class="person-avatar" aria-hidden="true"><span class="initials">${esc(SEVAGO_PERSON.initials({fullName:w.name}))}</span></span><span class="fm15-who"><small>${esc(w.code)}</small><span class="fm15-clip">${esc(w.name)}</span></span>`:`<span class="fm15-empty-avatar" aria-hidden="true">${icon('person',14)}</span><span class="fm15-who is-empty">Chưa có nhân sự</span>`;
+  const mc=machineMode?(m?`${icon('machine',14)}<span class="fm15-clip"><b>${esc(m.code)}</b> · ${esc(m.name)}</span>`:`${icon('machine',14)}<span class="is-empty">Chưa gán máy</span>`):`${icon('person',14)}<span class="is-muted">Thao tác thủ công</span>`;
+  const aria=`Seat ${seat.code} · ${builder?seat.configurationStatus:label(st)} · ${w?w.name:'chưa có nhân sự'} · ${bags.length} Bag mẹ${weigh?` · ${weigh} Bag cần cân`:''}${alerts.length?` · ${alerts.length} cảnh báo`:''}`;
+  return `<button class="${cls}" data-seat="${esc(seat.id)}" data-status="${st}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;${toneVars(builder?'—':st)}" aria-pressed="${s.selected===seat.id}" aria-label="${esc(aria)}" title="${esc(seat.code)} · ${esc(seat.name)}">
+   <span class="fm15-seat-head"><b class="fm15-clip fm15-code">${esc(seat.code)}</b><b class="fm15-clip fm15-code-short" aria-hidden="true">${esc(seat.code.split('_').pop())}</b>${builder?`<span class="fm15-tag">${esc(seat.configurationStatus)}</span>`:`<span class="fm15-sbadge">${esc(label(st))}</span>`}</span>
+   <span class="fm15-seat-person">${person}</span>
+   <span class="fm15-seat-row">${builder?`${icon('settings',14)}<span class="fm15-clip">${esc(seat.executionMode)}</span>`:mc}</span>
+   <span class="fm15-seat-foot"><span class="${bags.length?'':'is-empty'}">${icon('bag',14)}${bags.length?`${bags.length} Bag`:'Chưa có Bag'}</span>${longest?`<span class="fm15-time">${icon('clock',14)}${esc(longest)}</span>`:''}${weigh?`<span class="fm15-weigh">${icon('scale',14)}${weigh} cần cân</span>`:''}${alerts.length?`<span class="fm15-foot-alert" aria-hidden="true">${icon('warning',14)}${alerts.length}</span>`:''}</span>
+   ${alerts.length?`<span class="fm15-seat-alert">${icon('warning',14)}<span class="fm15-clip">${esc(alerts[0].label)}${alerts.length>1?` +${alerts.length-1}`:''}</span></span>`:''}
+  </button>`;}
+ const inScopeSeat=r=>scoped(r);
+ const zone=(type,r,inner,cls='')=>{const b=abs.get(r.id);return `<section class="fm15-z fm15-z-${type} ${cls}" data-${type}="${esc(r.id)}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px">${inner}</section>`;};
+ function renderMap(){
+  const us=d.units.filter(u=>u.siteId===s.siteId);let html='';const box=siteBox();
+  for(const u of us){const ls=d.lines.filter(l=>l.unitId===u.id),ws=d.workcenters.filter(w=>w.unitId===u.id);
+   html+=zone('unit',u,`<button class="fm15-z-head" data-focus="unit" data-target="${esc(u.id)}" title="${esc(u.code)} · ${esc(u.name)}"><strong class="fm15-clip">${esc(u.name)}</strong><span class="fm15-z-meta">${esc(u.code)} · ${d.seats.filter(r=>r.unitId===u.id).length} Seat</span></button>${ws.length?'':'<div class="fm15-z-empty">Xưởng chưa cấu hình Production Line / Workcenter</div>'}`,`${s.unitId&&s.unitId!==u.id?'is-out':''} ${s.unitId===u.id&&!s.lineId&&!s.wcId?'is-active':''}`);
+   for(const l of ls)html+=zone('line',l,`<button class="fm15-z-head" data-focus="line" data-target="${esc(l.id)}" title="${esc(l.code)} · ${esc(l.name)}"><strong class="fm15-clip">${esc(l.name)}</strong><span class="fm15-z-meta">${esc(l.code)}</span>${isMine(l)?'<span class="fm15-mine">Line của tôi</span>':''}<span class="fm15-z-meta fm15-z-count">${ws.filter(w=>w.lineId===l.id).length} WC · ${d.seats.filter(r=>r.lineId===l.id).length} Seat</span></button>`,`${(s.unitId&&s.unitId!==u.id)||(s.lineId&&s.lineId!==l.id)||(s.wcId&&byId(d.workcenters,s.wcId)?.lineId!==l.id)?'is-out':''} ${s.lineId===l.id&&!s.wcId?'is-active':''} ${s.lineId===l.id&&s.wcId?'is-context':''}`);
+   for(const w of ws)html+=zone('wc',w,`<button class="fm15-z-head" data-focus="wc" data-target="${esc(w.id)}" title="${esc(w.code)} · ${esc(w.name)}"><strong>${esc(w.code)}</strong><span class="fm15-clip">${esc(w.name)}</span>${w.lineId?'':'<span class="fm15-type">Ngoài Line</span>'}<span class="fm15-z-meta fm15-z-count">${d.seats.filter(r=>r.wcId===w.id).length} Seat</span></button>`,`${scopedWC(w)?'':'is-out'} ${s.wcId===w.id?'is-active':''} ${w.lineId?'':'is-outside'}`);}
+  html+=d.seats.filter(r=>r.siteId===s.siteId).map(seatCard).join('');
+  world.innerHTML=html;if(box){world.style.width=box.x+box.w+'px';world.style.height=box.y+box.h+'px';}
+  const list=seats(),shown=list.filter(r=>!filtering()||matches(r)).length;$('[data-result-total]').textContent=`${fmt(shown)} / ${fmt(list.length)} Seat`;
+  if(s.selected&&byId(d.seats,s.selected)?.siteId!==s.siteId)closeInspector(false);
+  if(!s.cam&&canvas.clientWidth)fitTo(scopeBox());else applyCam();}
+ /* Camera: translate + scale on the world; Fit View fits the current scope. Data refresh never touches the camera. */
+ const ZMIN=.12,ZMAX=2;
+ function applyCam(){const c=s.cam;if(!c)return;world.style.transform=`translate(${c.tx}px,${c.ty}px) scale(${c.z})`;canvas.dataset.lod=c.z<.36?'low':c.z<.8?'mid':'full';canvas.style.setProperty('--fm-inv',String(Math.min(6,1/c.z)));$('[data-zoom]').textContent=Math.round(c.z*100)+'%';scheduleMini();}
+ function animate(){world.classList.add('is-animating');clearTimeout(animTimer);animTimer=setTimeout(()=>world.classList.remove('is-animating'),260);}
+ function fitTo(b,{anim=false,pad=24,max=1}={}){if(!b||!canvas.clientWidth)return;const W=canvas.clientWidth,H=canvas.clientHeight-36,z=Math.max(ZMIN,Math.min(max,(W-pad*2)/b.w,(H-pad*2)/b.h));
+  s.cam={z,tx:Math.round((W-b.w*z)/2-b.x*z),ty:Math.round(Math.max(pad,(H-b.h*z)/2)-b.y*z)};if(anim)animate();applyCam();}
+ function zoomAt(z,px=canvas.clientWidth/2,py=canvas.clientHeight/2){if(!s.cam)return;const c=s.cam,nz=Math.max(ZMIN,Math.min(ZMAX,z)),wx=(px-c.tx)/c.z,wy=(py-c.ty)/c.z;s.cam={z:nz,tx:px-wx*nz,ty:py-wy*nz};applyCam();}
+ function centerOn(b,{minZoom=.9,anim=true}={}){if(!b||!canvas.clientWidth)return;if(!s.cam)fitTo(scopeBox());const z=Math.max(s.cam.z,minZoom);s.cam={z,tx:canvas.clientWidth/2-(b.x+b.w/2)*z,ty:(canvas.clientHeight-36)/2-(b.y+b.h/2)*z};if(anim)animate();applyCam();}
+ // Mini map: Xưởng / Line boxes and Seat status from the same coordinates; the outlined rect is the current viewport.
  function scheduleMini(){cancelAnimationFrame(miniFrame);miniFrame=requestAnimationFrame(renderMini);}
- function renderMini(){const svg=$('.fm15-minimap');if(s.view!=='map'||!canvas.clientWidth){return;}const W=Math.max(1,canvas.scrollWidth),H=Math.max(1,canvas.scrollHeight),base=canvas.getBoundingClientRect();
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.hidden=H<=canvas.clientHeight+4&&W<=canvas.clientWidth+4;
-  const box=n=>{const r=n.getBoundingClientRect();return {x:r.left-base.left+canvas.scrollLeft,y:r.top-base.top+canvas.scrollTop,w:r.width,h:r.height};};
-  $('[data-mini-nodes]').innerHTML=[...map.querySelectorAll('.fm15-unit,.fm15-wc')].map(n=>{const b=box(n),unit=n.classList.contains('fm15-unit');return `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${unit?8:4}" fill="${unit?'#eef3f1':'#dfe8e3'}" stroke="#b9cbc2" stroke-width="${unit?3:2}"/>`;}).join('');
-  const v=$('[data-mini-view]');v.setAttribute('x',canvas.scrollLeft);v.setAttribute('y',canvas.scrollTop);v.setAttribute('width',canvas.clientWidth);v.setAttribute('height',canvas.clientHeight);}
- function setZoom(z){const cx=(canvas.scrollLeft+canvas.clientWidth/2)/s.zoom,cy=(canvas.scrollTop+canvas.clientHeight/2)/s.zoom;s.zoom=Math.round(Math.max(.5,Math.min(1.5,z))*100)/100;map.style.zoom=s.zoom;$('[data-zoom]').textContent=Math.round(s.zoom*100)+'%';canvas.scrollLeft=cx*s.zoom-canvas.clientWidth/2;canvas.scrollTop=cy*s.zoom-canvas.clientHeight/2;scheduleMini();}
- function fit(){map.style.zoom=1;const h=map.scrollHeight,w=map.scrollWidth;const z=Math.min(1,(canvas.clientHeight-8)/Math.max(1,h),(canvas.clientWidth-8)/Math.max(1,w));s.zoom=Math.round(Math.max(.5,z)*100)/100;map.style.zoom=s.zoom;canvas.scrollTop=canvas.scrollLeft=0;$('[data-zoom]').textContent=Math.round(s.zoom*100)+'%';scheduleMini();}
- function reveal(node,{center=true}={}){if(!node)return;const b=canvas.getBoundingClientRect(),r=node.getBoundingClientRect();if(center){canvas.scrollLeft+=r.left-b.left-(b.width-r.width)/2;canvas.scrollTop+=r.top-b.top-(b.height-Math.min(r.height,b.height))/2;}else node.scrollIntoView({block:'nearest',inline:'nearest'});scheduleMini();}
+ let miniKey='';
+ function renderMini(){const svg=$('.fm15-minimap'),b=siteBox();if(s.view!=='map'||!b||!s.cam||!canvas.clientWidth){svg.hidden=true;return;}svg.hidden=false;const m=40;svg.setAttribute('viewBox',`${b.x-m} ${b.y-m} ${b.w+m*2} ${b.h+m*2}`);
+  const key=[s.siteId,s.unitId,s.lineId,s.wcId,filterCount(),focusIds.size,s.mode].join('|');
+  if(key!==miniKey){miniKey=key;const r=(id,attrs)=>{const x=abs.get(id);return `<rect x="${x.x}" y="${x.y}" width="${x.w}" height="${x.h}" ${attrs}/>`;};
+   $('[data-mini-nodes]').innerHTML=d.units.filter(u=>u.siteId===s.siteId).map(u=>r(u.id,'rx="16" fill="#f4f7f6" stroke="#c9d6d0" stroke-width="8"')).join('')+d.lines.filter(l=>l.siteId===s.siteId).map(l=>r(l.id,`rx="10" fill="none" stroke="${s.lineId===l.id?'#07554b':'#d5ddd9'}" stroke-width="${s.lineId===l.id?18:6}"`)).join('')
+    +d.seats.filter(x=>x.siteId===s.siteId).map(x=>r(x.id,`fill="${s.mode==='builder'?NEUTRAL.a:tone(runtime(x)).a}" opacity="${filtering()&&!matches(x)?.25:1}"`)).join('');}
+  const c=s.cam,v=$('[data-mini-view]');v.setAttribute('x',-c.tx/c.z);v.setAttribute('y',-c.ty/c.z);v.setAttribute('width',canvas.clientWidth/c.z);v.setAttribute('height',canvas.clientHeight/c.z);}
 
- /* Detail inspector (docked on desktop, overlay drawer on narrow viewports). */
- const dl=rows=>'<dl class="fm15-dl">'+rows.map(([label,value,type])=>`<dt>${esc(label)}</dt><dd>${type?`<span class="fm15-cell">${SEVAGO_CELL.view({key:label,type},value)}</span>`:value==null||value===''?'—':esc(value)}</dd>`).join('')+'</dl>';
- function bagItem(b,child=false){return `<div class="fm15-bag ${child?'is-child':''}" data-bag="${esc(b.id)}" style="--fm-status:${colors[b.status]||NEUTRAL}"><div class="fm15-bag-head"><strong class="fm15-clip" title="${esc(b.code)}">${esc(b.code)}</strong><span class="fm15-status"><i class="fm15-dot"></i>${esc(b.status)}</span></div><span class="fm15-muted fm15-clip" title="${esc(b.product)}">MO ${esc(b.mo)} · ${esc(b.product)}</span><span class="fm15-muted">SL ${esc(b.quantity)} · ${esc(b.elapsed)}</span><button class="btn" data-bag-open="${esc(b.id)}">Chi tiết Bag</button></div>`;}
- function renderInspector(){const panel=$('.fm15-inspector'),seat=byId(d.seats,s.selected);const open=Boolean(seat&&permitted()&&s.mode==='monitor');panel.hidden=!open;$('.fm15-backdrop').hidden=!open;section.classList.toggle('fm15-has-inspector',open);if(!open)return;
-  const wc=byId(d.workcenters,seat.wcId),unit=byId(d.units,seat.unitId),line=byId(d.lines,seat.lineId),w=worker(seat),m=machine(seat),bags=seatBags(seat.id),status=runtime(seat);
-  const tabs=[['bags',`Bag (${bags.length})`],['resources','Nguồn lực'],['info','Thông tin']];
-  let body='';
+ /* Seat detail inspector (existing V1 content: Bag (n) / Nguồn lực / Thông tin; Chi tiết Bag opens the read-only modal). */
+ const dl=rows=>'<dl class="fm15-dl">'+rows.map(([l,value,type])=>`<dt>${esc(l)}</dt><dd>${type?`<span class="fm15-cell">${SEVAGO_CELL.view({key:l,type},value)}</span>`:value==null||value===''?'—':esc(value)}</dd>`).join('')+'</dl>';
+ function bagItem(b,child=false){return `<div class="fm15-bag ${child?'is-child':''}" data-bag="${esc(b.id)}" style="${toneVars(b.status)}"><div class="fm15-bag-head"><strong class="fm15-clip" title="${esc(b.code)}">${esc(b.code)}</strong><span class="fm15-sbadge">${esc(b.status)}</span></div><span class="fm15-muted fm15-clip" title="${esc(b.product)}">MO ${esc(b.mo)} · ${esc(b.product)}</span><span class="fm15-muted">SL ${esc(b.quantity)} · ${esc(b.elapsed)}${b.needsWeighing?' · ':''}${b.needsWeighing?`<span class="fm15-weigh">${icon('scale',12)}Cần cân (giả lập)</span>`:''}</span><button class="btn" data-bag-open="${esc(b.id)}">Chi tiết Bag</button></div>`;}
+ function renderInspector(){const panel=$('.fm15-inspector'),seat=byId(d.seats,s.selected);const open=Boolean(seat&&permitted()&&s.mode==='monitor'&&s.view==='map');panel.hidden=!open;$('.fm15-backdrop').hidden=!open;section.classList.toggle('fm15-has-inspector',open);if(!open)return;
+  const wc=byId(d.workcenters,seat.wcId),unit=byId(d.units,seat.unitId),line=byId(d.lines,seat.lineId),w=worker(seat),m=machine(seat),bags=seatBags(seat.id),st=runtime(seat),weigh=weighCount(seat);
+  const tabs=[['bags',`Bag (${bags.length})`],['resources','Nguồn lực'],['info','Thông tin']];let body='';
   if(s.inspectorTab==='bags')body=bags.length?bags.map(b=>{const kids=children(b.id);return kids.length?`<details class="fm15-bag-group" open><summary>${esc(b.code)} · ${kids.length} Bag con</summary>${bagItem(b)}${kids.map(c=>bagItem(c,true)).join('')}</details>`:bagItem(b);}).join(''):'<div class="fm15-empty-block">Chưa có Bag tại Seat này.</div>';
-  else if(s.inspectorTab==='resources')body=`<h4>Người vận hành</h4>${w?dl([['Công nhân',{employeeId:w.code,fullName:w.name},'person'],['Trạng thái',w.resourceStatus],['Chờ điều phối',w.waitingDispatch?'Có':'Không'],['Bậc nghề',w.grade]]):'<p class="fm15-muted">Chưa gán Worker / không có phiên thực thi.</p>'}<h4>Máy</h4>${m?dl([['Mã tài sản',m.code],['Tên máy',m.name],['Nhóm',m.group],['Tài sản',m.assetStatus],['Giờ/ngày',m.hoursLabel]]):'<p class="fm15-muted">Không có máy tại Seat.</p>'}`;
+  else if(s.inspectorTab==='resources')body=`<h4>Người vận hành</h4>${w?dl([['Công nhân',{employeeId:w.code,fullName:w.name},'person'],['Trạng thái',w.resourceStatus],['Chờ điều phối',w.waitingDispatch?'Có':'Không'],['Bậc nghề',w.grade]]):'<p class="fm15-muted">Chưa có nhân sự / không có phiên thực thi.</p>'}<h4>Máy</h4>${m?dl([['Mã tài sản',m.code],['Tên máy',m.name],['Nhóm',m.group],['Tài sản',m.assetStatus],['Giờ/ngày',m.hoursLabel]]):`<p class="fm15-muted">${seat.executionMode==='HUMAN_MACHINE'?'Chưa gán máy.':'Seat thao tác thủ công, không dùng máy.'}</p>`}`;
   else body=dl([['Site',byId(d.sites,seat.siteId)?.code],['Xưởng',unit?`${unit.code} · ${unit.name}`:null],['Line',line?`${line.code} · ${line.name}`:'Ngoài Line'],['Workcenter',wc?`${wc.code} · ${wc.name}`:null],['Seat',seat.code],['Tên Seat',seat.name],['Cấu hình',seat.configurationStatus],['Chế độ',seat.executionMode]])+`<h4>Lịch sử Master Data</h4>`+dl([['Ngày tạo',seat.createdAt,'date'],['Người tạo',seat.createdBy,'createdby'],['Cập nhật',seat.modifiedAt,'date'],['Người sửa',seat.modifiedBy,'modifiedby']]);
-  panel.innerHTML=`<header class="fm15-insp-head"><div class="fm15-clip"><small class="fm15-muted fm15-clip" title="${esc(wc?.code)} · ${esc(wc?.name)}">${esc(wc?.code)} · ${esc(wc?.name)}</small><h3 class="fm15-clip" title="${esc(seat.code)}">${esc(seat.code)}</h3></div><button class="btn fm15-icon" data-fm="close-inspector" aria-label="Đóng chi tiết Seat (Esc)" title="Đóng (Esc)">${icon('close')}</button></header>
-   <div class="fm15-insp-summary">${dl([['Line',line?line.code:'Ngoài Line'],['Người vận hành',w?w.name:null],['Máy',m?m.code:(seat.executionMode==='HUMAN_MACHINE'?'Chưa gán máy':'Không áp dụng')],['Tổng Bag mẹ',String(bags.length)],['Trạng thái',statusLabel(status)]])}</div>
+  panel.innerHTML=`<header class="fm15-insp-head"><div class="fm15-clip"><small class="fm15-muted fm15-clip" title="${esc(wc?.code)} · ${esc(wc?.name)}">${esc(line?line.name:'Ngoài Line')} · ${esc(wc?.code)}</small><h3 class="fm15-clip" title="${esc(seat.code)}">${esc(seat.code)} <span class="fm15-sbadge" style="${toneVars(st)}">${esc(label(st))}</span></h3></div><button class="btn fm15-icon" data-fm="close-inspector" aria-label="Đóng chi tiết Seat (Esc)" title="Đóng (Esc)">${icon('close')}</button></header>
+   ${seat.alerts?.length?`<div class="fm15-insp-alerts">${seat.alerts.map(a=>`<p>${icon('warning',14)}${esc(a.label)}</p>`).join('')}</div>`:''}
+   <div class="fm15-insp-summary">${dl([['Người vận hành',w?`${w.code} · ${w.name}`:'Chưa có nhân sự'],['Máy',m?`${m.code} · ${m.name}`:(seat.executionMode==='HUMAN_MACHINE'?'Chưa gán máy':'Không áp dụng')],['Tổng Bag mẹ',String(bags.length)],['Bag cần cân',weigh?`${weigh} (giả lập)`:'0']])}</div>
    <nav class="sevago-secondary-tabs fm15-insp-tabs" role="tablist" aria-label="Chi tiết Seat">${tabs.map(([k,l])=>`<button type="button" role="tab" data-insp-tab="${k}" class="${s.inspectorTab===k?'active':''}" aria-selected="${s.inspectorTab===k}">${l}</button>`).join('')}</nav>
    <div class="fm15-insp-body" role="tabpanel">${body}</div>`;}
- function selectSeat(id,{focusPanel=false}={}){const seat=byId(d.seats,id);if(!seat)return;s.selected=id;lastSeatButton=id;renderMap();renderInspector();if(focusPanel)$('.fm15-inspector').focus({preventScroll:true});}
- function closeInspector(restore=true){const was=s.selected;s.selected=null;renderInspector();$$('.fm15-seat.is-selected').forEach(n=>{n.classList.remove('is-selected');n.setAttribute('aria-pressed','false');});if(restore&&was)map.querySelector(`[data-seat="${CSS.escape(was)}"]`)?.focus({preventScroll:true});}
+ function markSelected(){$$('.fm15-seat').forEach(n=>{const on=n.dataset.seat===s.selected;n.classList.toggle('is-selected',on);n.setAttribute('aria-pressed',String(on));});}
+ function selectSeat(id){if(!byId(d.seats,id))return;s.selected=id;markSelected();renderInspector();}
+ function closeInspector(restore=true){const was=s.selected;s.selected=null;renderInspector();markSelected();if(restore&&was)world.querySelector(`[data-seat="${CSS.escape(was)}"]`)?.focus({preventScroll:true});}
  const bagModal=SEVAGO_MODAL_PORTAL.create({className:'fm-bag-modal',labelledBy:'fm15-bag-title',html:'<div class="dialog-header"><h2 id="fm15-bag-title">Chi tiết Bag demo</h2><button data-modal-close aria-label="Đóng">'+icon('close')+'</button></div><div class="dialog-content" data-bag-body></div>'});
- function openBag(id,source){const bag=byId(d.bags,id);if(!bag)return;bagModal.element.querySelector('[data-bag-body]').innerHTML='<p>Dữ liệu demo · Chỉ xem</p><dl>'+[['Mã Bag',bag.code],['Mã MO',bag.mo],['Sản phẩm',bag.product],['Loại',bag.type],['Nhóm',bag.group],['Số lượng',bag.quantity],['Thực thi',bag.status],['Elapsed',bag.elapsed],['ON/SETUP',bag.onSetup],['PAUSE',bag.pause],['PENDING',bag.pending]].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')+'</dl>';bagModal.open({sourceCell:source});}
+ function openBag(id,source){const bag=byId(d.bags,id);if(!bag)return;bagModal.element.querySelector('[data-bag-body]').innerHTML='<p>Dữ liệu demo · Chỉ xem</p><dl>'+[['Mã Bag',bag.code],['Mã MO',bag.mo],['Sản phẩm',bag.product],['Loại',bag.type],['Nhóm',bag.group],['Số lượng',bag.quantity],['Thực thi',bag.status],['Elapsed',bag.elapsed],['ON/SETUP',bag.onSetup],['PAUSE',bag.pause],['PENDING',bag.pending],['Cần cân',bag.needsWeighing?'Có (giả lập)':'Không']].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')+'</dl>';bagModal.open({sourceCell:source});}
 
- /* Search (V1 behaviour: 300ms debounce, accent-insensitive, MO prefix, highlight + dim, Previous / Next). */
- function searchNow(){clearTimeout(searchTimer);searchTimer=null;const q=norm(search.value).trim();if(!q){resetSearch();return;}
-  const records=[...lines().map(r=>({...r,type:'line',kind:'Line'})),...wcs().map(r=>({...r,type:'wc',kind:'WC'})),...seats().map(r=>({...r,type:'seat',kind:'Seat'})),...d.workers.filter(scoped).map(r=>({...r,type:'worker',kind:'Nhân sự'})),...d.machines.filter(scoped).map(r=>({...r,type:'machine',kind:'Máy'})),
-   ...d.bags.filter(b=>seats().some(r=>r.id===b.seatId)).map(b=>({id:b.id,code:b.code,name:b.product,seatId:b.seatId,type:'bag',kind:'Bag'})),...[...new Set(d.bags.filter(b=>seats().some(r=>r.id===b.seatId)).map(b=>b.mo))].map(code=>({id:code,code,type:'mo',kind:'MO'}))];
+ /* Search across the current Site (300ms debounce, accent-insensitive, MO prefix). Choosing a result moves the scope,
+    expands the Navigation Panel parents and focuses the canvas on it. */
+ function searchNow(){clearTimeout(searchTimer);searchTimer=null;const q=norm(search.value).trim();if(!q){resetSearch();return;}const site=r=>r.siteId===s.siteId,siteSeats=new Set(d.seats.filter(site).map(r=>r.id));
+  const records=[...d.lines.filter(site).map(r=>({...r,type:'line',kind:'Line'})),...d.workcenters.filter(site).map(r=>({...r,type:'wc',kind:'WC'})),...d.seats.filter(site).map(r=>({...r,type:'seat',kind:'Seat'})),...d.workers.filter(site).map(r=>({...r,type:'worker',kind:'Nhân sự'})),...d.machines.filter(site).map(r=>({...r,type:'machine',kind:'Máy'})),
+   ...d.bags.filter(b=>siteSeats.has(b.seatId)).map(b=>({id:b.id,code:b.code,name:b.product,seatId:b.seatId,type:'bag',kind:'Bag'})),...[...new Set(d.bags.filter(b=>siteSeats.has(b.seatId)).map(b=>b.mo))].map(code=>({id:code,code,type:'mo',kind:'MO'}))];
   searchResults=records.filter(r=>r.type==='mo'?norm(r.code).startsWith(q):norm(r.code+' '+(r.name||'')).includes(q));resultIndex=-1;showResults();}
- function showResults(){const pop=$('.fm15-results');pop.hidden=false;search.setAttribute('aria-expanded','true');pop.innerHTML=searchResults.length?searchResults.slice(0,60).map((r,i)=>`<button role="option" aria-selected="${i===resultIndex}" data-result="${i}"><span class="fm15-clip">${esc(r.code)}${r.name?' · '+esc(r.name):''}</span><small>${r.kind}${r.seatId===null?' · Chưa gán Seat':''}</small></button>`).join(''):'<p>Không có kết quả phù hợp.</p>';$('.fm15-result-nav').hidden=!searchResults.length;$('[data-result-count]').textContent=`${Math.max(0,resultIndex+1)} / ${searchResults.length}`;}
+ function where(r){const seat=r.type==='seat'?r:r.seatId?byId(d.seats,r.seatId):null;const wc=byId(d.workcenters,seat?.wcId||(r.type==='wc'?r.id:r.wcId));return [wc?.code,seat&&seat.id!==r.id?seat.code:''].filter(Boolean).join(' · ');}
+ function showResults(){const pop=$('.fm15-results');pop.hidden=false;search.setAttribute('aria-expanded','true');pop.innerHTML=searchResults.length?searchResults.slice(0,60).map((r,i)=>`<button role="option" aria-selected="${i===resultIndex}" data-result="${i}"><span class="fm15-clip">${esc(r.code)}${r.name?' · '+esc(r.name):''}</span><small>${r.kind}${(r.type==='worker'||r.type==='machine')&&!r.seatId?' · Chưa gán Seat':where(r)?' · '+esc(where(r)):''}</small></button>`).join(''):'<p>Không có kết quả phù hợp.</p>';$('.fm15-result-nav').hidden=!searchResults.length;$('[data-result-count]').textContent=`${Math.max(0,resultIndex+1)} / ${searchResults.length}`;}
  function chooseResult(index){if(!searchResults.length)return;resultIndex=(index+searchResults.length)%searchResults.length;const r=searchResults[resultIndex];$('.fm15-results').hidden=true;search.setAttribute('aria-expanded','false');$('[data-result-count]').textContent=`${resultIndex+1} / ${searchResults.length}`;focusTarget(r);}
  function focusTarget(r){let seatId=null;
   if(r.type==='seat')seatId=r.id;else if(r.type==='bag')seatId=r.seatId;else if(r.type==='worker'||r.type==='machine'){seatId=byId(r.type==='worker'?d.workers:d.machines,r.id)?.seatId||null;if(!seatId){s.resourceTab=r.type==='machine'?2:3;s.resources=true;renderResources();announce('Nguồn lực chưa có Seat; xem tại danh sách nguồn lực.');return;}}
-  if(seatId){focusIds=new Set([seatId]);openGroupsFor(seatId);selectSeat(seatId);reveal(map.querySelector(`[data-seat="${CSS.escape(seatId)}"]`));return;}
-  const list=seats().filter(x=>r.type==='mo'?d.bags.some(b=>b.mo===r.id&&b.seatId===x.id):r.type==='line'?x.lineId===r.id:x.wcId===r.id);focusIds=new Set(list.map(x=>x.id));list.forEach(x=>openGroupsFor(x.id));renderMap();reveal(map.querySelector(r.type==='line'?`[data-line="${CSS.escape(r.id)}"]`:r.type==='wc'?`[data-wc="${CSS.escape(r.id)}"]`:`[data-seat="${CSS.escape(list[0]?.id||'')}"]`));}
- function openGroupsFor(seatId){const seat=byId(d.seats,seatId);if(!seat)return;delete s.collapsed[seat.lineId||'outside-'+seat.unitId];}
- function resetSearch(render=true){search.value='';searchResults=[];resultIndex=-1;focusIds.clear();$('.fm15-results').hidden=true;$('.fm15-result-nav').hidden=true;search.setAttribute('aria-expanded','false');if(render&&s.view==='map')renderMap();}
+  if(seatId){locateSeat(seatId);return;}
+  if(r.type==='line'||r.type==='wc'){focusIds.clear();scopeTo(r.type,r.id,{anim:true});return;}
+  const list=d.seats.filter(x=>x.siteId===s.siteId&&d.bags.some(b=>b.mo===r.id&&b.seatId===x.id));focusIds=new Set(list.map(x=>x.id));s.unitId=s.lineId=s.wcId='';render();fitTo(union(list.map(x=>abs.get(x.id))),{anim:true});}
+ // Locate a Seat: scope = its Line (or its Xưởng for a WC outside Line), parents expanded, Seat centred and selected.
+ function locateSeat(id){const seat=byId(d.seats,id);if(!seat)return;focusIds=new Set([id]);s.siteId=seat.siteId;s.unitId=seat.unitId;s.lineId=seat.lineId||'';s.wcId=seat.lineId?'':seat.wcId;s.expanded[seat.unitId]=true;if(seat.lineId)s.expanded[seat.lineId]=true;
+  if(s.view!=='map'){s.view='map';}s.selected=id;render();centerOn(abs.get(id));requestAnimationFrame(()=>world.querySelector(`[data-seat="${CSS.escape(id)}"]`)?.focus({preventScroll:true}));}
+ function resetSearch(paint=true){search.value='';searchResults=[];resultIndex=-1;focusIds.clear();$('.fm15-results').hidden=true;$('.fm15-result-nav').hidden=true;search.setAttribute('aria-expanded','false');if(paint&&s.view==='map'){renderMap();renderState();}}
  function announce(text){$('[data-refreshed]').textContent=text;}
+
+ /* Filter group: Trạng thái sản xuất, Seat, Nguồn lực (OR inside a group, AND across groups). */
+ function renderFilter(){const pop=$('.fm15-filter-pop'),f=s.filters,n=filterCount();$('[data-filter-count]').hidden=!n;$('[data-filter-count]').textContent=n;$('[data-fm=filter]').setAttribute('aria-expanded',String(filterOpen));$('[data-fm=filter]').classList.toggle('is-applied',Boolean(n));pop.hidden=!filterOpen;if(!filterOpen)return;
+  const chip=(group,key,text,on,style='')=>`<button class="fm15-chip-toggle" data-filter-group="${group}" data-filter-key="${key}" aria-pressed="${on}" style="${style}">${group==='status'?`<i class="fm15-dot ${key==='NONE'?'is-none':''}"></i>`:''}${esc(text)}</button>`;
+  pop.innerHTML=`<div class="fm15-filter-group"><h4>Trạng thái sản xuất</h4><div>${ORDER.map(k=>chip('status',k,label(k),f.status.includes(k),toneVars(k))).join('')}</div></div>
+   <div class="fm15-filter-group"><h4>Seat</h4><div>${FLAGS.map(([k,l])=>chip('flags',k,l,f.flags.includes(k))).join('')}</div></div>
+   <div class="fm15-filter-group"><h4>Nguồn lực</h4><div>${[['','Tất cả'],['HUMAN_ONLY','Người'],['HUMAN_MACHINE','Người & máy']].map(([k,l])=>chip('mode',k,l,f.mode===k)).join('')}</div></div>
+   <footer><span class="fm15-muted">${fmt(seats().filter(matches).length)} / ${fmt(seats().length)} Seat phù hợp</span><button class="btn" data-fm="reset-filters" ${n||focusIds.size?'':'disabled'}>Đặt lại lọc</button></footer>`;}
+ function toggleFilter(group,key){const f=s.filters;if(group==='mode')f.mode=key;else{const list=f[group];const i=list.indexOf(key);i<0?list.push(key):list.splice(i,1);}afterFilter();}
+ function afterFilter(){if(s.selected){const seat=byId(d.seats,s.selected);if(seat&&!matches(seat))closeInspector(false);}renderFilter();renderScope();if(s.view==='map')renderMap();renderState();}
 
  /* Resource panel: the V1 five read-only lists, unchanged rules. */
  const resourceNames=['Công nhân rảnh','Máy rảnh','Máy chưa gán Seat','Công nhân chưa gán Seat','Tất cả công nhân'];
+ function options(select,items,value,all){select.innerHTML=(all?`<option value="">${all}</option>`:'')+items.map(r=>`<option value="${esc(r.id)}">${esc(r.code)}${r.name?' · '+esc(r.name):''}</option>`).join('');select.value=value;if(select.value!==value)select.value='';}
  function renderResources(){const panel=$('.fm15-resource');panel.hidden=!s.resources||!permitted();$$('[data-fm=resources]').forEach(b=>b.setAttribute('aria-expanded',String(s.resources)));if(panel.hidden)return;
   const lineSelect=$('[data-resource-line]'),wcSelect=$('[data-resource-wc]'),oldLine=lineSelect.value,oldWC=wcSelect.value;
   options(lineSelect,d.lines.filter(r=>r.siteId===s.siteId&&(!s.unitId||r.unitId===s.unitId)),oldLine,'Tất cả Line');lineSelect.insertAdjacentHTML('beforeend','<option value="none">Ngoài Line</option>');lineSelect.value=oldLine;
@@ -204,104 +243,103 @@ window.SEVAGO_FACTORY_MONITOR_V15_PAGE=Object.freeze({create({section,state,data
   const tab=s.resourceTab,person=r=>SEVAGO_CELL.view({key:'worker',type:'person'},{employeeId:r.code,fullName:r.name});
   const headers=[...(machines?['Mã','Tên']:['Công nhân']),'WC','Seat',...(tab<2?['Bắt đầu rảnh',...(tab===0?['Có/Chưa có Seat']:[])]:tab===4?['Bậc nghề','Bag đang giữ','Vắng mặt']:[])];
   const q=norm(s.resourceSearch);list=list.filter(r=>norm(r.code+' '+r.name).includes(q));
-  $('.fm15-resource-content').innerHTML=`<span class="ff-control fm15-resource-search" data-ff-text="search"><input class="ff-input" data-resource-search aria-label="Tìm nguồn lực" placeholder="Tìm mã hoặc tên…" value="${esc(s.resourceSearch||'')}"></span>`+(list.length?`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${list.map(r=>`<tr>${machines?'':'<td>'+person(r)+'</td>'}${[...(machines?[r.code,r.name]:[]),byId(d.workcenters,r.wcId)?.code||'—',r.seatId?`<button class="fm15-link" data-locate-seat="${esc(r.seatId)}">${esc(byId(d.seats,r.seatId)?.code)}</button>`:'Chưa có Seat',...(tab<2?[r.idleSince,...(tab===0?[r.seatId?'Có Seat':'Chưa có Seat']:[])]:tab===4?[r.grade,r.seatId?seatBags(r.seatId).length:0,'Chưa xác minh']:[])].map((v,i)=>`<td>${v===r.idleSince&&v?SEVAGO_CELL.view({key:'idleSince',type:'datetime'},v):String(v).startsWith('<button')?v:esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="fm15-muted">Không có nguồn lực phù hợp.</p>');}
+  $('.fm15-resource-content').innerHTML=`<span class="ff-control fm15-resource-search" data-ff-text="search"><input class="ff-input" data-resource-search aria-label="Tìm nguồn lực" placeholder="Tìm mã hoặc tên…" value="${esc(s.resourceSearch||'')}"></span>`+(list.length?`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${list.map(r=>`<tr>${machines?'':'<td>'+person(r)+'</td>'}${[...(machines?[r.code,r.name]:[]),byId(d.workcenters,r.wcId)?.code||'—',r.seatId?`<button class="fm15-link" data-locate-seat="${esc(r.seatId)}">${esc(byId(d.seats,r.seatId)?.code)}</button>`:'Chưa có Seat',...(tab<2?[r.idleSince,...(tab===0?[r.seatId?'Có Seat':'Chưa có Seat']:[])]:tab===4?[r.grade,r.seatId?seatBags(r.seatId).length:0,'Chưa xác minh']:[])].map(v=>`<td>${v===r.idleSince&&v?SEVAGO_CELL.view({key:'idleSince',type:'datetime'},v):String(v).startsWith('<button')?v:esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="fm15-muted">Không có nguồn lực phù hợp.</p>');}
 
- /* States: Loading / Empty / No results / API Error / Partial (disconnected banner) / No permission — kept separate. */
- function renderState(){const el=$('.fm15-state');let html='';
-  if(!permitted())html=`<div class="fm15-state-box" data-state="no-permission">${icon('alert',28)}<strong>Không có quyền xem trang Layout Nhà máy</strong><p>Tài khoản có quyền module Thực thi sản xuất nhưng chưa được cấp quyền trang này. Liên hệ quản trị hệ thống.</p></div>`;
-  else if(loading)html=`<div class="fm15-state-box" data-state="loading">${SEVAGO_LOADING.markup()}<p>Đang tải Layout…</p></div>`;
-  else if(s.scenario==='error')html=`<div class="fm15-state-box" data-state="error">${icon('alert',28)}<strong>Không thể tải Layout</strong><p>Lỗi API mô phỏng. Thử lại chỉ đọc lại dữ liệu, không gửi thao tác thay đổi.</p><button class="btn" data-fm="retry">Thử lại</button></div>`;
-  else if(s.view==='map'&&seats().length&&s.mode==='monitor'&&filtering()&&!seats().some(matches))html=`<div class="fm15-state-box is-inline" data-state="no-results">${icon('search',24)}<strong>Không có vị trí phù hợp</strong><p>Bộ lọc hoặc tìm kiếm không khớp Seat nào trong phạm vi.</p><button class="btn" data-fm="reset-filters">Đặt lại lọc</button></div>`;
-  el.innerHTML=html;el.hidden=!html;el.dataset.state=html?el.firstElementChild.dataset.state:'';
-  const blocking=Boolean(html)&&!html.includes('is-inline');$('.fm15-overview').classList.toggle('is-blocked',blocking);$('.fm15-map-wrap').classList.toggle('is-blocked',blocking);
-  $('.fm15-kpis').hidden=!permitted()||s.scenario==='error';}
+ /* States: Loading / Empty (Site chưa cấu hình) / No results / API Error / Disconnected banner / No permission. */
+ function renderState(){const el=$('.fm15-state'),empty=!d.units.some(u=>u.siteId===s.siteId);let html='';
+  if(!permitted())html=`<div class="fm15-state-box" data-state="no-permission">${icon('shield_alert',28)}<strong>Không có quyền xem trang Layout Nhà máy</strong><p>Tài khoản có quyền module Thực thi sản xuất nhưng chưa được cấp quyền trang này. Liên hệ quản trị hệ thống.</p></div>`;
+  else if(loading&&!s.cam&&s.view==='map')html=`<div class="fm15-state-box" data-state="loading">${SEVAGO_LOADING.markup()}<p>Đang tải Layout…</p></div>`;
+  else if(s.scenario==='error')html=`<div class="fm15-state-box" data-state="error">${icon('error',28)}<strong>Không thể tải Layout</strong><p>Lỗi API mô phỏng. Thử lại chỉ đọc lại dữ liệu, không gửi thao tác thay đổi.</p><button class="btn" data-fm="retry">Thử lại</button></div>`;
+  else if(empty&&s.view==='map')html=`<div class="fm15-state-box" data-state="empty">${icon('factory',28)}<strong>Site chưa cấu hình Layout</strong><p>Chưa có Xưởng, Line hoặc Workcenter để hiển thị trên sơ đồ.</p></div>`;
+  else if(s.view==='map'&&s.mode==='monitor'&&seats().length&&filtering()&&!seats().some(matches))html=`<div class="fm15-state-box is-inline" data-state="no-results">${icon('search',24)}<strong>Không có Seat phù hợp</strong><p>Bộ lọc hoặc tìm kiếm không khớp Seat nào trong phạm vi.</p><button class="btn" data-fm="reset-filters">Đặt lại lọc</button></div>`;
+  el.innerHTML=html;el.hidden=!html;el.dataset.state=html?el.firstElementChild.dataset.state:(loading?'loading':'');
+  const blocking=Boolean(html)&&!html.includes('is-inline');$('.fm15-map-wrap').classList.toggle('is-blocked',blocking);
+  $('.fm15-scopebar').hidden=!permitted()||s.scenario==='error';$('.fm15-toolbar').classList.toggle('is-blocked',blocking);}
 
  function render(){
   const monitor=s.mode==='monitor';if(!monitor)s.view='map';
-  layout.setTabs({primary:s.view});layout.primary.hidden=!monitor;
   headerActions();
-  headerButtons.builder.disabled=!canEdit()||!permitted();headerButtons.builder.title=canEdit()?'Xem cấu trúc Layout (chỉ xem, như V1)':'Vai trò hiện tại không có quyền Chỉnh sửa Layout (demo).';
-  section.dataset.view=s.view;section.dataset.mode=s.mode;
+  headerButtons.builder.disabled=!canEdit()||!permitted();headerButtons.builder.title=canEdit()?'Xem cấu trúc Layout (chỉ xem)':'Vai trò hiện tại không có quyền Chỉnh sửa Layout (demo).';
+  section.dataset.view=s.view;section.dataset.mode=s.mode;section.dataset.nav=s.navOpen?'open':'closed';
   $('[data-banner=builder]').hidden=monitor;$('[data-banner=disconnected]').hidden=s.connected||!permitted();
-  $('.fm15-scope').hidden=!s.scopeOpen;$('.fm15-scope-open').hidden=s.scopeOpen;
-  scopeControls();renderTree();renderKpis();renderState();
-  if(s.view==='overview')renderOverview();else renderMap();
+  $('[data-scenario]').value=s.scenario;$('[data-role]').value=s.role;
+  ensureExpanded();renderTree();renderScope();renderState();renderFilter();
+  renderMap();
   renderInspector();renderResources();}
- function setView(view,{fromTab=false,line='',wc='',unit}={}){if(s.mode!=='monitor')return;s.view=view;
-  if(view==='map'){if(unit!==undefined)s.unitId=unit;s.lineId=line;s.wcId=wc;s.seatId='';if(fromTab){s.lineId=s.wcId='';}resetSearch(false);}
-  render();if(view==='map')requestAnimationFrame(()=>{if(line||wc)reveal(map.querySelector(wc?`[data-wc="${CSS.escape(wc)}"]`:`[data-line="${CSS.escape(line)}"]`),{center:false});else{canvas.scrollTop=s.scrollTop;canvas.scrollLeft=s.scrollLeft;}scheduleMini();});}
- // Scope change: reset dependents (V1 rule), drop search/selection that may belong to another scope.
- function setScope(key,value){s[key]=value;for(const k of scopeOptions.slice(scopeOptions.indexOf(key)+1))s[k]='';resetSearch(false);
+ // Scope change (Navigation Panel, breadcrumb, canvas header, Line Card): dependents reset (V1 rule), camera fits the scope.
+ function scopeTo(type,id,{anim=true}={}){const r=type==='site'?byId(d.sites,id):byId(type==='unit'?d.units:type==='line'?d.lines:d.workcenters,id);if(!r)return;
+  if(type==='site'){if(s.siteId!==id){s.cam=null;focusIds.clear();}s.siteId=id;s.unitId=s.lineId=s.wcId='';}
+  else{s.siteId=r.siteId;s.unitId=type==='unit'?id:r.unitId;s.lineId=type==='line'?id:type==='wc'?r.lineId||'':'';s.wcId=type==='wc'?id:'';}
   if(s.selected){const seat=byId(d.seats,s.selected);if(!seat||!scoped(seat))s.selected=null;}
-  if(key==='seatId'&&value){s.selected=value;}
-  render();if(s.view==='map'&&key==='seatId'&&value)requestAnimationFrame(()=>reveal(map.querySelector(`[data-seat="${CSS.escape(value)}"]`)));}
- // Refresh = re-read the same source (demo: local fixture). Token guards stale responses after a scope change.
- function refresh(){const token=++loadToken,scopeKey=JSON.stringify([s.siteId,s.unitId]);loading=true;renderState();
-  setTimeout(()=>{if(token!==loadToken)return;loading=false;if(JSON.stringify([s.siteId,s.unitId])!==scopeKey){render();return;}
+  if(type==='line')s.expanded[id]=true;// Line scope lists its Workcenters in Phạm vi nhà máy
+  render();if(canvas.clientWidth)fitTo(scopeBox(),{anim});}
+ // Refresh = re-read the same source (demo fixture). Camera, filters and a still-valid selection are kept; stale token ignored.
+ function refresh(){const token=++loadToken,scopeKey=JSON.stringify([s.siteId,s.unitId,s.lineId,s.wcId]);loading=true;renderState();$('[data-fm=refresh]').setAttribute('aria-busy','true');
+  setTimeout(()=>{if(token!==loadToken)return;loading=false;$('[data-fm=refresh]').removeAttribute('aria-busy');if(JSON.stringify([s.siteId,s.unitId,s.lineId,s.wcId])!==scopeKey){render();return;}
    if(s.selected&&!byId(d.seats,s.selected))s.selected=null;render();announce('Cập nhật '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));},350);}
 
  /* Events. */
  section.addEventListener('click',e=>{const b=e.target.closest('button,[data-fm=close-inspector]');if(!b||!section.contains(b))return;
-  if(b.dataset.seat){if(!dragMoved)selectSeat(b.dataset.seat);return;}
-  if(b.dataset.mode){if(b.dataset.mode==='builder'&&!canEdit())return;s.mode=b.dataset.mode;if(s.mode==='builder')closeInspector(false);render();return;}
-  if(b.dataset.tree){if(b.dataset.tree==='all'){s.unitId=s.lineId=s.wcId=s.seatId='';s.selected=null;resetSearch(false);render();return;}
-   if(b.dataset.tree==='unit'){setScope('unitId',b.dataset.target);return;}
-   const r=byId(b.dataset.tree==='line'?d.lines:d.workcenters,b.dataset.target);s.unitId=r.unitId;setView('map',{line:b.dataset.tree==='line'?r.id:(r.lineId||''),wc:b.dataset.tree==='wc'?r.id:''});return;}
-  if(b.dataset.openMap){const kind=b.dataset.openMap,id=b.dataset.target;if(kind==='unit')setView('map',{unit:id});else if(kind==='line')setView('map',{line:id});else{const w=byId(d.workcenters,id);setView('map',{line:w.lineId||'',wc:id});}return;}
+  if(b.closest('.fm15-canvas')&&blockClick)return;
+  if(b.dataset.seat){selectSeat(b.dataset.seat);return;}
+  if(b.dataset.focus){scopeTo(b.dataset.focus,b.dataset.target);return;}
+  if(b.dataset.mode){if(b.dataset.mode==='builder'&&!canEdit())return;s.mode=b.dataset.mode;if(s.mode==='builder')closeInspector(false);render();requestAnimationFrame(()=>{if(!s.cam)fitTo(scopeBox());else applyCam();});return;}
+  if(b.dataset.toggle){s.expanded[b.dataset.toggle]=!s.expanded[b.dataset.toggle];renderTree();section.querySelector(`.fm15-node[data-id="${CSS.escape(b.dataset.toggle)}"] .fm15-node-label`)?.focus();return;}
+  if(b.dataset.nav){scopeTo(b.dataset.nav,b.dataset.target);if(window.innerWidth<=1100&&b.closest('.fm15-nav')&&b.dataset.nav!=='site'){s.navOpen=false;render();}return;}
+  if(b.dataset.openMap){scopeTo(b.dataset.openMap,b.dataset.target,{anim:false});return;}
   if(b.dataset.openResource!==undefined){s.resourceTab=Number(b.dataset.openResource);s.resources=true;renderResources();$('.fm15-resource').scrollIntoView({block:'nearest'});return;}
-  if(b.dataset.collapse){s.collapsed[b.dataset.collapse]=!s.collapsed[b.dataset.collapse];renderMap();return;}
   if(b.dataset.result!==undefined){chooseResult(Number(b.dataset.result));return;}
+  if(b.dataset.summaryFlag){const fk=b.dataset.summaryFlag;toggleFilter('flags',fk);$(`.fm15-summary [data-summary-flag="${fk}"]`)?.focus();return;}
+  if(b.dataset.filterGroup){toggleFilter(b.dataset.filterGroup,b.dataset.filterKey);$(`.fm15-filter-pop [data-filter-group="${b.dataset.filterGroup}"][data-filter-key="${b.dataset.filterKey}"]`)?.focus();return;}
   if(b.dataset.inspTab){s.inspectorTab=b.dataset.inspTab;renderInspector();$(`[data-insp-tab="${b.dataset.inspTab}"]`)?.focus();return;}
   if(b.dataset.bagOpen){openBag(b.dataset.bagOpen,b);return;}
   if(b.dataset.resourceTab!==undefined){s.resourceTab=Number(b.dataset.resourceTab);s.resourceSearch='';renderResources();return;}
-  if(b.dataset.locateSeat){const seat=byId(d.seats,b.dataset.locateSeat);if(seat){s.unitId=seat.unitId;setView('map',{unit:seat.unitId});openGroupsFor(seat.id);selectSeat(seat.id);requestAnimationFrame(()=>reveal(map.querySelector(`[data-seat="${CSS.escape(seat.id)}"]`)));}return;}
+  if(b.dataset.locateSeat){locateSeat(b.dataset.locateSeat);return;}
   switch(b.dataset.fm){
-   case'scope':s.scopeOpen=!s.scopeOpen;render();break;
+   case'nav':s.navOpen=!s.navOpen;render();requestAnimationFrame(()=>{applyCam();(s.navOpen?$('[data-nav-search]'):$('.fm15-rail button'))?.focus({preventScroll:true});});break;
+   case'filter':filterOpen=!filterOpen;renderFilter();if(filterOpen)$('.fm15-filter-pop button')?.focus();break;
    case'resources':s.resources=!s.resources;renderResources();break;
    case'refresh':refresh();break;
    case'retry':s.scenario='normal';refresh();break;
    case'reconnect':s.connected=true;s.scenario='normal';render();break;
-   case'reset-filters':s.lineId=s.wcId=s.seatId='';s.statusFilter=s.resourceFilter='';resetSearch(false);render();break;
+   case'reset-filters':s.filters={status:[],flags:[],mode:''};resetSearch(false);afterFilter();break;
    case'close-inspector':closeInspector();break;
-   case'zoom-in':setZoom(s.zoom+.1);break;case'zoom-out':setZoom(s.zoom-.1);break;case'fit':fit();break;
+   case'zoom-in':animate();zoomAt((s.cam?.z||1)*1.25);break;case'zoom-out':animate();zoomAt((s.cam?.z||1)/1.25);break;case'fit':fitTo(scopeBox(),{anim:true});break;
    case'prev':chooseResult(resultIndex-1);break;case'next':chooseResult(resultIndex+1);break;
    case'fullscreen':(async()=>{try{if(document.fullscreenElement===section)await document.exitFullscreen();else await section.requestFullscreen();}catch{announce('Trình duyệt chưa cho phép toàn màn hình.');}})();break;}});
  section.addEventListener('dblclick',e=>{const node=e.target.closest('[data-bag]');if(node)openBag(node.dataset.bag,node);});
- section.addEventListener('change',e=>{const t=e.target,key=t.dataset.scope;
-  if(key){setScope(key,t.value);return;}
-  if(t.matches('[data-status-filter]')){s.statusFilter=t.value;afterFilter();return;}
-  if(t.matches('[data-resource-filter]')){s.resourceFilter=t.value;afterFilter();return;}
+ section.addEventListener('change',e=>{const t=e.target;
   if(t.matches('[data-resource-line],[data-resource-wc]')){renderResources();return;}
   if(t.matches('[data-role]')){s.role=t.value;if(!canEdit()&&s.mode==='builder')s.mode='monitor';render();return;}
-  if(t.matches('[data-scenario]')){s.scenario=t.value;s.connected=t.value!=='disconnected';if(t.value==='empty')s.siteId='site-empty';else if(s.siteId==='site-empty')s.siteId='site-1';
-   if(t.value==='empty'){s.unitId=s.lineId=s.wcId=s.seatId='';}s.selected=null;resetSearch(false);render();}});
- // A filter that hides the selected Seat closes the inspector (no stale panel).
- function afterFilter(){if(s.selected){const seat=byId(d.seats,s.selected);if(seat&&!matches(seat))closeInspector(false);}renderMap();renderState();}
- section.addEventListener('input',e=>{if(e.target.matches('[data-unit-search]')){s.unitQuery=e.target.value;renderTree();return;}
+  if(t.matches('[data-scenario]')){s.scenario=t.value;s.connected=t.value!=='disconnected';if(t.value==='empty'){scopeTo('site','site-empty');}else if(s.siteId==='site-empty')scopeTo('site','site-1');s.selected=null;resetSearch(false);render();}});
+ section.addEventListener('input',e=>{if(e.target.matches('[data-nav-search]')){s.navQuery=e.target.value;renderTree();return;}
   if(e.target.matches('[data-resource-search]')){const pos=e.target.selectionStart;s.resourceSearch=e.target.value;renderResources();const input=$('[data-resource-search]');input.focus();input.setSelectionRange(pos,pos);}});
  search.addEventListener('input',()=>{clearTimeout(searchTimer);if(!search.value)resetSearch();else searchTimer=setTimeout(searchNow,300);});
  search.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();if(!searchResults.length)searchNow();resultIndex=(resultIndex+(e.key==='ArrowDown'?1:-1)+searchResults.length)%Math.max(1,searchResults.length);showResults();}if(e.key==='Enter'){e.preventDefault();if(searchTimer)searchNow();chooseResult(Math.max(0,resultIndex));}});
- const outside=e=>{if(!active)return;if(!e.target.closest?.('.fm15-search')){$('.fm15-results').hidden=true;search.setAttribute('aria-expanded','false');}};
+ const outside=e=>{if(!active)return;if(!e.target.closest?.('.fm15-search')){$('.fm15-results').hidden=true;search.setAttribute('aria-expanded','false');}if(filterOpen&&!e.target.closest?.('.fm15-filter')){filterOpen=false;renderFilter();}};
  const keyboard=e=>{if(!active||section.closest('[hidden]'))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'&&s.view==='map'){e.preventDefault();search.focus();search.select();}
-  if(e.key==='Escape'){if(document.querySelector('.fm-bag-modal[open],dialog[open]'))return;if(s.selected){closeInspector();return;}if(search.value||focusIds.size)resetSearch();}};
+  if(e.key==='Escape'){if(document.querySelector('.fm-bag-modal[open],dialog[open]'))return;if(filterOpen){filterOpen=false;renderFilter();$('[data-fm=filter]').focus();return;}if(s.selected){closeInspector();return;}if(search.value||focusIds.size)resetSearch();}};
  document.addEventListener('pointerdown',outside);document.addEventListener('keydown',keyboard);
- // Pan by dragging the map background (scroll only; no coordinate changes). Ctrl/⌘ + wheel zooms.
- canvas.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,l:canvas.scrollLeft,t:canvas.scrollTop};dragMoved=false;canvas.setPointerCapture(e.pointerId);});
- canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)dragMoved=true;if(dragMoved){canvas.scrollLeft=drag.l-dx;canvas.scrollTop=drag.t-dy;}});
- const endDrag=()=>{drag=null;setTimeout(()=>{dragMoved=false;},0);};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
- canvas.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();setZoom(s.zoom*(e.deltaY<0?1.1:.9));},{passive:false});
- canvas.addEventListener('scroll',()=>{s.scrollLeft=canvas.scrollLeft;s.scrollTop=canvas.scrollTop;scheduleMini();},{passive:true});
- $('.fm15-minimap').addEventListener('pointerdown',e=>{const r=e.currentTarget.getBoundingClientRect(),vb=e.currentTarget.viewBox.baseVal;const sc=Math.min(r.width/vb.width,r.height/vb.height),ox=(r.width-vb.width*sc)/2,oy=(r.height-vb.height*sc)/2;canvas.scrollLeft=(e.clientX-r.left-ox)/sc-canvas.clientWidth/2;canvas.scrollTop=(e.clientY-r.top-oy)/sc-canvas.clientHeight/2;scheduleMini();});
- const observer=new ResizeObserver(()=>{if(active)scheduleMini();});observer.observe(canvas);
+ // Pan: drag anywhere on the canvas (5px threshold so a click still selects). Wheel pans, Ctrl/⌘ + wheel or pinch zooms.
+ canvas.addEventListener('pointerdown',e=>{if(e.button!==0||!s.cam)return;drag={x:e.clientX,y:e.clientY,tx:s.cam.tx,ty:s.cam.ty,moved:false,id:e.pointerId};});
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;canvas.setPointerCapture(drag.id);canvas.classList.add('is-panning');}if(drag.moved){s.cam={...s.cam,tx:drag.tx+dx,ty:drag.ty+dy};applyCam();}});
+ const endDrag=()=>{if(drag?.moved){blockClick=true;setTimeout(()=>{blockClick=false;},0);}drag=null;canvas.classList.remove('is-panning');};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+ canvas.addEventListener('wheel',e=>{if(!s.cam)return;e.preventDefault();const r=canvas.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoomAt(s.cam.z*Math.exp(-e.deltaY*.0025),e.clientX-r.left,e.clientY-r.top);else{s.cam={...s.cam,tx:s.cam.tx-e.deltaX,ty:s.cam.ty-e.deltaY};applyCam();}},{passive:false});
+ canvas.addEventListener('keydown',e=>{if(e.target!==canvas||!s.cam)return;const step=60,map={ArrowLeft:[step,0],ArrowRight:[-step,0],ArrowUp:[0,step],ArrowDown:[0,-step]};if(map[e.key]){e.preventDefault();s.cam={...s.cam,tx:s.cam.tx+map[e.key][0],ty:s.cam.ty+map[e.key][1]};applyCam();}else if(e.key==='+'||e.key==='='){zoomAt(s.cam.z*1.25);}else if(e.key==='-'){zoomAt(s.cam.z/1.25);}else if(e.key==='0'){fitTo(scopeBox(),{anim:true});}});
+ const mini=$('.fm15-minimap');let miniDrag=false;
+ const miniMove=e=>{if(!s.cam)return;const pt=mini.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(mini.getScreenCTM().inverse());s.cam={...s.cam,tx:canvas.clientWidth/2-p.x*s.cam.z,ty:canvas.clientHeight/2-p.y*s.cam.z};applyCam();};
+ mini.addEventListener('pointerdown',e=>{e.stopPropagation();miniDrag=true;mini.setPointerCapture(e.pointerId);miniMove(e);});mini.addEventListener('pointermove',e=>{if(miniDrag)miniMove(e);});mini.addEventListener('pointerup',()=>{miniDrag=false;});
+ const observer=new ResizeObserver(()=>{if(!active||s.view!=='map')return;if(!s.cam)fitTo(scopeBox());else scheduleMini();});observer.observe(canvas);
  render();
 
  return {
-  activate(){active=true;render();requestAnimationFrame(()=>{if(s.view==='map'){canvas.scrollTop=s.scrollTop;canvas.scrollLeft=s.scrollLeft;}scheduleMini();});},
-  deactivate(){active=false;bagModal.close(true);clearTimeout(searchTimer);$('.fm15-results').hidden=true;},
+  activate(){active=true;render();requestAnimationFrame(()=>{if(s.view==='map'){if(!s.cam)fitTo(scopeBox());else applyCam();}});},
+  deactivate(){active=false;bagModal.close(true);clearTimeout(searchTimer);$('.fm15-results').hidden=true;filterOpen=false;},
   destroy(){active=false;observer.disconnect();document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',keyboard);watchers.forEach(w=>w?.destroy?.());bagModal.close(true);layout.destroy();},
-  snapshot:()=>({ready:true,ui:'1.5',view:s.view,mode:s.mode,role:s.role,scenario:s.scenario,state:$('.fm15-state').dataset.state||'',scope:{site:s.siteId,unit:s.unitId,line:s.lineId,wc:s.wcId,seat:s.seatId},selected:s.selected,inspectorTab:s.inspectorTab,inspectorOpen:!$('.fm15-inspector').hidden,zoom:s.zoom,connected:s.connected,
-   counts:{seats:seats().length,workcenters:wcs().length,workers:d.workers.filter(scoped).length,machines:d.machines.filter(scoped).length,parentBags:kpis().parentBags},totalSeats:d.seats.length,
-   rendered:{seats:map.querySelectorAll('[data-seat]').length,uniqueSeats:new Set([...map.querySelectorAll('[data-seat]')].map(n=>n.dataset.seat)).size,matching:seats().filter(r=>!filtering()||matches(r)).length},
+  snapshot:()=>({ready:true,ui:'1.5',revision:'2026-12-30',view:s.view,mode:s.mode,role:s.role,scenario:s.scenario,state:$('.fm15-state').dataset.state||'',scope:{site:s.siteId,unit:s.unitId,line:s.lineId,wc:s.wcId},selected:s.selected,inspectorTab:s.inspectorTab,inspectorOpen:!$('.fm15-inspector').hidden,
+   camera:s.cam?{...s.cam}:null,zoom:s.cam?s.cam.z:null,lod:canvas.dataset.lod||'',connected:s.connected,navOpen:s.navOpen,filters:JSON.parse(JSON.stringify(s.filters)),filterOpen,mine:s.mine,
+   counts:summary(),totalSeats:d.seats.length,
+   rendered:{seats:world.querySelectorAll('[data-seat]').length,uniqueSeats:new Set([...world.querySelectorAll('[data-seat]')].map(n=>n.dataset.seat)).size,matching:seats().filter(r=>!filtering()||matches(r)).length},
    highlighted:[...focusIds],searchResults:searchResults.length,resources:s.resources,resourceTab:s.resourceTab,mutationsEnabled:false})};
 }});

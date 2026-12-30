@@ -1,69 +1,77 @@
 {
- "generated": "2026-12-23T04:46:57.315Z",
- "url": "http://127.0.0.1:5174",
+ "generated": "2026-12-30T07:18:50.271Z",
+ "url": "http://127.0.0.1:5173",
  "results": [
   {
-   "name": "FL15-01 Same menu/route opens UI V1.5; no V1.5 menu; title, tabs and header actions",
+   "name": "FL15-01 Same menu/route; Unified View: no primary tabs / view switcher; workspace 8px below Page Header; Canvas by default; Navigation Panel 260px",
    "status": "PASS"
   },
   {
-   "name": "FL15-02 Five KPIs match the dataset for Site, Unit and an empty Unit",
+   "name": "FL15-02 Phạm vi nhà máy navigates by level: Site = whole site, Xưởng = its Lines, Line = its WCs, WC = its Seats; Canvas + summary follow",
    "status": "PASS"
   },
   {
-   "name": "FL15-03 Overview: Line card opens the map on that Line; the Bản đồ tab shows the whole valid scope",
+   "name": "FL15-03 Line from the panel: fit, boundary highlight, Navigation Panel + Current Scope synced",
    "status": "PASS"
   },
   {
-   "name": "FL15-04 WC outside Line: own group, no Line assigned; long codes keep the full value in title",
+   "name": "FL15-04 Summary Bar (one compact row) matches the dataset for Site, Xưởng, Line and Workcenter",
    "status": "PASS"
   },
   {
-   "name": "FL15-05 Search (debounce, accent-insensitive, MO prefix, Bag code), highlight + select, no result, Escape reset",
+   "name": "FL15-05 Navigation Panel: expand/collapse, Seat counts, search auto-expands parents, WC highlight separate from Line",
    "status": "PASS"
   },
   {
-   "name": "FL15-06 Status + resource filters combine; count n / total; hidden selected Seat closes inspector; no-results + reset",
+   "name": "FL15-06 Canvas keeps configured coordinates: Seat boxes = projected parent-relative data; no overlap; unchanged by focus",
    "status": "PASS"
   },
   {
-   "name": "FL15-07 Inspector: Bag (n) with parent/child, Nguồn lực, Thông tin; switch Seat; X restores focus; Bag modal",
+   "name": "FL15-07 Search: worker → locates Seat (scope, parents expanded, centred, inspector); MO highlights; Bag; no result; Escape",
    "status": "PASS"
   },
   {
-   "name": "FL15-08 Zoom −/+/Fit, drag pan, minimap; state kept across tabs and page switch",
+   "name": "FL15-08 One Filter group (status OR, Seat OR, AND across groups); count n / total; reset; no-results state; hidden selection closes",
    "status": "PASS"
   },
   {
-   "name": "FL15-09 Idle lists (V1 rule) from Overview; resource Seat link locates the Seat on the map",
+   "name": "FL15-09 Canvas controls: zoom −/+/%, Fit, drag pan, Ctrl+wheel, minimap viewport + click; LOD; camera kept across pages",
    "status": "PASS"
   },
   {
-   "name": "FL15-10 States: API error + retry (read only), disconnected banner, empty Site, no page permission",
+   "name": "FL15-10 Seat Card: priority content, semantic badge on white surface, distinct no-worker / no-machine / no-Bag, weighing + warning independent",
    "status": "PASS"
   },
   {
-   "name": "FL15-11 Roles (demo): monitor-only cannot enter Chỉnh sửa; manager opens read-only structure and returns to Giám sát",
+   "name": "FL15-11 Seat click → inspector (Bag (n) parent/child, Nguồn lực, Thông tin), warnings, Bag modal read-only; Esc returns focus",
    "status": "PASS"
   },
   {
-   "name": "FL15-12 Refresh keeps a valid selection; a scope change during refresh is not overwritten (stale response)",
+   "name": "FL15-12 Resource lists (V1 rule) from the toolbar Nguồn lực; Seat link locates the Seat on the map",
    "status": "PASS"
   },
   {
-   "name": "FL15-13 5-level scope: Site resets dependents; Line → WC → Seat chain; Seat select opens it",
+   "name": "FL15-13 Refresh keeps zoom, pan, scope and selection; stale response after a scope change is ignored",
    "status": "PASS"
   },
   {
-   "name": "FL15-14 Responsive 1920×1080, 1440×900, tablet 768×1024, MES 1024×600: no page overflow; narrow = overlay panels",
+   "name": "FL15-14 States: API error + retry, disconnected banner, Site chưa cấu hình (map), small Site with unconfigured Xưởng, no permission",
    "status": "PASS"
   },
   {
-   "name": "FL15-15 Keyboard: Tab to a Seat, Enter opens inspector, Esc closes and returns focus",
+   "name": "FL15-15 Chỉnh sửa (read-only, as before): monitor role disabled; manager sees structure banner and returns to Giám sát",
    "status": "PASS"
   },
   {
-   "name": "FL15-16 Rollback: the internal flag mounts the legacy V1 UI on the same route; Layout Nhà máy 2 untouched",
+   "name": "FL15-16 Navigation Panel collapses to widen the canvas; camera kept; Fullscreen keeps data, filters and view",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-17 Responsive 1920×1080, 1440×900, tablet 768×1024, MES 1024×600: no page overflow; narrow = overlay panels",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-18 Rollback: the internal flag mounts the legacy V1 UI on the same route; Layout Nhà máy 2 untouched",
    "status": "PASS"
   }
  ]

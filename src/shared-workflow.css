@@ -1,0 +1,67 @@
+/* SEVAGO Master Workflow · v1.0-draft (2026-12-30) · Draft — Pending Product Design Review.
+   Only the Workflow Stepper and Workflow Action Bar are styled here; Page Header, Record Identity, sections, Information Grid,
+   Form Fields and Embedded Table keep their shared styles (Master Record Detail spacing: section padding 12, gap 8). */
+/* Stepper: one section card (padding 12, min-height 48), no card per step, no coloured background. */
+.wf-stepper-section .srl-section-heading{display:none}
+.wf-stepper{position:relative;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.wf-steps{list-style:none;margin:0;padding:2px;display:flex;align-items:center;gap:8px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.wf-step{flex:none;min-width:0;display:flex} /* steps never shrink (names stay whole); the stepper goes compact instead */
+.wf-conn{flex:1 1 16px;min-width:12px;height:0;border-top:1px solid #d5dad9}
+.wf-conn[data-before=done],.wf-conn[data-before=skipped]{border-top-color:var(--semantic-success-border,#b7dfc4)}
+.wf-step-btn{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:240px;height:36px;padding:0 6px 0 2px;border:0;border-radius:18px;background:none;color:#303434;font:inherit;text-align:left;cursor:pointer}
+.wf-step-btn:hover:not([aria-disabled=true]) .wf-step-label{text-decoration:underline;text-underline-offset:3px}
+.wf-step-btn:focus-visible{outline:2px solid var(--brand,#07554b);outline-offset:1px}
+.wf-step-btn[aria-disabled=true]{cursor:not-allowed}
+.wf-step-ind{box-sizing:border-box;flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;line-height:16px;border:1px solid #c9cece;background:#fff;color:#5f6666}
+.wf-step-ind svg,.wf-step-ind .sevago-icon{width:16px;height:16px}
+.wf-step-text{min-width:0;display:flex;flex-direction:column}
+.wf-step-label{font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf-step-meta{font-size:12px;line-height:16px;color:#5f6666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* States (semantic tokens) */
+.wf-step[data-state=progress] .wf-step-ind{background:var(--brand,#07554b);border-color:var(--brand,#07554b);color:#fff}
+.wf-step[data-state=progress] .wf-step-label{color:var(--brand,#07554b);font-weight:600}
+.wf-step[data-state=done] .wf-step-ind{background:var(--semantic-success-surface,#e8f5ec);border-color:var(--semantic-success-border,#b7dfc4);color:var(--semantic-success-text,#16794a)}
+.wf-step[data-state=error] .wf-step-ind{background:var(--semantic-error-surface,#feecec);border-color:var(--semantic-error-text,#b42318);color:var(--semantic-error-text,#b42318)}
+.wf-step[data-state=error] .wf-step-label,.wf-step[data-state=error] .wf-step-meta{color:var(--semantic-error-text,#b42318)}
+.wf-step[data-state=review] .wf-step-ind{background:var(--semantic-warning-surface,#fff7e0);border-color:var(--semantic-warning-border,#f7d98b);color:var(--semantic-warning-text,#946200)}
+.wf-step[data-state=review] .wf-step-meta{color:var(--semantic-warning-text,#946200)}
+.wf-step:is([data-state=blocked],[data-state=waiting]) .wf-step-ind{background:#f3f4f4;border-style:dashed;color:#5f6666}
+.wf-step[data-state=waiting] .wf-step-meta{color:var(--semantic-warning-text,#946200)}
+.wf-step:is([data-state=skipped],[data-state=conditional]) .wf-step-ind{border-style:dashed;background:#fff;color:#8a9090}
+.wf-step:is([data-state=skipped],[data-state=pending],[data-state=conditional]) .wf-step-label{color:#5f6666;font-weight:400}
+.wf-step[data-state=skipped] .wf-step-label{text-decoration:line-through;text-decoration-color:#b8bebd}
+/* Viewed step ≠ processing step: the viewed one gets a ring, its own state colour is kept (a reviewed Completed step stays Completed). */
+.wf-step[aria-current=step] .wf-step-ind{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--brand,#07554b)}
+.wf-step[aria-current=step] .wf-step-label{font-weight:600}
+.wf-step-current{display:none;margin:0;font-size:13px;line-height:18px;color:#5f6666}
+/* Compact (narrow content or many steps): indicators only; the viewed step keeps its label; “Bước x/y · Tên bước” underneath. */
+.wf-stepper[data-compact=true] .wf-step:not([aria-current=step]) .wf-step-text{display:none}
+.wf-stepper[data-compact=true] .wf-step-meta{display:none}
+.wf-stepper[data-compact=true] .wf-step-btn{padding-right:2px}
+.wf-stepper[data-compact=true] .wf-step-current{display:block}
+.wf-stepper[data-compact=true] .wf-conn{min-width:8px}
+/* Validation / step message */
+.wf-message-section .srl-section-heading{display:none}
+.wf-message{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:20px;color:#303434}
+.wf-message>svg,.wf-message>.sevago-icon{flex:none;margin-top:2px}
+.wf-message strong{font-weight:600}.wf-message p,.wf-message ul{margin:4px 0 0}.wf-message ul{padding-left:18px}
+.srl-section.wf-message-section:has(.wf-message[data-kind=error]){border-color:var(--semantic-error-border,#fecaca);background:var(--semantic-error-surface,#feecec)}
+.srl-section.wf-message-section:has(.wf-message[data-kind=error]) .wf-message>:first-child{color:var(--semantic-error-text,#b42318)}
+.srl-section.wf-message-section:has(.wf-message[data-kind=warning]){border-color:var(--semantic-warning-border,#f7d98b);background:var(--semantic-warning-surface,#fff7e0)}
+.srl-section.wf-message-section:has(.wf-message[data-kind=warning]) .wf-message>:first-child{color:var(--semantic-warning-text,#946200)}
+/* Locked / waiting step */
+.wf-locked{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px dashed #c9cece;border-radius:8px;background:#fafbfb;color:#303434}
+.wf-locked p{margin:4px 0 0;color:#5f6666}.wf-locked small{display:block;margin-top:4px;color:#5f6666}
+/* Step form: Form Fields grid (2 columns from the shared form; 1 column on narrow content) */
+.wf-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.wf-form[data-columns="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.wf-form[data-columns="1"]{grid-template-columns:minmax(0,1fr)}
+.wf-form>.ff-wide{grid-column:1/-1}
+@container srl-sec (max-width:639px){.wf-form,.wf-form[data-columns="3"]{grid-template-columns:minmax(0,1fr)}}
+/* Workflow Action Bar: end of the step content, sticky at the bottom of the scrolling detail; 32px buttons, gap 8, one primary. */
+.srl-section.wf-action-section{position:sticky;bottom:0;z-index:3;padding:8px 12px;box-shadow:0 -4px 12px rgba(16,24,40,.06)}
+.wf-action-section .srl-section-heading{display:none}
+.wf-action-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wf-action-left,.wf-action-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wf-action-right{margin-left:auto;justify-content:flex-end}
+.wf-action-bar button{height:32px;min-height:32px}
+.wf-lines{min-width:0}

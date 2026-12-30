@@ -1,0 +1,11 @@
+/* Component › Master Workflow Demo page (2026-12-30 · Draft). Page frame only; the workflow uses the shared Record Layout spacing. */
+.workspace>main.mwd-active{padding:0 8px 8px}
+.mwd-page{height:100%;min-height:0;display:flex;flex-direction:column}.mwd-page [hidden]{display:none!important}
+.mwd-list{height:100%;min-height:0;display:flex;flex-direction:column}
+.mwd-list>.sevago-data-panel{min-height:0}
+.mwd-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 16px;padding:8px 0}
+.mwd-controls>div{width:280px;max-width:100%}
+.mwd-hint{font-size:13px;line-height:18px;color:#5f6666;padding-bottom:7px}
+.mwd-tables,.mwd-table{flex:1;min-height:0;display:flex;flex-direction:column;min-width:0}
+.mwd-detail{height:100%;min-height:0;display:flex;flex-direction:column}
+.mwd-detail>.mwd-view{flex:1 1 auto;min-height:0}
