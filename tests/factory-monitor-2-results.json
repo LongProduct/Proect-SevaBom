@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-15T10:01:09.453Z",
-  "url": "http://127.0.0.1:6492",
+  "at": "2026-12-30T16:05:34.223Z",
+  "url": "http://127.0.0.1:5175",
   "results": [
     {
       "name": "Three floors, computed counts, width/sidebar and mounted page isolation",
       "status": "FAIL",
-      "detail": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /Users/longho04157/Documents/Project SEVA BOM/tests/factory-monitor-2.cjs:28:10\n    at async test (/Users/longho04157/Documents/Project SEVA BOM/tests/factory-monitor-2.cjs:18:34)\n    at async /Users/longho04157/Documents/Project SEVA BOM/tests/factory-monitor-2.cjs:21:1"
+      "detail": "page.waitForFunction: Timeout 30000ms exceeded.\n    at C:\\Users\\Admin\\orca\\Proect-SevaBom-LongProduct\\tests\\factory-monitor-2.cjs:28:10\n    at async test (C:\\Users\\Admin\\orca\\Proect-SevaBom-LongProduct\\tests\\factory-monitor-2.cjs:18:34)\n    at async C:\\Users\\Admin\\orca\\Proect-SevaBom-LongProduct\\tests\\factory-monitor-2.cjs:21:1"
     }
   ],
   "errors": []

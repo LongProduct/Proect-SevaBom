@@ -48,15 +48,18 @@ window.SEVAGO_FACTORY_MONITOR_V15_PAGE=Object.freeze({create({section,state,data
  const siteBox=()=>union(d.units.filter(u=>u.siteId===s.siteId).map(u=>abs.get(u.id)));
  const scopeBox=()=>abs.get(s.wcId||s.lineId||s.unitId)||siteBox();
 
- /* Shell: shared Page Header (title + Chỉnh sửa / Toàn màn hình); single workspace directly below it. */
- const layout=SEVAGO_UI.createDataPage({section,title:'Layout Nhà máy'});
+ /* Shell (Compact Header 2026-12-30): no Page Header — the workspace starts 8px below the Global Header. Chỉnh sửa / Giám sát
+    and Toàn màn hình (Shared Button) sit at the right end of the Summary Bar row. The shared Data Page is still the container. */
+ const layout=SEVAGO_UI.createDataPage({section,title:'Layout Nhà máy'});layout.header.element.remove();
  s.view='map';// Unified View: one workspace (Factory Canvas); no primary tabs / view switcher.
  section.classList.add('fm15-page');section.dataset.fmUi='1.5';
- const headerButtons={monitor:SEVAGO_RECORD.button('Giám sát','eye'),builder:SEVAGO_RECORD.button('Chỉnh sửa','edit'),fullscreen:SEVAGO_RECORD.button('Toàn màn hình','fullscreen')};
+ const headerButtons={monitor:SEVAGO_RECORD.button('Giám sát','eye'),builder:SEVAGO_RECORD.button('Chỉnh sửa','edit'),fullscreen:SEVAGO_RECORD.button('','fullscreen')};
+ // Toàn màn hình = Icon Button (32 × 32) + shared Tooltip; accessible name kept.
+ headerButtons.fullscreen.classList.add('fm15-icon');headerButtons.fullscreen.setAttribute('aria-label','Toàn màn hình');
  headerButtons.monitor.dataset.mode='monitor';headerButtons.builder.dataset.mode='builder';headerButtons.fullscreen.dataset.fm='fullscreen';
- let headerMode=null;function headerActions(){if(headerMode===s.mode)return;headerMode=s.mode;layout.header.setActions([{element:s.mode==='monitor'?headerButtons.builder:headerButtons.monitor,priority:2},{element:headerButtons.fullscreen,priority:1}]);}
+ let headerMode=null;function headerActions(){if(headerMode===s.mode)return;headerMode=s.mode;$('.fm15-scope-actions').replaceChildren(s.mode==='monitor'?headerButtons.builder:headerButtons.monitor,headerButtons.fullscreen);}
  const legend=[...Object.keys(ST).map(k=>`<span style="${toneVars(k)}"><i class="fm15-dot"></i>${k}</span>`),`<span style="${toneVars('PAUSE')}" title="PAUSE / PLUGIN / PENDING: chưa có màu nghiệp vụ riêng"><i class="fm15-dot"></i>PAUSE · PLUGIN · PENDING</span>`,`<span style="${toneVars('MIXED')}"><i class="fm15-dot"></i>Nhiều trạng thái</span>`,`<span><i class="fm15-dot is-none"></i>Chưa có Bag</span>`,`<span class="is-weigh">${icon('scale',14)}Bag cần cân</span>`,`<span class="is-alert">${icon('warning',14)}Cảnh báo</span>`].join('');
- layout.slot.innerHTML=`<div class="fm15-root">
+ layout.slot.innerHTML=`<div class="fm15-root"><h1 class="fm15-title">Layout Nhà máy</h1>
  <div class="fm15-banner" data-banner="builder" hidden>${icon('info')}<span>Chỉnh sửa · Chỉ xem cấu trúc Layout trong giai đoạn này. Chưa hỗ trợ thay đổi vị trí, gán nguồn lực hoặc lưu cấu hình.</span></div>
  <div class="fm15-banner" data-banner="disconnected" role="status" hidden>${icon('wifi_off')}<span>Mất kết nối mô phỏng · Dữ liệu có thể đã trễ. Tự động cập nhật đang tạm dừng.</span><button class="btn" data-fm="reconnect">Thử kết nối lại</button></div>
  <div class="fm15-body">
@@ -68,7 +71,7 @@ window.SEVAGO_FACTORY_MONITOR_V15_PAGE=Object.freeze({create({section,state,data
   </nav>
   <div class="fm15-rail"><button class="btn fm15-icon" data-fm="nav" aria-label="Mở điều hướng phạm vi" title="Mở điều hướng phạm vi">${icon('panel_left')}</button></div>
   <div class="fm15-main">
-   <div class="fm15-scopebar"><nav class="fm15-crumbs" aria-label="Phạm vi hiện tại"></nav><div class="fm15-summary" role="group" aria-label="Chỉ số theo phạm vi"></div></div>
+   <div class="fm15-scopebar"><nav class="fm15-crumbs" aria-label="Phạm vi hiện tại"></nav><div class="fm15-summary" role="group" aria-label="Chỉ số theo phạm vi"></div><div class="fm15-scope-actions" role="group" aria-label="Thao tác Layout"></div></div>
    <div class="fm15-toolbar" data-view-only="map">
     <div class="fm15-search"><span class="ff-control" data-ff-text="search"><input class="ff-input" data-search aria-label="Tìm trong layout" placeholder="Tìm Line, WC, Seat, nhân viên, máy, Bag, MO…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fm15-results"></span><div class="fm15-results" id="fm15-results" role="listbox" hidden></div></div>
     <div class="fm15-result-nav" hidden><button class="btn fm15-icon" data-fm="prev" aria-label="Kết quả trước">${icon('chevron_left')}</button><span data-result-count></span><button class="btn fm15-icon" data-fm="next" aria-label="Kết quả tiếp">${icon('chevron_right')}</button></div>
@@ -93,6 +96,7 @@ window.SEVAGO_FACTORY_MONITOR_V15_PAGE=Object.freeze({create({section,state,data
  </div></div>`;
  const $=q=>section.querySelector(q),$$=q=>[...section.querySelectorAll(q)];
  const watchers=['.fm15-nav','.fm15-toolbar','.fm15-resource'].map(q=>SEVAGO_FORM_FIELDS.watch($(q)));
+ const tipLife=new AbortController();SEVAGO_FORM_FIELDS.tooltip({host:headerButtons.fullscreen,text:'Toàn màn hình',signal:tipLife.signal});
  const canvas=$('.fm15-canvas'),world=$('.fm15-world'),search=$('[data-search]');
 
  /* Summary (one row) — every number follows the current scope only (filters do not change it). Bag = Bag mẹ (V1 KPI). */
@@ -254,7 +258,7 @@ window.SEVAGO_FACTORY_MONITOR_V15_PAGE=Object.freeze({create({section,state,data
   else if(s.view==='map'&&s.mode==='monitor'&&seats().length&&filtering()&&!seats().some(matches))html=`<div class="fm15-state-box is-inline" data-state="no-results">${icon('search',24)}<strong>Không có Seat phù hợp</strong><p>Bộ lọc hoặc tìm kiếm không khớp Seat nào trong phạm vi.</p><button class="btn" data-fm="reset-filters">Đặt lại lọc</button></div>`;
   el.innerHTML=html;el.hidden=!html;el.dataset.state=html?el.firstElementChild.dataset.state:(loading?'loading':'');
   const blocking=Boolean(html)&&!html.includes('is-inline');$('.fm15-map-wrap').classList.toggle('is-blocked',blocking);
-  $('.fm15-scopebar').hidden=!permitted()||s.scenario==='error';$('.fm15-toolbar').classList.toggle('is-blocked',blocking);}
+  const noScope=!permitted()||s.scenario==='error';$('.fm15-crumbs').hidden=noScope;$('.fm15-summary').hidden=noScope;$('.fm15-toolbar').classList.toggle('is-blocked',blocking);}
 
  function render(){
   const monitor=s.mode==='monitor';if(!monitor)s.view='map';
@@ -336,7 +340,7 @@ window.SEVAGO_FACTORY_MONITOR_V15_PAGE=Object.freeze({create({section,state,data
  return {
   activate(){active=true;render();requestAnimationFrame(()=>{if(s.view==='map'){if(!s.cam)fitTo(scopeBox());else applyCam();}});},
   deactivate(){active=false;bagModal.close(true);clearTimeout(searchTimer);$('.fm15-results').hidden=true;filterOpen=false;},
-  destroy(){active=false;observer.disconnect();document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',keyboard);watchers.forEach(w=>w?.destroy?.());bagModal.close(true);layout.destroy();},
+  destroy(){active=false;tipLife.abort();observer.disconnect();document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',keyboard);watchers.forEach(w=>w?.destroy?.());bagModal.close(true);layout.destroy();},
   snapshot:()=>({ready:true,ui:'1.5',revision:'2026-12-30',view:s.view,mode:s.mode,role:s.role,scenario:s.scenario,state:$('.fm15-state').dataset.state||'',scope:{site:s.siteId,unit:s.unitId,line:s.lineId,wc:s.wcId},selected:s.selected,inspectorTab:s.inspectorTab,inspectorOpen:!$('.fm15-inspector').hidden,
    camera:s.cam?{...s.cam}:null,zoom:s.cam?s.cam.z:null,lod:canvas.dataset.lod||'',connected:s.connected,navOpen:s.navOpen,filters:JSON.parse(JSON.stringify(s.filters)),filterOpen,mine:s.mine,
    counts:summary(),totalSeats:d.seats.length,

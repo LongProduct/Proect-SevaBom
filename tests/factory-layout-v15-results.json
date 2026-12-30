@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-30T07:18:50.271Z",
+ "generated": "2026-12-30T16:01:19.169Z",
  "url": "http://127.0.0.1:5173",
  "results": [
   {
-   "name": "FL15-01 Same menu/route; Unified View: no primary tabs / view switcher; workspace 8px below Page Header; Canvas by default; Navigation Panel 260px",
+   "name": "FL15-01 Same menu/route; Unified View: no primary tabs / view switcher; no Page Header (Compact Header), workspace 8px below the Global Header; Canvas by default; Navigation Panel 260px",
    "status": "PASS"
   },
   {
@@ -60,6 +60,10 @@
   },
   {
    "name": "FL15-15 Chỉnh sửa (read-only, as before): monitor role disabled; manager sees structure banner and returns to Giám sát",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-21 Compact Header: actions on the Summary Bar row right after Seat cảnh báo, right-aligned, 32px / gap 8; Chỉnh sửa = icon + label, Toàn màn hình = icon button + tooltip; Canvas fills the height without page scroll; narrow → Summary Bar scrolls, never covers the actions",
    "status": "PASS"
   },
   {
