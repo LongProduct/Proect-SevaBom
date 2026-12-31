@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T16:01:19.169Z",
+ "generated": "2026-12-31T02:03:12.011Z",
  "url": "http://127.0.0.1:5173",
  "results": [
   {
@@ -59,7 +59,55 @@
    "status": "PASS"
   },
   {
-   "name": "FL15-15 Chỉnh sửa (read-only, as before): monitor role disabled; manager sees structure banner and returns to Giám sát",
+   "name": "FL15-15 Chỉnh sửa: monitor role disabled; read-only banner removed; compact Edit Toolbar (Đang chỉnh sửa, Hoàn tác, Làm lại, Hủy, Lưu thay đổi); no extra Page Header; Hủy without change returns to monitor",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-22 Drag Xưởng on the Canvas: snap to grid, selection highlight, children move with it, other objects keep their position, coordinates correct at two zoom levels; Undo / Redo (buttons + Ctrl/⌘ Z)",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-23 Line / WC / Seat drag stays inside the parent (no hierarchy change), WC carries its Seats, alignment guides while dragging, overlap highlighted and blocks Lưu, arrow-key nudge",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-24 Lưu → demo storage, back to monitor, kept after reload; Hủy restores the Layout (unsaved confirm); leaving the page with unsaved changes asks first; Ctrl/⌘+S saves; reset demo data",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-25 Seat-first: Gán nhân sự → Selection Dialog (search MSNV / họ tên, avatar, bậc nghề, vị trí, trạng thái; ineligible disabled with reason) → confirmation → Seat updated, stored, kept after reload",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-26 Seat actions by state + permission (FSD UC-05): Bag ON blocks; Bỏ gán / Điều chuyển (IN Bag goes along, same WC only); HUMAN_MACHINE: machine only, one Seat per machine, change only when all Bag OUT; Xem thông tin; monitor role read-only",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-27 Resource-first: drag a worker from Nguồn lực onto a Seat (eligible Seats highlighted) → confirmation → assigned; drop on an ineligible Seat is refused",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-28 Edit Toolbar stays one compact row (≤36px) without overflow at 1920×1080, 1440×900, 1024×600, 768×1024",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-29 Floor is optional: Site → Xưởng → Floor → Line → WC in Phạm vi nhà máy only for multi-floor Xưởng; single-floor Xưởng keeps Line directly under it, no floor switch, no floor crumb",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-30 Floor switch on the Canvas: own plan per floor (never stacked), Summary Bar = floor scope, Fit View on that plan, Navigation Panel synced, Mini Map follows, each floor keeps its own camera",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-31 Search finds and locates workers, machines, Seats and floors on another floor; location shows the floor (results, inspector, Thông tin, Nguồn lực)",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-32 Chỉnh sửa → Quản lý tầng (Master Dialog drawer): rename, reorder, add a floor, move a Line to a floor; validation; one Undo / Redo step; Lưu keeps it after reload; Hủy restores",
+   "status": "PASS"
+  },
+  {
+   "name": "FL15-33 Floor plans are separate in edit mode: Lines on different floors never count as overlap, drag only shows the active floor; per-floor Layout saved",
    "status": "PASS"
   },
   {

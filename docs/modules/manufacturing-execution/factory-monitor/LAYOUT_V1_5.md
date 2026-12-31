@@ -135,3 +135,101 @@ Checkpoint: `backups/checkpoint-factory-layout-v15b-20261230/`.
 - Phạm vi nhà máy drives navigation: Site = whole site fit; Xưởng = its Lines (node expanded, zone fit); Line = its Workcenters (node expanded, zone fit); Workcenter = its Seats. Summary Bar and Canvas follow the selected scope.
 - Search, Filter, Zoom, Mini Map, Nguồn lực, inspector, refresh and fullscreen unchanged. Summary metrics Bag cần cân / Seat cảnh báo are now always interactive in monitor mode (count > 0).
 - Tests: FL15-01 (no tabs, 8px), FL15-02 (navigation by level), FL15-03 (Line from panel); 18/18.
+
+## Update 31/12/2026 — Layout Editor & Resource Assignment (Demo, pending Product Design review)
+
+Scope: Layout Nhà máy V1.5 only (`factory-monitor-v15-page.js`, `factory-monitor-v15.css`, `factory-monitor-v15-data.js`).
+Layout Nhà máy 2, the legacy V1 page, `manufacturing-execution.js` and all shared components are unchanged.
+Runtime status logic (IN / SETUP / ON / OFF / OUT …) and the data structure are unchanged.
+
+### Layout Editing Mode
+- **Chỉnh sửa** (role “Quản lý Layout”) opens edit mode. The read-only banner is removed; a compact **Edit Toolbar**
+  (36px, replaces the monitor toolbar row) shows: Đang chỉnh sửa · n thay đổi chưa lưu · selected object (type, code, x, y)
+  · overlap count · Snap lưới · Hoàn tác · Làm lại · Hủy · Lưu thay đổi. No extra Page Header; the Giám sát button is
+  hidden (edit mode ends through Hủy or Lưu).
+- Drag & drop on the Canvas: drag a Xưởng / Line / WC by its header, a Seat by its card. Coordinates are parent-relative
+  (FSD UC-06), so a moved parent carries all children; other objects never move. Screen delta ÷ zoom = world delta, so
+  dragging is exact at any zoom / pan.
+- An object is clamped inside its parent (Seat in its WC, WC in its Line or Xưởng, Line in its Xưởng): the business
+  hierarchy never changes; a Seat cannot be dropped into another WC.
+- Snap to grid 8px (toggle, default on); alignment guides (edges / centres vs siblings, 6 screen px) snap and show a pink
+  guide while dragging; selected object outlined blue; overlapping siblings outlined red and **block Lưu** (FSD UC-06).
+- Keyboard: arrow keys move the selected object by 8px (Shift = 40px); Ctrl/⌘ + Z = Hoàn tác, Ctrl/⌘ + Shift + Z or
+  Ctrl + Y = Làm lại (Mod+Z is reserved in Shared Shortcuts as “component tự xử lý”, so the Canvas handles it);
+  Ctrl/⌘ + S = Lưu (Shared Shortcut on the Save button); Esc clears the selection.
+- **Hủy**: with changes → Master Dialog `unsaved()` (“Bỏ thay đổi” / “Tiếp tục chỉnh sửa”), then the Layout before
+  editing is restored. **Lưu**: busy state → demo store → Toast → back to monitor mode. Leaving the page (sidebar / app
+  links) with unsaved changes asks first; reload / close uses `beforeunload`. Demo role / scenario controls are locked
+  while editing.
+
+### Resource Assignment (FSD UC-05, demo rules)
+- Permission: SEAT_ASSIGN_RESOURCE → demo role “Quản lý Layout”; role “Chỉ giám sát” sees only “Xem thông tin”.
+- **HUMAN_ONLY Seat**: worker 1:1, no machine. Actions: Gán nhân sự (empty), Xem thông tin, Thay đổi, Điều chuyển, Bỏ gán.
+- **HUMAN_MACHINE Seat**: machine only (one Seat per machine in the factory). The worker shown is the run-time overlay
+  and is not assigned on the Layout (UC-05 BR3 / history v1.6; open BA point: BR4 still describes several workers).
+  Actions: Gán máy, Xem thông tin máy, Thay đổi máy, Bỏ gán máy. Machine status and worker status are separate.
+- Worker leaving a Seat (UC-05 Bag table): HUMAN_ONLY — ON / PAUSE / PENDING / OFF block (SETUP / PLUGIN “không áp dụng”
+  → blocked conservatively); IN → only to a Seat of the same WC, the IN Bag goes with the worker; OUT / no Bag → free.
+  HUMAN_MACHINE overlay — ON / SETUP block; PLUGIN / PAUSE / PENDING / OFF may leave (Bag stays, machine custody).
+  A worker is never moved automatically; Bỏ gán is blocked while an IN Bag remains (use Điều chuyển).
+- Machine: removed / replaced only when every Bag at the Seat is OUT; assigning a machine that sits on another Seat moves
+  it (that Seat loses its machine) and is allowed only when that Seat's Bags are all OUT.
+- Seat-first: Seat → inspector resource card → action → `SEVAGO_SELECTION_DIALOG` (single; search MSNV / họ tên; avatar,
+  bậc nghề, vị trí hiện tại, trạng thái; ineligible rows disabled with the reason; filters Trạng thái / Xưởng) →
+  `SEVAGO_MASTER_DIALOG.confirm` (Nhân viên, Bậc nghề, Trạng thái làm việc, Vị trí hiện tại, Seat đích + consequences).
+- Resource-first: Nguồn lực panel rows are draggable (role with permission); eligible Seats highlighted green, others
+  dimmed; drop → the same confirmation; an ineligible drop is refused with the reason (Toast).
+- Xem thông tin: `SEVAGO_MASTER_DIALOG.detail`. “Workcenter phù hợp” shows “Chưa có dữ liệu” (no skill / Org Unit
+  mapping in the demo data).
+
+### Demo persistence
+`SEVAGO_FACTORY_DEMO_V15_STORE` (localStorage key `sevago-factory-layout-v15-demo`): saved Layout coordinates and the
+Seat links of workers, machines and Bags that differ from the fixture. Applied on load, so Layout and assignments survive a
+reload. Demo controls → “Đặt lại dữ liệu demo” clears it. No Production API call.
+
+### Component Governance check
+| Need | Shared Component (status) | Use |
+| --- | --- | --- |
+| Buttons, Save shortcut | `SEVAGO_RECORD.button` + `SEVAGO_SHORTCUTS` (Released) | Edit Toolbar, resource actions |
+| Pick worker / machine / Seat | `SEVAGO_SELECTION_DIALOG` (Released, J-01) | single, list, filters, disabled reason |
+| Confirm, unsaved, detail | `SEVAGO_MASTER_DIALOG` (Released, K-01/K-02) | confirm / unsaved / detail |
+| Feedback | `SEVAGO_TOAST` (Released) | success / warning / error |
+| Person display | `SEVAGO_CELL` person / `SEVAGO_PERSON` (Released) | avatar + MSNV + họ tên |
+| Embedded Table | not used | the V1 resource list stays a plain table because HTML5 drag onto the Canvas cannot cross the Embedded Table iframe — proposal for review, no page-specific table engine added |
+| Undo / Redo keys | page-handled (Mod+Z reserved in Shared Shortcuts) | documented above |
+Canvas drag & drop, guides and grid are page-specific Canvas interactions (no shared Canvas component exists).
+
+### Tests
+`tests/factory-layout-v15.cjs` FL15-15 (Edit Toolbar), FL15-22 (drag Xưởng, grid, zoom, Undo/Redo), FL15-23 (Line / WC /
+Seat inside parent, guides, overlap, nudge), FL15-24 (Lưu / reload / Hủy / leave guard / Ctrl+S / reset), FL15-25
+(Seat-first), FL15-26 (rules + permission + machine), FL15-27 (Resource-first drag), FL15-28 (Edit Toolbar responsive).
+
+## Update 31/12/2026 — Floor Management (Draft, pending PD review)
+
+**Nguồn dữ liệu.** FSD (`MES_Layout_Factory_Monitor_Requirements.md`) và API hiện tại **không có khái niệm Floor**. Floor được
+triển khai bằng **mock data** trong `SEVAGO_FACTORY_DEMO_V15()` / `SEVAGO_FACTORY_DEMO_V15_STORE` để review; không đổi API, không
+đụng Layout Nhà máy 2 (prototype React có sơ đồ G/L1/L2 riêng).
+
+| Hạng mục | Hành vi |
+|---|---|
+| Cấp bậc | Site → Xưởng → **Floor** → Line → Workcenter → Seat. Floor: `id, unitId, code` (Mã tầng), `name` (Tên tầng), `order` (Thứ tự hiển thị). |
+| Tùy chọn | Floor là cấp tùy chọn. Xưởng không có bản ghi Floor giữ nguyên 5 cấp: không có node Floor, không dropdown, không crumb Tầng. Demo: Xưởng Hoàn thiện (2 tầng), Xưởng Xi mạ & Đánh bóng (3 tầng). |
+| Tọa độ | Mỗi tầng là một mặt bằng riêng dùng chung gốc tọa độ với Xưởng (Line vẫn tương đối theo Xưởng). Canvas và Mini Map chỉ vẽ **một tầng / Xưởng** (tầng đang xem), không vẽ chồng. Chồng lấn, căn chỉnh và guide chỉ tính trong cùng tầng. |
+| Phạm vi | Chọn Xưởng nhiều tầng = tầng đang xem của Xưởng đó (Summary Bar = đúng những gì Canvas vẽ). Ở cấp Site mỗi Xưởng hiển thị tầng xem gần nhất (mặc định tầng có thứ tự nhỏ nhất); Summary cấp Site tính toàn Site. |
+| Hiển thị | Phạm vi nhà máy (node Tầng cấp 3 + số Seat), Current Scope (`Site / Xưởng / Tầng / Line / WC`), chip `Tầng · n tầng` ở đầu Xưởng trên Canvas, kết quả tìm kiếm, header + tab Thông tin của Seat, vị trí nhân sự / máy (Selection Dialog, chi tiết, xác nhận), cột WC của Nguồn lực. |
+| Chuyển tầng | Dropdown `Tầng` (Form Fields select) góc trên-trái Canvas, chỉ khi Xưởng trong phạm vi có ≥ 2 tầng. Chuyển tầng: Summary Bar, Navigation Panel, crumb, Mini Map cập nhật; lần đầu Fit View theo mặt bằng tầng, các lần sau khôi phục camera riêng của tầng; nút Fit luôn fit tầng hiện tại. |
+| Tìm kiếm | Tìm nhân sự / máy / Seat / Bag ở tầng khác → tự chuyển sang tầng đó và định vị. Tìm được cả bản ghi Tầng (loại “Tầng”). |
+| Chỉnh sửa | Edit Toolbar thêm **Quản lý tầng** (drawer DR-04): đổi tên, thứ tự hiển thị, thêm tầng (Mã / Tên / Thứ tự; Xưởng chưa phân tầng → tạo tầng gốc chứa nội dung hiện có + tầng mới), gán Line (và WC ngoài Line) theo tầng. Áp dụng = một bước Hoàn tác / Làm lại; Lưu thay đổi lưu Layout từng tầng + cấu hình tầng vào bộ nhớ demo; Hủy khôi phục. Chưa hỗ trợ xóa tầng (không yêu cầu). |
+
+**Validation (giả định để review).** Mã tầng: chữ / số / `-` / `_`, ≤ 12 ký tự, duy nhất trong Xưởng; Tên bắt buộc; Thứ tự là số
+nguyên ≥ 1, không trùng trong Xưởng. Line chuyển tầng được đặt dưới cùng mặt bằng tầng đích nếu còn chỗ, ngược lại giữ tọa độ (có
+thể báo chồng lấn, chặn Lưu).
+
+**Component Governance.** Reuse: Form Fields (`select` dropdown tầng, `text` / `integer` / `select` trong drawer), `SEVAGO_MASTER_DIALOG`
+(drawer cấu hình, unsaved), `SEVAGO_RECORD.button`, `SEVAGO_TOAST`, icon `layers`. Không thêm Page Header / Primary Tabs.
+*Deviation:* drawer Quản lý tầng dùng `SEVAGO_MASTER_DIALOG.open` + một `SEVAGO_FORM_FIELDS.form` / section thay vì
+`SEVAGO_MASTER_DIALOG.config`: `form()` nhiều section truyền toàn bộ `values` cho mọi section nên section sau ghi đè giá trị đã sửa
+ở section trước (lỗi Shared Draft, **chưa sửa** — cần task FIX riêng cho Master Dialog, ảnh hưởng cả demo Long Form).
+
+**Tests.** `tests/factory-layout-v15.cjs` FL15-29 … FL15-33 (cấp tùy chọn, chuyển tầng + camera, tìm kiếm khác tầng, Quản lý tầng,
+mặt bằng tách biệt khi chỉnh sửa); FL15-02/03/04/06/08 cập nhật theo phạm vi tầng.

@@ -260,3 +260,57 @@
  .fm15-page .fm15-legend{min-height:28px;padding:4px 8px}
  .fm15-page .fm15-crumb-current strong{font-size:14px}
 }
+
+/* ===== Layout Editor (2026-12-31): compact Edit Toolbar, grid, selection, guides, overlap ===== */
+.fm15-page[data-mode=builder] .fm15-toolbar{display:none}
+.fm15-page .fm15-edit-toolbar{display:flex;align-items:center;gap:8px;flex:none;min-width:0;min-height:36px;padding:0 4px 0 8px;border:1px solid #c9dcd6;border-radius:6px;background:#f3f8f6}
+.fm15-page .fm15-edit-toolbar[hidden]{display:none}
+.fm15-page .fm15-edit-status{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:13px;font-weight:600;color:var(--fm-brand);--sevago-icon-color:var(--fm-brand)}
+.fm15-page .fm15-edit-dirty{flex:none;font-size:12px;color:var(--fm-muted)}
+.fm15-page .fm15-edit-dirty.is-dirty{color:var(--fm-warn-fg);font-weight:600}
+.fm15-page .fm15-edit-dirty.is-dirty::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--fm-warn-fg);vertical-align:1px}
+.fm15-page .fm15-edit-sel{min-width:0;flex:0 1 auto;font-size:12px;color:#4c5252}
+.fm15-page .fm15-edit-invalid{flex:none;font-size:12px;font-weight:600;color:var(--fm-err-fg)}
+.fm15-page .fm15-edit-actions{display:flex;align-items:center;gap:8px;flex:none}
+.fm15-page .fm15-edit-actions>button{height:28px}
+.fm15-page .fm15-edit-actions [data-edit=snap][aria-pressed=true]{background:#e6eeed;border-color:var(--fm-brand);color:var(--fm-brand)}
+@container (max-width:980px){.fm15-page .fm15-edit-sel{display:none}.fm15-page .fm15-edit-actions [data-edit=snap],.fm15-page .fm15-edit-actions [data-edit=undo],.fm15-page .fm15-edit-actions [data-edit=redo]{font-size:0;gap:0;padding:0 6px}}
+.fm15-page .fm15-canvas.is-editing{background-color:#fbfcfc;background-image:radial-gradient(circle,#d5ddd9 1px,transparent 1.2px);background-size:16px 16px}
+.fm15-page .fm15-canvas.is-editing .fm15-z-head,.fm15-page .fm15-canvas.is-editing .fm15-seat{cursor:move}
+.fm15-page .fm15-canvas.is-dragging-object{cursor:grabbing}.fm15-page .fm15-canvas.is-dragging-object .fm15-world{transition:none}
+.fm15-page .fm15-canvas.is-editing .fm15-z.is-edit-sel{outline:calc(2px * var(--fm-inv,1)) solid #316bff;outline-offset:calc(2px * var(--fm-inv,1))}
+.fm15-page .fm15-canvas.is-editing .fm15-seat.is-edit-sel{box-shadow:0 0 0 calc(2px * var(--fm-inv,1)) #316bff;z-index:2}
+.fm15-page .fm15-canvas.is-editing .fm15-z.is-invalid{outline:calc(2px * var(--fm-inv,1)) dashed var(--fm-err-fg);background-color:#fef3f2cc}
+.fm15-page .fm15-canvas.is-editing .fm15-seat.is-invalid{border-color:var(--fm-err-fg);box-shadow:0 0 0 calc(2px * var(--fm-inv,1)) var(--fm-err-fg)}
+.fm15-page .fm15-guides{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:5}
+.fm15-page .fm15-guides i{position:absolute;background:#e5398f}
+.fm15-page .fm15-guides i.is-v{width:calc(1px * var(--fm-inv,1))}.fm15-page .fm15-guides i.is-h{height:calc(1px * var(--fm-inv,1))}
+
+/* ===== Resource Assignment: Seat resource cards, drop targets, draggable rows ===== */
+.fm15-page .fm15-insp-res{display:flex;flex-direction:column;gap:8px;padding:8px 12px;border-bottom:1px solid #edf0ef}
+.fm15-page .fm15-res-card{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--fm-line);border-radius:6px;background:#fff}
+.fm15-page .fm15-res-card h4{margin:0;font-size:12px;line-height:16px;font-weight:600;color:var(--fm-muted)}
+.fm15-page .fm15-res-person{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:13px}
+.fm15-page .fm15-res-mc{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.fm15-page .fm15-res-meta{margin:0;font-size:12px;color:var(--fm-muted)}
+.fm15-page .fm15-res-actions{display:flex;flex-wrap:wrap;gap:6px}
+.fm15-page .fm15-res-actions>button{height:28px;padding:0 8px;font-size:12px}
+.fm15-page .fm15-res-note{display:flex;align-items:flex-start;gap:4px;margin:0;font-size:12px;line-height:16px;color:#5f6666}
+.fm15-page .fm15-res-note .sevago-icon{margin-top:1px}
+.fm15-page .fm15-canvas.is-dropping .fm15-seat.is-drop-ok{box-shadow:0 0 0 calc(2px * var(--fm-inv,1)) #32a06a}
+.fm15-page .fm15-canvas.is-dropping .fm15-seat.is-drop-no{opacity:.45}
+.fm15-page .fm15-canvas.is-dropping .fm15-seat.is-drop-over.is-drop-ok{box-shadow:0 0 0 calc(4px * var(--fm-inv,1)) #32a06a;background:#e8f6ee}
+.fm15-page .fm15-resource tr[draggable=true]{cursor:grab}
+.fm15-page .fm15-drag-cell{width:20px;color:var(--fm-muted)}
+@container (max-width:640px){.fm15-page .fm15-edit-status{font-size:0;gap:0}.fm15-page .fm15-edit-dirty{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fm15-page .fm15-edit-actions .sevago-kbd{display:none}.fm15-page .fm15-edit-toolbar{gap:6px}.fm15-page .fm15-edit-actions{gap:6px}}
+/* Floor (2026-12-31, optional level, mock data): quick switch on the Canvas, active-floor chip on the Xưởng head, tree note. */
+.fm15-page .fm15-floorbar{position:absolute;left:8px;top:8px;z-index:3;display:flex;align-items:center;gap:8px;max-width:calc(100% - 16px);padding:4px 4px 4px 10px;background:#fff;border:1px solid #e1e5e3;border-radius:6px;box-shadow:0 2px 8px #193e3014}
+.fm15-page .fm15-floorbar[hidden]{display:none}
+.fm15-page .fm15-floorbar-label{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#5f6666;white-space:nowrap}
+.fm15-page .fm15-floorbar select,.fm15-page .fm15-floorbar .ff-field,.fm15-page .fm15-floorbar .ff-control{min-width:180px;max-width:260px}
+.fm15-page .fm15-floor-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:4px;background:#e6eeed;color:var(--fm-brand);font-size:11px;font-weight:600;white-space:nowrap;--sevago-icon-color:var(--fm-brand)}
+.fm15-page .fm15-canvas:not([data-lod=full]) .fm15-z-head .fm15-floor-chip{font-size:calc(11px * min(var(--fm-inv,1), 2.6));height:auto;padding:2px 8px}
+.fm15-page .fm15-tree-note{margin:0;padding:4px 8px 4px calc(var(--level,1) * 16px + 8px);font-size:12px;color:var(--fm-muted)}
+.fm15-page .fm15-node[data-node=floor] .fm15-node-label{font-weight:600}
+@container (max-width:980px){.fm15-page .fm15-edit-actions [data-edit=floors]{font-size:0;gap:0;padding:0 6px}}
+.fm15-page .fm15-canvas[data-lod=low] .fm15-z-head .fm15-floor-chip{font-size:calc(11px * min(var(--fm-inv,1), 4.5))}

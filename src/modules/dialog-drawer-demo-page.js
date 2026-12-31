@@ -31,8 +31,8 @@ window.SEVAGO_DIALOG_DRAWER_DEMO_PAGE=Object.freeze({create({section}){
  const UNITS=[['chi','chỉ'],['vien','viên'],['gram','gram'],['cai','cái']].map(([value,label])=>({value,label}));
  const DOCS=Array.from({length:12},(_,i)=>({id:'PNK-2026-'+String(12+i).padStart(4,'0'),type:['Phiếu nhập kho','Phiếu xuất kho','Phiếu chuyển kho'][i%3],date:'2026-12-'+String(1+i).padStart(2,'0'),status:['Nháp','Chờ duyệt','Đã duyệt'][i%3],qty:5+i*3}));
  const ACTIONS=['Tạo mới','Cập nhật trạng thái','Chỉnh sửa thông tin','Duyệt','Gán người phụ trách'];
- const history=n=>Array.from({length:n},(_,i)=>({id:'H-'+(i+1),at:'2026-12-'+String(23-(i%22)).padStart(2,'0')+'T'+String(8+(i%9)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0'),action:ACTIONS[i%5],by:USERS[i%Math.max(1,USERS.length)]?.name||'Người dùng Demo',detail:i%4===3?'Cập nhật Tuổi vàng từ Vàng 14K sang Vàng 18K theo yêu cầu khách hàng; ghi chú kỹ thuật đi kèm phiếu chế tác số '+(1200+i):'Dữ liệu Mock '+(i+1)}));
- const historySchema=[{key:'at',label:'Thời gian',type:'datetime',width:150},{key:'action',label:'Thao tác',type:'text',width:180},{key:'by',label:'Người thực hiện',type:'text',width:200},{key:'detail',label:'Chi tiết',type:'longtext',width:320}];
+ const history=n=>Array.from({length:n},(_,i)=>({id:'H-'+(i+1),at:'2026-12-'+String(23-(i%22)).padStart(2,'0')+'T'+String(8+(i%9)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0'),action:ACTIONS[i%5],by:(u=>u?{employeeId:u.id,fullName:u.name}:{fullName:'Người dùng Demo'})(USERS[i%Math.max(1,USERS.length)]),detail:i%4===3?'Cập nhật Tuổi vàng từ Vàng 14K sang Vàng 18K theo yêu cầu khách hàng; ghi chú kỹ thuật đi kèm phiếu chế tác số '+(1200+i):'Dữ liệu Mock '+(i+1)}));
+ const historySchema=[{key:'at',label:'Thời gian',type:'datetime',width:150},{key:'action',label:'Thao tác',type:'text',width:180},{key:'by',label:'Người thực hiện',type:'person',width:220},{key:'detail',label:'Chi tiết',type:'longtext',width:320}];
  const fail503=what=>Object.assign(new Error('Không thể '+what+' (Mock API lỗi 503). Dữ liệu đã nhập được giữ; thử lại.'),{code:503});
 
  /* ---------- cards ---------- */
